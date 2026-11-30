@@ -1,0 +1,21 @@
+#!/bin/sh
+# Formata el mateix abast que la CI (lib + test) abans del commit.
+# Activar un cop per clon: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v dart >/dev/null 2>&1; then
+  echo "pre-commit: no trobo 'dart' al PATH; salta el format." >&2
+  exit 0
+fi
+
+echo "pre-commit: dart format lib test"
+dart format lib test
+
+# Torna a stagejar els .dart que ja eren a l'índex (per si el format els ha tocat).
+staged="$(git diff --cached --name-only --diff-filter=ACM -- '*.dart' || true)"
+if [ -n "$staged" ]; then
+  echo "$staged" | while IFS= read -r f; do
+    [ -n "$f" ] && [ -f "$f" ] && git add -- "$f"
+  done
+fi
