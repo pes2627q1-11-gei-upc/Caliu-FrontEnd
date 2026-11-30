@@ -84,10 +84,7 @@ Future<void> _pumpMap(
 }) async {
   await tester.pumpWidget(
     MaterialApp(
-      home: MapView(
-        eventsApi: api ?? _api(),
-        locationService: fake.service,
-      ),
+      home: MapView(eventsApi: api ?? _api(), locationService: fake.service),
     ),
   );
   // Deixa acabar el bootstrap (check + possible diàleg).
@@ -107,9 +104,15 @@ void main() {
       );
       await _pumpMap(tester, fake: fake);
 
-      expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('map-location-rationale')),
+        findsNothing,
+      );
       expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
-      expect(find.byKey(const ValueKey('map-manual-place-search')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('map-manual-place-search')),
+        findsNothing,
+      );
       expect(fake.requestCalls, 0);
       expect(fake.positionCalls, 1);
 
@@ -138,11 +141,20 @@ void main() {
       await tester.pump(); // catàleg
       await tester.pump(const Duration(milliseconds: 50));
 
-      expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('map-location-rationale')),
+        findsNothing,
+      );
       expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
       expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
-      expect(find.byKey(const ValueKey('map-manual-place-search')), findsOneWidget);
-      expect(find.byKey(const ValueKey('map-comarca-dropdown')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('map-manual-place-search')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('map-comarca-dropdown')),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('map-location-settings')), findsNothing);
       expect(fake.requestCalls, 0);
       expect(fake.positionCalls, 0);
@@ -169,75 +181,84 @@ void main() {
     },
   );
 
-  testWidgets(
-    'permanently denied: banner + Configuració obre settings',
-    (tester) async {
-      final fake = _FakeLocation(
-        permission: LocationPermission.deniedForever,
-        wasAsked: true,
-      );
-      await _pumpMap(tester, fake: fake);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+  testWidgets('permanently denied: banner + Configuració obre settings', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.deniedForever,
+      wasAsked: true,
+    );
+    await _pumpMap(tester, fake: fake);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
 
-      expect(find.text(MapLocationStrings.bannerDeniedForever), findsOneWidget);
-      expect(find.byKey(const ValueKey('map-location-settings')), findsOneWidget);
-      expect(find.byKey(const ValueKey('map-manual-place-search')), findsOneWidget);
+    expect(find.text(MapLocationStrings.bannerDeniedForever), findsOneWidget);
+    expect(find.byKey(const ValueKey('map-location-settings')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('map-manual-place-search')),
+      findsOneWidget,
+    );
 
-      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
-      expect(map.myLocationEnabled, isFalse);
+    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    expect(map.myLocationEnabled, isFalse);
 
-      await tester.tap(find.byKey(const ValueKey('map-location-settings')));
-      await tester.pump();
-      expect(fake.openSettingsCalls, 1);
-      expect(fake.requestCalls, 0);
-    },
-  );
+    await tester.tap(find.byKey(const ValueKey('map-location-settings')));
+    await tester.pump();
+    expect(fake.openSettingsCalls, 1);
+    expect(fake.requestCalls, 0);
+  });
 
-  testWidgets(
-    'primer cop: mostra raó abans de requestPermission',
-    (tester) async {
-      final fake = _FakeLocation(
-        permission: LocationPermission.denied,
-        requestResult: LocationPermission.whileInUse,
-        wasAsked: false,
-      );
-      await _pumpMap(tester, fake: fake);
+  testWidgets('primer cop: mostra raó abans de requestPermission', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.denied,
+      requestResult: LocationPermission.whileInUse,
+      wasAsked: false,
+    );
+    await _pumpMap(tester, fake: fake);
 
-      expect(find.byKey(const ValueKey('map-location-rationale')), findsOneWidget);
-      expect(fake.requestCalls, 0);
+    expect(
+      find.byKey(const ValueKey('map-location-rationale')),
+      findsOneWidget,
+    );
+    expect(fake.requestCalls, 0);
 
-      await tester.tap(find.text(MapLocationStrings.rationaleContinue));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text(MapLocationStrings.rationaleContinue));
+    await tester.pumpAndSettle();
 
-      expect(fake.requestCalls, 1);
-      expect(fake.wasAsked, isTrue);
-      expect(fake.positionCalls, 1);
-      expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
-      expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
+    expect(fake.requestCalls, 1);
+    expect(fake.wasAsked, isTrue);
+    expect(fake.positionCalls, 1);
+    expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+    expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
 
-      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
-      expect(map.myLocationEnabled, isTrue);
-    },
-  );
+    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    expect(map.myLocationEnabled, isTrue);
+  });
 
-  testWidgets(
-    'primer cop: cancel·lar la raó no crida requestPermission',
-    (tester) async {
-      final fake = _FakeLocation(
-        permission: LocationPermission.denied,
-        wasAsked: false,
-      );
-      await _pumpMap(tester, fake: fake);
+  testWidgets('primer cop: cancel·lar la raó no crida requestPermission', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.denied,
+      wasAsked: false,
+    );
+    await _pumpMap(tester, fake: fake);
 
-      expect(find.byKey(const ValueKey('map-location-rationale')), findsOneWidget);
-      await tester.tap(find.text(MapLocationStrings.rationaleNotNow));
-      await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('map-location-rationale')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(MapLocationStrings.rationaleNotNow));
+    await tester.pumpAndSettle();
 
-      expect(fake.requestCalls, 0);
-      expect(fake.wasAsked, isFalse);
-      expect(find.byKey(const ValueKey('map-manual-place-search')), findsOneWidget);
-      expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
-    },
-  );
+    expect(fake.requestCalls, 0);
+    expect(fake.wasAsked, isFalse);
+    expect(
+      find.byKey(const ValueKey('map-manual-place-search')),
+      findsOneWidget,
+    );
+    expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
+  });
 }

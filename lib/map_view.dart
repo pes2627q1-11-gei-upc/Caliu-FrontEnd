@@ -473,8 +473,9 @@ class _MapViewState extends State<MapView> {
       final page = await _eventsApi.fetchEvents(
         EventQuery(
           comarca: _filterComarca.isEmpty ? null : _filterComarca,
-          municipality:
-              _filterMunicipality.isEmpty ? null : _filterMunicipality,
+          municipality: _filterMunicipality.isEmpty
+              ? null
+              : _filterMunicipality,
           limit: 250,
           price: _radius.price,
         ),
@@ -515,10 +516,7 @@ class _MapViewState extends State<MapView> {
   }
 
   Future<void> _fitEvents(List<Event> events) async {
-    final points = events
-        .map((e) => e.location)
-        .whereType<LatLng>()
-        .toList();
+    final points = events.map((e) => e.location).whereType<LatLng>().toList();
     if (points.isEmpty) return;
     if (points.length == 1) {
       _focus = points.single;
@@ -934,8 +932,7 @@ class _MapViewState extends State<MapView> {
     final municipis =
         _placeCatalog
             .where(
-              (row) =>
-                  _filterComarca.isEmpty || row.comarca == _filterComarca,
+              (row) => _filterComarca.isEmpty || row.comarca == _filterComarca,
             )
             .map((row) => row.municipality)
             .where((name) => name.isNotEmpty)
@@ -1011,9 +1008,8 @@ class _MapViewState extends State<MapView> {
                     value: _filterMunicipality,
                     options: municipis,
                     emptyLabel: MapLocationStrings.allMunicipalities,
-                    onChanged: (v) => unawaited(
-                      _onPlaceFilterChanged(municipality: v ?? ''),
-                    ),
+                    onChanged: (v) =>
+                        unawaited(_onPlaceFilterChanged(municipality: v ?? '')),
                   ),
                 ),
               ],

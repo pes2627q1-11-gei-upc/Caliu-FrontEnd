@@ -11,8 +11,7 @@ abstract final class MapLocationStrings {
       'Sense ubicació: explora Catalunya o cerca per comarca i municipi.';
   static const bannerDeniedForever =
       'Permís d\'ubicació bloquejat. Obre la configuració per activar-lo.';
-  static const bannerServiceOff =
-      'Els serveis d\'ubicació estan desactivats.';
+  static const bannerServiceOff = 'Els serveis d\'ubicació estan desactivats.';
   static const bannerGpsFailed = 'No s\'ha pogut obtenir el GPS.';
 
   static const settings = 'Configuració';
