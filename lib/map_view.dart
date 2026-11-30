@@ -173,12 +173,50 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     if (state != AppLifecycleState.resumed) return;
     if (_showingEventLocation || _locating) return;
     if (_locationMode != _LocationMode.noLocation) return;
-    unawaited(
-      _resolveAndApplyFocus(
+    unawaited(_recheckPermissionOnResume());
+  }
+
+  /// Recomprova el permís sense reiniciar la càmera si continuem sense ubicació.
+  Future<void> _recheckPermissionOnResume() async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    try {
+      final result = await _resolveFocus(
         requestIfNeeded: false,
         forceRequestEvenIfAsked: false,
-      ),
-    );
+      );
+      if (!mounted) return;
+
+      if (result.mode == _LocationMode.user) {
+        setState(() {
+          _focus = result.focus;
+          _locationMode = result.mode;
+          _locationBanner = result.banner;
+          _permissionDeniedForever = result.deniedForever;
+          _filterComarca = '';
+          _filterMunicipality = '';
+          _locating = false;
+        });
+        await _moveCameraToFocus();
+        if (!mounted) return;
+        _loadedBounds = null;
+        _loadedZoom = null;
+        _confirmedEmptyBounds = null;
+        await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
+        return;
+      }
+
+      // Encara sense ubicació: només banner / estat; manté càmera i filtre de lloc.
+      setState(() {
+        _locationBanner = result.banner;
+        _permissionDeniedForever = result.deniedForever;
+        _locating = false;
+      });
+    } finally {
+      if (mounted && _locating) {
+        setState(() => _locating = false);
+      }
+    }
   }
 
   void _radiusChanged() {

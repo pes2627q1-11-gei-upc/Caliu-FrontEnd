@@ -295,4 +295,57 @@ void main() {
       );
     },
   );
+
+  testWidgets('resumed amb permís encara denegat manté el filtre de lloc', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.deniedForever,
+      wasAsked: true,
+    );
+    await _pumpMap(
+      tester,
+      fake: fake,
+      api: _api(
+        locations: const [
+          {'comarca': 'Garrotxa', 'municipality': 'Olot'},
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.tap(find.byKey(const ValueKey('map-comarca-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Garrotxa').last);
+    await tester.pumpAndSettle();
+
+    final comarcaField = find.byKey(const ValueKey('map-comarca-dropdown'));
+    expect(
+      find.descendant(of: comarcaField, matching: find.text('Garrotxa')),
+      findsOneWidget,
+    );
+    expect(find.text(MapLocationStrings.bannerDeniedForever), findsOneWidget);
+
+    // Encara sense ubicació (p.ex. denegat normal després de settings).
+    fake.permission = LocationPermission.denied;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(fake.requestCalls, 0);
+    expect(fake.positionCalls, 0);
+    expect(
+      tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+      isFalse,
+    );
+    expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('map-comarca-dropdown')),
+        matching: find.text('Garrotxa'),
+      ),
+      findsOneWidget,
+    );
+  });
 }
