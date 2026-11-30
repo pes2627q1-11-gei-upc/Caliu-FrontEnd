@@ -5,12 +5,18 @@ on:
     branches: [main, development]
   push:
     branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   analyze-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -47,3 +53,23 @@ jobs:
           name: flutter-coverage
           path: coverage/lcov.info
           retention-days: 7
+      - name: Comprova el token de SonarCloud
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::error::Falta el secret SONAR_TOKEN. Consulta docs/sonarcloud.md."
+            exit 1
+          fi
+      - name: SonarCloud amb cobertura i Quality Gate
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
+      - name: Avisa de les PR externes sense anàlisi Sonar
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: echo "::notice::SonarCloud s'omet a les PR de forks; els tests i el llindar de cobertura s'han executat."
