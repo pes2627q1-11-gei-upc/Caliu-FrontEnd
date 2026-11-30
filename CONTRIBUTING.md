@@ -44,14 +44,16 @@ Un cop per clon (Git Bash / PowerShell):
 git config core.hooksPath .githooks
 ```
 
-El `pre-commit` executa `dart format lib test` i re-stageja els `.dart` ja indexats.
+El `pre-commit` formata **només** els `.dart` ja a l’índex i els torna a stagejar.
 
 ### Script manual
 
 ```powershell
-.\scripts\format.ps1
-.\scripts\format.ps1 -Check   # mateix criteri que la CI
+powershell -ExecutionPolicy Bypass -File scripts/format.ps1
+powershell -ExecutionPolicy Bypass -File scripts/format.ps1 -Check   # mateix criteri que la CI
 ```
+
+(També: `.\scripts\format.ps1` si l’ExecutionPolicy ho permet.)
 
 ```sh
 ./scripts/format.sh
@@ -61,7 +63,7 @@ El `pre-commit` executa `dart format lib test` i re-stageja els `.dart` ja index
 ## Abans del PR
 
 ```powershell
-.\scripts\format.ps1
+powershell -ExecutionPolicy Bypass -File scripts/format.ps1
 # o: dart format lib test
 flutter analyze --no-fatal-infos
 flutter test
