@@ -17,7 +17,6 @@ Consulta el contracte a [`docs/openapi.yaml` de `development`](https://github.co
 git clone https://github.com/pes2627q1-11-gei-upc/Caliu-FrontEnd.git
 cd Caliu-FrontEnd
 flutter pub get
-git config core.hooksPath .githooks   # formata Dart abans de cada commit (CI)
 ```
 
 1. Copia `android/local.properties.example` → `android/local.properties` i afegeix `MAPS_API_KEY=...`

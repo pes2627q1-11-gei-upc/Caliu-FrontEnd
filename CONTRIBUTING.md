@@ -32,37 +32,10 @@ El resum (després dels dos punts) **≤ 50 caràcters**.
 task #85: afegeix pins al mapa amb GET /events
 ```
 
-## Format Dart (obligatori abans de commit / push)
-
-La CI falla si `lib/` o `test/` no estan formatats (`dart format --set-exit-if-changed`).
-
-### Hook local (recomanat)
-
-Un cop per clon (Git Bash / PowerShell):
-
-```powershell
-git config core.hooksPath .githooks
-```
-
-El `pre-commit` executa `dart format lib test` i re-stageja els `.dart` ja indexats.
-
-### Script manual
-
-```powershell
-.\scripts\format.ps1
-.\scripts\format.ps1 -Check   # mateix criteri que la CI
-```
-
-```sh
-./scripts/format.sh
-./scripts/format.sh --check
-```
-
 ## Abans del PR
 
 ```powershell
-.\scripts\format.ps1
-# o: dart format lib test
+dart format lib test
 flutter analyze --no-fatal-infos
 flutter test
 ```
