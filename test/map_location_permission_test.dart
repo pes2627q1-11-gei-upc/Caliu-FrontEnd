@@ -254,11 +254,41 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fake.requestCalls, 0);
-    expect(fake.wasAsked, isFalse);
+    // «Ara no» també marca com a demanat: la raó no es torna a mostrar.
+    expect(fake.wasAsked, isTrue);
     expect(
       find.byKey(const ValueKey('map-manual-place-search')),
       findsOneWidget,
     );
     expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
   });
+
+  testWidgets(
+    'en tornar de configuració (resumed) recomprova ubicació sense demanar',
+    (tester) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.deniedForever,
+        wasAsked: true,
+      );
+      await _pumpMap(tester, fake: fake);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
+      expect(tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+          isFalse);
+
+      // L'usuari ha activat el permís a Configuració.
+      fake.permission = LocationPermission.whileInUse;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(fake.requestCalls, 0);
+      expect(fake.positionCalls, 1);
+      expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
+      expect(tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+          isTrue);
+    },
+  );
 }

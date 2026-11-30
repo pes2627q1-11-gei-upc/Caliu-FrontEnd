@@ -77,7 +77,7 @@ class MapView extends StatefulWidget {
   State<MapView> createState() => _MapViewState();
 }
 
-class _MapViewState extends State<MapView> {
+class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   late final EventsApi _eventsApi = widget.eventsApi ?? EventsApi();
   late final MapLocationService _location =
       widget.locationService ?? MapLocationService();
@@ -141,6 +141,7 @@ class _MapViewState extends State<MapView> {
   void dispose() {
     _cameraIdleTimer?.cancel();
     if (!_showingEventLocation) {
+      WidgetsBinding.instance.removeObserver(this);
       _radius.removeListener(_radiusChanged);
       if (widget.radius == null) _radius.dispose();
     }
@@ -160,9 +161,24 @@ class _MapViewState extends State<MapView> {
       _mapReadyToShow = true;
       return;
     }
+    WidgetsBinding.instance.addObserver(this);
     _radius = widget.radius ?? SearchRadius();
     _radius.addListener(_radiusChanged);
     unawaited(_bootstrap());
+  }
+
+  /// En tornar de Configuració: si encara érem sense ubicació, recomprova el permís.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (_showingEventLocation || _locating) return;
+    if (_locationMode != _LocationMode.noLocation) return;
+    unawaited(
+      _resolveAndApplyFocus(
+        requestIfNeeded: false,
+        forceRequestEvenIfAsked: false,
+      ),
+    );
   }
 
   void _radiusChanged() {
@@ -276,8 +292,9 @@ class _MapViewState extends State<MapView> {
             (!alreadyAsked || forceRequestEvenIfAsked);
         if (mayAsk) {
           final proceed = await _showLocationRationale();
+          // Marca també si cancel·la («Ara no»): la raó només es mostra un cop.
+          await _location.markPermissionRequested();
           if (proceed == true) {
-            await _location.markPermissionRequested();
             permission = await _location.requestPermission();
           } else {
             return (
@@ -452,12 +469,14 @@ class _MapViewState extends State<MapView> {
       if (municipality != null) {
         _filterMunicipality = municipality;
       }
+      if (_filterComarca.isEmpty && _filterMunicipality.isEmpty) {
+        _focus = _cataloniaCenter;
+      }
       _loadedBounds = null;
       _loadedZoom = null;
       _confirmedEmptyBounds = null;
     });
     if (!_hasPlaceFilter) {
-      _focus = _cataloniaCenter;
       await _moveCameraToFocus();
       if (mounted) await _reloadForVisibleRegion(force: true);
       return;
@@ -511,7 +530,7 @@ class _MapViewState extends State<MapView> {
     } catch (_) {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
-      _showMessage('No s\'han pogut carregar els esdeveniments.');
+      _showMessage(MapLocationStrings.eventsLoadError);
     }
   }
 
@@ -757,7 +776,7 @@ class _MapViewState extends State<MapView> {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
       if (notifyErrors) {
-        _showMessage('No s\'han pogut carregar els esdeveniments.');
+        _showMessage(MapLocationStrings.eventsLoadError);
       }
     }
   }
