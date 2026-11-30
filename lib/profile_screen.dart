@@ -41,7 +41,13 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.isActive = true,
   });
+
+  /// Si és la pestanya visible. L'`IndexedStack` de [MainScreen] conserva
+  /// aquesta pantalla viva: en tornar-hi es revisa la sessió desada, per si
+  /// s'ha iniciat o tancat des d'una altra pestanya (Xat, Per a tu...) (#360).
+  final bool isActive;
 
   /// Radi d'activitat de les preferències (H.U #9); per defecte,
   /// [PreferredRadius.shared].
@@ -104,6 +110,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     _check();
     _loadAccount();
+  }
+
+  @override
+  void didUpdateWidget(ProfileScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) _syncSession();
+  }
+
+  /// Issue #360: la sessió pot haver canviat des d'una altra pestanya. Si el
+  /// token desat no és el que mostra el perfil, es recarrega el compte (i els
+  /// preferits, la foto, etc. del compte que hi ha ara).
+  Future<void> _syncSession() async {
+    if (_profileLoading || _loggingOut) return;
+    final String? token;
+    try {
+      token = await _authSession.readToken();
+    } on Exception {
+      return;
+    }
+    if (!mounted || token == _token) return;
+    if (token == null) {
+      await _loadAccount();
+    } else {
+      await _onSignedIn();
+    }
   }
 
   Future<void> _loadAccount() async {
