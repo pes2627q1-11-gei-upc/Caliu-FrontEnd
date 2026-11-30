@@ -44,7 +44,7 @@ Un cop per clon (Git Bash / PowerShell):
 git config core.hooksPath .githooks
 ```
 
-El `pre-commit` formata **només** els `.dart` ja a l’índex i els torna a stagejar.
+El `pre-commit` **només comprova** el format (`dart format --output=none --set-exit-if-changed lib test`), com la CI. Si falla, aborta el commit i et demana executar `./scripts/format.sh` o `powershell -ExecutionPolicy Bypass -File scripts/format.ps1` i tornar a fer commit.
 
 ### Script manual
 

@@ -1,20 +1,19 @@
 #!/bin/sh
-# Formata només els .dart a l'índex (no tot lib/test).
+# Només comprova el format (mateix criteri que la CI). No formata ni fa git add.
 # Activar un cop per clon: git config core.hooksPath .githooks
 set -e
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 if ! command -v dart >/dev/null 2>&1; then
-  echo "pre-commit: no trobo 'dart' al PATH; salta el format." >&2
+  echo "pre-commit: no trobo 'dart' al PATH; salta la comprovació." >&2
   exit 0
 fi
 
-staged="$(git diff --cached --name-only --diff-filter=ACM -- '*.dart' || true)"
-[ -z "$staged" ] && exit 0
-
-echo "pre-commit: dart format (staged)"
-# Git Bash a Windows: xargs sense -0; els paths del repo no tenen espais.
-# shellcheck disable=SC2086
-echo "$staged" | xargs dart format
-# shellcheck disable=SC2086
-echo "$staged" | xargs git add --
+echo "pre-commit: dart format --check lib test"
+if ! dart format --output=none --set-exit-if-changed lib test; then
+  echo "" >&2
+  echo "pre-commit: el format Dart no passa. Formata i torna a fer commit:" >&2
+  echo "  ./scripts/format.sh" >&2
+  echo "  powershell -ExecutionPolicy Bypass -File scripts/format.ps1" >&2
+  exit 1
+fi
