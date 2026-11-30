@@ -66,6 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Caliu fa servir la teva ubicació per centrar el mapa i mostrar esdeveniments a prop.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Caliu fa servir la càmera per fer-te la foto de perfil.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
