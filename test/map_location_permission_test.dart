@@ -275,8 +275,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
-      expect(tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
-          isFalse);
+      expect(
+        tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+        isFalse,
+      );
 
       // L'usuari ha activat el permís a Configuració.
       fake.permission = LocationPermission.whileInUse;
@@ -287,8 +289,10 @@ void main() {
       expect(fake.requestCalls, 0);
       expect(fake.positionCalls, 1);
       expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
-      expect(tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
-          isTrue);
+      expect(
+        tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+        isTrue,
+      );
     },
   );
 }

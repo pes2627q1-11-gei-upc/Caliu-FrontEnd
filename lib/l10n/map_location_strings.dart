@@ -30,6 +30,5 @@ abstract final class MapLocationStrings {
       'No s\'han pogut carregar les comarques i els municipis.';
   static const noEventsForPlace =
       'Cap esdeveniment amb ubicació per a aquesta localitat.';
-  static const eventsLoadError =
-      'No s\'han pogut carregar els esdeveniments.';
+  static const eventsLoadError = 'No s\'han pogut carregar els esdeveniments.';
 }
