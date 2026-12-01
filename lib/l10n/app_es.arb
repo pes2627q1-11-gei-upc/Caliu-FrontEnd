@@ -1,0 +1,11 @@
+{
+  "@@locale": "es",
+  "appTitle": "Caliu",
+  "navHome": "Inicio",
+  "navMap": "Mapa",
+  "navProfile": "Perfil",
+  "navChat": "Chat",
+  "languageTitle": "Idioma",
+  "languageDevice": "Dispositivo",
+  "languageSaveError": "No se ha podido guardar el idioma. Inténtalo de nuevo."
+}

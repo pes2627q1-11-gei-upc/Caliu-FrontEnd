@@ -182,6 +182,12 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 
 ### Compte i preferències
 
+- A **Perfil → Compte → Idioma**, disponible també sense sessió, es pot triar
+  **Dispositiu**, **Català**, **Español** o **English**. La tria es desa localment
+  entre sessions i s’aplica sense reiniciar. Dispositiu segueix l’idioma del
+  sistema, amb català com a fallback. La traducció de la resta de pantalles
+  queda per a la tasca #303.
+
 - El registre (`POST /auth/register`) crea el compte i retorna `{ user, token, tokenType, expiresIn }`; l'app desa el JWT amb `flutter_secure_storage` i entra al perfil sense un segon login.
 - L'inici de sessió usa `POST /auth/login` amb email i contrasenya. En reiniciar l'app, es recupera el token segur i es consulta `GET /users/me`.
 - El perfil es consulta i modifica amb `GET /users/me` i `PATCH /users/me` (només username). No s'utilitza cap ruta `/profile`.

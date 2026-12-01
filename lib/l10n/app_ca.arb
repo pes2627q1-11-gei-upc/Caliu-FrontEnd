@@ -1,0 +1,35 @@
+{
+  "@@locale": "ca",
+  "appTitle": "Caliu",
+  "@appTitle": {
+    "description": "Títol de l'aplicació"
+  },
+  "navHome": "Inici",
+  "@navHome": {
+    "description": "Etiqueta de la pestanya Inici a la barra inferior"
+  },
+  "navMap": "Mapa",
+  "@navMap": {
+    "description": "Etiqueta de la pestanya Mapa a la barra inferior"
+  },
+  "navProfile": "Perfil",
+  "@navProfile": {
+    "description": "Etiqueta de la pestanya Perfil a la barra inferior"
+  },
+  "navChat": "Xat",
+  "@navChat": {
+    "description": "Etiqueta de la pestanya Xat a la barra inferior"
+  },
+  "languageTitle": "Idioma",
+  "@languageTitle": {
+    "description": "Títol del selector d'idioma al perfil"
+  },
+  "languageDevice": "Dispositiu",
+  "@languageDevice": {
+    "description": "Opció per seguir l'idioma del dispositiu"
+  },
+  "languageSaveError": "No s’ha pogut desar l’idioma. Torna-ho a provar.",
+  "@languageSaveError": {
+    "description": "Error en desar la tria del selector d’idioma"
+  }
+}
