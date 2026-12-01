@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/resolve_app_locale.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _l10nHarness({required Locale locale, required Widget child}) {
@@ -7,16 +8,7 @@ Widget _l10nHarness({required Locale locale, required Widget child}) {
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    localeResolutionCallback: (deviceLocale, supportedLocales) {
-      if (deviceLocale != null) {
-        for (final supported in supportedLocales) {
-          if (supported.languageCode == deviceLocale.languageCode) {
-            return supported;
-          }
-        }
-      }
-      return const Locale('ca');
-    },
+    localeResolutionCallback: resolveAppLocale,
     home: child,
   );
 }

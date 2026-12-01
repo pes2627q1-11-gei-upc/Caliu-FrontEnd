@@ -4,5 +4,7 @@
   "navHome": "Inicio",
   "navMap": "Mapa",
   "navProfile": "Perfil",
-  "navChat": "Chat"
+  "navChat": "Chat",
+  "languageTitle": "Idioma",
+  "languageDevice": "Dispositivo"
 }

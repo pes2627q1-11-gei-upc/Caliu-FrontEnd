@@ -23,4 +23,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navChat => 'Chat';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageDevice => 'Device';
 }

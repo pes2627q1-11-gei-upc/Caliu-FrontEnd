@@ -23,4 +23,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get navChat => 'Xat';
+
+  @override
+  String get languageTitle => 'Idioma';
+
+  @override
+  String get languageDevice => 'Dispositiu';
 }

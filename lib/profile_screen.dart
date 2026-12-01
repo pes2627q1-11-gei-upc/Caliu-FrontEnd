@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 
 import 'achievements_screen.dart';
 import 'activity_list.dart';
@@ -14,6 +15,7 @@ import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/locale_controller.dart';
 import 'data/preferred_radius.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
@@ -41,6 +43,7 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.localeController,
     this.isActive = true,
   });
 
@@ -52,6 +55,9 @@ class ProfileScreen extends StatefulWidget {
   /// Radi d'activitat de les preferències (H.U #9); per defecte,
   /// [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
+
+  /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
 
   /// Per a les llistes de seguidors i seguits; per defecte, [createUsersApi].
   final UsersApi? usersApi;
@@ -95,6 +101,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
   ApiHealth? _health;
   AuthenticatedProfile? _profile;
   String? _token;
@@ -224,6 +232,82 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
     if (updated == true && mounted && _token == token) await _loadAccount();
+  }
+
+  Future<void> _openLanguagePicker() async {
+    final l10n = AppLocalizations.of(context);
+    final choice = await showModalBottomSheet<_LanguageChoice>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        Widget option({
+          required String label,
+          required bool isSelected,
+          required _LanguageChoice value,
+        }) {
+          return ListTile(
+            title: Text(label),
+            trailing: isSelected
+                ? Icon(
+                    Icons.check,
+                    color: Theme.of(sheetContext).colorScheme.primary,
+                  )
+                : null,
+            onTap: () => Navigator.pop(sheetContext, value),
+          );
+        }
+
+        final current = _locales.locale?.languageCode;
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    l10n.languageTitle,
+                    style: Theme.of(sheetContext).textTheme.titleMedium,
+                  ),
+                ),
+              ),
+              option(
+                label: l10n.languageDevice,
+                isSelected: current == null,
+                value: _LanguageChoice.device,
+              ),
+              option(
+                label: 'Català',
+                isSelected: current == 'ca',
+                value: _LanguageChoice.ca,
+              ),
+              option(
+                label: 'Español',
+                isSelected: current == 'es',
+                value: _LanguageChoice.es,
+              ),
+              option(
+                label: 'English',
+                isSelected: current == 'en',
+                value: _LanguageChoice.en,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case _LanguageChoice.device:
+        await _locales.setLocale(null);
+      case _LanguageChoice.ca:
+        await _locales.setLocale(const Locale('ca'));
+      case _LanguageChoice.es:
+        await _locales.setLocale(const Locale('es'));
+      case _LanguageChoice.en:
+        await _locales.setLocale(const Locale('en'));
+    }
   }
 
   /// Les llistes del compte propi fan servir [ownProfileId], no l'id real.
@@ -580,6 +664,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: const Icon(Icons.tune),
                 label: const Text('Edita les preferències'),
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('open-language'),
+                onPressed: _openLanguagePicker,
+                icon: const Icon(Icons.language),
+                label: Text(
+                  Localizations.of<AppLocalizations>(
+                        context,
+                        AppLocalizations,
+                      )?.languageTitle ??
+                      'Idioma',
+                ),
+              ),
               if (_profileError case final error?) ...[
                 const SizedBox(height: 12),
                 Text(error, style: const TextStyle(color: CaliuColors.red)),
@@ -837,3 +934,5 @@ class _HealthCard extends StatelessWidget {
     );
   }
 }
+
+enum _LanguageChoice { device, ca, es, en }

@@ -129,6 +129,18 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Xat'**
   String get navChat;
+
+  /// Títol del selector d'idioma al perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Idioma'**
+  String get languageTitle;
+
+  /// Opció per seguir l'idioma del dispositiu
+  ///
+  /// In ca, this message translates to:
+  /// **'Dispositiu'**
+  String get languageDevice;
 }
 
 class _AppLocalizationsDelegate

@@ -19,5 +19,13 @@
   "navChat": "Xat",
   "@navChat": {
     "description": "Etiqueta de la pestanya Xat a la barra inferior"
+  },
+  "languageTitle": "Idioma",
+  "@languageTitle": {
+    "description": "Títol del selector d'idioma al perfil"
+  },
+  "languageDevice": "Dispositiu",
+  "@languageDevice": {
+    "description": "Opció per seguir l'idioma del dispositiu"
   }
 }
