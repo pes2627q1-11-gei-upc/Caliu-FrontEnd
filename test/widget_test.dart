@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:caliu/data/auth_api.dart';
@@ -38,13 +40,13 @@ class _MemorySession implements AuthSessionStore {
 void main() {
   testWidgets('MaterialApp bàsic', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: Text('Caliu'))),
+      const LocalizedTestApp(home: Scaffold(body: Text('Caliu'))),
     );
     expect(find.text('Caliu'), findsOneWidget);
   });
 
   testWidgets('login valida camps abans de cridar l’API', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+    await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
 
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
@@ -76,7 +78,7 @@ void main() {
       baseUrl: 'http://localhost:3000',
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -122,7 +124,7 @@ void main() {
       baseUrl: 'http://localhost:3000',
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -204,7 +206,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,
@@ -255,7 +257,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,

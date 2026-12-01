@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/events_api.dart';
@@ -39,7 +41,7 @@ Future<void> _pumpLists(
   FollowList initialList = FollowList.followers,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: FollowListsScreen(
         userId: userId,
         title: '@laia_museus',
@@ -186,7 +188,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: PublicProfileScreen(username: 'laia_museus', api: _api()),
         ),
       );
@@ -205,7 +207,7 @@ void main() {
 
     testWidgets('seguir suma un seguidor al recompte', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: PublicProfileScreen(username: 'marta_concerts', api: _api()),
         ),
       );
@@ -247,7 +249,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession(),

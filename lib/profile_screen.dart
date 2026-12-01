@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 
 import 'achievements_screen.dart';
 import 'activity_list.dart';
@@ -185,7 +186,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } on Exception {
       if (!mounted || requestId != _accountRequestId) return;
       setState(() {
-        _profileError = 'No s’ha pogut llegir la sessió desada al dispositiu.';
+        _profileError = 'i18n.profileSessionReadError';
         _profileLoading = false;
       });
     }
@@ -278,17 +279,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 value: _LanguageChoice.device,
               ),
               option(
-                label: 'Català',
+                label: AppLocalizations.of(context).profileCatalan,
                 isSelected: current == 'ca',
                 value: _LanguageChoice.ca,
               ),
               option(
-                label: 'Español',
+                label: AppLocalizations.of(context).profileSpanish,
                 isSelected: current == 'es',
                 value: _LanguageChoice.es,
               ),
               option(
-                label: 'English',
+                label: AppLocalizations.of(context).profileEnglish,
                 isSelected: current == 'en',
                 value: _LanguageChoice.en,
               ),
@@ -323,7 +324,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       MaterialPageRoute<void>(
         builder: (_) => FollowListsScreen(
           userId: ownProfileId,
-          title: 'El meu perfil',
+          title: AppLocalizations.of(context).profileOwnTitle,
           initialList: list,
           api: widget.usersApi,
         ),
@@ -350,7 +351,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     setState(() {
       _token = null;
       _profile = null;
-      _profileError = 'La sessió ha caducat. Inicia sessió de nou.';
+      _profileError = 'i18n.profileSessionExpired';
       _profileLoading = false;
     });
   }
@@ -363,18 +364,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Tancar sessió?'),
-        content: const Text(
-          'Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.',
-        ),
+        title: Text(AppLocalizations.of(context).profileLogoutTitle),
+        content: Text(AppLocalizations.of(context).profileLogoutBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel·la'),
+            child: Text(AppLocalizations.of(context).profileCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Tanca la sessió'),
+            child: Text(AppLocalizations.of(context).profileLogout),
           ),
         ],
       ),
@@ -400,25 +399,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final choice = await showDialog<_LogoutFailureChoice>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('No s’ha pogut confirmar el tancament'),
-          content: const Text(
-            'El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.',
+          title: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedTitle,
+          ),
+          content: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedBody,
           ),
           actions: [
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.cancel),
-              child: const Text('Mantén la sessió'),
+              child: Text(AppLocalizations.of(context).profileKeepSession),
             ),
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.retry),
-              child: const Text('Reintenta'),
+              child: Text(AppLocalizations.of(context).profileRetry),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.local),
-              child: const Text('Tanca només aquí'),
+              child: Text(AppLocalizations.of(context).profileLogoutLocal),
             ),
           ],
         ),
@@ -443,7 +444,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         await _authSession.clear();
       }
     } on Exception {
-      errorMessage = 'No s’ha pogut esborrar la sessió desada al dispositiu.';
+      errorMessage = 'i18n.profileSessionClearError';
     }
     _favorites.clear();
     _avatar.clear();
@@ -503,8 +504,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         appBar: AppBar(
           backgroundColor: CaliuColors.maroonDeep,
           foregroundColor: Colors.white,
-          title: const Text('Perfil'),
-          bottom: const TabBar(
+          title: Text(AppLocalizations.of(context).profileTitle),
+          bottom: TabBar(
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: CaliuColors.redSoft,
@@ -514,10 +515,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             unselectedLabelStyle: TextStyle(fontSize: 12),
             tabs: [
-              Tab(icon: Icon(Icons.person_outline), text: 'Compte'),
-              Tab(icon: Icon(Icons.favorite_border), text: 'Guardats'),
-              Tab(icon: Icon(Icons.history), text: 'Activitat'),
-              Tab(icon: Icon(Icons.event_available), text: 'Historial'),
+              Tab(
+                icon: Icon(Icons.person_outline),
+                text: AppLocalizations.of(context).profileAccountTab,
+              ),
+              Tab(
+                icon: Icon(Icons.favorite_border),
+                text: AppLocalizations.of(context).profileSavedTab,
+              ),
+              Tab(
+                icon: Icon(Icons.history),
+                text: AppLocalizations.of(context).profileActivityTab,
+              ),
+              Tab(
+                icon: Icon(Icons.event_available),
+                text: AppLocalizations.of(context).profileHistoryTab,
+              ),
             ],
           ),
         ),
@@ -554,20 +567,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ListenableBuilder(
             listenable: _locales,
             builder: (context, _) {
-              final l10n = Localizations.of<AppLocalizations>(
-                context,
-                AppLocalizations,
-              );
+              final l10n = AppLocalizations.of(context);
               final currentLanguage = switch (_locales.locale?.languageCode) {
-                'ca' => 'Català',
-                'es' => 'Español',
-                'en' => 'English',
-                _ => l10n?.languageDevice ?? 'Dispositiu',
+                'ca' => AppLocalizations.of(context).profileCatalan,
+                'es' => AppLocalizations.of(context).profileSpanish,
+                'en' => AppLocalizations.of(context).profileEnglish,
+                _ => l10n.languageDevice,
               };
               return ListTile(
                 key: const Key('open-language'),
                 leading: const Icon(Icons.language),
-                title: Text(l10n?.languageTitle ?? 'Idioma'),
+                title: Text(l10n.languageTitle),
                 subtitle: Text(currentLanguage),
                 onTap: _openLanguagePicker,
               );
@@ -575,7 +585,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Estat del servidor',
+            AppLocalizations.of(context).profileServerTitle,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w600,
@@ -583,8 +593,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Comprova que el mòbil arriba a l’API ($apiBaseUrl). '
-            'Estira cap avall per tornar a provar.',
+            AppLocalizations.of(context).profileServerInstructions(apiBaseUrl),
             style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           const SizedBox(height: 16),
@@ -599,7 +608,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           OutlinedButton.icon(
             onPressed: _loading ? null : _check,
             icon: const Icon(Icons.refresh),
-            label: const Text('Tornar a comprovar'),
+            label: Text(AppLocalizations.of(context).profileCheckAgain),
           ),
         ],
       ),
@@ -642,7 +651,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Text(
                           (profile.username?.trim().isNotEmpty ?? false)
                               ? profile.username!.trim()
-                              : 'Sense nom d’usuari',
+                              : AppLocalizations.of(context).profileUnnamedUser,
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
                                 color: CaliuColors.maroon,
@@ -657,7 +666,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Edita el nom d’usuari',
+                    tooltip: AppLocalizations.of(context).profileEditUsername,
                     onPressed: _editUsername,
                     icon: const Icon(Icons.edit_outlined),
                   ),
@@ -670,32 +679,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     key: const Key('my-followers'),
                     onPressed: () => _openFollowLists(FollowList.followers),
                     icon: const Icon(Icons.group_outlined),
-                    label: const Text('Seguidors'),
+                    label: Text(AppLocalizations.of(context).profileFollowers),
                   ),
                   TextButton.icon(
                     key: const Key('my-following'),
                     onPressed: () => _openFollowLists(FollowList.following),
                     icon: const Icon(Icons.person_add_alt),
-                    label: const Text('Seguits'),
+                    label: Text(AppLocalizations.of(context).profileFollowing),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
                 profile.preferences.isEmpty
-                    ? 'Encara no tens preferències desades.'
-                    : 'Preferències: ${profile.preferences.join(', ')}',
+                    ? AppLocalizations.of(context).profileNoPreferences
+                    : AppLocalizations.of(context)
+                          .profilePreferences(profile.preferences.join(', ')),
                 style: TextStyle(color: CaliuColors.textMuted),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _openPreferences,
                 icon: const Icon(Icons.tune),
-                label: const Text('Edita les preferències'),
+                label: Text(
+                  AppLocalizations.of(context).profileEditPreferences,
+                ),
               ),
               if (_profileError case final error?) ...[
                 const SizedBox(height: 12),
-                Text(error, style: const TextStyle(color: CaliuColors.red)),
+                Text(
+                  localizeMessage(AppLocalizations.of(context), error),
+                  style: const TextStyle(color: CaliuColors.red),
+                ),
               ],
               // Catàleg de medalles (tasca #177): amagat fins que es pugui
               // carregar el progrés real del compte.
@@ -709,7 +724,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.emoji_events_outlined),
-                  label: const Text('Assoliments'),
+                  label: Text(AppLocalizations.of(context).profileAchievements),
                 ),
               ],
               const SizedBox(height: 12),
@@ -723,7 +738,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       )
                     : const Icon(Icons.logout),
                 label: Text(
-                  _loggingOut ? 'Tancant sessió…' : 'Tanca la sessió',
+                  _loggingOut
+                      ? AppLocalizations.of(context).profileSigningOut
+                      : AppLocalizations.of(context).profileLogout,
                 ),
               ),
             ],
@@ -741,7 +758,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Accedeix al teu compte',
+              AppLocalizations.of(context).profileAccessAccount,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: CaliuColors.maroon,
                 fontWeight: FontWeight.w600,
@@ -749,13 +766,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             if (_profileError case final error?) ...[
               const SizedBox(height: 8),
-              Text(error, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), error),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _openLogin,
               icon: const Icon(Icons.login),
-              label: const Text('Inicia sessió'),
+              label: Text(AppLocalizations.of(context).profileSignIn),
               style: FilledButton.styleFrom(
                 backgroundColor: CaliuColors.maroon,
                 foregroundColor: Colors.white,
@@ -763,7 +783,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             TextButton(
               onPressed: _openRegistration,
-              child: const Text('Encara no tens compte? Registra’t'),
+              child: Text(AppLocalizations.of(context).profileRegisterPrompt),
             ),
           ],
         ),
@@ -832,8 +852,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _errorMessage =
-            'No s’ha pogut actualitzar el perfil. Torna-ho a provar.';
+        _errorMessage = 'i18n.profileUpdateError';
       });
     }
   }
@@ -841,7 +860,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Canvia el nom d’usuari'),
+      title: Text(AppLocalizations.of(context).profileChangeUsername),
       content: Form(
         key: _formKey,
         child: Column(
@@ -853,15 +872,21 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
               autofocus: true,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _saving ? null : _save(),
-              decoration: const InputDecoration(
-                labelText: 'Nom d’usuari',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).profileUsername,
                 border: OutlineInputBorder(),
               ),
-              validator: AuthValidators.username,
+              validator: (value) => AuthValidators.username(
+                value,
+                strings: AppLocalizations.of(context),
+              ),
             ),
             if (_errorMessage case final message?) ...[
               const SizedBox(height: 8),
-              Text(message, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), message),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
           ],
         ),
@@ -869,7 +894,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('Cancel·la'),
+          child: Text(AppLocalizations.of(context).profileCancel),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
@@ -879,7 +904,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Desa'),
+              : Text(AppLocalizations.of(context).profileSave),
         ),
       ],
     );
@@ -895,13 +920,16 @@ class _HealthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ok = health.ok;
     final color = ok ? const Color(0xFF2E7D32) : CaliuColors.red;
-    final title = ok ? 'Connectat' : 'No es pot connectar';
+    final title = ok
+        ? AppLocalizations.of(context).profileConnected
+        : AppLocalizations.of(context).profileDisconnected;
     final detail = ok
         ? [
             if (health.service != null) health.service!,
-            if (health.status != null) 'status: ${health.status}',
+            if (health.status != null)
+              AppLocalizations.of(context).profileServerStatus(health.status!),
           ].join(' · ')
-        : (health.error ?? 'Error desconegut');
+        : (health.error ?? 'i18n.profileUnknownError');
 
     return Card(
       color: CaliuColors.beigeCard,
@@ -936,7 +964,7 @@ class _HealthCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              detail,
+              localizeMessage(AppLocalizations.of(context), detail),
               style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
             ),
             const SizedBox(height: 8),

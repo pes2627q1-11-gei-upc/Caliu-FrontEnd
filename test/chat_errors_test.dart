@@ -1,3 +1,6 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/chat_screen.dart';
@@ -81,32 +84,35 @@ void main() {
         'code': 'CHATBOT_TIMEOUT',
       });
       expect(timeout.code, 'CHATBOT_TIMEOUT');
-      expect(timeout.message, contains('ha tardat massa'));
+      expect(displayedMessage(timeout.message), contains('ha tardat massa'));
 
       final events = await errorFor(503, {
         'error': 'El servei d\'esdeveniments no està disponible',
         'code': 'EVENTS_UNAVAILABLE',
       });
-      expect(events.message, contains('esdeveniments'));
+      expect(displayedMessage(events.message), contains('esdeveniments'));
 
       final broken = await errorFor(502, {
         'error': 'El servei de xatbot ha fallat',
         'code': 'CHATBOT_ERROR',
       });
-      expect(broken.message, contains('no està disponible'));
+      expect(displayedMessage(broken.message), contains('no està disponible'));
 
       final lost = await errorFor(404, {
         'error': 'Sessió de xat no trobada',
         'code': 'SESSION_NOT_FOUND',
       }, sessionId: 's1');
       expect(lost.isSessionLost, isTrue);
-      expect(lost.message, contains('conversa ja no existeix'));
+      expect(
+        displayedMessage(lost.message),
+        contains('conversa ja no existeix'),
+      );
     });
 
     test('un 504 sense codi també és «ha tardat massa»', () async {
       final e = await errorFor(504, {'error': 'Gateway Timeout'});
       expect(e.code, isNull);
-      expect(e.message, contains('ha tardat massa'));
+      expect(displayedMessage(e.message), contains('ha tardat massa'));
     });
   });
 
@@ -172,7 +178,9 @@ void main() {
 
   group('Pantalla del xat', () {
     Future<void> pumpChat(WidgetTester tester, ChatController chat) async {
-      await tester.pumpWidget(MaterialApp(home: ChatScreen(controller: chat)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: ChatScreen(controller: chat)),
+      );
       await tester.pump();
       await tester.pump();
     }

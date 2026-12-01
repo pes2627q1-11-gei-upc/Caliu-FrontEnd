@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_validators.dart';
@@ -65,7 +66,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.';
+        _error = 'i18n.passwordResetChangeError';
         _saving = false;
       });
     }
@@ -78,7 +79,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Nova contrasenya'),
+        title: Text(AppLocalizations.of(context).newPasswordTitle),
       ),
       body: SafeArea(
         child: Center(
@@ -92,9 +93,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'Escriu el codi que t\'hem enviat per correu i la '
-                        'contrasenya nova.',
+                      Text(
+                        AppLocalizations.of(context).newPasswordIntro,
                         style: TextStyle(color: CaliuColors.textMuted),
                       ),
                       const SizedBox(height: 24),
@@ -105,14 +105,16 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         // majúscules ni correccions automàtiques.
                         autocorrect: false,
                         enableSuggestions: false,
-                        decoration: const InputDecoration(
-                          labelText: 'Codi del correu',
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(context)
+                              .newPasswordCode,
                           prefixIcon: Icon(Icons.key_outlined),
                           border: OutlineInputBorder(),
                         ),
                         validator: (value) =>
                             (value == null || value.trim().isEmpty)
-                            ? 'Escriu el codi del correu.'
+                            ? AppLocalizations.of(context)
+                                  .newPasswordCodeRequired
                             : null,
                       ),
                       const SizedBox(height: 12),
@@ -121,13 +123,14 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         obscureText: _obscure,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: 'Contrasenya nova',
+                          labelText: AppLocalizations.of(context)
+                              .newPasswordLabel,
                           prefixIcon: const Icon(Icons.lock_outline),
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             tooltip: _obscure
-                                ? 'Mostra la contrasenya'
-                                : 'Amaga la contrasenya',
+                                ? AppLocalizations.of(context).newPasswordShow
+                                : AppLocalizations.of(context).newPasswordHide,
                             onPressed: () =>
                                 setState(() => _obscure = !_obscure),
                             icon: Icon(
@@ -137,7 +140,10 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                             ),
                           ),
                         ),
-                        validator: AuthValidators.password,
+                        validator: (value) => AuthValidators.password(
+                          value,
+                          strings: AppLocalizations.of(context),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
@@ -145,8 +151,9 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         obscureText: _obscure,
                         textInputAction: TextInputAction.done,
                         onFieldSubmitted: (_) => _save(),
-                        decoration: const InputDecoration(
-                          labelText: 'Repeteix la contrasenya nova',
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(context)
+                              .newPasswordConfirm,
                           prefixIcon: Icon(Icons.lock_outline),
                           border: OutlineInputBorder(),
                         ),
@@ -154,6 +161,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                             AuthValidators.passwordConfirmation(
                               value,
                               _passwordController.text,
+                              strings: AppLocalizations.of(context),
                             ),
                       ),
                       if (_error case final error?) ...[
@@ -177,7 +185,9 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Canvia la contrasenya'),
+                            : Text(
+                                AppLocalizations.of(context).newPasswordSave,
+                              ),
                       ),
                     ],
                   ),

@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/event_detail_screen.dart';
@@ -18,7 +20,7 @@ void main() {
     await http.runWithClient(
       () async {
         await tester.pumpWidget(
-          MaterialApp(
+          LocalizedTestApp(
             home: EventDetailScreen(eventId: 'evt-1', favorites: favorites),
           ),
         );

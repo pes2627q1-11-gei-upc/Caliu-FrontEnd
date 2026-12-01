@@ -46,7 +46,7 @@ class LocaleController extends ChangeNotifier {
         ? await prefs.remove(preferenceKey)
         : await prefs.setString(preferenceKey, next.languageCode);
     if (!saved) {
-      throw StateError('No s’ha pogut desar l’idioma.');
+      throw StateError('i18n.languageSaveError');
     }
     if (_locale == next) return;
     _locale = next;

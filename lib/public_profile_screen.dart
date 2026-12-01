@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/users_api.dart';
@@ -82,7 +86,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = const UsersApiException('No s\'ha pogut carregar el perfil');
+        _error = const UsersApiException('i18n.publicLoadError');
         _loading = false;
       });
     }
@@ -150,8 +154,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
           SnackBar(
             content: Text(
               wasFollowing
-                  ? 'Has deixat de seguir ${user.username}'
-                  : 'Ara segueixes ${user.username}',
+                  ? AppLocalizations.of(context).publicUnfollowed(user.username)
+                  : AppLocalizations.of(context).publicFollowed(user.username),
             ),
           ),
         );
@@ -165,10 +169,16 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
       });
       final message = e is UsersApiException
           ? e.message
-          : 'No s\'ha pogut actualitzar el seguiment';
+          : 'i18n.publicFollowError';
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(message)));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              localizeMessage(AppLocalizations.of(context), message),
+            ),
+          ),
+        );
     } finally {
       if (mounted) setState(() => _followPending = false);
     }
@@ -180,8 +190,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure perfils d\'altres usuaris.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).publicLoginNotice,
               ),
       ),
     );
@@ -207,11 +217,11 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
       if (error.isUnauthorized) {
         return _Message(
           icon: Icons.lock_outline,
-          title: 'Inicia sessió per veure perfils d\'altres usuaris',
+          title: AppLocalizations.of(context).publicLoginTitle,
           action: FilledButton.icon(
             onPressed: _login,
             icon: const Icon(Icons.login),
-            label: const Text('Inicia sessió'),
+            label: Text(AppLocalizations.of(context).publicSignIn),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
           ),
         );
@@ -219,19 +229,17 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
       if (error.isNotFound) {
         return _Message(
           icon: Icons.person_off_outlined,
-          title: 'Aquest usuari no existeix',
-          subtitle:
-              'Potser ha canviat de nom o ha eliminat el compte. '
-              'Comprova l\'enllaç i torna-ho a provar.',
+          title: AppLocalizations.of(context).publicNotFound,
+          subtitle: AppLocalizations.of(context).publicNotFoundBody,
         );
       }
       return _Message(
         icon: Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: FilledButton(
           onPressed: _load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).publicRetry),
         ),
       );
     }
@@ -290,14 +298,16 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
                 _CountButton(
                   key: const Key('followers-count'),
                   count: _followersCount!,
-                  label: _followersCount == 1 ? 'seguidor' : 'seguidors',
+                  label: AppLocalizations.of(context)
+                      .publicFollowersNoun(_followersCount!),
                   onTap: () => _openFollowLists(FollowList.followers),
                 ),
                 const SizedBox(width: 24),
                 _CountButton(
                   key: const Key('following-count'),
                   count: _followingCount!,
-                  label: _followingCount == 1 ? 'seguit' : 'seguits',
+                  label: AppLocalizations.of(context)
+                      .publicFollowingNoun(_followingCount!),
                   onTap: () => _openFollowLists(FollowList.following),
                 ),
               ],
@@ -316,13 +326,18 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
                 child: Icon(Icons.event_available),
               ),
               title: Text(
-                sharedEventsLabel(user.sharedEventsCount),
+                sharedEventsLabel(
+                  user.sharedEventsCount,
+                  strings: AppLocalizations.of(context),
+                ),
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   color: CaliuColors.maroonDeep,
                 ),
               ),
-              subtitle: const Text('Esdeveniments als quals heu anat tots dos'),
+              subtitle: Text(
+                AppLocalizations.of(context).publicSharedEventsHelp,
+              ),
             ),
           ),
       ],
@@ -351,7 +366,7 @@ class _FollowButton extends StatelessWidget {
         key: const Key('follow-button'),
         onPressed: onTap,
         icon: const Icon(Icons.check),
-        label: const Text('Seguint'),
+        label: Text(AppLocalizations.of(context).publicFollowing),
         style: OutlinedButton.styleFrom(
           foregroundColor: CaliuColors.maroon,
           side: const BorderSide(color: CaliuColors.maroon),
@@ -363,7 +378,7 @@ class _FollowButton extends StatelessWidget {
       key: const Key('follow-button'),
       onPressed: onTap,
       icon: const Icon(Icons.person_add_alt_1),
-      label: const Text('Seguir'),
+      label: Text(AppLocalizations.of(context).publicFollow),
       style: FilledButton.styleFrom(
         backgroundColor: CaliuColors.red,
         minimumSize: const Size(160, 44),
@@ -395,7 +410,7 @@ class _CountButton extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              '$count',
+              localizedNumber(count, AppLocalizations.of(context)),
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
@@ -411,11 +426,10 @@ class _CountButton extends StatelessWidget {
 }
 
 /// "Cap acte compartit", "1 acte compartit" o "N actes compartits".
-String sharedEventsLabel(int count) => switch (count) {
-  <= 0 => 'Cap acte compartit',
-  1 => '1 acte compartit',
-  _ => '$count actes compartits',
-};
+String sharedEventsLabel(int count, {AppLocalizations? strings}) =>
+    (strings ?? defaultAppLocalizations).publicSharedEvents(
+      count <= 0 ? 0 : count,
+    );
 
 class _Message extends StatelessWidget {
   const _Message({
@@ -441,7 +455,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 56, color: CaliuColors.textMuted),
             const SizedBox(height: 16),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 17,

@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'chat_history_screen.dart';
@@ -12,11 +15,10 @@ import 'widgets/chat/chat_bubble.dart';
 import 'widgets/chat/typing_indicator.dart';
 
 /// Avís de "Nova conversa" quan l'anterior és a l'historial.
-const newConversationSaved = 'Conversa nova. L\'anterior és a l\'historial.';
+const newConversationSaved = 'i18n.chatNewSaved';
 
 /// Avís de "Nova conversa" quan l'anterior no s'ha pogut desar (issue #362).
-const newConversationNotSaved =
-    'Conversa nova. L\'anterior no s\'ha pogut desar a l\'historial.';
+const newConversationNotSaved = 'i18n.chatNewNotSaved';
 
 /// Pantalla de l'assistent de Caliu (H.U #11, tasques #131 i #134).
 /// Botons de "Nova conversa" (#162) i d'historial (#164) a la barra.
@@ -44,10 +46,13 @@ class ChatScreen extends StatefulWidget {
   /// Com obrir el login. Per defecte, `LoginScreen` (retorna true si s'entra).
   final Future<bool?> Function(BuildContext context)? openLogin;
 
-  static const suggestions = [
-    'Què puc fer avui a Barcelona?',
-    'Plans amb nens aquest cap de setmana',
-    'Concerts gratuïts aquesta setmana',
+  static List<String> get suggestions =>
+      suggestionsFor(defaultAppLocalizations);
+
+  static List<String> suggestionsFor(AppLocalizations strings) => [
+    strings.chatSuggestionToday,
+    strings.chatSuggestionFamily,
+    strings.chatSuggestionConcerts,
   ];
 
   @override
@@ -123,7 +128,10 @@ class _ChatScreenState extends State<ChatScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            previousSaved ? newConversationSaved : newConversationNotSaved,
+            localizeMessage(
+              AppLocalizations.of(context),
+              previousSaved ? newConversationSaved : newConversationNotSaved,
+            ),
           ),
         ),
       );
@@ -149,12 +157,12 @@ class _ChatScreenState extends State<ChatScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.auto_awesome, size: 20),
             SizedBox(width: 8),
-            Text('Assistent Caliu'),
+            Text(AppLocalizations.of(context).chatTitle),
             // Respostes d'exemple sense backend (--dart-define=CHAT_DEMO=true).
             if (chatDemoMode) ...[
               SizedBox(width: 8),
@@ -179,7 +187,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     key: const ValueKey('chat-history'),
                     color: Colors.white,
                     disabledColor: Colors.white38,
-                    tooltip: 'Historial de converses',
+                    tooltip: AppLocalizations.of(context).chatHistory,
                     onPressed: ready && idle ? _openHistory : null,
                     icon: const Icon(Icons.history),
                   ),
@@ -187,7 +195,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     key: const ValueKey('chat-new'),
                     color: Colors.white,
                     disabledColor: Colors.white38,
-                    tooltip: 'Nova conversa',
+                    tooltip: AppLocalizations.of(context).chatNewConversation,
                     onPressed: canStartNew ? _newConversation : null,
                     icon: const Icon(Icons.add_comment_outlined),
                   ),
@@ -304,8 +312,8 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: 24),
           const Icon(Icons.auto_awesome, size: 48, color: CaliuColors.red),
           const SizedBox(height: 12),
-          const Text(
-            'Hola! Sóc l\'assistent de Caliu',
+          Text(
+            AppLocalizations.of(context).chatWelcome,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 20,
@@ -314,8 +322,8 @@ class _EmptyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Pregunta\'m què fer, on i quan, i et proposaré plans culturals.',
+          Text(
+            AppLocalizations.of(context).chatIntro,
             textAlign: TextAlign.center,
             style: TextStyle(color: CaliuColors.textMuted),
           ),
@@ -325,7 +333,9 @@ class _EmptyState extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final suggestion in ChatScreen.suggestions)
+              for (final suggestion in ChatScreen.suggestionsFor(
+                AppLocalizations.of(context),
+              ))
                 ActionChip(
                   label: Text(suggestion),
                   onPressed: onSuggestion == null
@@ -359,8 +369,8 @@ class _LoginPrompt extends StatelessWidget {
           children: [
             const Icon(Icons.lock_outline, size: 48, color: CaliuColors.maroon),
             const SizedBox(height: 12),
-            const Text(
-              'Inicia sessió per parlar amb l\'assistent',
+            Text(
+              AppLocalizations.of(context).chatLoginTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
@@ -372,7 +382,7 @@ class _LoginPrompt extends StatelessWidget {
             FilledButton(
               onPressed: onLogin,
               style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-              child: const Text('Inicia sessió'),
+              child: Text(AppLocalizations.of(context).chatSignIn),
             ),
           ],
         ),
@@ -404,17 +414,17 @@ class _ErrorBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                message,
+                localizeMessage(AppLocalizations.of(context), message),
                 style: const TextStyle(color: CaliuColors.red, fontSize: 13),
               ),
             ),
             if (onLogin != null)
               TextButton(
                 onPressed: onLogin,
-                child: const Text('Inicia sessió'),
+                child: Text(AppLocalizations.of(context).chatSignIn),
               ),
             IconButton(
-              tooltip: 'Tancar',
+              tooltip: AppLocalizations.of(context).chatClose,
               onPressed: onClose,
               icon: const Icon(Icons.close, size: 18),
             ),
@@ -473,12 +483,17 @@ class _InputBar extends StatelessWidget {
                             required isFocused,
                             maxLength,
                           }) => currentLength > 400
-                          ? Text('$currentLength/$maxLength')
+                          ? Text(
+                              AppLocalizations.of(context).chatCharacterCount(
+                                currentLength,
+                                maxLength ?? ChatApi.maxMessageLength,
+                              ),
+                            )
                           : null,
                       textInputAction: TextInputAction.send,
                       onSubmitted: canSend ? (_) => onSend() : null,
                       decoration: InputDecoration(
-                        hintText: 'Pregunta què fer, on i quan…',
+                        hintText: AppLocalizations.of(context).chatInputHint,
                         filled: true,
                         fillColor: CaliuColors.beige,
                         contentPadding: const EdgeInsets.symmetric(
@@ -495,7 +510,7 @@ class _InputBar extends StatelessWidget {
                   const SizedBox(width: 6),
                   IconButton.filled(
                     key: const ValueKey('chat-send'),
-                    tooltip: 'Enviar',
+                    tooltip: AppLocalizations.of(context).chatSend,
                     onPressed: canSend ? () => onSend() : null,
                     style: IconButton.styleFrom(
                       backgroundColor: CaliuColors.red,

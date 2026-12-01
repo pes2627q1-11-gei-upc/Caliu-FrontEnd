@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/users_api.dart';
@@ -49,7 +50,7 @@ class UserAvatar extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Veure el perfil de $username',
+      label: AppLocalizations.of(context).publicViewProfile(username),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: () => Navigator.of(context).push(

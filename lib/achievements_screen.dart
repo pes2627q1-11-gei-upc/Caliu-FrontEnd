@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/achievements_api.dart';
@@ -45,7 +48,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       if (!mounted) return;
       setState(
         () => _error = const AchievementsApiException(
-          'No s\'han pogut carregar els assoliments',
+          'i18n.achievementsLoadError',
         ),
       );
     }
@@ -57,8 +60,8 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure els teus assoliments.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).achievementsLoginNotice,
               ),
       ),
     );
@@ -80,7 +83,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Assoliments'),
+        title: Text(AppLocalizations.of(context).achievementsTitle),
       ),
       body: _buildBody(),
     );
@@ -92,19 +95,19 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       return _Message(
         icon: error.isUnauthorized ? Icons.lock_outline : Icons.cloud_off,
         title: error.isUnauthorized
-            ? 'Inicia sessió per veure els teus assoliments'
-            : error.message,
+            ? AppLocalizations.of(context).achievementsLoginTitle
+            : localizeMessage(AppLocalizations.of(context), error.message),
         action: error.isUnauthorized
             ? FilledButton.icon(
                 onPressed: _login,
                 icon: const Icon(Icons.login),
-                label: const Text('Inicia sessió'),
+                label: Text(AppLocalizations.of(context).achievementsSignIn),
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
               )
             : FilledButton(
                 onPressed: _load,
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-                child: const Text('Tornar a provar'),
+                child: Text(AppLocalizations.of(context).achievementsRetry),
               ),
       );
     }
@@ -116,9 +119,9 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       );
     }
     if (achievements.isEmpty) {
-      return const _Message(
+      return _Message(
         icon: Icons.emoji_events_outlined,
-        title: 'Encara no hi ha assoliments disponibles',
+        title: AppLocalizations.of(context).achievementsEmpty,
       );
     }
 
@@ -170,9 +173,15 @@ IconData achievementIcon(String key) => switch (key) {
 };
 
 /// "3/5" o, si ja està desbloquejada, "Aconseguida".
-String achievementProgressLabel(Achievement achievement) => achievement.unlocked
-    ? 'Aconseguida'
-    : '${achievement.progress}/${achievement.target}';
+String achievementProgressLabel(
+  Achievement achievement, {
+  AppLocalizations? strings,
+}) {
+  strings ??= defaultAppLocalizations;
+  return achievement.unlocked
+      ? strings.achievementsUnlocked
+      : strings.achievementsFraction(achievement.progress, achievement.target);
+}
 
 class _Summary extends StatelessWidget {
   const _Summary({required this.unlocked, required this.total});
@@ -193,7 +202,8 @@ class _Summary extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '$unlocked de $total medalles',
+                AppLocalizations.of(context)
+                    .achievementsCollection(unlocked, total),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 22,
@@ -203,8 +213,8 @@ class _Summary extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 unlocked == total
-                    ? 'Has completat la col·lecció!'
-                    : 'Continua participant per completar la col·lecció.',
+                    ? AppLocalizations.of(context).achievementsComplete
+                    : AppLocalizations.of(context).achievementsKeepGoing,
                 style: const TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 12),
@@ -271,7 +281,10 @@ class _MedalCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                achievementProgressLabel(achievement),
+                achievementProgressLabel(
+                  achievement,
+                  strings: AppLocalizations.of(context),
+                ),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -297,7 +310,9 @@ class Medal extends StatelessWidget {
   Widget build(BuildContext context) {
     final unlocked = achievement.unlocked;
     return Semantics(
-      label: unlocked ? 'Medalla aconseguida' : 'Medalla bloquejada',
+      label: unlocked
+          ? AppLocalizations.of(context).achievementsMedalUnlocked
+          : AppLocalizations.of(context).achievementsMedalLocked,
       child: CircleAvatar(
         radius: radius,
         backgroundColor: unlocked ? CaliuColors.red : Colors.grey.shade300,
@@ -341,8 +356,11 @@ class _AchievementDetail extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               achievement.unlocked
-                  ? 'Aconseguida!'
-                  : 'Progrés: ${achievement.progress} de ${achievement.target}',
+                  ? AppLocalizations.of(context).achievementsUnlockedExclamation
+                  : AppLocalizations.of(context).achievementsProgress(
+                      achievement.progress,
+                      achievement.target,
+                    ),
               style: const TextStyle(
                 fontWeight: FontWeight.w700,
                 color: CaliuColors.red,
@@ -373,7 +391,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 56, color: CaliuColors.textMuted),
             const SizedBox(height: 16),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 17,

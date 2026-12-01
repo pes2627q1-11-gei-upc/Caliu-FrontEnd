@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/message_code.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -37,7 +39,7 @@ class AuthenticatedProfile {
         decoded['preferences'] is! List ||
         (decoded['preferences'] as List).any((value) => value is! String) ||
         (decoded['username'] != null && decoded['username'] is! String)) {
-      throw const AuthApiException('El perfil rebut no té el format esperat.');
+      throw const AuthApiException('i18n.authProfileFormatError');
     }
 
     return AuthenticatedProfile(
@@ -89,8 +91,8 @@ class AuthApi {
     _requireSuccess(
       response,
       201,
-      'No s’ha pogut crear el compte.',
-      conflictMessage: 'Aquest correu electrònic o nom d’usuari ja està en ús.',
+      'i18n.authCreateAccountError',
+      conflictMessage: 'i18n.authAccountConflict',
     );
 
     return _parseAuthResponse(response, expectedStatus: 201);
@@ -132,9 +134,7 @@ class AuthApi {
       };
       return await request.timeout(const Duration(seconds: 15));
     } on Exception {
-      throw const AuthApiException(
-        'No s’ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.',
-      );
+      throw const AuthApiException('i18n.authNetworkError');
     }
   }
 
@@ -150,15 +150,17 @@ class AuthApi {
     _requireSuccess(
       response,
       expectedStatus,
-      'No s’ha pogut autenticar.',
-      conflictMessage: 'Aquest correu electrònic o nom d’usuari ja està en ús.',
+      'i18n.authSignInError',
+      conflictMessage: 'i18n.authAccountConflict',
     );
     final dynamic decoded;
     try {
       decoded = jsonDecode(response.body);
     } on FormatException {
       throw AuthApiException(
-        'El servidor ha retornat una resposta inesperada (${response.statusCode}).',
+        localMessageCode('authUnexpectedStatus', {
+          'status': response.statusCode,
+        }),
       );
     }
 
@@ -168,9 +170,7 @@ class AuthApi {
         decoded['tokenType'] != 'Bearer' ||
         decoded['expiresIn'] is! num ||
         decoded['user'] is! Map<String, dynamic>) {
-      throw const AuthApiException(
-        'El servidor ha retornat una resposta d’autenticació no vàlida.',
-      );
+      throw const AuthApiException('i18n.authInvalidResponse');
     }
 
     return AuthResult(
@@ -181,7 +181,7 @@ class AuthApi {
 
   Future<AuthenticatedProfile> fetchProfile(String token) async {
     final response = await _send('GET', '/users/me', token: token);
-    _requireSuccess(response, 200, 'No s’ha pogut carregar el perfil.');
+    _requireSuccess(response, 200, 'i18n.authLoadProfileError');
     return AuthenticatedProfile.fromJson(_decode(response));
   }
 
@@ -198,15 +198,15 @@ class AuthApi {
     _requireSuccess(
       response,
       200,
-      'No s’ha pogut actualitzar el perfil.',
-      conflictMessage: 'Aquest nom d’usuari ja està en ús.',
+      'i18n.authUpdateProfileError',
+      conflictMessage: 'i18n.authUsernameConflict',
     );
     return AuthenticatedProfile.fromJson(_decode(response));
   }
 
   Future<List<String>> fetchPreferences(String token) async {
     final response = await _send('GET', '/users/me/preferences', token: token);
-    _requireSuccess(response, 200, 'No s’han pogut carregar les preferències.');
+    _requireSuccess(response, 200, 'i18n.authLoadPreferencesError');
     return _parseStringList(_decode(response), 'preferences');
   }
 
@@ -220,14 +220,14 @@ class AuthApi {
       token: token,
       body: {'preferences': preferences},
     );
-    _requireSuccess(response, 200, 'No s’han pogut desar les preferències.');
+    _requireSuccess(response, 200, 'i18n.authSavePreferencesError');
     return _parseStringList(_decode(response), 'preferences');
   }
 
   /// Categories i radi d'activitat (`GET /users/me/preferences`, H.U #9).
   Future<UserPreferences> fetchUserPreferences(String token) async {
     final response = await _send('GET', '/users/me/preferences', token: token);
-    _requireSuccess(response, 200, 'No s’han pogut carregar les preferències.');
+    _requireSuccess(response, 200, 'i18n.authLoadPreferencesError');
     return _parseUserPreferences(_decode(response));
   }
 
@@ -244,7 +244,7 @@ class AuthApi {
       token: token,
       body: {'preferences': categories, 'proximitatKm': proximitatKm},
     );
-    _requireSuccess(response, 200, 'No s’han pogut desar les preferències.');
+    _requireSuccess(response, 200, 'i18n.authSavePreferencesError');
     return _parseUserPreferences(_decode(response));
   }
 
@@ -252,9 +252,7 @@ class AuthApi {
     final categories = _parseStringList(decoded, 'preferences');
     final radius = (decoded as Map<String, dynamic>)['proximitatKm'];
     if (radius != null && radius is! num) {
-      throw const AuthApiException(
-        'La resposta de categories o preferències no té el format esperat.',
-      );
+      throw const AuthApiException('i18n.authPreferencesFormatError');
     }
     return UserPreferences(
       categories: categories,
@@ -264,7 +262,7 @@ class AuthApi {
 
   Future<List<String>> fetchCategories() async {
     final response = await _send('GET', '/events/categories');
-    _requireSuccess(response, 200, 'No s’han pogut carregar les categories.');
+    _requireSuccess(response, 200, 'i18n.authLoadCategoriesError');
     return _parseStringList(_decode(response), 'categories');
   }
 
@@ -272,9 +270,7 @@ class AuthApi {
     if (decoded is! Map<String, dynamic> ||
         decoded[key] is! List ||
         (decoded[key] as List).any((value) => value is! String)) {
-      throw AuthApiException(
-        'La resposta de categories o preferències no té el format esperat.',
-      );
+      throw AuthApiException('i18n.authPreferencesFormatError');
     }
     return List<String>.from(decoded[key] as List);
   }
@@ -284,7 +280,9 @@ class AuthApi {
       return jsonDecode(response.body);
     } on FormatException {
       throw AuthApiException(
-        'El servidor ha retornat una resposta inesperada (${response.statusCode}).',
+        localMessageCode('authUnexpectedStatus', {
+          'status': response.statusCode,
+        }),
         statusCode: response.statusCode,
       );
     }
@@ -300,15 +298,14 @@ class AuthApi {
 
     final statusCode = response.statusCode;
     final message = switch (statusCode) {
-      400 => _errorMessage(response) ?? 'Revisa les dades introduïdes.',
-      401 =>
-        'La sessió o les credencials no són vàlides. Inicia sessió de nou.',
+      400 => _errorMessage(response) ?? 'i18n.authReviewInput',
+      401 => 'i18n.authSessionInvalid',
       409 =>
         _errorMessage(response) ??
             conflictMessage ??
-            'Aquest nom d’usuari ja està en ús.',
-      429 => 'S’han fet massa intents. Espera una estona i torna-ho a provar.',
-      500 => 'El servidor ha tingut un problema. Torna-ho a provar més tard.',
+            'i18n.authUsernameConflict',
+      429 => 'i18n.authTooManyAttempts',
+      500 => 'i18n.authServerError',
       _ => fallback,
     };
     throw AuthApiException(message, statusCode: statusCode);
@@ -330,7 +327,7 @@ class AuthApi {
     final response = await _send('POST', '/auth/logout', token: token);
 
     if (response.statusCode != 204 && response.statusCode != 401) {
-      _requireSuccess(response, 204, 'No s’ha pogut tancar la sessió.');
+      _requireSuccess(response, 204, 'i18n.authLogoutError');
     }
   }
 }

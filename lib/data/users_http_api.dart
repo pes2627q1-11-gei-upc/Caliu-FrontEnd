@@ -41,18 +41,14 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/${Uri.encodeComponent(username)}',
-      unauthorizedMessage:
-          'Cal iniciar sessió per veure perfils d\'altres usuaris',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
     );
     // Un nom invàlid (400) tampoc pot correspondre a cap usuari.
     if (response.statusCode == 400 || response.statusCode == 404) {
       throw _notFound;
     }
-    _requireStatus(response, 200, 'No s\'ha pogut carregar el perfil');
-    final json = _decodeMap(
-      response,
-      'El perfil rebut no té el format esperat.',
-    );
+    _requireStatus(response, 200, 'i18n.publicApiLoadError');
+    final json = _decodeMap(response, 'i18n.publicProfileFormatError');
     final user = PublicUser.fromJson(json);
     return PublicUser(
       id: user.id,
@@ -81,20 +77,20 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       method,
       '/users/${Uri.encodeComponent(userId)}/follow',
-      unauthorizedMessage: 'Cal iniciar sessió per seguir altres usuaris',
+      unauthorizedMessage: 'i18n.publicFollowSessionRequired',
     );
     switch (response.statusCode) {
       case 204:
         return;
       case 400:
         throw const UsersApiException(
-          'No et pots seguir a tu mateix',
+          'i18n.publicCannotFollowSelf',
           statusCode: 400,
         );
       case 404:
         throw _notFound;
     }
-    _requireStatus(response, 204, 'No s\'ha pogut actualitzar el seguiment');
+    _requireStatus(response, 204, 'i18n.publicApiFollowError');
   }
 
   Future<List<PublicUser>> _fetchList(String userId, String list) async {
@@ -102,16 +98,16 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/${Uri.encodeComponent(id)}/$list',
-      unauthorizedMessage: 'Cal iniciar sessió per veure les llistes',
+      unauthorizedMessage: 'i18n.followListSessionRequired',
     );
     if (response.statusCode == 400 || response.statusCode == 404) {
       throw _notFound;
     }
-    _requireStatus(response, 200, 'No s\'han pogut carregar les llistes');
-    final json = _decodeMap(response, 'La llista no té el format esperat.');
+    _requireStatus(response, 200, 'i18n.followListApiLoadError');
+    final json = _decodeMap(response, 'i18n.followListFormatError');
     final items = json['items'];
     if (items is! List) {
-      throw const UsersApiException('La llista no té el format esperat.');
+      throw const UsersApiException('i18n.followListFormatError');
     }
     return List.unmodifiable([
       for (final item in items.whereType<Map<String, dynamic>>())
@@ -131,22 +127,19 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/me',
-      unauthorizedMessage: 'Cal iniciar sessió per veure les llistes',
+      unauthorizedMessage: 'i18n.followListSessionRequired',
     );
-    _requireStatus(response, 200, 'No s\'ha pogut carregar el teu perfil');
-    final id = _decodeMap(
-      response,
-      'El perfil rebut no té el format esperat.',
-    )['id'];
+    _requireStatus(response, 200, 'i18n.publicOwnProfileLoadError');
+    final id = _decodeMap(response, 'i18n.publicProfileFormatError')['id'];
     if (id is! String) {
-      throw const UsersApiException('El perfil rebut no té el format esperat.');
+      throw const UsersApiException('i18n.publicProfileFormatError');
     }
     _ownId = (token, id);
     return id;
   }
 
   static const _notFound = UsersApiException(
-    'Aquest usuari no existeix',
+    'i18n.publicApiUserMissing',
     statusCode: 404,
   );
 
@@ -156,13 +149,13 @@ class HttpUsersApi implements UsersApi {
       token = await _session.readToken();
     } on Exception {
       throw UsersApiException(
-        unauthorizedMessage ?? 'Cal iniciar sessió',
+        unauthorizedMessage ?? 'i18n.publicSignInRequired',
         statusCode: 401,
       );
     }
     if (token == null || token.isEmpty) {
       throw UsersApiException(
-        unauthorizedMessage ?? 'Cal iniciar sessió',
+        unauthorizedMessage ?? 'i18n.publicSignInRequired',
         statusCode: 401,
       );
     }
@@ -187,10 +180,7 @@ class HttpUsersApi implements UsersApi {
         _ => throw StateError('Mètode HTTP no admès: $method'),
       }.timeout(_timeout);
     } on Exception {
-      throw const UsersApiException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const UsersApiException('i18n.publicNetworkError');
     }
     if (response.statusCode == 401) {
       throw UsersApiException(unauthorizedMessage, statusCode: 401);

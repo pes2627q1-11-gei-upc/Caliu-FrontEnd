@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_api.dart';
@@ -146,7 +148,7 @@ void main() {
         api.login(email: 'marc@example.com', password: 'contrasenya-segura'),
         throwsA(
           isA<AuthApiException>().having(
-            (error) => error.message,
+            (error) => displayedMessage(error.message),
             'message',
             isNot(contains('secret socket data')),
           ),
@@ -261,7 +263,7 @@ void main() {
         api.logout('jwt-token'),
         throwsA(
           isA<AuthApiException>().having(
-            (error) => error.message,
+            (error) => displayedMessage(error.message),
             'message',
             isNot(contains('internal detail')),
           ),
@@ -300,7 +302,8 @@ void main() {
 
     test('tolera JSON mínim sense location', () {
       final event = Event.fromJson({'id': '1'});
-      expect(event.title, 'Sense títol');
+      expect(event.title, 'i18n.eventUntitled');
+      expect(displayedMessage(event.title), 'Sense títol');
       expect(event.hasLocation, isFalse);
       expect(event.images, isEmpty);
     });

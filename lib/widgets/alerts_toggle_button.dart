@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -45,7 +47,9 @@ class AlertsToggleButton extends StatelessWidget {
         if (!favorites.isFavorite(event.id)) return const SizedBox.shrink();
         final enabled = alerts.alertsEnabled(event.id);
         return IconButton(
-          tooltip: enabled ? 'Silenciar alertes' : 'Activar alertes',
+          tooltip: enabled
+              ? AppLocalizations.of(context).alertsMute
+              : AppLocalizations.of(context).alertsEnable,
           iconSize: size,
           onPressed: () => _toggle(context, alerts),
           icon: Icon(
@@ -64,6 +68,7 @@ class AlertsToggleButton extends StatelessWidget {
     FavoriteAlertsController alerts,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     final willEnable = !alerts.alertsEnabled(event.id);
     try {
       final pending = alerts.toggle(event.id);
@@ -73,23 +78,39 @@ class AlertsToggleButton extends StatelessWidget {
           SnackBar(
             content: Text(
               willEnable
-                  ? 'Alertes activades per a "${event.title}"'
-                  : 'Alertes silenciades per a "${event.title}"',
+                  ? strings.alertsEnabledFor(
+                      localizeMessage(
+                        AppLocalizations.of(context),
+                        event.title,
+                      ),
+                    )
+                  : strings.alertsMutedFor(
+                      localizeMessage(
+                        AppLocalizations.of(context),
+                        event.title,
+                      ),
+                    ),
             ),
           ),
         );
       await pending;
     } on FavoritesApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'han pogut actualitzar les alertes');
+      _showError(messenger, strings, 'i18n.alertsUpdateError');
     }
   }
 
   /// L'error substitueix l'avís optimista en lloc de quedar a la cua.
-  void _showError(ScaffoldMessengerState? messenger, String message) {
+  void _showError(
+    ScaffoldMessengerState? messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

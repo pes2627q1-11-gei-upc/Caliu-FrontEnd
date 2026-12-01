@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/auth_session.dart';
@@ -64,7 +66,7 @@ Future<void> _pump(
   String username = 'laia_museus',
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: PublicProfileScreen(username: username, api: api),
     ),
   );

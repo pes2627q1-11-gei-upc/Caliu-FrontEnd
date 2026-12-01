@@ -52,11 +52,7 @@ class AttendanceHttpClient {
           )
           .timeout(_timeout);
     } on Exception {
-      throw error(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-        null,
-      );
+      throw error('i18n.activityNetworkError', null);
     }
 
     if (response.statusCode == 401) throw error(unauthorizedMessage, 401);
@@ -72,7 +68,7 @@ class AttendanceHttpClient {
     } on FormatException {
       // Cau a l'error de sota.
     }
-    throw error('La resposta del servidor no té el format esperat', null);
+    throw error('i18n.activityResponseError', null);
   }
 }
 
@@ -89,8 +85,8 @@ class HttpActivityApi implements ActivityApi {
       '/users/me/activity',
       error: (message, status) =>
           ActivityApiException(message, statusCode: status),
-      unauthorizedMessage: 'Cal iniciar sessió per veure la teva activitat',
-      fallbackMessage: 'No s\'ha pogut carregar l\'activitat',
+      unauthorizedMessage: 'i18n.activitySessionRequired',
+      fallbackMessage: 'i18n.activityApiLoadError',
     );
     final entries = <ActivityEntry>[];
     for (final item in items) {
@@ -122,8 +118,8 @@ class HttpAttendedApi implements AttendedApi {
       '/users/me/attended',
       error: (message, status) =>
           AttendedApiException(message, statusCode: status),
-      unauthorizedMessage: 'Cal iniciar sessió per veure el teu historial',
-      fallbackMessage: 'No s\'ha pogut carregar l\'historial',
+      unauthorizedMessage: 'i18n.attendedSessionRequired',
+      fallbackMessage: 'i18n.attendedApiLoadError',
     );
     return List.unmodifiable(items.map(Event.fromJson));
   }
