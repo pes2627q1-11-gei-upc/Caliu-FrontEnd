@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_localizations_ca.dart';
+
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -48,7 +52,7 @@ void main() {
         return http.Response('{"items":[],"categories":[],"total":0}', 200);
       }),
     );
-    await tester.pumpWidget(MaterialApp(home: SearchScreen(api: api)));
+    await tester.pumpWidget(LocalizedTestApp(home: SearchScreen(api: api)));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Filtres'));
     await _settleCount(tester);
@@ -112,7 +116,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -169,7 +173,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -207,7 +211,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -245,7 +249,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -304,7 +308,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -340,7 +344,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -386,7 +390,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -444,7 +448,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -520,7 +524,7 @@ void main() {
         ),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(
               textScaler: const TextScaler.linear(1.3),
@@ -598,7 +602,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -639,7 +643,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -711,7 +715,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -724,7 +728,10 @@ void main() {
     expect(tester.widget<Slider>(find.byType(Slider)).onChanged, isNull);
     pending.completeError(TimeoutException('location'));
     await tester.pumpAndSettle();
-    expect(find.text(SearchRadius.unavailableMessage), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsCa().searchLocationRequired),
+      findsOneWidget,
+    );
     expect(
       requests.every((uri) => !uri.queryParameters.containsKey('lat')),
       isTrue,
@@ -744,7 +751,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -779,7 +786,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );

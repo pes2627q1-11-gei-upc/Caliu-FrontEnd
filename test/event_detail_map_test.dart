@@ -1,9 +1,10 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/map_event_preview.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -17,7 +18,7 @@ Future<void> _showEvent(
   await http.runWithClient(
     () async {
       await tester.pumpWidget(
-        const MaterialApp(home: EventDetailScreen(eventId: 'evt-1')),
+        const LocalizedTestApp(home: EventDetailScreen(eventId: 'evt-1')),
       );
       await tester.pumpAndSettle();
     },

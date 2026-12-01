@@ -290,4 +290,26 @@ void main() {
       );
     }
   }
+  testWidgets('bloc 1: Perfil i navegació es mostren en anglès', (
+    tester,
+  ) async {
+    final locales = await _controller();
+    await locales.setLocale(const Locale('en'));
+    await _pumpProfile(tester, locales);
+    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Account'), findsOneWidget);
+    expect(find.text('Access your account'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Server status'), findsOneWidget);
+  });
+  testWidgets('Perfil i navegació es mostren en castellà', (tester) async {
+    final locales = await _controller();
+    await locales.setLocale(const Locale('es'));
+    await _pumpProfile(tester, locales);
+    expect(find.text('Perfil'), findsOneWidget);
+    expect(find.text('Cuenta'), findsOneWidget);
+    expect(find.text('Accede a tu cuenta'), findsOneWidget);
+    expect(find.text('Iniciar sesión'), findsOneWidget);
+    expect(find.text('Estado del servidor'), findsOneWidget);
+  });
 }

@@ -1,8 +1,9 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/event_detail_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -24,7 +25,7 @@ Future<void> _openEvent(WidgetTester tester, Map<String, Object?> json) async {
   await http.runWithClient(
     () async {
       await tester.pumpWidget(
-        const MaterialApp(home: EventDetailScreen(eventId: 'concert')),
+        const LocalizedTestApp(home: EventDetailScreen(eventId: 'concert')),
       );
       await tester.pumpAndSettle();
     },

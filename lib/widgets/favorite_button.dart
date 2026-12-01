@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -58,7 +60,11 @@ class FavoriteButton extends StatelessWidget {
           return OutlinedButton.icon(
             onPressed: onPressed,
             icon: Icon(active ? Icons.favorite : Icons.favorite_border),
-            label: Text(active ? 'Desat' : 'Desar'),
+            label: Text(
+              active
+                  ? AppLocalizations.of(context).favoritesSaved
+                  : AppLocalizations.of(context).favoritesSave,
+            ),
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
               side: const BorderSide(color: Colors.white54),
@@ -67,7 +73,9 @@ class FavoriteButton extends StatelessWidget {
           );
         }
         return IconButton(
-          tooltip: active ? 'Treure de preferits' : 'Afegir a preferits',
+          tooltip: active
+              ? AppLocalizations.of(context).favoritesRemoveTooltip
+              : AppLocalizations.of(context).favoritesAddTooltip,
           onPressed: onPressed,
           iconSize: size,
           icon: AnimatedSwitcher(
@@ -90,6 +98,7 @@ class FavoriteButton extends StatelessWidget {
     FavoritesController favorites,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     if (!await favorites.hasSession()) {
       if (context.mounted) await _loginAndAdd(context, favorites);
       return;
@@ -106,10 +115,10 @@ class FavoriteButton extends StatelessWidget {
         // Token caducat: es demana login de nou.
         await _loginAndAdd(context, favorites);
       } else {
-        _showError(messenger, e.message);
+        _showError(messenger, strings, e.message);
       }
     } catch (_) {
-      _showError(messenger, 'No s\'han pogut actualitzar els preferits');
+      _showError(messenger, strings, 'i18n.favoritesUpdateError');
     }
   }
 
@@ -120,6 +129,7 @@ class FavoriteButton extends StatelessWidget {
     FavoritesController favorites,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     final loggedIn = await requestFavoritesLogin(
       context,
       loginBuilder: loginBuilder,
@@ -130,15 +140,15 @@ class FavoriteButton extends StatelessWidget {
     if (favorites.isFavorite(event.id)) return;
     try {
       await favorites.toggle(event);
-      messenger?.showSnackBar(
-        const SnackBar(content: Text('Afegit a preferits')),
-      );
+      messenger?.showSnackBar(SnackBar(content: Text(strings.favoritesAdded)));
     } on FavoritesApiException catch (e) {
-      messenger?.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger?.showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, e.message))),
+      );
     } catch (_) {
       messenger?.showSnackBar(
-        const SnackBar(
-          content: Text('No s\'han pogut actualitzar els preferits'),
+        SnackBar(
+          content: Text(localizeMessage(strings, 'i18n.favoritesUpdateError')),
         ),
       );
     }
@@ -146,9 +156,15 @@ class FavoriteButton extends StatelessWidget {
 
   /// L'error substitueix el SnackBar actual (p. ex. l'avís "Desfer" que
   /// s'ha mostrat de manera optimista) en lloc de quedar a la cua.
-  void _showError(ScaffoldMessengerState? messenger, String message) {
+  void _showError(
+    ScaffoldMessengerState? messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

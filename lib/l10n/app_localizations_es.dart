@@ -33,4 +33,1759 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get languageSaveError =>
       'No se ha podido guardar el idioma. Inténtalo de nuevo.';
+
+  @override
+  String get profileSessionReadError =>
+      'No se ha podido leer la sesión guardada en el dispositivo.';
+
+  @override
+  String get profileSessionExpired =>
+      'La sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get profileSessionClearError =>
+      'No se ha podido borrar la sesión guardada en el dispositivo.';
+
+  @override
+  String get profileUpdateError =>
+      'No se ha podido actualizar el perfil. Inténtalo de nuevo.';
+
+  @override
+  String get profileUnknownError => 'Error desconocido';
+
+  @override
+  String get profileCatalan => 'Català';
+
+  @override
+  String get profileSpanish => 'Español';
+
+  @override
+  String get profileEnglish => 'English';
+
+  @override
+  String get profileOwnTitle => 'Mi perfil';
+
+  @override
+  String get profileLogoutTitle => '¿Cerrar sesión?';
+
+  @override
+  String get profileLogoutBody =>
+      'Tendrás que volver a iniciar sesión para acceder a los datos de tu perfil.';
+
+  @override
+  String get profileCancel => 'Cancelar';
+
+  @override
+  String get profileLogout => 'Cerrar sesión';
+
+  @override
+  String get profileLogoutUnconfirmedTitle =>
+      'No se ha podido confirmar el cierre de sesión';
+
+  @override
+  String get profileLogoutUnconfirmedBody =>
+      'La sesión puede seguir activa en el servidor. Puedes reintentarlo o cerrarla solo en este dispositivo; en ese caso, el token remoto podría seguir siendo válido hasta que caduque.';
+
+  @override
+  String get profileKeepSession => 'Mantener la sesión';
+
+  @override
+  String get profileRetry => 'Reintentar';
+
+  @override
+  String get profileLogoutLocal => 'Cerrar solo aquí';
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileAccountTab => 'Cuenta';
+
+  @override
+  String get profileSavedTab => 'Guardados';
+
+  @override
+  String get profileActivityTab => 'Actividad';
+
+  @override
+  String get profileHistoryTab => 'Historial';
+
+  @override
+  String get profileServerTitle => 'Estado del servidor';
+
+  @override
+  String profileServerInstructions(String url) {
+    return 'Comprueba que el móvil puede acceder a la API ($url). Desliza hacia abajo para volver a comprobarlo.';
+  }
+
+  @override
+  String get profileCheckAgain => 'Volver a comprobar';
+
+  @override
+  String get profileUnnamedUser => 'Sin nombre de usuario';
+
+  @override
+  String get profileEditUsername => 'Editar el nombre de usuario';
+
+  @override
+  String get profileFollowers => 'Seguidores';
+
+  @override
+  String get profileFollowing => 'Siguiendo';
+
+  @override
+  String get profileNoPreferences =>
+      'Todavía no tienes preferencias guardadas.';
+
+  @override
+  String profilePreferences(String categories) {
+    return 'Preferencias: $categories';
+  }
+
+  @override
+  String get profileEditPreferences => 'Editar las preferencias';
+
+  @override
+  String get profileAchievements => 'Logros';
+
+  @override
+  String get profileSigningOut => 'Cerrando sesión…';
+
+  @override
+  String get profileAccessAccount => 'Accede a tu cuenta';
+
+  @override
+  String get profileSignIn => 'Iniciar sesión';
+
+  @override
+  String get profileRegisterPrompt => '¿Todavía no tienes cuenta? Regístrate';
+
+  @override
+  String get profileChangeUsername => 'Cambiar el nombre de usuario';
+
+  @override
+  String get profileUsername => 'Nombre de usuario';
+
+  @override
+  String get profileSave => 'Guardar';
+
+  @override
+  String get profileConnected => 'Conectado';
+
+  @override
+  String get profileDisconnected => 'No se puede conectar';
+
+  @override
+  String profileServerStatus(String status) {
+    return 'estado: $status';
+  }
+
+  @override
+  String get navForYou => 'Para ti';
+
+  @override
+  String get profileChangePhoto => 'Cambiar la foto de perfil';
+
+  @override
+  String get profileTakePhoto => 'Hacer una foto';
+
+  @override
+  String get profileChoosePhoto => 'Elegir de la galería';
+
+  @override
+  String get profilePickerError =>
+      'No se ha podido abrir la cámara o la galería';
+
+  @override
+  String get profilePhotoUpdated => 'Foto de perfil actualizada';
+
+  @override
+  String get profileUploadError => 'No se ha podido subir la foto';
+
+  @override
+  String get profileCropError => 'No se ha podido recortar la imagen';
+
+  @override
+  String get profileCropTitle => 'Recortar la foto';
+
+  @override
+  String get profileCropInstructions =>
+      'Mueve y amplía la foto para encuadrarla dentro del cuadrado.';
+
+  @override
+  String get profileCropCancel => 'Cancelar';
+
+  @override
+  String get profileCropping => 'Recortando…';
+
+  @override
+  String get profileCropDone => 'Listo';
+
+  @override
+  String get authUsernameRequired => 'El nombre de usuario es obligatorio.';
+
+  @override
+  String get authUsernameLength =>
+      'El nombre de usuario debe tener entre 3 y 30 caracteres.';
+
+  @override
+  String get authUsernameCharacters =>
+      'Usa solo letras, números, puntos, guiones o guiones bajos.';
+
+  @override
+  String get authEmailRequired => 'El correo electrónico es obligatorio.';
+
+  @override
+  String get authEmailInvalid => 'Introduce un correo electrónico válido.';
+
+  @override
+  String get authPasswordRequired => 'La contraseña es obligatoria.';
+
+  @override
+  String get authPasswordShort =>
+      'La contraseña debe tener al menos 8 caracteres.';
+
+  @override
+  String get authPasswordLong =>
+      'La contraseña no puede superar los 72 bytes UTF-8.';
+
+  @override
+  String get authPasswordControls =>
+      'La contraseña no puede contener caracteres de control.';
+
+  @override
+  String get authPasswordMismatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get loginPasswordChanged =>
+      'Contraseña cambiada. Ya puedes iniciar sesión con la nueva.';
+
+  @override
+  String get loginSessionSaveError =>
+      'No se ha podido guardar la sesión de forma segura. Inténtalo de nuevo.';
+
+  @override
+  String get loginTitle => 'Iniciar sesión';
+
+  @override
+  String get loginWelcome => 'Te damos la bienvenida de nuevo';
+
+  @override
+  String get loginIntro =>
+      'Inicia sesión para acceder a tu perfil y tus preferencias.';
+
+  @override
+  String get loginEmail => 'Correo electrónico';
+
+  @override
+  String get loginPassword => 'Contraseña';
+
+  @override
+  String get loginShowPassword => 'Mostrar la contraseña';
+
+  @override
+  String get loginHidePassword => 'Ocultar la contraseña';
+
+  @override
+  String get loginForgotPassword => 'He olvidado mi contraseña';
+
+  @override
+  String get registerSessionSaveError =>
+      'La cuenta se ha creado, pero no se ha podido guardar la sesión de forma segura. Inicia sesión para continuar.';
+
+  @override
+  String get registerTitle => 'Crear cuenta';
+
+  @override
+  String get registerWelcome => 'Únete a Caliu';
+
+  @override
+  String get registerIntro =>
+      'Crea tu cuenta para acceder a las funciones personalizadas.';
+
+  @override
+  String get registerUsername => 'Nombre de usuario';
+
+  @override
+  String get registerEmail => 'Correo electrónico';
+
+  @override
+  String get registerPassword => 'Contraseña';
+
+  @override
+  String get registerPasswordHelp =>
+      'Mínimo 8 caracteres Unicode y máximo 72 bytes UTF-8.';
+
+  @override
+  String get registerShowPassword => 'Mostrar la contraseña';
+
+  @override
+  String get registerHidePassword => 'Ocultar la contraseña';
+
+  @override
+  String get registerConfirmPassword => 'Repite la contraseña';
+
+  @override
+  String get passwordResetSendError =>
+      'No se ha podido enviar el correo. Inténtalo de nuevo.';
+
+  @override
+  String get passwordResetTitle => 'He olvidado mi contraseña';
+
+  @override
+  String get passwordResetRecover => 'Recupera tu cuenta';
+
+  @override
+  String get passwordResetIntro =>
+      'Escribe el correo de tu cuenta y te enviaremos un código para crear una contraseña nueva.';
+
+  @override
+  String get passwordResetEmail => 'Correo electrónico';
+
+  @override
+  String get passwordResetSend => 'Enviar instrucciones';
+
+  @override
+  String get passwordResetHaveCode => 'Ya tengo un código';
+
+  @override
+  String get passwordResetCheckEmail => 'Revisa tu correo';
+
+  @override
+  String passwordResetEmailSent(String email) {
+    return 'Si $email corresponde a una cuenta de Caliu, recibirás un correo con un código para cambiar la contraseña. El código caduca al cabo de un tiempo.';
+  }
+
+  @override
+  String get passwordResetEnterCode => 'Introducir el código';
+
+  @override
+  String get passwordResetResend => 'No lo he recibido: reenviar';
+
+  @override
+  String get passwordResetChangeError =>
+      'No se ha podido cambiar la contraseña. Inténtalo de nuevo.';
+
+  @override
+  String get newPasswordTitle => 'Nueva contraseña';
+
+  @override
+  String get newPasswordIntro =>
+      'Escribe el código que te hemos enviado por correo y tu nueva contraseña.';
+
+  @override
+  String get newPasswordCode => 'Código del correo';
+
+  @override
+  String get newPasswordCodeRequired => 'Escribe el código del correo.';
+
+  @override
+  String get newPasswordLabel => 'Contraseña nueva';
+
+  @override
+  String get newPasswordShow => 'Mostrar la contraseña';
+
+  @override
+  String get newPasswordHide => 'Ocultar la contraseña';
+
+  @override
+  String get newPasswordConfirm => 'Repite la contraseña nueva';
+
+  @override
+  String get newPasswordSave => 'Cambiar la contraseña';
+
+  @override
+  String get eventDatePending => 'Fecha por confirmar';
+
+  @override
+  String get eventToday => 'Hoy';
+
+  @override
+  String get eventTomorrow => 'Mañana';
+
+  @override
+  String eventUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String eventDateTime(String date, String time) {
+    return '$date · $time h';
+  }
+
+  @override
+  String eventKilometers(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get eventFree => 'Gratis';
+
+  @override
+  String get eventLoadError => 'Error al cargar el evento';
+
+  @override
+  String eventComingSoon(String action) {
+    return '$action (próximamente)';
+  }
+
+  @override
+  String get eventInvalidOfficialUrl => 'El enlace oficial no es válido';
+
+  @override
+  String get eventOpenUrlError => 'No se ha podido abrir el enlace';
+
+  @override
+  String get eventLocationUnavailable =>
+      'La ubicación del evento no está disponible';
+
+  @override
+  String get eventRouteError => 'No se ha podido abrir la ruta en Google Maps';
+
+  @override
+  String get eventRetry => 'Volver a intentar';
+
+  @override
+  String get eventShare => 'Compartir';
+
+  @override
+  String get eventCalendarError => 'No se ha podido abrir Google Calendar';
+
+  @override
+  String get eventAddToCalendar => 'Añadir al calendario';
+
+  @override
+  String get eventShowOnMap => 'Ver en el mapa';
+
+  @override
+  String get eventAbout => 'SOBRE EL EVENTO';
+
+  @override
+  String get eventOfficialWebsite => 'Web oficial';
+
+  @override
+  String get eventDirections => 'Ver ruta';
+
+  @override
+  String get eventViewDetails => 'Ver detalles';
+
+  @override
+  String get mapRationaleTitle => 'Ubicación';
+
+  @override
+  String get mapRationaleBody =>
+      'Caliu usa tu ubicación para centrar el mapa y mostrarte eventos cercanos. No la compartimos con terceros.';
+
+  @override
+  String get mapRationaleContinue => 'Continuar';
+
+  @override
+  String get mapRationaleNotNow => 'Ahora no';
+
+  @override
+  String get mapBannerDenied =>
+      'Sin ubicación: explora Cataluña o busca por comarca y municipio.';
+
+  @override
+  String get mapBannerDeniedForever =>
+      'Permiso de ubicación bloqueado. Abre los ajustes para activarlo.';
+
+  @override
+  String get mapBannerServiceOff =>
+      'Los servicios de ubicación están desactivados.';
+
+  @override
+  String get mapBannerGpsFailed => 'No se ha podido obtener la ubicación GPS.';
+
+  @override
+  String get mapSettings => 'Ajustes';
+
+  @override
+  String get mapRetry => 'Reintentar';
+
+  @override
+  String get mapOpenSettingsTitle => 'Permiso de ubicación';
+
+  @override
+  String get mapOpenSettingsBody =>
+      'Has bloqueado el acceso a la ubicación. Sin este permiso no podemos centrar el mapa en tu posición.\n\n¿Quieres abrir los ajustes de la app para activarlo?';
+
+  @override
+  String get mapOpenSettingsConfirm => 'Abrir ajustes';
+
+  @override
+  String get mapComarcaLabel => 'Comarca';
+
+  @override
+  String get mapMunicipalityLabel => 'Municipio';
+
+  @override
+  String get mapAllComarques => 'Todas las comarcas';
+
+  @override
+  String get mapAllMunicipalities => 'Todos los municipios';
+
+  @override
+  String get mapLocationsLoadError =>
+      'No se han podido cargar las comarcas y los municipios.';
+
+  @override
+  String get mapNoEventsForPlace =>
+      'No hay eventos con ubicación en esta localidad.';
+
+  @override
+  String get mapEventsLoadError => 'No se han podido cargar los eventos.';
+
+  @override
+  String get mapNoEventsInRadius =>
+      'No hay eventos con ubicación dentro de este radio.';
+
+  @override
+  String get mapOpenMapsError => 'No se ha podido abrir Google Maps';
+
+  @override
+  String get mapTitle => 'Mapa';
+
+  @override
+  String get mapRecenter => 'Centrar en mi ubicación';
+
+  @override
+  String get mapEnableLocation => 'Activar ubicación';
+
+  @override
+  String get mapSearch => 'Buscar';
+
+  @override
+  String get mapRefresh => 'Actualizar';
+
+  @override
+  String get mapOpenInMaps => 'Abrir en Google Maps ↗';
+
+  @override
+  String get searchLoadError => 'Error al buscar eventos';
+
+  @override
+  String get searchLocationsError =>
+      'No se han podido cargar las comarcas y los municipios.';
+
+  @override
+  String get searchFilter => 'Filtrar';
+
+  @override
+  String get searchCloseFilters => 'Cerrar filtros';
+
+  @override
+  String get searchReset => 'Restablecer todo';
+
+  @override
+  String get searchHint => 'Busca eventos, lugares…';
+
+  @override
+  String get searchClear => 'Borrar búsqueda';
+
+  @override
+  String get searchCategories => 'CATEGORÍAS';
+
+  @override
+  String get searchAllCounties => 'Todas las comarcas';
+
+  @override
+  String get searchAllMunicipalities => 'Todos los municipios';
+
+  @override
+  String get searchCounty => 'Comarca';
+
+  @override
+  String get searchMunicipality => 'Municipio';
+
+  @override
+  String get searchNoLocations => 'No hay localidades disponibles.';
+
+  @override
+  String get searchReloadLocations => 'Volver a cargar localidades';
+
+  @override
+  String get searchPrice => 'PRECIO';
+
+  @override
+  String get searchAnyPrice => 'Todos';
+
+  @override
+  String get searchFree => 'Gratis';
+
+  @override
+  String get searchPaid => 'De pago';
+
+  @override
+  String get searchDateTime => 'FECHA Y HORA';
+
+  @override
+  String get searchCounting => 'Contando…';
+
+  @override
+  String get searchUnavailable => 'No disponible';
+
+  @override
+  String get searchApply => 'Aplicar filtros';
+
+  @override
+  String get searchRadius => 'RADIO DE DISTANCIA';
+
+  @override
+  String get searchLocating => 'Obteniendo ubicación…';
+
+  @override
+  String get searchRemoveRadius => 'Quitar radio';
+
+  @override
+  String get searchTitle => 'Buscar';
+
+  @override
+  String get searchFilters => 'Filtros';
+
+  @override
+  String get searchSearching => 'Buscando…';
+
+  @override
+  String get searchSubmit => 'Buscar';
+
+  @override
+  String get searchRetry => 'Volver a intentar';
+
+  @override
+  String get searchEmpty => 'No hay eventos con estos criterios';
+
+  @override
+  String searchEventCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString eventos',
+      one: '$countString evento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchToday => 'Hoy';
+
+  @override
+  String get searchTomorrow => 'Mañana';
+
+  @override
+  String get searchWeekend => 'Fin de semana';
+
+  @override
+  String get searchLocationRequired =>
+      'No podemos aplicar el radio sin tu ubicación. Actívala e inténtalo de nuevo.';
+
+  @override
+  String get searchCountError => 'No se ha podido calcular el recuento.';
+
+  @override
+  String get preferencesLoadError =>
+      'No se han podido cargar las categorías o preferencias. Inténtalo de nuevo.';
+
+  @override
+  String get preferencesSaveError =>
+      'No se han podido guardar las preferencias. Inténtalo de nuevo.';
+
+  @override
+  String get preferencesTitle => 'Preferencias culturales';
+
+  @override
+  String get preferencesRetry => 'Inténtalo de nuevo';
+
+  @override
+  String get preferencesRadius => 'Radio de actividad';
+
+  @override
+  String preferencesRadiusDescription(String distance) {
+    return 'El mapa y la búsqueda mostrarán los eventos a menos de $distance km de tu ubicación.';
+  }
+
+  @override
+  String get preferencesNoDistanceLimit => 'Sin límite de distancia.';
+
+  @override
+  String get preferencesNoCategories =>
+      'Ahora mismo no hay categorías disponibles.';
+
+  @override
+  String get preferencesChooseCategories =>
+      'Elige las categorías que te interesan';
+
+  @override
+  String get preferencesSave => 'Guardar preferencias';
+
+  @override
+  String publicSharedEvents(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString eventos compartidos',
+      one: '1 evento compartido',
+      zero: 'Ningún evento compartido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicFollowersNoun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'seguidores',
+      one: 'seguidor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicFollowingNoun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'siguiendo',
+      one: 'siguiendo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get publicLoadError => 'No se ha podido cargar el perfil';
+
+  @override
+  String get publicFollowError => 'No se ha podido actualizar el seguimiento';
+
+  @override
+  String publicUnfollowed(String username) {
+    return 'Has dejado de seguir a $username';
+  }
+
+  @override
+  String publicFollowed(String username) {
+    return 'Ahora sigues a $username';
+  }
+
+  @override
+  String get publicLoginNotice =>
+      'Inicia sesión para ver los perfiles de otros usuarios.';
+
+  @override
+  String get publicLoginTitle =>
+      'Inicia sesión para ver los perfiles de otros usuarios';
+
+  @override
+  String get publicSignIn => 'Iniciar sesión';
+
+  @override
+  String get publicNotFound => 'Este usuario no existe';
+
+  @override
+  String get publicNotFoundBody =>
+      'Puede que haya cambiado de nombre o eliminado la cuenta. Comprueba el enlace e inténtalo de nuevo.';
+
+  @override
+  String get publicRetry => 'Volver a intentar';
+
+  @override
+  String get publicSharedEventsHelp =>
+      'Eventos a los que habéis asistido ambos';
+
+  @override
+  String get publicFollowing => 'Siguiendo';
+
+  @override
+  String get publicFollow => 'Seguir';
+
+  @override
+  String followListCount(String label, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$label · $countString';
+  }
+
+  @override
+  String get followListLoadError => 'No se han podido cargar las listas';
+
+  @override
+  String get followListFollowers => 'Seguidores';
+
+  @override
+  String get followListFollowing => 'Siguiendo';
+
+  @override
+  String get followListRetry => 'Volver a intentar';
+
+  @override
+  String get followListNoFollowers => 'Todavía no tiene seguidores';
+
+  @override
+  String get followListNoFollowing => 'Todavía no sigue a nadie';
+
+  @override
+  String get followListYouFollow => 'Lo sigues';
+
+  @override
+  String get achievementsUnlocked => 'Conseguida';
+
+  @override
+  String achievementsFraction(int progress, int target) {
+    final intl.NumberFormat progressNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String progressString = progressNumberFormat.format(progress);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$progressString/$targetString';
+  }
+
+  @override
+  String get achievementsLoadError => 'No se han podido cargar los logros';
+
+  @override
+  String get achievementsLoginNotice => 'Inicia sesión para ver tus logros.';
+
+  @override
+  String get achievementsTitle => 'Logros';
+
+  @override
+  String get achievementsLoginTitle => 'Inicia sesión para ver tus logros';
+
+  @override
+  String get achievementsSignIn => 'Iniciar sesión';
+
+  @override
+  String get achievementsRetry => 'Volver a intentar';
+
+  @override
+  String get achievementsEmpty => 'Todavía no hay logros disponibles';
+
+  @override
+  String achievementsCollection(int unlocked, int total) {
+    final intl.NumberFormat unlockedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String unlockedString = unlockedNumberFormat.format(unlocked);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString medallas',
+      one: '$totalString medalla',
+    );
+    return '$unlockedString de $_temp0';
+  }
+
+  @override
+  String get achievementsComplete => '¡Has completado la colección!';
+
+  @override
+  String get achievementsKeepGoing =>
+      'Sigue participando para completar la colección.';
+
+  @override
+  String get achievementsMedalUnlocked => 'Medalla conseguida';
+
+  @override
+  String get achievementsMedalLocked => 'Medalla bloqueada';
+
+  @override
+  String get achievementsUnlockedExclamation => '¡Conseguida!';
+
+  @override
+  String achievementsProgress(int progress, int target) {
+    final intl.NumberFormat progressNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String progressString = progressNumberFormat.format(progress);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'Progreso: $progressString de $targetString';
+  }
+
+  @override
+  String get activityToday => 'hoy';
+
+  @override
+  String get activityYesterday => 'ayer';
+
+  @override
+  String activityDaysAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hace $countString días',
+      one: 'hace 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String activityRecentPeriod(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Últimos $countString meses',
+      one: 'Último mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityLoadError => 'No se ha podido cargar la actividad';
+
+  @override
+  String get activityLoginNotice => 'Inicia sesión para ver tu actividad.';
+
+  @override
+  String get activityLoginTitle => 'Inicia sesión para ver tu actividad';
+
+  @override
+  String get activitySignIn => 'Iniciar sesión';
+
+  @override
+  String get activityRetry => 'Volver a intentar';
+
+  @override
+  String get activityEmpty => 'Todavía no hay actividad';
+
+  @override
+  String get activityEmptyBody => 'Aquí verás los eventos a los que asistas.';
+
+  @override
+  String get activityNoRecent => 'Ninguna asistencia en este periodo.';
+
+  @override
+  String get activityOlder => 'Anteriores';
+
+  @override
+  String activitySectionCount(String title, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$title · $countString';
+  }
+
+  @override
+  String activityAttendedWhen(String when) {
+    return 'Has asistido a · $when';
+  }
+
+  @override
+  String attendedYearCount(String year, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString eventos',
+      one: '$countString evento',
+    );
+    return '$year · $_temp0';
+  }
+
+  @override
+  String get attendedLoadError => 'No se ha podido cargar el historial';
+
+  @override
+  String get attendedLoginNotice => 'Inicia sesión para ver tu historial.';
+
+  @override
+  String get attendedLoginTitle => 'Inicia sesión para ver tu historial';
+
+  @override
+  String get attendedSignIn => 'Iniciar sesión';
+
+  @override
+  String get attendedRetry => 'Volver a intentar';
+
+  @override
+  String get attendedEmpty => 'Todavía no has asistido a ningún evento';
+
+  @override
+  String get attendedEmptyBody =>
+      'Cuando asistas a exposiciones, ferias o conciertos, los encontrarás aquí para recordarlos.';
+
+  @override
+  String get favoritesRemoveError => 'No se ha podido quitar de favoritos';
+
+  @override
+  String get favoritesRestoreError =>
+      'No se ha podido volver a añadir a favoritos';
+
+  @override
+  String favoritesRemoved(String title) {
+    return '\"$title\" se ha eliminado de favoritos';
+  }
+
+  @override
+  String get favoritesUndo => 'Deshacer';
+
+  @override
+  String get favoritesLoginTitle => 'Inicia sesión para ver tus favoritos';
+
+  @override
+  String get favoritesSignIn => 'Iniciar sesión';
+
+  @override
+  String get favoritesRetry => 'Volver a intentar';
+
+  @override
+  String get favoritesEmpty => 'Todavía no tienes favoritos';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Toca el corazón de un evento para guardarlo aquí y encontrarlo fácilmente.';
+
+  @override
+  String get favoritesRemove => 'Quitar';
+
+  @override
+  String get favoritesLoginNotice =>
+      'Inicia sesión para guardar tus favoritos.';
+
+  @override
+  String get favoritesLoginDialogTitle => 'Guarda tus favoritos';
+
+  @override
+  String get favoritesLoginDialogBody =>
+      'Inicia sesión para guardar eventos en Favoritos y encontrarlos desde cualquier dispositivo.';
+
+  @override
+  String get favoritesNotNow => 'Ahora no';
+
+  @override
+  String get favoritesLoginAction => 'Iniciar sesión';
+
+  @override
+  String get favoritesUpdateError =>
+      'No se han podido actualizar los favoritos';
+
+  @override
+  String get favoritesSaved => 'Guardado';
+
+  @override
+  String get favoritesSave => 'Guardar';
+
+  @override
+  String get favoritesRemoveTooltip => 'Quitar de favoritos';
+
+  @override
+  String get favoritesAddTooltip => 'Añadir a favoritos';
+
+  @override
+  String get favoritesAdded => 'Añadido a favoritos';
+
+  @override
+  String get alertsUpdateError => 'No se han podido actualizar las alertas';
+
+  @override
+  String get alertsMute => 'Silenciar alertas';
+
+  @override
+  String get alertsEnable => 'Activar alertas';
+
+  @override
+  String alertsEnabledFor(String title) {
+    return 'Alertas activadas para \"$title\"';
+  }
+
+  @override
+  String alertsMutedFor(String title) {
+    return 'Alertas silenciadas para \"$title\"';
+  }
+
+  @override
+  String publicViewProfile(String username) {
+    return 'Ver el perfil de $username';
+  }
+
+  @override
+  String get recommendationsLoadError =>
+      'No se han podido cargar las recomendaciones. Inténtalo de nuevo.';
+
+  @override
+  String get recommendationsLoginNotice =>
+      'Inicia sesión para ver tus recomendaciones.';
+
+  @override
+  String get recommendationsTitle => 'Para ti';
+
+  @override
+  String get recommendationsLoading => 'Cargando recomendaciones…';
+
+  @override
+  String get recommendationsRefresh => 'Actualizar';
+
+  @override
+  String get recommendationsLoginTitle =>
+      'Inicia sesión para ver recomendaciones para ti';
+
+  @override
+  String get recommendationsLoginBody =>
+      'Las elaboramos a partir de tus favoritos, tus preferencias y tu ubicación.';
+
+  @override
+  String get recommendationsSignIn => 'Iniciar sesión';
+
+  @override
+  String get recommendationsRetry => 'Volver a intentar';
+
+  @override
+  String get recommendationsEmptyRadius =>
+      'No hay recomendaciones dentro de tu radio de actividad';
+
+  @override
+  String get recommendationsEmpty =>
+      'Todavía no tenemos recomendaciones para ti';
+
+  @override
+  String get recommendationsExpandRadius =>
+      'Puedes ampliar el radio en Perfil → Preferencias.';
+
+  @override
+  String get recommendationsChoosePreferences =>
+      'Guarda algunos eventos en favoritos o elige tus categorías en Perfil → Preferencias.';
+
+  @override
+  String recommendationsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString recomendaciones',
+      one: '$countString recomendación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeForYou => 'PARA TI';
+
+  @override
+  String get homeRecommendations => 'Recomendaciones';
+
+  @override
+  String get homeSeeAll => 'Ver todo';
+
+  @override
+  String get homeSeeAllRecommendations => 'Ver todas las recomendaciones';
+
+  @override
+  String get chatSuggestionToday => '¿Qué puedo hacer hoy en Barcelona?';
+
+  @override
+  String get chatSuggestionFamily => 'Planes con niños este fin de semana';
+
+  @override
+  String get chatSuggestionConcerts => 'Conciertos gratis esta semana';
+
+  @override
+  String get chatNewSaved =>
+      'Nueva conversación. La anterior está en el historial.';
+
+  @override
+  String get chatNewNotSaved =>
+      'Nueva conversación. No se ha podido guardar la anterior en el historial.';
+
+  @override
+  String get chatTitle => 'Asistente de Caliu';
+
+  @override
+  String get chatHistory => 'Historial de conversaciones';
+
+  @override
+  String get chatNewConversation => 'Nueva conversación';
+
+  @override
+  String get chatWelcome => '¡Hola! Soy el asistente de Caliu';
+
+  @override
+  String get chatIntro =>
+      'Pregúntame qué hacer, dónde y cuándo, y te propondré planes culturales.';
+
+  @override
+  String get chatLoginTitle => 'Inicia sesión para hablar con el asistente';
+
+  @override
+  String get chatSignIn => 'Iniciar sesión';
+
+  @override
+  String get chatClose => 'Cerrar';
+
+  @override
+  String get chatInputHint => 'Pregunta qué hacer, dónde y cuándo…';
+
+  @override
+  String get chatSend => 'Enviar';
+
+  @override
+  String chatCharacterCount(int current, int maximum) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat maximumNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maximumString = maximumNumberFormat.format(maximum);
+
+    return '$currentString/$maximumString';
+  }
+
+  @override
+  String get chatHistoryUnexpectedError =>
+      'Se ha producido un error inesperado. Inténtalo de nuevo.';
+
+  @override
+  String get chatHistoryTitle => 'Historial de conversaciones';
+
+  @override
+  String get chatHistoryLoadError => 'No se ha podido cargar el historial';
+
+  @override
+  String get chatHistoryRetry => 'Inténtalo de nuevo';
+
+  @override
+  String get chatHistoryEmpty => 'Todavía no tienes conversaciones';
+
+  @override
+  String get chatHistoryEmptyBody =>
+      'Cuando hagas una pregunta al asistente, la conversación aparecerá aquí para que puedas volver a abrirla.';
+
+  @override
+  String get chatHistoryCurrent => 'Conversación actual';
+
+  @override
+  String get chatDatePassed => 'Fecha ya pasada';
+
+  @override
+  String get chatWeekend => 'Fin de semana';
+
+  @override
+  String chatDateRange(String start, String end) {
+    return 'Del $start al $end';
+  }
+
+  @override
+  String get chatFree => 'Gratis';
+
+  @override
+  String chatPriceUpTo(String amount) {
+    return 'Hasta $amount €';
+  }
+
+  @override
+  String get chatMorning => 'Mañana';
+
+  @override
+  String get chatMidday => 'Mediodía';
+
+  @override
+  String get chatAfternoon => 'Tarde';
+
+  @override
+  String get chatEvening => 'Atardecer';
+
+  @override
+  String get chatNight => 'Noche';
+
+  @override
+  String get chatFamily => 'Familiar';
+
+  @override
+  String get chatChildren => 'Infantil';
+
+  @override
+  String chatInterpretedFilters(String filters) {
+    return 'Filtros interpretados: $filters';
+  }
+
+  @override
+  String get chatUnderstood => 'He entendido:';
+
+  @override
+  String get chatNotSent => 'No enviado · Reintentar';
+
+  @override
+  String get chatIncompleteReply =>
+      'El asistente no ha podido responder por completo.';
+
+  @override
+  String get chatRetry => 'Volver a intentar';
+
+  @override
+  String chatViewEvent(String title) {
+    return 'Ver detalles de $title';
+  }
+
+  @override
+  String get chatTyping => 'El asistente está escribiendo';
+
+  @override
+  String chatStops(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString paradas',
+      one: '$countString parada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatMeters(String distance) {
+    return '$distance m';
+  }
+
+  @override
+  String chatWalkingMinutes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString min a pie',
+      one: '$countString min a pie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatItinerary => 'Itinerario';
+
+  @override
+  String get chatOpenRoute => 'Ver la ruta en Google Maps';
+
+  @override
+  String chatViewStep(String title) {
+    return 'Ver detalles de $title';
+  }
+
+  @override
+  String get chatConversationMissing => 'Esta conversación ya no existe.';
+
+  @override
+  String get chatSessionExpired =>
+      'La sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get authProfileFormatError =>
+      'El perfil recibido no tiene el formato esperado.';
+
+  @override
+  String get authCreateAccountError => 'No se ha podido crear la cuenta.';
+
+  @override
+  String get authAccountConflict =>
+      'Este correo electrónico o nombre de usuario ya está en uso.';
+
+  @override
+  String get authNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get authSignInError => 'No se ha podido iniciar sesión.';
+
+  @override
+  String authUnexpectedStatus(int status) {
+    return 'El servidor ha devuelto una respuesta inesperada ($status).';
+  }
+
+  @override
+  String get authInvalidResponse =>
+      'El servidor ha devuelto una respuesta de autenticación no válida.';
+
+  @override
+  String get authLoadProfileError => 'No se ha podido cargar el perfil.';
+
+  @override
+  String get authUpdateProfileError => 'No se ha podido actualizar el perfil.';
+
+  @override
+  String get authUsernameConflict => 'Este nombre de usuario ya está en uso.';
+
+  @override
+  String get authLoadPreferencesError =>
+      'No se han podido cargar las preferencias.';
+
+  @override
+  String get authSavePreferencesError =>
+      'No se han podido guardar las preferencias.';
+
+  @override
+  String get authPreferencesFormatError =>
+      'La respuesta de categorías o preferencias no tiene el formato esperado.';
+
+  @override
+  String get authLoadCategoriesError =>
+      'No se han podido cargar las categorías.';
+
+  @override
+  String get authReviewInput => 'Revisa los datos introducidos.';
+
+  @override
+  String get authSessionInvalid =>
+      'La sesión o las credenciales no son válidas. Vuelve a iniciar sesión.';
+
+  @override
+  String get authTooManyAttempts =>
+      'Se han realizado demasiados intentos. Espera un poco e inténtalo de nuevo.';
+
+  @override
+  String get authServerError =>
+      'El servidor ha tenido un problema. Inténtalo más tarde.';
+
+  @override
+  String get authLogoutError => 'No se ha podido cerrar la sesión.';
+
+  @override
+  String get eventsLocationsFormatError =>
+      'Respuesta inesperada del catálogo de localidades';
+
+  @override
+  String eventsHttpStatus(int status) {
+    return 'HTTP $status';
+  }
+
+  @override
+  String get eventsUnexpectedResponse => 'Respuesta inesperada';
+
+  @override
+  String get eventsListFormatError => 'Respuesta inesperada de /events';
+
+  @override
+  String eventsDetailFormatError(String id) {
+    return 'Respuesta inesperada de /events/$id';
+  }
+
+  @override
+  String get eventsCategoriesFormatError =>
+      'Respuesta inesperada de /events/categories';
+
+  @override
+  String eventsConnectionError(String url, String detail) {
+    return 'No se ha podido conectar a $url ($detail)';
+  }
+
+  @override
+  String get eventsNotFound => 'Evento no encontrado';
+
+  @override
+  String eventsApiError(int status, String detail) {
+    return 'API $status: $detail';
+  }
+
+  @override
+  String get chatRequestTimeout =>
+      'El asistente está tardando demasiado en responder. Inténtalo de nuevo.';
+
+  @override
+  String get chatConnectionError =>
+      'No se ha podido conectar con el asistente. Comprueba la conexión.';
+
+  @override
+  String get chatUnexpectedResponse =>
+      'El asistente ha devuelto una respuesta inesperada.';
+
+  @override
+  String get chatUnavailable =>
+      'El asistente no está disponible ahora mismo. Inténtalo dentro de un rato.';
+
+  @override
+  String get chatResponseTimeout =>
+      'El asistente ha tardado demasiado en responder. Inténtalo de nuevo.';
+
+  @override
+  String get chatEventsUnavailable =>
+      'Ahora mismo no se pueden consultar los eventos. Inténtalo dentro de un rato.';
+
+  @override
+  String get chatSessionMissing =>
+      'Esta conversación ya no existe. Vuelve a enviar el mensaje para empezar una nueva.';
+
+  @override
+  String get chatInvalidMessage => 'El mensaje no es válido.';
+
+  @override
+  String get chatApiSessionExpired =>
+      'La sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get chatRouteUnavailable =>
+      'El servicio de chat no está disponible en el servidor (ruta no encontrada).';
+
+  @override
+  String get chatRateLimited =>
+      'Has enviado demasiados mensajes. Espera un minuto e inténtalo de nuevo.';
+
+  @override
+  String chatHttpError(int status) {
+    return 'Error inesperado del asistente (HTTP $status).';
+  }
+
+  @override
+  String chatMessageTooLong(int maximum) {
+    final intl.NumberFormat maximumNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maximumString = maximumNumberFormat.format(maximum);
+
+    return 'El mensaje es demasiado largo (máximo $maximumString caracteres).';
+  }
+
+  @override
+  String get recommendationsTimeout =>
+      'Las recomendaciones están tardando demasiado. Inténtalo de nuevo.';
+
+  @override
+  String get recommendationsConnectionError =>
+      'No se han podido cargar las recomendaciones. Comprueba la conexión.';
+
+  @override
+  String get recommendationsResponseError =>
+      'El servidor ha devuelto una respuesta inesperada.';
+
+  @override
+  String get recommendationsSessionExpired =>
+      'La sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get recommendationsUnavailable =>
+      'No se han podido cargar las recomendaciones ahora mismo. Inténtalo dentro de un rato.';
+
+  @override
+  String get favoritesLoadError => 'No se han podido cargar los favoritos';
+
+  @override
+  String get favoritesResponseError =>
+      'El servidor ha devuelto una respuesta inesperada';
+
+  @override
+  String get favoritesFormatError =>
+      'La lista de favoritos no tiene el formato esperado';
+
+  @override
+  String get favoritesAddError => 'No se ha podido añadir a favoritos';
+
+  @override
+  String get favoritesEventMissing => 'Este evento ya no existe';
+
+  @override
+  String get favoritesApiRemoveError => 'No se ha podido quitar de favoritos';
+
+  @override
+  String get favoritesApiAlertsError =>
+      'No se han podido actualizar las alertas';
+
+  @override
+  String get favoritesEventNotSaved =>
+      'Este evento ya no está en tus favoritos';
+
+  @override
+  String get favoritesNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get favoritesSessionRequired =>
+      'Inicia sesión para gestionar tus favoritos';
+
+  @override
+  String get favoritesControllerLoadError =>
+      'No se han podido cargar los favoritos';
+
+  @override
+  String get profilePhotoSessionRequired =>
+      'Inicia sesión para cambiar la foto de perfil';
+
+  @override
+  String get profilePhotoNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get profilePhotoLoadError =>
+      'No se ha podido cargar la foto de perfil';
+
+  @override
+  String get profilePhotoInvalid =>
+      'La imagen no es válida. Elige una foto JPG o PNG.';
+
+  @override
+  String get profilePhotoTooLarge =>
+      'La imagen es demasiado grande. El tamaño máximo es de 2 MB.';
+
+  @override
+  String get profilePhotoUploadError => 'No se ha podido subir la foto';
+
+  @override
+  String get profilePhotoResponseError =>
+      'La respuesta del servidor no tiene el formato esperado';
+
+  @override
+  String get publicSessionRequired =>
+      'Inicia sesión para ver los perfiles de otros usuarios';
+
+  @override
+  String get publicApiLoadError => 'No se ha podido cargar el perfil';
+
+  @override
+  String get publicProfileFormatError =>
+      'El perfil recibido no tiene el formato esperado.';
+
+  @override
+  String get publicFollowSessionRequired =>
+      'Inicia sesión para seguir a otros usuarios';
+
+  @override
+  String get publicCannotFollowSelf => 'No puedes seguirte a ti mismo';
+
+  @override
+  String get publicApiFollowError =>
+      'No se ha podido actualizar el seguimiento';
+
+  @override
+  String get followListSessionRequired => 'Inicia sesión para ver las listas';
+
+  @override
+  String get followListApiLoadError => 'No se han podido cargar las listas';
+
+  @override
+  String get followListFormatError => 'La lista no tiene el formato esperado.';
+
+  @override
+  String get publicOwnProfileLoadError => 'No se ha podido cargar tu perfil';
+
+  @override
+  String get publicApiUserMissing => 'Este usuario no existe';
+
+  @override
+  String get publicSignInRequired => 'Es necesario iniciar sesión';
+
+  @override
+  String get publicNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get publicModelFormatError =>
+      'El perfil recibido no tiene el formato esperado.';
+
+  @override
+  String get achievementsSessionRequired => 'Inicia sesión para ver tus logros';
+
+  @override
+  String get achievementsNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get achievementsApiLoadError => 'No se han podido cargar los logros';
+
+  @override
+  String get achievementsResponseError =>
+      'La respuesta del servidor no tiene el formato esperado';
+
+  @override
+  String get achievementsModelFormatError =>
+      'El logro recibido no tiene el formato esperado.';
+
+  @override
+  String get activityNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get activityResponseError =>
+      'La respuesta del servidor no tiene el formato esperado';
+
+  @override
+  String get activitySessionRequired => 'Inicia sesión para ver tu actividad';
+
+  @override
+  String get activityApiLoadError => 'No se ha podido cargar la actividad';
+
+  @override
+  String get attendedSessionRequired => 'Inicia sesión para ver tu historial';
+
+  @override
+  String get attendedApiLoadError => 'No se ha podido cargar el historial';
+
+  @override
+  String get passwordResetRateLimited =>
+      'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
+
+  @override
+  String get passwordResetUnavailable =>
+      'La recuperación de contraseña no está disponible ahora mismo. Inténtalo más tarde.';
+
+  @override
+  String get passwordResetReviewEmail =>
+      'Revisa el correo electrónico e inténtalo de nuevo.';
+
+  @override
+  String get passwordResetApiSendError =>
+      'No se ha podido enviar el correo. Inténtalo de nuevo.';
+
+  @override
+  String get passwordResetInvalidCode =>
+      'El código no es válido o ha caducado. Solicita uno nuevo.';
+
+  @override
+  String get passwordResetApiChangeError =>
+      'No se ha podido cambiar la contraseña. Inténtalo de nuevo.';
+
+  @override
+  String get passwordResetNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get profilePhotoFormatInvalid =>
+      'Formato no permitido. Elige una imagen JPG, PNG o WebP.';
+
+  @override
+  String get profilePhotoOriginalTooLarge =>
+      'La imagen es demasiado grande. El tamaño máximo es de 5 MB.';
+
+  @override
+  String get eventUntitled => 'Sin título';
+
+  @override
+  String eventDetailsLine(String date, String details) {
+    return '$date · $details';
+  }
+
+  @override
+  String chatHistoryDateTime(String date, String time) {
+    return '$date · $time';
+  }
 }

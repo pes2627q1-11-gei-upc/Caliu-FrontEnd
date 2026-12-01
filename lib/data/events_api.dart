@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/message_code.dart';
+
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -63,7 +65,7 @@ class EventsApi {
   Future<List<EventLocation>> fetchLocations() async {
     final decoded = await _getJson(Uri.parse('$_baseUrl/events/locations'));
     if (decoded is! Map<String, dynamic> || decoded['locations'] is! List) {
-      throw EventsApiException('Resposta inesperada del catàleg de localitats');
+      throw EventsApiException('i18n.eventsLocationsFormatError');
     }
     return (decoded['locations'] as List)
         .whereType<Map<String, dynamic>>()
@@ -88,7 +90,9 @@ class EventsApi {
         return ApiHealth(
           ok: false,
           baseUrl: _baseUrl,
-          error: 'HTTP ${response.statusCode}',
+          error: localMessageCode('eventsHttpStatus', {
+            'status': response.statusCode,
+          }),
         );
       }
       final decoded = jsonDecode(response.body);
@@ -96,7 +100,7 @@ class EventsApi {
         return ApiHealth(
           ok: false,
           baseUrl: _baseUrl,
-          error: 'Resposta inesperada',
+          error: 'i18n.eventsUnexpectedResponse',
         );
       }
       return ApiHealth(
@@ -116,7 +120,7 @@ class EventsApi {
 
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events');
+      throw EventsApiException('i18n.eventsListFormatError');
     }
 
     final items = decoded['items'];
@@ -159,7 +163,9 @@ class EventsApi {
     final uri = Uri.parse('$_baseUrl/events/$id');
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events/$id');
+      throw EventsApiException(
+        localMessageCode('eventsDetailFormatError', {'id': id}),
+      );
     }
     return Event.fromJson(decoded);
   }
@@ -168,7 +174,7 @@ class EventsApi {
     final uri = Uri.parse('$_baseUrl/events/categories');
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events/categories');
+      throw EventsApiException('i18n.eventsCategoriesFormatError');
     }
     final categories = decoded['categories'];
     if (categories is! List) return const [];
@@ -180,11 +186,16 @@ class EventsApi {
     try {
       response = await _client.get(uri).timeout(const Duration(seconds: 15));
     } on Exception catch (e) {
-      throw EventsApiException('No s\'ha pogut connectar a $_baseUrl ($e)');
+      throw EventsApiException(
+        localMessageCode('eventsConnectionError', {
+          'url': _baseUrl,
+          'detail': e.toString(),
+        }),
+      );
     }
 
     if (response.statusCode == 404) {
-      throw EventsApiException('Esdeveniment no trobat');
+      throw EventsApiException('i18n.eventsNotFound');
     }
 
     if (response.statusCode != 200) {
@@ -197,7 +208,12 @@ class EventsApi {
       } on FormatException {
         // ignore
       }
-      throw EventsApiException('API ${response.statusCode}: $detail');
+      throw EventsApiException(
+        localMessageCode('eventsApiError', {
+          'status': response.statusCode,
+          'detail': detail,
+        }),
+      );
     }
 
     return jsonDecode(response.body);

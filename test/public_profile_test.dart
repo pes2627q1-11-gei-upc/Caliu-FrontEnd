@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/users_api.dart';
 import 'package:caliu/public_profile_screen.dart';
@@ -78,7 +80,7 @@ Future<void> _pumpScreen(
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: PublicProfileScreen(
         username: username,
         api: api,
@@ -211,7 +213,7 @@ void main() {
   group('UserAvatar', () {
     testWidgets('en tocar la imatge s\'obre el perfil públic', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: Center(
               child: UserAvatar(username: 'laia_museus', api: _api()),
@@ -230,7 +232,7 @@ void main() {
 
     testWidgets('amb openProfileOnTap a fals no obre res', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const LocalizedTestApp(
           home: Scaffold(
             body: Center(
               child: UserAvatar(

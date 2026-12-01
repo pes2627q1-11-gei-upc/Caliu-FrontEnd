@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/message_code.dart';
 import 'package:flutter/foundation.dart';
 
 import 'auth_session.dart';
@@ -158,7 +159,7 @@ class ChatController extends ChangeNotifier {
     } on ChatApiException catch (e) {
       if (!_isCurrent(load)) return false;
       if (e.isUnauthorized) await _expire(token);
-      error = e.isSessionLost ? 'Aquesta conversa ja no existeix.' : e.message;
+      error = e.isSessionLost ? 'i18n.chatConversationMissing' : e.message;
       return false;
     } finally {
       _finishLoading(load);
@@ -243,8 +244,9 @@ class ChatController extends ChangeNotifier {
     // Mentre es crea una conversa nova, el missatge s'esborraria en acabar.
     if (text.isEmpty || isTyping || creatingSession) return;
     if (text.length > ChatApi.maxMessageLength) {
-      error =
-          'El missatge és massa llarg (màxim ${ChatApi.maxMessageLength} caràcters).';
+      error = localMessageCode('chatMessageTooLong', {
+        'maximum': ChatApi.maxMessageLength,
+      });
       _notify();
       return;
     }
@@ -335,8 +337,7 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  static const _sessionExpired =
-      'La sessió ha caducat. Torna a iniciar sessió.';
+  static const _sessionExpired = 'i18n.chatSessionExpired';
 
   void dismissError() {
     if (error == null) return;

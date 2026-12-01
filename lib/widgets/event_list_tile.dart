@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -6,12 +10,13 @@ import 'caliu_chip.dart';
 
 /// Subtítol de la targeta a les llistes de cerca i recomanacions: municipi,
 /// distància (si n'hi ha) i primera categoria.
-String eventListSubtitle(Event event) {
+String eventListSubtitle(Event event, {AppLocalizations? strings}) {
+  strings ??= defaultAppLocalizations;
   final parts = <String>[
     if (event.municipality != null && event.municipality!.isNotEmpty)
       event.municipality!,
     if (event.distanceMeters != null)
-      '${(event.distanceMeters! / 1000).toStringAsFixed(1)} km',
+      localizedDistance(event.distanceMeters!, strings),
     if (event.categories.isNotEmpty) event.categories.first,
   ];
   return parts.join(' · ');
@@ -81,7 +86,10 @@ class EventListTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        event.title,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          event.title,
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

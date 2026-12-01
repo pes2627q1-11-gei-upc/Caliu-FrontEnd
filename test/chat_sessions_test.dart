@@ -1,3 +1,9 @@
+import 'support/localized_message.dart';
+
+import 'package:caliu/l10n/app_localizations_ca.dart';
+
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -164,7 +170,11 @@ void main() {
         throwsA(
           isA<ChatApiException>()
               .having((e) => e.statusCode, 'statusCode', 429)
-              .having((e) => e.message, 'message', 'Massa peticions'),
+              .having(
+                (e) => displayedMessage(e.message),
+                'message',
+                'Massa peticions',
+              ),
         ),
       );
     });
@@ -307,7 +317,7 @@ void main() {
 
         await chat.checkSession();
 
-        expect(chat.error, isNull);
+        expect(displayedMessage(chat.error), isNull);
         expect(chat.sessionId, isNull);
         expect(chat.messages, isEmpty);
         expect(chat.loadingConversation, isFalse);
@@ -421,7 +431,7 @@ void main() {
 
       expect(chat.messages, isEmpty);
       expect(chat.sessionId, isNull);
-      expect(chat.error, isNull);
+      expect(displayedMessage(chat.error), isNull);
 
       await chat.send('De nou');
       expect(backend.sentMessages.last.containsKey('sessionId'), isFalse);
@@ -482,7 +492,10 @@ void main() {
         expect(chat.needsLogin, isTrue);
         expect(session.token, isNull);
         expect(chat.messages, hasLength(2));
-        expect(chat.error, contains('Torna a iniciar sessió'));
+        expect(
+          displayedMessage(chat.error),
+          contains('Torna a iniciar sessió'),
+        );
       },
     );
   });
@@ -528,7 +541,10 @@ void main() {
         final opened = await chat.openSession('perduda');
 
         expect(opened, isFalse);
-        expect(chat.error, 'Aquesta conversa ja no existeix.');
+        expect(
+          displayedMessage(chat.error),
+          'Aquesta conversa ja no existeix.',
+        );
         expect(chat.sessionId, 's-nova');
         expect(chat.messages, hasLength(2));
       },
@@ -542,7 +558,9 @@ void main() {
     ) async {
       final chat = backend.controller();
       addTearDown(chat.dispose);
-      await tester.pumpWidget(MaterialApp(home: ChatScreen(controller: chat)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: ChatScreen(controller: chat)),
+      );
       await settle(tester);
       return chat;
     }
@@ -599,8 +617,8 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('chat-new')));
         await settle(tester);
 
-        expect(find.text(newConversationNotSaved), findsOneWidget);
-        expect(find.text(newConversationSaved), findsNothing);
+        expect(find.text(AppLocalizationsCa().chatNewNotSaved), findsOneWidget);
+        expect(find.text(AppLocalizationsCa().chatNewSaved), findsNothing);
       },
     );
 
@@ -723,14 +741,14 @@ void main() {
       await expectLater(chat.loadSessions(), throwsA(isA<ChatApiException>()));
 
       expect(chat.needsLogin, isTrue);
-      expect(chat.error, contains('Torna a iniciar sessió'));
+      expect(displayedMessage(chat.error), contains('Torna a iniciar sessió'));
       expect(chat.messages, hasLength(2));
       expect(session.token, isNull);
 
       // En tornar a entrar, l'avís desapareix.
       session.token = 'nou';
       await chat.checkSession();
-      expect(chat.error, isNull);
+      expect(displayedMessage(chat.error), isNull);
     });
 
     test(
@@ -792,7 +810,7 @@ void main() {
       Future<List<ChatSessionSummary>> Function() load,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ChatHistoryScreen(
             loadSessions: load,
             now: () => DateTime(2026, 11, 23, 12),
@@ -827,7 +845,7 @@ void main() {
         ],
       );
 
-      expect(find.text('Avui · 09:05'), findsOneWidget);
+      expect(find.text('Avui · 9:05'), findsOneWidget);
     });
 
     testWidgets('si falla, permet tornar-ho a provar', (tester) async {

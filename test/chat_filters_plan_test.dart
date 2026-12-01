@@ -1,3 +1,6 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/chat_api.dart';
@@ -129,7 +132,7 @@ void main() {
           'from': '2026-11-25T10:00:00+01:00',
           'to': '2026-11-25T12:00:00+01:00',
         }),
-        ['Dimecres 25 de novembre'],
+        ['Dimecres, 25 de novembre'],
       );
       expect(labels({'datePassed': true}), ['Data ja passada']);
     });
@@ -271,7 +274,11 @@ void main() {
         throwsA(
           isA<ChatApiException>()
               .having((e) => e.statusCode, 'statusCode', 400)
-              .having((e) => e.message, 'message', 'Camp "locale" no vàlid'),
+              .having(
+                (e) => displayedMessage(e.message),
+                'message',
+                'Camp "locale" no vàlid',
+              ),
         ),
       );
       expect(calls, 1);
@@ -319,7 +326,7 @@ void main() {
       Future<void> Function(Uri)? onOpenRoute,
     }) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: SingleChildScrollView(
               child: ChatBubble(

@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_api.dart';
@@ -90,7 +93,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     } on Exception {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'No s’han pogut carregar les categories o preferències. Torna-ho a provar.';
+        _errorMessage = 'i18n.preferencesLoadError';
         _loading = false;
       });
     }
@@ -128,8 +131,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _errorMessage =
-            'No s’han pogut desar les preferències. Torna-ho a provar.';
+        _errorMessage = 'i18n.preferencesSaveError';
       });
     }
   }
@@ -141,7 +143,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Preferències culturals'),
+        title: Text(AppLocalizations.of(context).preferencesTitle),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -167,7 +169,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             OutlinedButton.icon(
               onPressed: _load,
               icon: const Icon(Icons.refresh),
-              label: const Text('Torna-ho a provar'),
+              label: Text(AppLocalizations.of(context).preferencesRetry),
             ),
           ],
         ),
@@ -191,7 +193,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               ? null
               : (value) => setState(() => _radiusEnabled = value),
           title: Text(
-            'Radi d’activitat',
+            AppLocalizations.of(context).preferencesRadius,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w600,
@@ -199,9 +201,10 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
           ),
           subtitle: Text(
             _radiusEnabled
-                ? 'El mapa i la cerca mostraran els esdeveniments a menys de '
-                      '${_radiusKm.toStringAsFixed(0)} km de la teva ubicació.'
-                : 'Sense límit de distància.',
+                ? AppLocalizations.of(context).preferencesRadiusDescription(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  )
+                : AppLocalizations.of(context).preferencesNoDistanceLimit,
           ),
         ),
         if (_radiusEnabled)
@@ -214,7 +217,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   max: PreferencesScreen.maxRadiusKm,
                   divisions: 49,
                   value: _radiusKm,
-                  label: '${_radiusKm.toStringAsFixed(0)} km',
+                  label: AppLocalizations.of(context).eventKilometers(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  ),
                   activeColor: CaliuColors.maroon,
                   onChanged: _saving
                       ? null
@@ -225,7 +230,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               SizedBox(
                 width: 56,
                 child: Text(
-                  '${_radiusKm.toStringAsFixed(0)} km',
+                  AppLocalizations.of(context).eventKilometers(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  ),
                   textAlign: TextAlign.end,
                   style: const TextStyle(
                     color: CaliuColors.maroon,
@@ -249,10 +256,10 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               padding: const EdgeInsets.all(20),
               children: [
                 if (categories.isEmpty)
-                  const Text('Ara mateix no hi ha categories disponibles.')
+                  Text(AppLocalizations.of(context).preferencesNoCategories)
                 else ...[
                   Text(
-                    'Tria les categories que t’interessen',
+                    AppLocalizations.of(context).preferencesChooseCategories,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: CaliuColors.maroon,
                       fontWeight: FontWeight.w600,
@@ -297,7 +304,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
-                message,
+                localizeMessage(AppLocalizations.of(context), message),
                 style: const TextStyle(color: CaliuColors.red),
               ),
             ),
@@ -320,7 +327,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : const Text('Desa preferències'),
+                    : Text(AppLocalizations.of(context).preferencesSave),
               ),
             ),
           ),

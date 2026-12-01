@@ -89,7 +89,7 @@ class _MainScreenState extends State<MainScreen> {
     final l10n = AppLocalizations.of(context);
     final labels = [
       l10n.navHome,
-      'Per a tu',
+      AppLocalizations.of(context).navForYou,
       l10n.navMap,
       l10n.navProfile,
       l10n.navChat,

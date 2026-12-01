@@ -23,7 +23,7 @@ class HttpAchievementsApi implements AchievementsApi {
   final AuthSessionStore _session;
 
   static const _unauthorized = AchievementsApiException(
-    'Cal iniciar sessió per veure els teus assoliments',
+    'i18n.achievementsSessionRequired',
     statusCode: 401,
   );
 
@@ -47,16 +47,13 @@ class HttpAchievementsApi implements AchievementsApi {
           )
           .timeout(const Duration(seconds: 15));
     } on Exception {
-      throw const AchievementsApiException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const AchievementsApiException('i18n.achievementsNetworkError');
     }
 
     if (response.statusCode == 401) throw _unauthorized;
     if (response.statusCode != 200) {
       throw AchievementsApiException(
-        'No s\'han pogut carregar els assoliments',
+        'i18n.achievementsApiLoadError',
         statusCode: response.statusCode,
       );
     }
@@ -64,15 +61,11 @@ class HttpAchievementsApi implements AchievementsApi {
     try {
       decoded = jsonDecode(response.body);
     } on FormatException {
-      throw const AchievementsApiException(
-        'La resposta del servidor no té el format esperat',
-      );
+      throw const AchievementsApiException('i18n.achievementsResponseError');
     }
     final items = decoded is Map<String, dynamic> ? decoded['items'] : null;
     if (items is! List) {
-      throw const AchievementsApiException(
-        'La resposta del servidor no té el format esperat',
-      );
+      throw const AchievementsApiException('i18n.achievementsResponseError');
     }
     return List.unmodifiable(
       items.whereType<Map<String, dynamic>>().map(Achievement.fromJson),

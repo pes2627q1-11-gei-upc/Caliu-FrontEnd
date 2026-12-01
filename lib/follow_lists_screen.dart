@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/users_api.dart';
@@ -64,9 +66,7 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(
-        () => _error = const UsersApiException(
-          'No s\'han pogut carregar les llistes',
-        ),
+        () => _error = const UsersApiException('i18n.followListLoadError'),
       );
     }
   }
@@ -85,8 +85,9 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     if (mounted) await _load();
   }
 
-  static String _tabLabel(String label, List<PublicUser>? users) =>
-      users == null ? label : '$label · ${users.length}';
+  String _tabLabel(String label, List<PublicUser>? users) => users == null
+      ? label
+      : AppLocalizations.of(context).followListCount(label, users.length);
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +105,18 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
             unselectedLabelColor: Colors.white70,
             indicatorColor: CaliuColors.redSoft,
             tabs: [
-              Tab(text: _tabLabel('Seguidors', _followers)),
-              Tab(text: _tabLabel('Seguits', _following)),
+              Tab(
+                text: _tabLabel(
+                  AppLocalizations.of(context).followListFollowers,
+                  _followers,
+                ),
+              ),
+              Tab(
+                text: _tabLabel(
+                  AppLocalizations.of(context).followListFollowing,
+                  _following,
+                ),
+              ),
             ],
           ),
         ),
@@ -119,13 +130,13 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     if (error != null) {
       return _Message(
         icon: error.isNotFound ? Icons.person_off_outlined : Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: error.isNotFound
             ? null
             : FilledButton(
                 onPressed: _load,
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-                child: const Text('Tornar a provar'),
+                child: Text(AppLocalizations.of(context).followListRetry),
               ),
       );
     }
@@ -142,13 +153,13 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
       children: [
         _UserList(
           users: followers,
-          emptyText: 'Encara no té seguidors',
+          emptyText: AppLocalizations.of(context).followListNoFollowers,
           onRefresh: _load,
           onTap: _openProfile,
         ),
         _UserList(
           users: following,
-          emptyText: 'Encara no segueix ningú',
+          emptyText: AppLocalizations.of(context).followListNoFollowing,
           onRefresh: _load,
           onTap: _openProfile,
         ),
@@ -209,7 +220,7 @@ class _UserList extends StatelessWidget {
                     ),
                   ),
                   subtitle: user.isFollowing
-                      ? const Text('El segueixes')
+                      ? Text(AppLocalizations.of(context).followListYouFollow)
                       : null,
                   trailing: const Icon(
                     Icons.chevron_right,
@@ -241,7 +252,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 56, color: CaliuColors.textMuted),
             const SizedBox(height: 16),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 17,

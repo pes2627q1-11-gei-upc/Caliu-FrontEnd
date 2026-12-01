@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,8 +33,13 @@ class ChatItineraryCard extends StatelessWidget {
     final date = plan.date ?? plan.steps.first.start?.toLocal();
     final count = plan.steps.length;
     final subtitle = [
-      if (date != null) chatDayLabel(date, now ?? DateTime.now()),
-      count == 1 ? '1 parada' : '$count parades',
+      if (date != null)
+        chatDayLabel(
+          date,
+          now ?? DateTime.now(),
+          strings: AppLocalizations.of(context),
+        ),
+      AppLocalizations.of(context).chatStops(count),
     ].join(' · ');
     final route = plan.directionsUri;
 
@@ -56,8 +63,8 @@ class ChatItineraryCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Itinerari',
+                      Text(
+                        AppLocalizations.of(context).chatItinerary,
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
@@ -78,8 +85,11 @@ class ChatItineraryCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             for (final (index, step) in plan.steps.indexed) ...[
-              if (index > 0 && _travelText(step) != null)
-                _TravelRow(text: _travelText(step)!),
+              if (index > 0 &&
+                  _travelText(step, AppLocalizations.of(context)) != null)
+                _TravelRow(
+                  text: _travelText(step, AppLocalizations.of(context))!,
+                ),
               _StepTile(
                 key: ValueKey('plan-step-${step.order}'),
                 step: step,
@@ -93,7 +103,7 @@ class ChatItineraryCard extends StatelessWidget {
                   key: const ValueKey('plan-route'),
                   onPressed: () => (onOpenRoute ?? _launch)(route),
                   icon: const Icon(Icons.map_outlined, size: 18),
-                  label: const Text('Veure la ruta a Google Maps'),
+                  label: Text(AppLocalizations.of(context).chatOpenRoute),
                   style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
                 ),
               )
@@ -110,15 +120,17 @@ class ChatItineraryCard extends StatelessWidget {
   }
 
   /// "400 m · 5 min a peu", "1,2 km · 15 min a peu". Null si no se sap.
-  static String? _travelText(ChatPlanStep step) {
+  static String? _travelText(ChatPlanStep step, AppLocalizations strings) {
     final km = step.distanceKm;
     final minutes = step.travelMinutes;
     final parts = <String>[
       if (km != null)
         km < 1
-            ? '${(km * 1000).round()} m'
-            : '${km.toStringAsFixed(1).replaceAll('.', ',')} km',
-      if (minutes != null) '$minutes min a peu',
+            ? strings.chatMeters(localizedNumber((km * 1000).round(), strings))
+            : strings.eventKilometers(
+                localizedNumber(km, strings, decimals: 1),
+              ),
+      if (minutes != null) strings.chatWalkingMinutes(minutes),
     ];
     return parts.isEmpty ? null : parts.join(' · ');
   }
@@ -162,14 +174,16 @@ class _StepTile extends StatelessWidget {
     final start = step.start?.toLocal();
     final end = step.end?.toLocal();
     final hours = [
-      if (start != null) chatTime(start),
-      if (end != null) chatTime(end),
+      if (start != null) chatTime(start, strings: AppLocalizations.of(context)),
+      if (end != null) chatTime(end, strings: AppLocalizations.of(context)),
     ].join(' – ');
     final place = step.place;
 
     return Semantics(
       button: onTap != null,
-      label: onTap != null ? 'Veure fitxa de ${step.title}' : null,
+      label: onTap != null
+          ? AppLocalizations.of(context).chatViewStep(step.title)
+          : null,
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: onTap,
@@ -183,7 +197,7 @@ class _StepTile extends StatelessWidget {
                 backgroundColor: CaliuColors.red,
                 foregroundColor: Colors.white,
                 child: Text(
-                  '${step.order}',
+                  localizedNumber(step.order, AppLocalizations.of(context)),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,

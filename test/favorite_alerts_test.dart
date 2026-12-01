@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/auth_api.dart';
@@ -65,7 +67,7 @@ Widget _button(
   FavoriteAlertsController alerts,
   FavoritesController favorites, {
   Event event = _concert,
-}) => MaterialApp(
+}) => LocalizedTestApp(
   home: Scaffold(
     body: Center(
       child: AlertsToggleButton(
@@ -121,7 +123,7 @@ void main() {
       final alerts = FavoriteAlertsController(_alertsApi());
 
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ProfileScreen(
             authApi: authApi,
             authSession: _TokenSession(),
@@ -289,7 +291,7 @@ void main() {
       FavoriteAlertsController alerts,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: FavoritesList(favorites: favorites, alerts: alerts),
           ),
@@ -357,7 +359,7 @@ void main() {
     ) async {
       final favorites = await _favorites(const [_concert]);
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(body: FavoritesList(favorites: favorites)),
         ),
       );
