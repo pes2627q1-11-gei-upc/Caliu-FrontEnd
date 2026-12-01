@@ -29,4 +29,8 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get languageDevice => 'Dispositiu';
+
+  @override
+  String get languageSaveError =>
+      'No s’ha pogut desar l’idioma. Torna-ho a provar.';
 }

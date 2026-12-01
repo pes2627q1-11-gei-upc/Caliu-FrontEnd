@@ -13,7 +13,12 @@ Future<void> main() async {
   // Els controladors llegeixen el token de FlutterSecureStorage (platform
   // channels), que requereix el binding inicialitzat abans de runApp.
   WidgetsFlutterBinding.ensureInitialized();
-  await LocaleController.shared.load();
+  try {
+    await LocaleController.shared.load();
+  } catch (_) {
+    // En arrencar, el controller comença amb locale == null.
+    debugPrint('No s’ha pogut carregar l’idioma; se segueix el dispositiu.');
+  }
   AvatarController.shared.load();
   FavoritesController.shared.load();
   // Radi d'activitat per defecte del mapa i la cerca (H.U #9).
@@ -23,7 +28,10 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.localeController});
+  const MyApp({super.key, this.localeController, this.home});
+
+  /// Pantalla inicial injectada als tests per evitar serveis de plataforma.
+  final Widget? home;
 
   /// Per als tests; per defecte, [LocaleController.shared].
   final LocaleController? localeController;
@@ -45,7 +53,7 @@ class MyApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
             useMaterial3: true,
           ),
-          home: const MainScreen(),
+          home: home ?? const MainScreen(),
         );
       },
     );

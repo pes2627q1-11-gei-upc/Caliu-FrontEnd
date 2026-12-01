@@ -44,4 +44,47 @@ void main() {
     expect(find.text('Inici'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
   });
+
+  test('resol null, regions i fallback sense dependre de l’ordre', () {
+    const supported = [Locale('en'), Locale('es'), Locale('ca')];
+    expect(resolveAppLocale(null, supported), const Locale('ca'));
+    expect(resolveAppLocale(const Locale('fr'), supported), const Locale('ca'));
+    expect(
+      resolveAppLocale(const Locale('es', 'MX'), supported),
+      const Locale('es'),
+    );
+    expect(
+      resolveAppLocale(const Locale('en', 'US'), supported),
+      const Locale('en'),
+    );
+  });
+
+  for (final entry in {
+    'ca': [
+      'Inici',
+      'Idioma',
+      'Dispositiu',
+      'No s’ha pogut desar l’idioma. Torna-ho a provar.',
+    ],
+    'es': [
+      'Inicio',
+      'Idioma',
+      'Dispositivo',
+      'No se ha podido guardar el idioma. Inténtalo de nuevo.',
+    ],
+    'en': [
+      'Home',
+      'Language',
+      'Device',
+      'Could not save the language. Please try again.',
+    ],
+  }.entries) {
+    test('tradueix les claus del selector a ${entry.key}', () async {
+      final l10n = await AppLocalizations.delegate.load(Locale(entry.key));
+      expect(l10n.navHome, entry.value[0]);
+      expect(l10n.languageTitle, entry.value[1]);
+      expect(l10n.languageDevice, entry.value[2]);
+      expect(l10n.languageSaveError, entry.value[3]);
+    });
+  }
 }

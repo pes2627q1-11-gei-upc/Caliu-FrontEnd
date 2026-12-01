@@ -27,5 +27,9 @@
   "languageDevice": "Dispositiu",
   "@languageDevice": {
     "description": "Opció per seguir l'idioma del dispositiu"
+  },
+  "languageSaveError": "No s’ha pogut desar l’idioma. Torna-ho a provar.",
+  "@languageSaveError": {
+    "description": "Error en desar la tria del selector d’idioma"
   }
 }

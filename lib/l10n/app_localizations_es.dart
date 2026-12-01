@@ -29,4 +29,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageDevice => 'Dispositivo';
+
+  @override
+  String get languageSaveError =>
+      'No se ha podido guardar el idioma. Inténtalo de nuevo.';
 }

@@ -141,6 +141,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Dispositiu'**
   String get languageDevice;
+
+  /// Error en desar la tria del selector d’idioma
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar l’idioma. Torna-ho a provar.'**
+  String get languageSaveError;
 }
 
 class _AppLocalizationsDelegate

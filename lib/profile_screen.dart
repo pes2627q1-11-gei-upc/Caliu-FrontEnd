@@ -298,15 +298,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
     );
     if (!mounted || choice == null) return;
-    switch (choice) {
-      case _LanguageChoice.device:
-        await _locales.setLocale(null);
-      case _LanguageChoice.ca:
-        await _locales.setLocale(const Locale('ca'));
-      case _LanguageChoice.es:
-        await _locales.setLocale(const Locale('es'));
-      case _LanguageChoice.en:
-        await _locales.setLocale(const Locale('en'));
+    try {
+      switch (choice) {
+        case _LanguageChoice.device:
+          await _locales.setLocale(null);
+        case _LanguageChoice.ca:
+          await _locales.setLocale(const Locale('ca'));
+        case _LanguageChoice.es:
+          await _locales.setLocale(const Locale('es'));
+        case _LanguageChoice.en:
+          await _locales.setLocale(const Locale('en'));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).languageSaveError)),
+      );
     }
   }
 
@@ -544,6 +551,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(20),
         children: [
           _accountCard(context),
+          ListenableBuilder(
+            listenable: _locales,
+            builder: (context, _) {
+              final l10n = Localizations.of<AppLocalizations>(
+                context,
+                AppLocalizations,
+              );
+              final currentLanguage = switch (_locales.locale?.languageCode) {
+                'ca' => 'Català',
+                'es' => 'Español',
+                'en' => 'English',
+                _ => l10n?.languageDevice ?? 'Dispositiu',
+              };
+              return ListTile(
+                key: const Key('open-language'),
+                leading: const Icon(Icons.language),
+                title: Text(l10n?.languageTitle ?? 'Idioma'),
+                subtitle: Text(currentLanguage),
+                onTap: _openLanguagePicker,
+              );
+            },
+          ),
           const SizedBox(height: 20),
           Text(
             'Estat del servidor',
@@ -663,19 +692,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onPressed: _openPreferences,
                 icon: const Icon(Icons.tune),
                 label: const Text('Edita les preferències'),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                key: const Key('open-language'),
-                onPressed: _openLanguagePicker,
-                icon: const Icon(Icons.language),
-                label: Text(
-                  Localizations.of<AppLocalizations>(
-                        context,
-                        AppLocalizations,
-                      )?.languageTitle ??
-                      'Idioma',
-                ),
               ),
               if (_profileError case final error?) ...[
                 const SizedBox(height: 12),

@@ -6,5 +6,6 @@
   "navProfile": "Perfil",
   "navChat": "Chat",
   "languageTitle": "Idioma",
-  "languageDevice": "Dispositivo"
+  "languageDevice": "Dispositivo",
+  "languageSaveError": "No se ha podido guardar el idioma. Inténtalo de nuevo."
 }

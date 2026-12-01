@@ -6,5 +6,6 @@
   "navProfile": "Profile",
   "navChat": "Chat",
   "languageTitle": "Language",
-  "languageDevice": "Device"
+  "languageDevice": "Device",
+  "languageSaveError": "Could not save the language. Please try again."
 }

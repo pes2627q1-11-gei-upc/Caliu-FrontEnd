@@ -27,25 +27,29 @@ class LocaleController extends ChangeNotifier {
   Future<void> load() async {
     final prefs = _preferences ??= await SharedPreferences.getInstance();
     final code = prefs.getString(preferenceKey);
-    if (code != null && supportedLanguageCodes.contains(code)) {
-      _locale = Locale(code);
-    } else {
-      _locale = null;
-    }
+    final next = code != null && supportedLanguageCodes.contains(code)
+        ? Locale(code)
+        : null;
+    if (_locale == next) return;
+    _locale = next;
     notifyListeners();
   }
 
   /// Desa l'idioma (o el treu per tornar al del dispositiu).
   Future<void> setLocale(Locale? locale) async {
-    final prefs = _preferences ??= await SharedPreferences.getInstance();
     final code = locale?.languageCode;
-    if (code != null && supportedLanguageCodes.contains(code)) {
-      _locale = Locale(code);
-      await prefs.setString(preferenceKey, code);
-    } else {
-      _locale = null;
-      await prefs.remove(preferenceKey);
+    final next = code != null && supportedLanguageCodes.contains(code)
+        ? Locale(code)
+        : null;
+    final prefs = _preferences ??= await SharedPreferences.getInstance();
+    final saved = next == null
+        ? await prefs.remove(preferenceKey)
+        : await prefs.setString(preferenceKey, next.languageCode);
+    if (!saved) {
+      throw StateError('No s’ha pogut desar l’idioma.');
     }
+    if (_locale == next) return;
+    _locale = next;
     notifyListeners();
   }
 }
