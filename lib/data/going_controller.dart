@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'auth_session.dart';
@@ -25,7 +27,19 @@ class GoingController extends ChangeNotifier {
 
   /// Ordre d'inserció: l'últim és el marcat més recentment.
   final Map<String, Event> _events = {};
-  final Set<String> _pending = {};
+
+  /// Peticions en curs: es completen (sense error) quan acaben.
+  final Map<String, Future<void>> _inFlight = {};
+  bool _loaded = false;
+  bool _loading = false;
+  GoingApiException? _error;
+
+  bool get isLoaded => _loaded;
+
+  bool get isLoading => _loading;
+
+  /// Error de l'última càrrega (null si ha anat bé).
+  GoingApiException? get error => _error;
 
   /// Esdeveniments «Hi aniré», el més recent primer.
   List<Event> get events => List.unmodifiable(_events.values.toList().reversed);
@@ -33,7 +47,12 @@ class GoingController extends ChangeNotifier {
   bool isGoing(String eventId) => _events.containsKey(eventId);
 
   /// Hi ha una petició en curs per a aquest esdeveniment.
-  bool isPending(String eventId) => _pending.contains(eventId);
+  bool isPending(String eventId) => _inFlight.containsKey(eventId);
+
+  /// Espera que acabi la petició en curs per a aquest esdeveniment, si n'hi
+  /// ha (p. ex. "Desfer" just després de desmarcar-lo a la llista #243).
+  Future<void> settled(String eventId) =>
+      _inFlight[eventId] ?? Future<void>.value();
 
   /// Hi ha un token desat? Si no, cal demanar login abans de marcar.
   Future<bool> hasSession() async {
@@ -48,23 +67,38 @@ class GoingController extends ChangeNotifier {
   }
 
   /// Carrega els esdeveniments marcats. Si falla (p. ex. sense sessió), la
-  /// llista queda buida.
+  /// llista queda buida i l'error es guarda a [error] perquè la pestanya
+  /// del perfil (tasca #243) l'expliqui.
   Future<void> load() async {
+    _loading = true;
+    notifyListeners();
     try {
       final going = await _api.fetchGoing();
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
+      _loaded = true;
+      _error = null;
+    } on GoingApiException catch (e) {
+      _events.clear();
+      _error = e;
     } catch (_) {
       _events.clear();
+      _error = const GoingApiException(
+        'No s\'han pogut carregar els teus plans',
+      );
+    } finally {
+      _loading = false;
+      notifyListeners();
     }
-    notifyListeners();
   }
 
   /// Oblida l'estat local (en tancar o caducar la sessió).
   void clear() {
     _events.clear();
-    _pending.clear();
+    _inFlight.clear();
+    _loaded = false;
+    _error = null;
     notifyListeners();
   }
 
@@ -73,7 +107,9 @@ class GoingController extends ChangeNotifier {
   Future<bool> toggle(Event event) async {
     final id = event.id;
     final wasGoing = isGoing(id);
-    if (!_pending.add(id)) return wasGoing;
+    if (_inFlight.containsKey(id)) return wasGoing;
+    final done = Completer<void>();
+    _inFlight[id] = done.future;
 
     _set(event, !wasGoing);
     try {
@@ -83,7 +119,8 @@ class GoingController extends ChangeNotifier {
       _set(event, wasGoing);
       rethrow;
     } finally {
-      _pending.remove(id);
+      if (identical(_inFlight[id], done.future)) _inFlight.remove(id);
+      done.complete();
       notifyListeners();
     }
   }

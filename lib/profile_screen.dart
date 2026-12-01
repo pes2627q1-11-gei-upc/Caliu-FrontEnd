@@ -14,11 +14,13 @@ import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/going_controller.dart';
 import 'data/preferred_radius.dart';
 import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
 import 'follow_lists_screen.dart';
+import 'going_list.dart';
 import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
@@ -42,6 +44,7 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.going,
     this.isActive = true,
   });
 
@@ -79,6 +82,9 @@ class ProfileScreen extends StatefulWidget {
   /// Per defecte, [createAttendedApi].
   final AttendedApi? attendedApi;
 
+  /// Plans «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
+  final GoingController? going;
+
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
@@ -96,13 +102,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+  late final GoingController _going = widget.going ?? GoingController.shared;
 
-  /// Preferits, alertes, radi i foto del compte (H.U #27).
+  /// Preferits, alertes, «Hi aniré», radi i foto del compte (H.U #27).
   late final UserDataSync _userData = UserDataSync.of(
     favorites: _favorites,
     alerts: favoriteAlertsAvailable ? _alerts : null,
     preferredRadius: _preferredRadius,
     avatar: _avatar,
+    going: _going,
   );
   ApiHealth? _health;
   AuthenticatedProfile? _profile;
@@ -406,7 +414,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
     final sessionKey = _token ?? 'sense-sessio';
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         backgroundColor: CaliuColors.beige,
         appBar: AppBar(
@@ -417,7 +425,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: CaliuColors.redSoft,
-            // Quatre pestanyes: menys marge i lletra més petita perquè els
+            // Cinc pestanyes: menys marge i lletra més petita perquè els
             // noms no es tallin en mòbils estrets.
             labelPadding: EdgeInsets.symmetric(horizontal: 4),
             labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
@@ -425,6 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             tabs: [
               Tab(icon: Icon(Icons.person_outline), text: 'Compte'),
               Tab(icon: Icon(Icons.favorite_border), text: 'Guardats'),
+              Tab(icon: Icon(Icons.event_note_outlined), text: 'Hi aniré'),
               Tab(icon: Icon(Icons.history), text: 'Activitat'),
               Tab(icon: Icon(Icons.event_available), text: 'Historial'),
             ],
@@ -439,6 +448,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               // Campana amagada fins que hi hagi notificacions reals.
               alerts: favoriteAlertsAvailable ? _alerts : null,
             ),
+            GoingList(key: ValueKey('hi-anire-$sessionKey'), going: _going),
             ActivityList(
               key: ValueKey('activitat-$sessionKey'),
               api: widget.activityApi,
