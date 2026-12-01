@@ -66,6 +66,11 @@ Map<String, Object> _messagesJson(String prefix) => {
 http.Response _reply(String reply, {String session = 's-nova'}) =>
     _json({'sessionId': session, 'type': 'text', 'reply': reply});
 
+/// Resposta alternativa d'una conversa nova: el backend no la desa i no
+/// retorna cap sessió (issue #362).
+http.Response _fallback() =>
+    _json({'type': 'fallback', 'reply': 'Ara no puc respondre.'});
+
 /// Backend fals: respon segons el mètode i la ruta, i desa les peticions.
 class _Backend {
   _Backend({this.sessions = const {'items': []}, this.onCreate});
@@ -75,6 +80,9 @@ class _Backend {
   /// Codi de `GET /chat/sessions` (p. ex. 401 per a una sessió caducada).
   int sessionsStatus = 200;
   _Handler? onCreate;
+
+  /// Resposta de `POST /chat/messages`; per defecte, una resposta normal.
+  _Handler? onMessage;
   final requests = <http.Request>[];
 
   List<String> get routes => [
@@ -112,6 +120,8 @@ class _Backend {
       }, 201);
     }
     if (request.method == 'POST' && path == '/chat/messages') {
+      final message = onMessage;
+      if (message != null) return message(request);
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       return _reply(
         'Resposta a ${body['message']}',
@@ -417,6 +427,45 @@ void main() {
       expect(backend.sentMessages.last.containsKey('sessionId'), isFalse);
     });
 
+    test('retorna true si l\'anterior s\'havia desat', () async {
+      final backend = _Backend();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+
+      expect(await chat.startNewConversation(), isTrue);
+    });
+
+    test('issue #362: amb només respostes alternatives retorna que no s\'ha '
+        'desat', () async {
+      final backend = _Backend()..onMessage = (_) async => _fallback();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+      expect(chat.messages.last.isFallback, isTrue);
+      expect(chat.sessionId, isNull);
+
+      expect(await chat.startNewConversation(), isFalse);
+      expect(chat.messages, isEmpty);
+    });
+
+    test('issue #362: una sessió sense cap resposta desada tampoc és a '
+        'l\'historial', () async {
+      final backend = _Backend();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+      await chat.startNewConversation(); // sessió nova 's-nova', buida
+      backend.onMessage = (_) async => _fallback();
+      await chat.send('Pregunta');
+
+      expect(chat.sessionId, isNotNull);
+      expect(await chat.startNewConversation(), isFalse);
+    });
+
     test(
       'amb el token caducat demana iniciar sessió i conserva el xat',
       () async {
@@ -529,6 +578,29 @@ void main() {
           find.text('Conversa nova. L\'anterior és a l\'historial.'),
           findsOneWidget,
         );
+      },
+    );
+
+    testWidgets(
+      'issue #362: si l\'anterior no s\'ha desat, no diu que és a l\'historial',
+      (tester) async {
+        final backend = _Backend()..onMessage = (_) async => _fallback();
+        await pumpChat(tester, backend);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('chat-input')),
+          'Hola',
+        );
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('chat-send')));
+        await settle(tester);
+        expect(find.text('Ara no puc respondre.'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('chat-new')));
+        await settle(tester);
+
+        expect(find.text(newConversationNotSaved), findsOneWidget);
+        expect(find.text(newConversationSaved), findsNothing);
       },
     );
 

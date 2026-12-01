@@ -186,29 +186,35 @@ class ChatController extends ChangeNotifier {
   /// "Nova conversa" (tasca #162, H.U #47): crea una sessió nova al backend i
   /// buida la pantalla. Les respostes de la sessió nova no tenen el context
   /// de l'anterior, que es conserva a l'historial.
-  Future<void> startNewConversation() async {
-    if (isTyping || creatingSession) return;
+  ///
+  /// Retorna si la conversa anterior és a l'historial (issue #362): si cap
+  /// resposta s'ha desat al backend (p. ex. només hi ha respostes
+  /// alternatives, que no es desen), retorna false.
+  Future<bool> startNewConversation() async {
+    if (isTyping || creatingSession) return true;
     // Ja és una conversa buida: no cal crear-ne una altra.
-    if (_messages.isEmpty && !loadingConversation) return;
+    if (_messages.isEmpty && !loadingConversation) return true;
     final token = await _readToken();
-    if (_disposed) return;
+    if (_disposed) return true;
     if (token == null || token.isEmpty) {
       needsLogin = true;
       error = _sessionExpired;
       _notify();
-      return;
+      return true;
     }
+    // Una conversa reoberta que encara carrega ja és a l'historial.
+    final previousSaved = loadingConversation || _isSaved;
     _cancelLoading();
     creatingSession = true;
     error = null;
     _notify();
     try {
       final id = await _api.createSession(token: token);
-      if (_disposed) return;
+      if (_disposed) return previousSaved;
       _clearConversation();
       sessionId = id;
     } on ChatApiException catch (e) {
-      if (_disposed) return;
+      if (_disposed) return previousSaved;
       if (e.isUnauthorized) {
         await _expire(token);
         error = e.message;
@@ -221,7 +227,15 @@ class ChatController extends ChangeNotifier {
       creatingSession = false;
       _notify();
     }
+    return previousSaved;
   }
+
+  /// La conversa actual és a l'historial: el backend li ha donat una sessió i
+  /// hi ha desat almenys una resposta. Les respostes alternatives (fallback)
+  /// i els missatges fallits no es desen.
+  bool get _isSaved =>
+      sessionId != null &&
+      _messages.any((m) => !m.isUser && !m.isFallback && !m.failed);
 
   /// Envia un missatge nou. Ignora textos buits o enviaments simultanis.
   Future<void> send(String rawText) async {
