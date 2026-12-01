@@ -11,6 +11,13 @@ import 'theme/caliu_colors.dart';
 import 'widgets/chat/chat_bubble.dart';
 import 'widgets/chat/typing_indicator.dart';
 
+/// Avís de "Nova conversa" quan l'anterior és a l'historial.
+const newConversationSaved = 'Conversa nova. L\'anterior és a l\'historial.';
+
+/// Avís de "Nova conversa" quan l'anterior no s'ha pogut desar (issue #362).
+const newConversationNotSaved =
+    'Conversa nova. L\'anterior no s\'ha pogut desar a l\'historial.';
+
 /// Pantalla de l'assistent de Caliu (H.U #11, tasques #131 i #134).
 /// Botons de "Nova conversa" (#162) i d'historial (#164) a la barra.
 ///
@@ -105,16 +112,19 @@ class _ChatScreenState extends State<ChatScreen> {
     if (loggedIn == true && mounted) await _chat.checkSession();
   }
 
-  /// "Nova conversa" (tasca #162): l'anterior queda a l'historial.
+  /// "Nova conversa" (tasca #162): l'anterior queda a l'historial. Si no
+  /// s'havia pogut desar, s'avisa en lloc de dir que hi és (issue #362).
   Future<void> _newConversation() async {
-    await _chat.startNewConversation();
+    final previousSaved = await _chat.startNewConversation();
     if (!mounted || _chat.error != null || _chat.messages.isNotEmpty) return;
     _input.clear();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('Conversa nova. L\'anterior és a l\'historial.'),
+        SnackBar(
+          content: Text(
+            previousSaved ? newConversationSaved : newConversationNotSaved,
+          ),
         ),
       );
   }
