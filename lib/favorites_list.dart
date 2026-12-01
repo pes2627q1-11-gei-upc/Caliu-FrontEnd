@@ -5,6 +5,7 @@ import 'data/event_when.dart';
 import 'data/favorites_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/user_data_sync.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -67,7 +68,7 @@ class _FavoritesListState extends State<FavoritesList> {
             : const LoginScreen(notice: favoritesLoginNotice),
       ),
     );
-    if (loggedIn == true) await _favorites.load();
+    if (loggedIn == true) await UserDataSync.reloadFavorites(_favorites);
   }
 
   /// Lliscar la targeta: la treu dels preferits.

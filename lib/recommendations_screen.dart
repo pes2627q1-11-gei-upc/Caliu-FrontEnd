@@ -7,6 +7,7 @@ import 'data/event.dart';
 import 'data/favorites_controller.dart';
 import 'data/recommendations_api.dart';
 import 'data/recommendations_location.dart';
+import 'data/user_data_sync.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -235,7 +236,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       ),
     );
     if (loggedIn == true && mounted) {
-      await _favorites.load();
+      await UserDataSync.reloadFavorites(_favorites);
       // Carregar els preferits pot programar un refresc: ja carreguem ara.
       _refreshTimer?.cancel();
       if (mounted) await _load();
