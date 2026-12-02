@@ -22,7 +22,7 @@ class HttpPasswordResetApi implements PasswordResetApi {
   final String _baseUrl;
 
   static const _rateLimited = PasswordResetException(
-    'Massa intents. Espera uns minuts i torna-ho a provar.',
+    'i18n.passwordResetRateLimited',
     statusCode: 429,
   );
 
@@ -38,18 +38,17 @@ class HttpPasswordResetApi implements PasswordResetApi {
         throw _rateLimited;
       case 503:
         throw const PasswordResetException(
-          'La recuperació de contrasenya no està disponible ara mateix. '
-          'Torna-ho a provar més tard.',
+          'i18n.passwordResetUnavailable',
           statusCode: 503,
         );
       case 400:
         throw const PasswordResetException(
-          'Revisa el correu electrònic i torna-ho a provar.',
+          'i18n.passwordResetReviewEmail',
           statusCode: 400,
         );
     }
     throw PasswordResetException(
-      'No s\'ha pogut enviar el correu. Torna-ho a provar.',
+      'i18n.passwordResetApiSendError',
       statusCode: response.statusCode,
     );
   }
@@ -71,13 +70,12 @@ class HttpPasswordResetApi implements PasswordResetApi {
         throw _rateLimited;
       case 400:
         throw PasswordResetException(
-          _serverMessage(response) ??
-              'El codi no és vàlid o ha caducat. Demana\'n un de nou.',
+          _serverMessage(response) ?? 'i18n.passwordResetInvalidCode',
           statusCode: 400,
         );
     }
     throw PasswordResetException(
-      'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.',
+      'i18n.passwordResetApiChangeError',
       statusCode: response.statusCode,
     );
   }
@@ -92,10 +90,7 @@ class HttpPasswordResetApi implements PasswordResetApi {
           )
           .timeout(const Duration(seconds: 15));
     } on Exception {
-      throw const PasswordResetException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const PasswordResetException('i18n.passwordResetNetworkError');
     }
   }
 

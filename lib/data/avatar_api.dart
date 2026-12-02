@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:typed_data';
 
 import 'auth_session.dart';
@@ -41,12 +44,17 @@ abstract final class AvatarRules {
   }
 
   /// Missatge d'error si el fitxer no compleix les regles; null si és vàlid.
-  static String? validate({required String fileName, required int sizeBytes}) {
+  static String? validate({
+    required String fileName,
+    required int sizeBytes,
+    AppLocalizations? strings,
+  }) {
+    strings ??= defaultAppLocalizations;
     if (contentTypeFor(fileName) == null) {
-      return 'Format no permès. Tria una imatge JPG, PNG o WebP.';
+      return strings.profilePhotoFormatInvalid;
     }
     if (sizeBytes > maxBytes) {
-      return 'La imatge és massa gran. La mida màxima és de 5 MB.';
+      return strings.profilePhotoOriginalTooLarge;
     }
     return null;
   }

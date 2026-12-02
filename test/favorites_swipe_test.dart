@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/event.dart';
@@ -41,7 +43,7 @@ class _ControlledApi implements FavoritesApi {
 
 Future<void> _pump(WidgetTester tester, FavoritesController favorites) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: FavoritesList(favorites: favorites, now: DateTime(2026, 11, 18)),
       ),

@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -31,7 +33,7 @@ Future<ChatController> _pump(
   );
   addTearDown(chat.dispose);
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: ChatScreen(
         controller: chat,
         openEvent: openEvent,

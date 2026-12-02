@@ -11,8 +11,7 @@ class SearchRadius extends ChangeNotifier {
 
   static const minKm = 0.1;
   static const maxKm = 500.0;
-  static const unavailableMessage =
-      'No podem aplicar el radi sense la teva ubicació. Activa-la i torna-ho a provar.';
+  static const unavailableMessage = 'i18n.searchLocationRequired';
   final Future<LatLng> Function() _locate;
   LatLng? center;
   double? radiusKm;

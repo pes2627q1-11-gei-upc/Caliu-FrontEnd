@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/caliu_colors.dart';
@@ -26,7 +27,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'L\'assistent està escrivint',
+      label: AppLocalizations.of(context).chatTyping,
       child: Align(
         alignment: Alignment.centerLeft,
         child: Container(

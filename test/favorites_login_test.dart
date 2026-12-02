@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
@@ -73,7 +75,7 @@ class _Setup {
   late final MockFavoritesApi api;
   late final FavoritesController favorites;
 
-  Widget button() => MaterialApp(
+  Widget button() => LocalizedTestApp(
     home: Scaffold(
       body: Center(
         child: FavoriteButton(
@@ -211,7 +213,7 @@ void main() {
         session: setup.session,
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: FavoriteButton(
               event: _concert,
@@ -233,7 +235,7 @@ void main() {
   ) async {
     final setup = _Setup(serverFavorites: const [_concert]);
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Scaffold(
           body: FavoritesList(
             favorites: setup.favorites,
@@ -286,7 +288,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,

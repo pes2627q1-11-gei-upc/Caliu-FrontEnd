@@ -97,9 +97,7 @@ class FavoritesController extends ChangeNotifier {
       _error = e;
     } catch (_) {
       _events.clear();
-      _error = const FavoritesApiException(
-        'No s\'han pogut carregar els preferits',
-      );
+      _error = const FavoritesApiException('i18n.favoritesControllerLoadError');
     } finally {
       _loading = false;
       notifyListeners();

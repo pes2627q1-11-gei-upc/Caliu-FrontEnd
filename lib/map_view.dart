@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,10 +8,16 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
-import 'data/search_radius.dart';
+import 'data/event_query.dart';
 import 'data/events_api.dart';
 import 'data/map_event_markers.dart';
+import 'data/map_location.dart';
+import 'data/search_radius.dart';
 import 'event_detail_screen.dart';
+
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
+
 import 'search_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/map_event_preview.dart';
@@ -25,10 +33,10 @@ const String _mapStyleNoPois = '''
 /// Marge fora de la finestra visible perquè els pins arribin abans de veure's.
 const double _viewportMargin = 0.4;
 
-/// Fallback quan no hi ha GPS / permís (Plaça Catalunya, BCN).
-const LatLng _barcelona = LatLng(41.3851, 2.1734);
+/// Centre aproximat de Catalunya (mode sense ubicació, #300).
+const LatLng _cataloniaCenter = LatLng(41.70, 1.70);
 
-/// Límits aproximats de Catalunya (#117).
+/// Límits aproximats de Catalunya (#117 / #300).
 final LatLngBounds _cataloniaBounds = LatLngBounds(
   southwest: const LatLng(40.52, 0.15),
   northeast: const LatLng(42.86, 3.33),
@@ -38,19 +46,25 @@ enum _LocationMode {
   /// Centrat a la posició de l'usuari.
   user,
 
-  /// Sense GPS usable: mostrem Barcelona.
-  fallbackBarcelona,
+  /// Sense GPS usable: Catalunya + cerca manual (#300).
+  noLocation,
 }
 
 class MapView extends StatefulWidget {
-  const MapView({super.key, this.isActive = true, this.radius, this.eventsApi})
-    : focusedEvent = null;
+  const MapView({
+    super.key,
+    this.isActive = true,
+    this.radius,
+    this.eventsApi,
+    this.locationService,
+  }) : focusedEvent = null;
 
   const MapView.forEvent({super.key, required Event event})
     : focusedEvent = event,
       isActive = true,
       radius = null,
-      eventsApi = null;
+      eventsApi = null,
+      locationService = null;
 
   final Event? focusedEvent;
 
@@ -61,12 +75,17 @@ class MapView extends StatefulWidget {
   /// Injectable per als tests (MockClient); en producció usa l'API per defecte.
   final EventsApi? eventsApi;
 
+  /// Injectable per als tests de permisos (#299 / #300).
+  final MapLocationService? locationService;
+
   @override
   State<MapView> createState() => _MapViewState();
 }
 
-class _MapViewState extends State<MapView> {
+class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   late final EventsApi _eventsApi = widget.eventsApi ?? EventsApi();
+  late final MapLocationService _location =
+      widget.locationService ?? MapLocationService();
   late final SearchRadius _radius;
 
   GoogleMapController? mapController;
@@ -82,12 +101,22 @@ class _MapViewState extends State<MapView> {
   bool _acceptCameraIdleReloads = false;
   bool _locating = false;
 
-  LatLng _focus = _barcelona;
-  _LocationMode _locationMode = _LocationMode.fallbackBarcelona;
+  LatLng _focus = _cataloniaCenter;
+  _LocationMode _locationMode = _LocationMode.noLocation;
   String? _locationBanner;
+  String? _markerOpenLabel;
+  AppLocalizations? _markerStrings;
   bool _permissionDeniedForever = false;
 
+  /// Cerca manual comarca/municipi (mode sense ubicació).
+  List<EventLocation> _placeCatalog = const [];
+  bool _placeCatalogLoading = false;
+  String? _placeCatalogError;
+  String _filterComarca = '';
+  String _filterMunicipality = '';
+
   static const double _initialZoom = 14;
+  static const double _cataloniaZoom = 7.5;
 
   CameraPosition? _lastCamera;
   LatLngBounds? _loadedBounds;
@@ -110,11 +139,32 @@ class _MapViewState extends State<MapView> {
 
   bool get _hasUserLocation => _locationMode == _LocationMode.user;
   bool get _showingEventLocation => widget.focusedEvent?.hasLocation == true;
+  bool get _hasPlaceFilter =>
+      _filterComarca.isNotEmpty || _filterMunicipality.isNotEmpty;
+  bool get _showManualPlaceSearch =>
+      !_showingEventLocation && !_hasUserLocation;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _markerStrings = AppLocalizations.of(context);
+    final label = _markerStrings!.mapOpenInMaps;
+    if (_markerOpenLabel != label) {
+      _markerOpenLabel = label;
+      if (_eventsById.isNotEmpty) {
+        _applyMarkersFromEvents(
+          _eventsById.values,
+          recreateClusterManager: false,
+        );
+      }
+    }
+  }
 
   @override
   void dispose() {
     _cameraIdleTimer?.cancel();
     if (!_showingEventLocation) {
+      WidgetsBinding.instance.removeObserver(this);
       _radius.removeListener(_radiusChanged);
       if (widget.radius == null) _radius.dispose();
     }
@@ -134,9 +184,62 @@ class _MapViewState extends State<MapView> {
       _mapReadyToShow = true;
       return;
     }
+    WidgetsBinding.instance.addObserver(this);
     _radius = widget.radius ?? SearchRadius();
     _radius.addListener(_radiusChanged);
     unawaited(_bootstrap());
+  }
+
+  /// En tornar de Configuració: si encara érem sense ubicació, recomprova el permís.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    if (_showingEventLocation || _locating) return;
+    if (_locationMode != _LocationMode.noLocation) return;
+    unawaited(_recheckPermissionOnResume());
+  }
+
+  /// Recomprova el permís sense reiniciar la càmera si continuem sense ubicació.
+  Future<void> _recheckPermissionOnResume() async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    try {
+      final result = await _resolveFocus(
+        requestIfNeeded: false,
+        forceRequestEvenIfAsked: false,
+      );
+      if (!mounted) return;
+
+      if (result.mode == _LocationMode.user) {
+        setState(() {
+          _focus = result.focus;
+          _locationMode = result.mode;
+          _locationBanner = result.banner;
+          _permissionDeniedForever = result.deniedForever;
+          _filterComarca = '';
+          _filterMunicipality = '';
+          _locating = false;
+        });
+        await _moveCameraToFocus();
+        if (!mounted) return;
+        _loadedBounds = null;
+        _loadedZoom = null;
+        _confirmedEmptyBounds = null;
+        await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
+        return;
+      }
+
+      // Encara sense ubicació: només banner / estat; manté càmera i filtre de lloc.
+      setState(() {
+        _locationBanner = result.banner;
+        _permissionDeniedForever = result.deniedForever;
+        _locating = false;
+      });
+    } finally {
+      if (mounted && _locating) {
+        setState(() => _locating = false);
+      }
+    }
   }
 
   void _radiusChanged() {
@@ -172,17 +275,29 @@ class _MapViewState extends State<MapView> {
   }
 
   Future<void> _bootstrap() async {
-    // Sense diàleg ni SnackBar: el banner ja informa; el diàleg surt al recentrar.
-    await _resolveAndApplyFocus(requestIfNeeded: true);
+    // #299: raó + request només el primer cop; si ja denegat → mode sense ubicació.
+    await _resolveAndApplyFocus(
+      requestIfNeeded: true,
+      forceRequestEvenIfAsked: false,
+    );
     if (!mounted) return;
+    if (_showManualPlaceSearch) {
+      unawaited(_ensurePlaceCatalog());
+    }
     setState(() => _mapReadyToShow = true);
   }
 
-  /// #153: centra al GPS si es pot; si es denega el permís, Barcelona + banner.
-  Future<void> _resolveAndApplyFocus({required bool requestIfNeeded}) async {
+  /// #153 / #299 / #300: GPS si es pot; si no, Catalunya + banner + cerca manual.
+  Future<void> _resolveAndApplyFocus({
+    required bool requestIfNeeded,
+    required bool forceRequestEvenIfAsked,
+  }) async {
     setState(() => _locating = true);
     try {
-      final result = await _resolveFocus(requestIfNeeded: requestIfNeeded);
+      final result = await _resolveFocus(
+        requestIfNeeded: requestIfNeeded,
+        forceRequestEvenIfAsked: forceRequestEvenIfAsked,
+      );
       if (!mounted) return;
       setState(() {
         _focus = result.focus;
@@ -190,8 +305,14 @@ class _MapViewState extends State<MapView> {
         _locationBanner = result.banner;
         _permissionDeniedForever = result.deniedForever;
         _locating = false;
+        if (result.mode == _LocationMode.user) {
+          _filterComarca = '';
+          _filterMunicipality = '';
+        }
       });
-
+      if (_showManualPlaceSearch) {
+        unawaited(_ensurePlaceCatalog());
+      }
       await _moveCameraToFocus();
     } finally {
       if (mounted && _locating) {
@@ -203,69 +324,127 @@ class _MapViewState extends State<MapView> {
   Future<
     ({LatLng focus, _LocationMode mode, String? banner, bool deniedForever})
   >
-  _resolveFocus({required bool requestIfNeeded}) async {
+  _resolveFocus({
+    required bool requestIfNeeded,
+    required bool forceRequestEvenIfAsked,
+  }) async {
     try {
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await _location.isServiceEnabled();
       if (!serviceEnabled) {
         return (
-          focus: _barcelona,
-          mode: _LocationMode.fallbackBarcelona,
-          banner: 'Els serveis d\'ubicació estan desactivats.',
+          focus: _cataloniaCenter,
+          mode: _LocationMode.noLocation,
+          banner: 'i18n.mapBannerServiceOff',
           deniedForever: false,
         );
       }
 
-      var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied && requestIfNeeded) {
-        permission = await Geolocator.requestPermission();
+      var permission = await _location.checkPermission();
+      final granted =
+          permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always;
+
+      if (!granted &&
+          permission != LocationPermission.deniedForever &&
+          requestIfNeeded) {
+        final alreadyAsked = await _location.wasPermissionRequested();
+        final mayAsk =
+            permission == LocationPermission.denied &&
+            (!alreadyAsked || forceRequestEvenIfAsked);
+        if (mayAsk) {
+          final proceed = await _showLocationRationale();
+          // Marca també si cancel·la («Ara no»): la raó només es mostra un cop.
+          await _location.markPermissionRequested();
+          if (proceed == true) {
+            permission = await _location.requestPermission();
+          } else {
+            return (
+              focus: _cataloniaCenter,
+              mode: _LocationMode.noLocation,
+              banner: 'i18n.mapBannerDenied',
+              deniedForever: false,
+            );
+          }
+        }
       }
 
       if (permission == LocationPermission.denied) {
         return (
-          focus: _barcelona,
-          mode: _LocationMode.fallbackBarcelona,
-          banner: 'Permís d\'ubicació denegat. Pots activar-lo amb el botó d\'ubicació.',
+          focus: _cataloniaCenter,
+          mode: _LocationMode.noLocation,
+          banner: 'i18n.mapBannerDenied',
           deniedForever: false,
         );
       }
 
       if (permission == LocationPermission.deniedForever) {
         return (
-          focus: _barcelona,
-          mode: _LocationMode.fallbackBarcelona,
-          banner: 'Permís d\'ubicació bloquejat. Obre la configuració per activar-lo.',
+          focus: _cataloniaCenter,
+          mode: _LocationMode.noLocation,
+          banner: 'i18n.mapBannerDeniedForever',
           deniedForever: true,
         );
       }
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 8),
-      );
+      final position = await _location.currentPosition();
       return (
-        focus: LatLng(position.latitude, position.longitude),
+        focus: position,
         mode: _LocationMode.user,
         banner: null,
         deniedForever: false,
       );
     } catch (_) {
       return (
-        focus: _barcelona,
-        mode: _LocationMode.fallbackBarcelona,
-        banner: 'No s\'ha pogut obtenir el GPS.',
+        focus: _cataloniaCenter,
+        mode: _LocationMode.noLocation,
+        banner: 'i18n.mapBannerGpsFailed',
         deniedForever: false,
       );
     }
   }
 
+  Future<bool?> _showLocationRationale() async {
+    if (!mounted) return false;
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('map-location-rationale'),
+        title: Text(AppLocalizations.of(context).mapRationaleTitle),
+        content: Text(AppLocalizations.of(context).mapRationaleBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(AppLocalizations.of(context).mapRationaleNotNow),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(backgroundColor: CaliuColors.maroon),
+            child: Text(AppLocalizations.of(context).mapRationaleContinue),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _moveCameraToFocus() async {
     final controller = mapController;
     if (controller == null) return;
-    _lastCamera = CameraPosition(target: _focus, zoom: _initialZoom);
     try {
-      await controller.animateCamera(
-        CameraUpdate.newLatLngZoom(_focus, _initialZoom),
-      );
+      if (_locationMode == _LocationMode.noLocation && !_hasPlaceFilter) {
+        _lastCamera = const CameraPosition(
+          target: _cataloniaCenter,
+          zoom: _cataloniaZoom,
+        );
+        await controller.animateCamera(
+          CameraUpdate.newLatLngBounds(_cataloniaBounds, 28),
+        );
+      } else {
+        _lastCamera = CameraPosition(target: _focus, zoom: _initialZoom);
+        await controller.animateCamera(
+          CameraUpdate.newLatLngZoom(_focus, _initialZoom),
+        );
+      }
     } catch (_) {
       // El mapa pot no estar llest encara.
     }
@@ -276,33 +455,33 @@ class _MapViewState extends State<MapView> {
     final open = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Permís d\'ubicació'),
-        content: const Text(
-          'Has bloquejat l\'accés a la ubicació. Sense aquest permís no podem centrar el mapa a la teva posició.\n\nVols obrir la configuració de l\'app per activar-lo?',
-        ),
+        title: Text(AppLocalizations.of(context).mapOpenSettingsTitle),
+        content: Text(AppLocalizations.of(context).mapOpenSettingsBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Ara no'),
+            child: Text(AppLocalizations.of(context).mapRationaleNotNow),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.maroon),
-            child: const Text('Obrir configuració'),
+            child: Text(AppLocalizations.of(context).mapOpenSettingsConfirm),
           ),
         ],
       ),
     );
     if (open == true) {
-      await Geolocator.openAppSettings();
+      await _location.openAppSettings();
     }
   }
 
   Future<void> _onRecenterPressed() async {
     if (_locating) return;
-    await _resolveAndApplyFocus(requestIfNeeded: true);
+    await _resolveAndApplyFocus(
+      requestIfNeeded: true,
+      forceRequestEvenIfAsked: true,
+    );
     if (!mounted) return;
-    // Diàleg de configuració només si l'usuari ho demana i el permís està bloquejat.
     if (_permissionDeniedForever) {
       await _offerOpenSettings();
     }
@@ -310,7 +489,143 @@ class _MapViewState extends State<MapView> {
     _loadedBounds = null;
     _loadedZoom = null;
     _confirmedEmptyBounds = null;
-    await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
+    if (_hasPlaceFilter) {
+      await _loadForPlaceFilter(notifyIfEmpty: false);
+    } else {
+      await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
+    }
+  }
+
+  Future<void> _ensurePlaceCatalog() async {
+    if (_placeCatalogLoading || _placeCatalog.isNotEmpty) return;
+    setState(() {
+      _placeCatalogLoading = true;
+      _placeCatalogError = null;
+    });
+    try {
+      final rows = await _eventsApi.fetchLocations();
+      if (!mounted) return;
+      setState(() {
+        _placeCatalog = rows;
+        _placeCatalogLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _placeCatalogLoading = false;
+        _placeCatalogError = 'i18n.mapLocationsLoadError';
+      });
+    }
+  }
+
+  Future<void> _onPlaceFilterChanged({
+    String? comarca,
+    String? municipality,
+  }) async {
+    setState(() {
+      if (comarca != null) {
+        _filterComarca = comarca;
+        _filterMunicipality = '';
+      }
+      if (municipality != null) {
+        _filterMunicipality = municipality;
+      }
+      if (_filterComarca.isEmpty && _filterMunicipality.isEmpty) {
+        _focus = _cataloniaCenter;
+      }
+      _loadedBounds = null;
+      _loadedZoom = null;
+      _confirmedEmptyBounds = null;
+    });
+    if (!_hasPlaceFilter) {
+      await _moveCameraToFocus();
+      if (mounted) await _reloadForVisibleRegion(force: true);
+      return;
+    }
+    await _loadForPlaceFilter(notifyIfEmpty: true);
+  }
+
+  Future<void> _loadForPlaceFilter({bool notifyIfEmpty = false}) async {
+    if (!mounted || !_hasPlaceFilter) return;
+    final generation = ++_loadGeneration;
+    _eventsRequestInFlight = true;
+    try {
+      final page = await _eventsApi.fetchEvents(
+        EventQuery(
+          comarca: _filterComarca.isEmpty ? null : _filterComarca,
+          municipality: _filterMunicipality.isEmpty
+              ? null
+              : _filterMunicipality,
+          limit: 250,
+          price: _radius.price,
+        ),
+      );
+      if (!mounted || generation != _loadGeneration) return;
+      final withLocation = page.items.where((e) => e.hasLocation).toList();
+      final byId = indexEventsWithLocation(withLocation);
+      _eventsById
+        ..clear()
+        ..addAll(byId);
+      _confirmedEmptyBounds = null;
+      setState(() {
+        _clusteringEnabled = shouldClusterAtZoom(
+          _lastCamera?.zoom ?? _initialZoom,
+        );
+        _applyMarkersFromEvents(
+          withLocation,
+          recreateClusterManager:
+              _clusteringEnabled && _clusterManagers.isEmpty,
+        );
+        _selected = selectionAfterReload(_selected, _eventsById);
+        _eventsRequestInFlight = false;
+      });
+      if (withLocation.isNotEmpty) {
+        await _fitEvents(withLocation);
+      } else if (notifyIfEmpty) {
+        _showMessage('i18n.mapNoEventsForPlace');
+      }
+    } on EventsApiException catch (e) {
+      if (!mounted || generation != _loadGeneration) return;
+      _eventsRequestInFlight = false;
+      _showMessage(e.message);
+    } catch (_) {
+      if (!mounted || generation != _loadGeneration) return;
+      _eventsRequestInFlight = false;
+      _showMessage('i18n.mapEventsLoadError');
+    }
+  }
+
+  Future<void> _fitEvents(List<Event> events) async {
+    final points = events.map((e) => e.location).whereType<LatLng>().toList();
+    if (points.isEmpty) return;
+    if (points.length == 1) {
+      _focus = points.single;
+      await _moveCameraToFocus();
+      return;
+    }
+    var minLat = points.first.latitude;
+    var maxLat = points.first.latitude;
+    var minLng = points.first.longitude;
+    var maxLng = points.first.longitude;
+    for (final p in points.skip(1)) {
+      minLat = minLat < p.latitude ? minLat : p.latitude;
+      maxLat = maxLat > p.latitude ? maxLat : p.latitude;
+      minLng = minLng < p.longitude ? minLng : p.longitude;
+      maxLng = maxLng > p.longitude ? maxLng : p.longitude;
+    }
+    final bounds = LatLngBounds(
+      southwest: LatLng(minLat, minLng),
+      northeast: LatLng(maxLat, maxLng),
+    );
+    _focus = _boundsCenter(bounds);
+    _lastCamera = CameraPosition(target: _focus, zoom: _initialZoom);
+    final controller = mapController;
+    if (controller == null) return;
+    try {
+      await controller.animateCamera(CameraUpdate.newLatLngBounds(bounds, 48));
+    } catch (_) {
+      await _moveCameraToFocus();
+    }
   }
 
   LatLngBounds _expandBounds(LatLngBounds bounds, double marginFraction) {
@@ -464,6 +779,10 @@ class _MapViewState extends State<MapView> {
     bool notifyErrors = true,
   }) async {
     if (!mounted || _radius.locating) return;
+    if (_hasPlaceFilter) {
+      await _loadForPlaceFilter(notifyIfEmpty: notifyIfEmpty);
+      return;
+    }
     final selectedCenter = _radius.center;
     if (selectedCenter != null && _radius.radiusKm != null) {
       lat = selectedCenter.latitude;
@@ -508,7 +827,7 @@ class _MapViewState extends State<MapView> {
       });
 
       if (notifyIfEmpty && withLocation.isEmpty) {
-        _showMessage('Cap esdeveniment amb ubicació en aquest radi.');
+        _showMessage(AppLocalizations.of(context).mapNoEventsInRadius);
       }
     } on EventsApiException catch (e) {
       if (!mounted || generation != _loadGeneration) return;
@@ -518,7 +837,7 @@ class _MapViewState extends State<MapView> {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
       if (notifyErrors) {
-        _showMessage('No s\'han pogut carregar els esdeveniments.');
+        _showMessage('i18n.mapEventsLoadError');
       }
     }
   }
@@ -539,6 +858,9 @@ class _MapViewState extends State<MapView> {
       events,
       clusterGeneration: _clusterGeneration,
       cluster: _clusteringEnabled,
+      openInMapsLabel: _markerOpenLabel,
+      displayTitle: (value) =>
+          localizeMessage(_markerStrings ?? defaultAppLocalizations, value),
       onTap: _selectEvent,
       onInfoWindowTap: _openInGoogleMaps,
       onClusterTap: _onClusterTap,
@@ -629,13 +951,16 @@ class _MapViewState extends State<MapView> {
     final uri = event.googleMapsUri;
     if (uri == null) return;
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok) _showMessage('No s\'ha pogut obrir Google Maps');
+    if (!ok) _showMessage(AppLocalizations.of(context).mapOpenMapsError);
   }
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(localizeMessage(AppLocalizations.of(context), message)),
+      ),
+    );
   }
 
   Future<void> _refresh() async {
@@ -682,20 +1007,139 @@ class _MapViewState extends State<MapView> {
     _acceptCameraIdleReloads = true;
   }
 
+  Widget _buildManualPlaceSearch() {
+    final comarques =
+        _placeCatalog
+            .map((row) => row.comarca)
+            .where((name) => name.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
+    final municipis =
+        _placeCatalog
+            .where(
+              (row) => _filterComarca.isEmpty || row.comarca == _filterComarca,
+            )
+            .map((row) => row.municipality)
+            .where((name) => name.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
+
+    DropdownButtonFormField<String> selector({
+      required Key key,
+      required String label,
+      required String value,
+      required List<String> options,
+      required String emptyLabel,
+      required ValueChanged<String?> onChanged,
+    }) {
+      final available = [
+        if (value.isNotEmpty && !options.contains(value)) value,
+        ...options,
+      ];
+      return DropdownButtonFormField<String>(
+        key: key,
+        initialValue: value,
+        isExpanded: true,
+        dropdownColor: Colors.white,
+        style: const TextStyle(color: CaliuColors.maroonDeep, fontSize: 14),
+        decoration: InputDecoration(
+          labelText: label,
+          isDense: true,
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+        items: [
+          DropdownMenuItem(value: '', child: Text(emptyLabel)),
+          ...available.map(
+            (name) => DropdownMenuItem(value: name, child: Text(name)),
+          ),
+        ],
+        onChanged: _placeCatalogLoading ? null : onChanged,
+      );
+    }
+
+    return Material(
+      key: const ValueKey('map-manual-place-search'),
+      color: CaliuColors.beige,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: selector(
+                    key: const ValueKey('map-comarca-dropdown'),
+                    label: AppLocalizations.of(context).mapComarcaLabel,
+                    value: _filterComarca,
+                    options: comarques,
+                    emptyLabel: AppLocalizations.of(context).mapAllComarques,
+                    onChanged: (v) =>
+                        unawaited(_onPlaceFilterChanged(comarca: v ?? '')),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: selector(
+                    key: const ValueKey('map-municipality-dropdown'),
+                    label: AppLocalizations.of(context).mapMunicipalityLabel,
+                    value: _filterMunicipality,
+                    options: municipis,
+                    emptyLabel: AppLocalizations.of(context)
+                        .mapAllMunicipalities,
+                    onChanged: (v) =>
+                        unawaited(_onPlaceFilterChanged(municipality: v ?? '')),
+                  ),
+                ),
+              ],
+            ),
+            if (_placeCatalogLoading)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: LinearProgressIndicator(minHeight: 2),
+              ),
+            if (_placeCatalogError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  localizeMessage(
+                    AppLocalizations.of(context),
+                    _placeCatalogError!,
+                  ),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: CaliuColors.maroonDeep,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Mapa'),
+        title: Text(AppLocalizations.of(context).mapTitle),
         actions: _showingEventLocation
             ? null
             : [
                 IconButton(
                   tooltip: _hasUserLocation
-                      ? 'Centrar a la meva ubicació'
-                      : 'Activar ubicació',
+                      ? AppLocalizations.of(context).mapRecenter
+                      : AppLocalizations.of(context).mapEnableLocation,
                   onPressed: _locating ? null : _onRecenterPressed,
                   icon: _locating
                       ? const SizedBox(
@@ -713,7 +1157,7 @@ class _MapViewState extends State<MapView> {
                         ),
                 ),
                 IconButton(
-                  tooltip: 'Cerca',
+                  tooltip: AppLocalizations.of(context).mapSearch,
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -725,7 +1169,7 @@ class _MapViewState extends State<MapView> {
                   icon: const Icon(Icons.search),
                 ),
                 IconButton(
-                  tooltip: 'Actualitzar',
+                  tooltip: AppLocalizations.of(context).mapRefresh,
                   onPressed: _eventsRequestInFlight ? null : _refresh,
                   icon: const Icon(Icons.refresh),
                 ),
@@ -737,6 +1181,7 @@ class _MapViewState extends State<MapView> {
               children: [
                 if (_locationBanner != null)
                   Material(
+                    key: const ValueKey('map-location-banner'),
                     color: CaliuColors.beigeCard,
                     child: ListTile(
                       dense: true,
@@ -747,20 +1192,29 @@ class _MapViewState extends State<MapView> {
                         color: CaliuColors.maroon,
                       ),
                       title: Text(
-                        _locationBanner!,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          _locationBanner!,
+                        ),
                         style: const TextStyle(fontSize: 13),
                       ),
                       trailing: _permissionDeniedForever
                           ? TextButton(
-                              onPressed: () => Geolocator.openAppSettings(),
-                              child: const Text('Configuració'),
+                              key: const ValueKey('map-location-settings'),
+                              onPressed: () => _location.openAppSettings(),
+                              child: Text(
+                                AppLocalizations.of(context).mapSettings,
+                              ),
                             )
                           : TextButton(
                               onPressed: _locating ? null : _onRecenterPressed,
-                              child: const Text('Reintentar'),
+                              child: Text(
+                                AppLocalizations.of(context).mapRetry,
+                              ),
                             ),
                     ),
                   ),
+                if (_showManualPlaceSearch) _buildManualPlaceSearch(),
                 Expanded(
                   child: Stack(
                     children: [
@@ -772,7 +1226,9 @@ class _MapViewState extends State<MapView> {
                           style: _mapStyleNoPois,
                           initialCameraPosition: CameraPosition(
                             target: _focus,
-                            zoom: _initialZoom,
+                            zoom: _hasUserLocation
+                                ? _initialZoom
+                                : _cataloniaZoom,
                           ),
                           // #117: càmera limitada a Catalunya.
                           cameraTargetBounds: _showingEventLocation

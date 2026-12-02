@@ -49,7 +49,7 @@ class PublicUser {
     final id = json['id'];
     final username = json['username'];
     if (id is! String || username is! String) {
-      throw const UsersApiException('El perfil rebut no té el format esperat.');
+      throw const UsersApiException('i18n.publicModelFormatError');
     }
     final avatar = json['avatarUrl'];
     final shared = json['sharedEventsCount'];

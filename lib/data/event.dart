@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Event {
@@ -94,7 +97,7 @@ class Event {
     });
   }
 
-  Uri? googleCalendarUri({DateTime? now}) {
+  Uri? googleCalendarUri({DateTime? now, AppLocalizations? strings}) {
     final start = startDate;
     final end = endDate;
     if (start == null || (end != null && end.isBefore(start))) return null;
@@ -176,7 +179,7 @@ class Event {
     // intercepta eventedit sense passar el TEMPLATE i obre la vista buida.
     return Uri.https('calendar.google.com', '/calendar/render', {
       'action': 'TEMPLATE',
-      'text': title,
+      'text': localizeMessage(strings ?? defaultAppLocalizations, title),
       'dates': dates,
       'stz': 'Europe/Madrid',
       'etz': 'Europe/Madrid',
@@ -245,7 +248,7 @@ class Event {
 
     return Event(
       id: json['id']?.toString() ?? '',
-      title: json['title']?.toString() ?? 'Sense títol',
+      title: json['title']?.toString() ?? 'i18n.eventUntitled',
       description: json['description']?.toString(),
       startDate: parseDate(json['startDate']),
       endDate: parseDate(json['endDate']),

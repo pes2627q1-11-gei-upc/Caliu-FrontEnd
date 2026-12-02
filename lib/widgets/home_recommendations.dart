@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -218,12 +220,12 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'PER A TU',
+                        AppLocalizations.of(context).homeForYou,
                         style: TextStyle(
                           color: CaliuColors.red,
                           fontSize: 12,
@@ -233,7 +235,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Recomanacions',
+                        AppLocalizations.of(context).homeRecommendations,
                         style: TextStyle(
                           color: CaliuColors.maroonDeep,
                           fontSize: 24,
@@ -253,7 +255,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  child: const Text('Veure tot'),
+                  child: Text(AppLocalizations.of(context).homeSeeAll),
                 ),
               ],
             ),
@@ -308,7 +310,7 @@ class _SeeAllCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: const Padding(
+          child: Padding(
             padding: EdgeInsets.all(20),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -321,7 +323,7 @@ class _SeeAllCard extends StatelessWidget {
                 ),
                 SizedBox(height: 14),
                 Text(
-                  'Veure totes les recomanacions',
+                  AppLocalizations.of(context).homeSeeAllRecommendations,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,

@@ -1,0 +1,359 @@
+import 'support/localized_test_app.dart';
+
+import 'dart:convert';
+
+import 'package:caliu/data/events_api.dart';
+import 'package:caliu/data/map_location.dart';
+import 'package:caliu/l10n/app_localizations_ca.dart';
+import 'package:caliu/map_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+/// Controla permisos / GPS sense canal natiu.
+class _FakeLocation {
+  _FakeLocation({
+    this.permission = LocationPermission.denied,
+    this.requestResult = LocationPermission.whileInUse,
+    this.wasAsked = false,
+  });
+
+  bool serviceEnabled = true;
+  LocationPermission permission;
+  LocationPermission requestResult;
+  bool wasAsked;
+  LatLng position = const LatLng(41.4, 2.1);
+  int openSettingsCalls = 0;
+  int requestCalls = 0;
+  int positionCalls = 0;
+  final requestedMethods = <String>[];
+
+  MapLocationService get service => MapLocationService(
+    isServiceEnabled: () async {
+      requestedMethods.add('isServiceEnabled');
+      return serviceEnabled;
+    },
+    checkPermission: () async {
+      requestedMethods.add('checkPermission');
+      return permission;
+    },
+    requestPermission: () async {
+      requestedMethods.add('requestPermission');
+      requestCalls++;
+      permission = requestResult;
+      return requestResult;
+    },
+    currentPosition: () async {
+      requestedMethods.add('currentPosition');
+      positionCalls++;
+      return position;
+    },
+    openAppSettings: () async {
+      requestedMethods.add('openAppSettings');
+      openSettingsCalls++;
+      return true;
+    },
+    wasPermissionRequested: () async => wasAsked,
+    markPermissionRequested: () async {
+      requestedMethods.add('markPermissionRequested');
+      wasAsked = true;
+    },
+  );
+}
+
+EventsApi _api({List<Map<String, dynamic>> locations = const []}) {
+  return EventsApi(
+    client: MockClient((request) async {
+      if (request.url.path.endsWith('/events/locations')) {
+        return http.Response(jsonEncode({'locations': locations}), 200);
+      }
+      return http.Response(
+        jsonEncode({'items': [], 'page': 1, 'limit': 250, 'total': 0}),
+        200,
+      );
+    }),
+    baseUrl: 'http://127.0.0.1:3000',
+  );
+}
+
+Future<void> _pumpMap(
+  WidgetTester tester, {
+  required _FakeLocation fake,
+  EventsApi? api,
+}) async {
+  await tester.pumpWidget(
+    LocalizedTestApp(
+      home: MapView(eventsApi: api ?? _api(), locationService: fake.service),
+    ),
+  );
+  // Deixa acabar el bootstrap (check + possible diàleg).
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'granted: sense banner de denegació, amb ubicació i sense demanar de nou',
+    (tester) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.whileInUse,
+        wasAsked: true,
+      );
+      await _pumpMap(tester, fake: fake);
+
+      expect(
+        find.byKey(const ValueKey('map-location-rationale')),
+        findsNothing,
+      );
+      expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('map-manual-place-search')),
+        findsNothing,
+      );
+      expect(fake.requestCalls, 0);
+      expect(fake.positionCalls, 1);
+
+      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      expect(map.myLocationEnabled, isTrue);
+    },
+  );
+
+  testWidgets(
+    'denied ja demanat: mode sense ubicació, cerca manual, sense request',
+    (tester) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.denied,
+        wasAsked: true,
+      );
+      await _pumpMap(
+        tester,
+        fake: fake,
+        api: _api(
+          locations: const [
+            {'comarca': 'Garrotxa', 'municipality': 'Olot'},
+            {'comarca': 'Barcelonès', 'municipality': 'Barcelona'},
+          ],
+        ),
+      );
+      await tester.pump(); // catàleg
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(
+        find.byKey(const ValueKey('map-location-rationale')),
+        findsNothing,
+      );
+      expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
+      expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('map-manual-place-search')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('map-comarca-dropdown')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('map-location-settings')), findsNothing);
+      expect(fake.requestCalls, 0);
+      expect(fake.positionCalls, 0);
+
+      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      expect(map.myLocationEnabled, isFalse);
+
+      // Rebuild: no torna a demanar.
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: MapView(
+            eventsApi: _api(
+              locations: const [
+                {'comarca': 'Garrotxa', 'municipality': 'Olot'},
+              ],
+            ),
+            locationService: fake.service,
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(fake.requestCalls, 0);
+    },
+  );
+
+  testWidgets('permanently denied: banner + Configuració obre settings', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.deniedForever,
+      wasAsked: true,
+    );
+    await _pumpMap(tester, fake: fake);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(
+      find.text(AppLocalizationsCa().mapBannerDeniedForever),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('map-location-settings')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('map-manual-place-search')),
+      findsOneWidget,
+    );
+
+    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    expect(map.myLocationEnabled, isFalse);
+
+    await tester.tap(find.byKey(const ValueKey('map-location-settings')));
+    await tester.pump();
+    expect(fake.openSettingsCalls, 1);
+    expect(fake.requestCalls, 0);
+  });
+
+  testWidgets('primer cop: mostra raó abans de requestPermission', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.denied,
+      requestResult: LocationPermission.whileInUse,
+      wasAsked: false,
+    );
+    await _pumpMap(tester, fake: fake);
+
+    expect(
+      find.byKey(const ValueKey('map-location-rationale')),
+      findsOneWidget,
+    );
+    expect(fake.requestCalls, 0);
+
+    await tester.tap(find.text(AppLocalizationsCa().mapRationaleContinue));
+    await tester.pumpAndSettle();
+
+    expect(fake.requestCalls, 1);
+    expect(fake.wasAsked, isTrue);
+    expect(fake.positionCalls, 1);
+    expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+    expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
+
+    final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+    expect(map.myLocationEnabled, isTrue);
+  });
+
+  testWidgets('primer cop: cancel·lar la raó no crida requestPermission', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.denied,
+      wasAsked: false,
+    );
+    await _pumpMap(tester, fake: fake);
+
+    expect(
+      find.byKey(const ValueKey('map-location-rationale')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(AppLocalizationsCa().mapRationaleNotNow));
+    await tester.pumpAndSettle();
+
+    expect(fake.requestCalls, 0);
+    // «Ara no» també marca com a demanat: la raó no es torna a mostrar.
+    expect(fake.wasAsked, isTrue);
+    expect(
+      find.byKey(const ValueKey('map-manual-place-search')),
+      findsOneWidget,
+    );
+    expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
+  });
+
+  testWidgets(
+    'en tornar de configuració (resumed) recomprova ubicació sense demanar',
+    (tester) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.deniedForever,
+        wasAsked: true,
+      );
+      await _pumpMap(tester, fake: fake);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
+      expect(
+        tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+        isFalse,
+      );
+
+      // L'usuari ha activat el permís a Configuració.
+      fake.permission = LocationPermission.whileInUse;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(fake.requestCalls, 0);
+      expect(fake.positionCalls, 1);
+      expect(find.byKey(const ValueKey('map-location-banner')), findsNothing);
+      expect(
+        tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets('resumed amb permís encara denegat manté el filtre de lloc', (
+    tester,
+  ) async {
+    final fake = _FakeLocation(
+      permission: LocationPermission.deniedForever,
+      wasAsked: true,
+    );
+    await _pumpMap(
+      tester,
+      fake: fake,
+      api: _api(
+        locations: const [
+          {'comarca': 'Garrotxa', 'municipality': 'Olot'},
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.tap(find.byKey(const ValueKey('map-comarca-dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Garrotxa').last);
+    await tester.pumpAndSettle();
+
+    final comarcaField = find.byKey(const ValueKey('map-comarca-dropdown'));
+    expect(
+      find.descendant(of: comarcaField, matching: find.text('Garrotxa')),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsCa().mapBannerDeniedForever),
+      findsOneWidget,
+    );
+
+    // Encara sense ubicació (p.ex. denegat normal després de settings).
+    fake.permission = LocationPermission.denied;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(fake.requestCalls, 0);
+    expect(fake.positionCalls, 0);
+    expect(
+      tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+      isFalse,
+    );
+    expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('map-comarca-dropdown')),
+        matching: find.text('Garrotxa'),
+      ),
+      findsOneWidget,
+    );
+  });
+}

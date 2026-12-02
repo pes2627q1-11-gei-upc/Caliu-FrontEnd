@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/event_count_preview.dart';
@@ -78,11 +80,11 @@ void main() {
       expect(preview.loading, isTrue);
       preview.update(const EventQuery());
       await tester.pump(const Duration(milliseconds: 350));
-      expect(preview.error, isNotNull);
+      expect(displayedMessage(preview.error), isNotNull);
       expect(preview.total, isNull);
       preview.update(const EventQuery());
       await tester.pump(const Duration(milliseconds: 350));
-      expect(preview.error, isNull);
+      expect(displayedMessage(preview.error), isNull);
       expect(preview.total, 0);
       preview.dispose();
     },

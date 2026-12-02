@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -68,7 +70,7 @@ Future<void> _pumpHome(
   bool isActive = true,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: ListView(
           children: [
@@ -315,7 +317,7 @@ void main() {
         DateTime(2026, 11, 25),
       );
       expect(line, contains('Can Casacuberta, Badalona'));
-      expect(line, endsWith('3.2 km'));
+      expect(line, endsWith('3,2 km'));
     });
   });
 
@@ -341,7 +343,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(
             api: eventsApi(),
             homeHeader: const Text('CAPÇALERA'),
@@ -366,7 +368,7 @@ void main() {
 
     testWidgets('un filtre de data també l\'amaga', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(
             api: eventsApi(),
             homeHeader: const Text('CAPÇALERA'),
@@ -384,7 +386,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(home: SearchScreen(api: eventsApi())),
+        LocalizedTestApp(home: SearchScreen(api: eventsApi())),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('search-home-body')), findsNothing);

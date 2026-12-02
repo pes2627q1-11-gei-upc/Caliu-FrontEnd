@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/event.dart';
@@ -25,13 +27,19 @@ class ChatEventCard extends StatelessWidget {
         ? event.categories.first
         : null;
     final details = [
-      previewWhen(event, now ?? DateTime.now()),
+      previewWhen(
+        event,
+        now ?? DateTime.now(),
+        strings: AppLocalizations.of(context),
+      ),
       if (event.shortPlace.isNotEmpty) event.shortPlace,
     ].join(' · ');
 
     return Semantics(
       button: true,
-      label: 'Veure fitxa de ${event.title}',
+      label: AppLocalizations.of(context).chatViewEvent(
+        localizeMessage(AppLocalizations.of(context), event.title),
+      ),
       child: Material(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -79,7 +87,10 @@ class ChatEventCard extends StatelessWidget {
                           ),
                         ),
                       Text(
-                        event.title,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          event.title,
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

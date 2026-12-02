@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:math' as math;
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -105,6 +108,8 @@ class EventMarkerSet {
 /// Llista buida → conjunts buits (treu el manager; evita clúster fantasma).
 EventMarkerSet buildEventMarkerSet(
   Iterable<Event> events, {
+  String? openInMapsLabel,
+  String Function(String)? displayTitle,
   required int clusterGeneration,
   required bool cluster,
   required void Function(Event event) onTap,
@@ -133,9 +138,11 @@ EventMarkerSet buildEventMarkerSet(
             position: event.location!,
             clusterManagerId: cluster ? managerId : null,
             infoWindow: InfoWindow(
-              title: event.title,
+              title:
+                  displayTitle?.call(event.title) ??
+                  localizeMessage(defaultAppLocalizations, event.title),
               snippet: event.shortPlace.isEmpty
-                  ? 'Obrir a Google Maps ↗'
+                  ? (openInMapsLabel ?? defaultAppLocalizations.mapOpenInMaps)
                   : '${event.shortPlace} ↗',
               onTap: onInfoWindowTap == null
                   ? null

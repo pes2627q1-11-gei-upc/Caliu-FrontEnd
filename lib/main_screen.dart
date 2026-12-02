@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 
 import 'chat_screen.dart';
 import 'map_view.dart';
@@ -61,18 +62,13 @@ class _MainScreenState extends State<MainScreen> {
     // H.U #8: recomanacions. En tornar-hi es recarreguen.
     RecommendationsScreen(isActive: _selectedIndex == 1),
     MapView(isActive: _selectedIndex == 2, radius: _radius),
-    const ProfileScreen(),
+    // Issue #360: en tornar-hi revisa la sessió (iniciada potser des del Xat
+    // o de «Per a tu»).
+    ProfileScreen(isActive: _selectedIndex == 3),
     // H.U #11: assistent. `isActive` fa que revisi la sessió en tornar-hi.
     ChatScreen(isActive: _selectedIndex == 4),
   ];
 
-  static const List<String> _labels = [
-    'Inici',
-    'Per a tu',
-    'Mapa',
-    'Perfil',
-    'Xat',
-  ];
   static const List<IconData> _outlinedIcons = [
     Icons.home_outlined,
     Icons.star_outline,
@@ -90,6 +86,15 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final labels = [
+      l10n.navHome,
+      AppLocalizations.of(context).navForYou,
+      l10n.navMap,
+      l10n.navProfile,
+      l10n.navChat,
+    ];
+
     return Scaffold(
       body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: Container(
@@ -99,7 +104,7 @@ class _MainScreenState extends State<MainScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 5, 8, 3),
             child: Row(
-              children: List<Widget>.generate(_labels.length, (index) {
+              children: List<Widget>.generate(labels.length, (index) {
                 final selected = index == _selectedIndex;
                 final color = selected ? _selectedColor : _inactiveColor;
 
@@ -107,7 +112,7 @@ class _MainScreenState extends State<MainScreen> {
                   child: Semantics(
                     button: true,
                     selected: selected,
-                    label: _labels[index],
+                    label: labels[index],
                     child: InkWell(
                       borderRadius: BorderRadius.circular(12),
                       onTap: () => setState(() => _selectedIndex = index),
@@ -137,7 +142,7 @@ class _MainScreenState extends State<MainScreen> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              _labels[index],
+                              labels[index],
                               style: TextStyle(
                                 color: color.withValues(
                                   alpha: selected ? 1 : 0.88,
