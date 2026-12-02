@@ -16,6 +16,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 <p align="center">
   <a href="docs/onboarding.md"><b>Onboarding</b></a> ·
   <a href="docs/deploy.md"><b>Deploy</b></a> ·
+  <a href="docs/sonarcloud.md"><b>SonarCloud i cobertura</b></a> ·
   <a href="docs/sprint-1.md"><b>Sprint 1</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribuir</b></a> ·
   <a href="https://github.com/pes2627q1-11-gei-upc/Caliu-Backend"><b>Backend</b></a> ·
