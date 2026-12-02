@@ -3057,6 +3057,54 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Els preferits no tenen el format esperat.'**
   String get publicFavoritesFormatError;
+
+  /// Text de la interfície: goingButtonInactive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get goingButtonInactive;
+
+  /// Text de la interfície: goingButtonActive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs'**
+  String get goingButtonActive;
+
+  /// Text de la interfície: goingLoginDialogTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs?'**
+  String get goingLoginDialogTitle;
+
+  /// Text de la interfície: goingLoginDialogBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.'**
+  String get goingLoginDialogBody;
+
+  /// Text de la interfície: goingLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré».'**
+  String get goingLoginNotice;
+
+  /// Text de la interfície: goingUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut actualitzar «Hi aniré»'**
+  String get goingUpdateError;
+
+  /// Text de la interfície: goingSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per marcar «Hi aniré»'**
+  String get goingSessionRequired;
+
+  /// Text de la interfície: goingEventMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniment sense identificador'**
+  String get goingEventMissing;
 }
 
 class _AppLocalizationsDelegate

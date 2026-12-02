@@ -8,6 +8,8 @@ import 'package:caliu/widgets/going_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/localized_test_app.dart';
+
 final _now = DateTime(2026, 12, 1, 12);
 
 final _concert = Event(
@@ -36,9 +38,14 @@ class _MemorySession implements AuthSessionStore {
 class _ManualGoingApi implements GoingApi {
   Completer<void>? pending;
   final List<bool> calls = [];
+  List<Event> going = const [];
+  Object? fetchError;
 
   @override
-  Future<List<Event>> fetchGoing() async => const [];
+  Future<List<Event>> fetchGoing() async {
+    if (fetchError case final error?) throw error;
+    return going;
+  }
 
   @override
   Future<void> setGoing(Event event, {required bool going}) {
@@ -67,7 +74,7 @@ class _FakeLogin extends StatelessWidget {
   }
 }
 
-Widget _app(GoingButton button) => MaterialApp(
+Widget _app(GoingButton button) => LocalizedTestApp(
   home: Scaffold(body: Center(child: button)),
 );
 
@@ -105,6 +112,56 @@ void main() {
       expect(controller.events, isEmpty);
       expect(await controller.hasSession(), isFalse);
     });
+
+    test('cada compte té els seus plans (API simulada)', () async {
+      final session = _MemorySession()..token = 'token-a';
+      final api = MockGoingApi(session: session, latency: Duration.zero);
+      final controller = GoingController(api, session: session);
+
+      await controller.toggle(_concert);
+      expect(controller.isGoing('evt-1'), isTrue);
+
+      // Surt A i entra B al mateix mòbil.
+      controller.clear();
+      session.token = 'token-b';
+      await controller.load();
+      expect(controller.events, isEmpty);
+
+      // Torna A: els seus plans hi són.
+      session.token = 'token-a';
+      await controller.load();
+      expect(controller.isGoing('evt-1'), isTrue);
+    });
+
+    test('si la càrrega falla per la xarxa conserva la llista', () async {
+      final api = _ManualGoingApi()..going = [_concert];
+      final controller = GoingController(api);
+      await controller.load();
+      expect(controller.isGoing('evt-1'), isTrue);
+
+      api.fetchError = Exception('sense xarxa');
+      await controller.load();
+
+      expect(controller.isGoing('evt-1'), isTrue);
+    });
+
+    test(
+      'una petició que falla després de tancar sessió no escriu res',
+      () async {
+        final api = _ManualGoingApi();
+        final controller = GoingController(api);
+
+        final toggle = controller.toggle(_concert);
+        expect(controller.isGoing('evt-1'), isTrue);
+        controller.clear();
+
+        api.pending!.completeError(Exception('error'));
+        await expectLater(toggle, throwsException);
+
+        expect(controller.events, isEmpty);
+        expect(controller.isPending('evt-1'), isFalse);
+      },
+    );
 
     test('els tocs repetits durant una petició s\'ignoren', () async {
       final api = _ManualGoingApi();

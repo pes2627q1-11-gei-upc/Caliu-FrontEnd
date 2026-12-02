@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -6,9 +8,13 @@ import '../data/going_controller.dart';
 import '../data/user_data_sync.dart';
 import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
-import 'favorites_login_prompt.dart';
+import 'login_prompt.dart';
 
-const goingLoginNotice = 'Inicia sessió per marcar «Hi aniré».';
+/// Missatge de la pantalla de login quan s'hi arriba des de «Hi aniré».
+const goingLoginNotice = 'i18n.goingLoginNotice';
+
+/// Error genèric en marcar o desmarcar.
+const _updateError = 'i18n.goingUpdateError';
 
 /// Botó «Hi aniré» de la fitxa (H.U #17, tasca #242).
 ///
@@ -65,7 +71,10 @@ class GoingButton extends StatelessWidget {
             key: ValueKey(active),
           ),
         );
-        final label = Text(active ? 'Hi aniràs' : 'Hi aniré');
+        final strings = AppLocalizations.of(context);
+        final label = Text(
+          active ? strings.goingButtonActive : strings.goingButtonInactive,
+        );
         void onPressed() => _onPressed(context, going);
         const padding = EdgeInsets.symmetric(vertical: 14);
         final button = active
@@ -101,6 +110,7 @@ class GoingButton extends StatelessWidget {
 
   Future<void> _onPressed(BuildContext context, GoingController going) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     if (!await going.hasSession()) {
       if (context.mounted) await _loginAndMark(context, going);
       return;
@@ -112,10 +122,10 @@ class GoingButton extends StatelessWidget {
         // Token caducat: es demana login de nou.
         await _loginAndMark(context, going);
       } else {
-        _showError(messenger, e.message);
+        _showError(messenger, strings, e.message);
       }
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut actualitzar «Hi aniré»');
+      _showError(messenger, strings, _updateError);
     }
   }
 
@@ -126,13 +136,12 @@ class GoingButton extends StatelessWidget {
     GoingController going,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     final loggedIn = await requestLogin(
       context,
       icon: Icons.event_available,
-      title: 'Hi aniràs?',
-      message:
-          'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a '
-          'qualsevol dispositiu.',
+      title: strings.goingLoginDialogTitle,
+      message: strings.goingLoginDialogBody,
       loginBuilder:
           loginBuilder ?? (_) => const LoginScreen(notice: goingLoginNotice),
     );
@@ -143,15 +152,21 @@ class GoingButton extends StatelessWidget {
     try {
       await going.toggle(event);
     } on GoingApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut actualitzar «Hi aniré»');
+      _showError(messenger, strings, _updateError);
     }
   }
 
-  void _showError(ScaffoldMessengerState? messenger, String message) {
+  void _showError(
+    ScaffoldMessengerState? messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

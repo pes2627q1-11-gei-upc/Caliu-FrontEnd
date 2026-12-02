@@ -492,5 +492,13 @@
   "publicFavoritesEmpty": "No favorites yet",
   "publicFavoritesError": "Could not load the favorites",
   "publicFavoritesApiLoadError": "Could not load the favorites",
-  "publicFavoritesFormatError": "The favorites do not have the expected format."
+  "publicFavoritesFormatError": "The favorites do not have the expected format.",
+  "goingButtonInactive": "I'm going",
+  "goingButtonActive": "You're going",
+  "goingLoginDialogTitle": "Are you going?",
+  "goingLoginDialogBody": "Sign in to mark «I'm going» and have your plans on any device.",
+  "goingLoginNotice": "Sign in to mark «I'm going».",
+  "goingUpdateError": "Could not update «I'm going»",
+  "goingSessionRequired": "You need to sign in to mark «I'm going»",
+  "goingEventMissing": "Event without an identifier"
 }

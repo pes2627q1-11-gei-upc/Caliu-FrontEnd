@@ -27,6 +27,13 @@ class GoingController extends ChangeNotifier {
   final Map<String, Event> _events = {};
   final Set<String> _pending = {};
 
+  /// Canvia en cada càrrega i en netejar: es descarten respostes antigues.
+  int _loadGeneration = 0;
+
+  /// Canvia només en netejar: una petició d'abans de tancar sessió no ha de
+  /// tornar a escriure el seu estat (ni desfer-lo) sobre el compte nou.
+  int _sessionGeneration = 0;
+
   /// Esdeveniments «Hi aniré», el més recent primer.
   List<Event> get events => List.unmodifiable(_events.values.toList().reversed);
 
@@ -47,22 +54,37 @@ class GoingController extends ChangeNotifier {
     }
   }
 
-  /// Carrega els esdeveniments marcats. Si falla (p. ex. sense sessió), la
-  /// llista queda buida.
+  /// Carrega els esdeveniments marcats. Sense sessió la llista queda buida;
+  /// amb qualsevol altre error (p. ex. sense xarxa) es conserva l'última
+  /// llista bona, perquè els botons no es desmarquin per error.
   Future<void> load() async {
+    final generation = ++_loadGeneration;
+    List<Event>? going;
+    var unauthorized = false;
     try {
-      final going = await _api.fetchGoing();
+      going = await _api.fetchGoing();
+    } on GoingApiException catch (e) {
+      unauthorized = e.isUnauthorized;
+    } catch (_) {
+      // Es conserva el que hi havia.
+    }
+    if (generation != _loadGeneration) return;
+    if (going != null) {
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
-    } catch (_) {
+    } else if (unauthorized) {
       _events.clear();
+    } else {
+      return;
     }
     notifyListeners();
   }
 
   /// Oblida l'estat local (en tancar o caducar la sessió).
   void clear() {
+    ++_loadGeneration;
+    ++_sessionGeneration;
     _events.clear();
     _pending.clear();
     notifyListeners();
@@ -75,16 +97,19 @@ class GoingController extends ChangeNotifier {
     final wasGoing = isGoing(id);
     if (!_pending.add(id)) return wasGoing;
 
+    final session = _sessionGeneration;
     _set(event, !wasGoing);
     try {
       await _api.setGoing(event, going: !wasGoing);
       return !wasGoing;
     } catch (_) {
-      _set(event, wasGoing);
+      if (session == _sessionGeneration) _set(event, wasGoing);
       rethrow;
     } finally {
-      _pending.remove(id);
-      notifyListeners();
+      if (session == _sessionGeneration) {
+        _pending.remove(id);
+        notifyListeners();
+      }
     }
   }
 
