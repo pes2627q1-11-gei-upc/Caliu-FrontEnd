@@ -1797,4 +1797,72 @@ class AppLocalizationsCa extends AppLocalizations {
   String chatHistoryDateTime(String date, String time) {
     return '$date · $time';
   }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Cerca usuaris pel nom';
+
+  @override
+  String get socialSearchClear => 'Esborra la cerca';
+
+  @override
+  String get socialSearchIdleTitle => 'Troba altres usuaris';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.';
+
+  @override
+  String get socialSearchTooShort => 'Escriu almenys 2 caràcters';
+
+  @override
+  String get socialSearchNoResults => 'No s\'ha trobat cap usuari';
+
+  @override
+  String get socialSearchNoResultsBody =>
+      'Prova amb una altra part del nom d\'usuari.';
+
+  @override
+  String get socialSearchSignInTitle => 'Inicia sessió per cercar usuaris';
+
+  @override
+  String get socialSearchLoadMoreError =>
+      'No s\'han pogut carregar més resultats';
+
+  @override
+  String get socialSearchError => 'No s\'ha pogut fer la cerca';
+
+  @override
+  String get socialSearchSessionRequired =>
+      'Cal iniciar sessió per cercar usuaris';
+
+  @override
+  String get socialSearchApiError =>
+      'No s\'ha pogut fer la cerca. Torna-ho a provar.';
+
+  @override
+  String get socialSearchFormatError =>
+      'La resposta de la cerca no té el format esperat.';
+
+  @override
+  String get followListYou => 'Tu';
+
+  @override
+  String get publicFavoritesTitle => 'Preferits';
+
+  @override
+  String get publicFavoritesEmpty => 'Encara no té cap preferit';
+
+  @override
+  String get publicFavoritesError => 'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Els preferits no tenen el format esperat.';
 }

@@ -12,7 +12,7 @@ enum FollowList { followers, following }
 
 /// Llistes navegables de seguidors i seguits d'un usuari, amb el recompte de
 /// cadascuna (tasca #184, H.U #62). Tocar un usuari obre el seu perfil
-/// públic.
+/// públic, excepte el compte propi, que surt marcat com a "Tu".
 class FollowListsScreen extends StatefulWidget {
   const FollowListsScreen({
     super.key,
@@ -42,6 +42,9 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
   List<PublicUser>? _following;
   UsersApiException? _error;
 
+  /// Id real del compte autenticat, per no deixar obrir el perfil propi.
+  String? _ownId;
+
   @override
   void initState() {
     super.initState();
@@ -50,6 +53,7 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
 
   Future<void> _load() async {
     setState(() => _error = null);
+    _loadOwnId();
     try {
       final results = await Future.wait([
         _api.fetchFollowers(widget.userId),
@@ -68,6 +72,17 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
       setState(
         () => _error = const UsersApiException('i18n.followListLoadError'),
       );
+    }
+  }
+
+  /// Les llistes del compte propi no el poden contenir: no cal buscar-lo.
+  Future<void> _loadOwnId() async {
+    if (widget.userId == ownProfileId || _ownId != null) return;
+    try {
+      final id = await _api.fetchOwnUserId();
+      if (mounted) setState(() => _ownId = id);
+    } catch (_) {
+      // Sense l'id, el perfil propi s'obriria com qualsevol altre.
     }
   }
 
@@ -154,12 +169,14 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
         _UserList(
           users: followers,
           emptyText: AppLocalizations.of(context).followListNoFollowers,
+          ownId: _ownId,
           onRefresh: _load,
           onTap: _openProfile,
         ),
         _UserList(
           users: following,
           emptyText: AppLocalizations.of(context).followListNoFollowing,
+          ownId: _ownId,
           onRefresh: _load,
           onTap: _openProfile,
         ),
@@ -174,10 +191,14 @@ class _UserList extends StatelessWidget {
     required this.emptyText,
     required this.onRefresh,
     required this.onTap,
+    this.ownId,
   });
 
   final List<PublicUser> users;
   final String emptyText;
+
+  /// Id del compte autenticat: la seva fila no obre cap perfil.
+  final String? ownId;
   final Future<void> Function() onRefresh;
   final ValueChanged<PublicUser> onTap;
 
@@ -204,6 +225,7 @@ class _UserList extends StatelessWidget {
                   const Divider(height: 1, indent: 72),
               itemBuilder: (context, index) {
                 final user = users[index];
+                final isMe = user.id == ownId;
                 return ListTile(
                   key: ValueKey(user.id),
                   leading: UserAvatar(
@@ -219,14 +241,18 @@ class _UserList extends StatelessWidget {
                       color: CaliuColors.maroonDeep,
                     ),
                   ),
-                  subtitle: user.isFollowing
+                  subtitle: isMe
+                      ? Text(AppLocalizations.of(context).followListYou)
+                      : user.isFollowing
                       ? Text(AppLocalizations.of(context).followListYouFollow)
                       : null,
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                    color: CaliuColors.textMuted,
-                  ),
-                  onTap: () => onTap(user),
+                  trailing: isMe
+                      ? null
+                      : const Icon(
+                          Icons.chevron_right,
+                          color: CaliuColors.textMuted,
+                        ),
+                  onTap: isMe ? null : () => onTap(user),
                 );
               },
             ),

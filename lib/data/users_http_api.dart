@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import 'auth_session.dart';
+import 'event.dart';
 import 'users_api.dart';
 
 /// Perfil públic, seguir i llistes de seguidors contra el backend real
@@ -15,6 +16,9 @@ import 'users_api.dart';
 /// - `POST` i `DELETE /users/{id}/follow` → 204 (idempotents)
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` →
 ///   `{ items: [{ id, username }], total }`
+/// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pendent del backend)
+/// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
+///   avatarUrl }], page, limit, total }`
 ///
 /// El backend no té `/users/me/followers`: per al compte propi
 /// ([ownProfileId]) es busca primer l'id real amb `GET /users/me`.
@@ -56,6 +60,50 @@ class HttpUsersApi implements UsersApi {
       avatarUrl: _absoluteUrl(user.avatarUrl),
       sharedEventsCount: user.sharedEventsCount,
       isFollowing: user.isFollowing,
+    );
+  }
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async {
+    final q = query.trim();
+    final params = Uri(
+      queryParameters: {'q': q, 'page': '$page', 'limit': '$limit'},
+    ).query;
+    final response = await _send(
+      'GET',
+      '/users/search?$params',
+      unauthorizedMessage: 'i18n.socialSearchSessionRequired',
+    );
+    // Un text invàlid (400) no pot coincidir amb cap username.
+    if (response.statusCode == 400) {
+      return UserSearchPage.empty(page: page, limit: limit);
+    }
+    _requireStatus(response, 200, 'i18n.socialSearchApiError');
+    final json = _decodeMap(response, 'i18n.socialSearchFormatError');
+    final items = json['items'];
+    final total = json['total'];
+    if (items is! List || total is! num) {
+      throw const UsersApiException('i18n.socialSearchFormatError');
+    }
+    final pageValue = json['page'];
+    final limitValue = json['limit'];
+    return UserSearchPage(
+      items: List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          if (item['id'] is String && item['username'] is String)
+            PublicUser(
+              id: item['id'] as String,
+              username: item['username'] as String,
+              avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
+            ),
+      ]),
+      page: pageValue is num ? pageValue.toInt() : page,
+      limit: limitValue is num ? limitValue.toInt() : limit,
+      total: total.toInt(),
     );
   }
 
@@ -115,8 +163,41 @@ class HttpUsersApi implements UsersApi {
           PublicUser(
             id: item['id'] as String,
             username: item['username'] as String,
+            avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
           ),
     ]);
+  }
+
+  @override
+  Future<String> fetchOwnUserId() => _resolveOwnId();
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async {
+    final id = userId == ownProfileId ? await _resolveOwnId() : userId;
+    final response = await _send(
+      'GET',
+      '/users/${Uri.encodeComponent(id)}/favorites',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
+    );
+    if (response.statusCode == 400 || response.statusCode == 404) {
+      throw _notFound;
+    }
+    _requireStatus(response, 200, 'i18n.publicFavoritesApiLoadError');
+    final items = _decodeMap(
+      response,
+      'i18n.publicFavoritesFormatError',
+    )['items'];
+    if (items is! List) {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
+    try {
+      return List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          Event.fromJson(item),
+      ]);
+    } on Object {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
   }
 
   /// Id real del compte autenticat (`GET /users/me`), desat per al token.
@@ -202,6 +283,9 @@ class HttpUsersApi implements UsersApi {
     }
     throw UsersApiException(message);
   }
+
+  static String? _nonEmpty(Object? value) =>
+      value is String && value.isNotEmpty ? value : null;
 
   /// Les fotos poden arribar amb una ruta relativa al servidor.
   String? _absoluteUrl(String? url) {

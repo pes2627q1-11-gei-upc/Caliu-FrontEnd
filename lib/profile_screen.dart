@@ -25,11 +25,12 @@ import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'user_search_tab.dart';
 import 'widgets/profile_avatar.dart';
 
 /// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
-/// recent (tasca #152) i historial d’assistència (tasca #169), cadascun a la
-/// seva pestanya.
+/// recent (tasca #152), historial d’assistència (tasca #169) i Social, amb
+/// el cercador d'usuaris (H.U #353), cadascun a la seva pestanya.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
@@ -60,7 +61,8 @@ class ProfileScreen extends StatefulWidget {
   /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
   final LocaleController? localeController;
 
-  /// Per a les llistes de seguidors i seguits; per defecte, [createUsersApi].
+  /// Per a les llistes de seguidors i seguits i la cerca d'usuaris; per
+  /// defecte, [createUsersApi].
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
@@ -89,7 +91,11 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen>
+    with SingleTickerProviderStateMixin {
+  /// Pestanyes del perfil. En sortir de Perfil amb la barra inferior es torna
+  /// a Compte, perquè en tornar-hi no aparegui la pestanya d'abans.
+  late final TabController _tabs = TabController(length: 5, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -125,6 +131,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void didUpdateWidget(ProfileScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.isActive && !oldWidget.isActive) _syncSession();
+    if (!widget.isActive && oldWidget.isActive) _tabs.index = 0;
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
   }
 
   /// Issue #360: la sessió pot haver canviat des d'una altra pestanya. Si el
@@ -497,63 +510,82 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
     final sessionKey = _token ?? 'sense-sessio';
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        backgroundColor: CaliuColors.beige,
-        appBar: AppBar(
-          backgroundColor: CaliuColors.maroonDeep,
-          foregroundColor: Colors.white,
-          title: Text(AppLocalizations.of(context).profileTitle),
-          bottom: TabBar(
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
-            indicatorColor: CaliuColors.redSoft,
-            // Quatre pestanyes: menys marge i lletra més petita perquè els
-            // noms no es tallin en mòbils estrets.
-            labelPadding: EdgeInsets.symmetric(horizontal: 4),
-            labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            unselectedLabelStyle: TextStyle(fontSize: 12),
-            tabs: [
-              Tab(
-                icon: Icon(Icons.person_outline),
-                text: AppLocalizations.of(context).profileAccountTab,
-              ),
-              Tab(
-                icon: Icon(Icons.favorite_border),
-                text: AppLocalizations.of(context).profileSavedTab,
-              ),
-              Tab(
-                icon: Icon(Icons.history),
-                text: AppLocalizations.of(context).profileActivityTab,
-              ),
-              Tab(
-                icon: Icon(Icons.event_available),
-                text: AppLocalizations.of(context).profileHistoryTab,
-              ),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            _accountTab(context),
-            FavoritesList(
-              key: ValueKey('guardats-$sessionKey'),
-              favorites: _favorites,
-              // Campana amagada fins que hi hagi notificacions reals.
-              alerts: favoriteAlertsAvailable ? _alerts : null,
+    return Scaffold(
+      backgroundColor: CaliuColors.beige,
+      appBar: AppBar(
+        backgroundColor: CaliuColors.maroonDeep,
+        foregroundColor: Colors.white,
+        title: Text(AppLocalizations.of(context).profileTitle),
+        bottom: TabBar(
+          controller: _tabs,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: CaliuColors.redSoft,
+          // Cinc pestanyes: menys marge i lletra més petita perquè els
+          // noms no es tallin en mòbils estrets.
+          labelPadding: EdgeInsets.symmetric(horizontal: 4),
+          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: TextStyle(fontSize: 12),
+          tabs: [
+            Tab(
+              icon: Icon(Icons.person_outline),
+              text: AppLocalizations.of(context).profileAccountTab,
             ),
-            ActivityList(
-              key: ValueKey('activitat-$sessionKey'),
-              api: widget.activityApi,
+            Tab(
+              icon: Icon(Icons.favorite_border),
+              text: AppLocalizations.of(context).profileSavedTab,
             ),
-            AttendedList(
-              key: ValueKey('historial-$sessionKey'),
-              api: widget.attendedApi,
+            Tab(
+              icon: Icon(Icons.history),
+              text: AppLocalizations.of(context).profileActivityTab,
+            ),
+            Tab(
+              icon: Icon(Icons.event_available),
+              text: AppLocalizations.of(context).profileHistoryTab,
+            ),
+            Tab(
+              key: const Key('profile-social-tab'),
+              icon: const Icon(Icons.people_outline),
+              text: AppLocalizations.of(context).profileSocialTab,
             ),
           ],
         ),
       ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _accountTab(context),
+          FavoritesList(
+            key: ValueKey('guardats-$sessionKey'),
+            favorites: _favorites,
+            // Campana amagada fins que hi hagi notificacions reals.
+            alerts: favoriteAlertsAvailable ? _alerts : null,
+          ),
+          ActivityList(
+            key: ValueKey('activitat-$sessionKey'),
+            api: widget.activityApi,
+          ),
+          AttendedList(
+            key: ValueKey('historial-$sessionKey'),
+            api: widget.attendedApi,
+          ),
+          _socialTab(sessionKey),
+        ],
+      ),
+    );
+  }
+
+  /// Cercador d'usuaris (H.U #353). Mentre es llegeix la sessió desada encara
+  /// no se sap si hi ha compte: no s'ensenya la invitació a entrar.
+  Widget _socialTab(String sessionKey) {
+    if (_token == null && _profileLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return UserSearchTab(
+      key: ValueKey('social-$sessionKey'),
+      api: widget.usersApi,
+      signedIn: _token != null,
+      onSignIn: _openLogin,
     );
   }
 
