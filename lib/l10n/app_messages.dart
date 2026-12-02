@@ -162,6 +162,9 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.socialSearchSessionRequired' => strings.socialSearchSessionRequired,
       'i18n.socialSearchApiError' => strings.socialSearchApiError,
       'i18n.socialSearchFormatError' => strings.socialSearchFormatError,
+      'i18n.publicFavoritesApiLoadError' =>
+        strings.publicFavoritesApiLoadError,
+      'i18n.publicFavoritesFormatError' => strings.publicFavoritesFormatError,
       'i18n.achievementsSessionRequired' => strings.achievementsSessionRequired,
       'i18n.achievementsNetworkError' => strings.achievementsNetworkError,
       'i18n.achievementsApiLoadError' => strings.achievementsApiLoadError,

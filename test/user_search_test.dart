@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
+import 'package:caliu/data/event.dart';
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
@@ -103,6 +104,13 @@ class _RecordingApi implements UsersApi {
   @override
   Future<List<PublicUser>> fetchFollowing(String userId) =>
       _inner.fetchFollowing(userId);
+
+  @override
+  Future<String> fetchOwnUserId() => _inner.fetchOwnUserId();
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) =>
+      _inner.fetchUserFavorites(userId);
 }
 
 Future<void> _pumpTab(

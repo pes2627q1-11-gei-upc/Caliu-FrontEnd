@@ -1810,4 +1810,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get socialSearchFormatError =>
       'The search response does not have the expected format.';
+
+  @override
+  String get followListYou => 'You';
+
+  @override
+  String get publicFavoritesTitle => 'Favorites';
+
+  @override
+  String get publicFavoritesEmpty => 'No favorites yet';
+
+  @override
+  String get publicFavoritesError => 'Could not load the favorites';
+
+  @override
+  String get publicFavoritesApiLoadError => 'Could not load the favorites';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'The favorites do not have the expected format.';
 }

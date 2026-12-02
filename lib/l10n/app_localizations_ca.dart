@@ -1845,4 +1845,24 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get socialSearchFormatError =>
       'La resposta de la cerca no té el format esperat.';
+
+  @override
+  String get followListYou => 'Tu';
+
+  @override
+  String get publicFavoritesTitle => 'Preferits';
+
+  @override
+  String get publicFavoritesEmpty => 'Encara no té cap preferit';
+
+  @override
+  String get publicFavoritesError => 'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Els preferits no tenen el format esperat.';
 }

@@ -2240,5 +2240,29 @@
   "socialSearchFormatError": "La resposta de la cerca no té el format esperat.",
   "@socialSearchFormatError": {
     "description": "Text de la interfície: socialSearchFormatError."
+  },
+  "followListYou": "Tu",
+  "@followListYou": {
+    "description": "Text de la interfície: followListYou."
+  },
+  "publicFavoritesTitle": "Preferits",
+  "@publicFavoritesTitle": {
+    "description": "Text de la interfície: publicFavoritesTitle."
+  },
+  "publicFavoritesEmpty": "Encara no té cap preferit",
+  "@publicFavoritesEmpty": {
+    "description": "Text de la interfície: publicFavoritesEmpty."
+  },
+  "publicFavoritesError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesError": {
+    "description": "Text de la interfície: publicFavoritesError."
+  },
+  "publicFavoritesApiLoadError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesApiLoadError": {
+    "description": "Text de la interfície: publicFavoritesApiLoadError."
+  },
+  "publicFavoritesFormatError": "Els preferits no tenen el format esperat.",
+  "@publicFavoritesFormatError": {
+    "description": "Text de la interfície: publicFavoritesFormatError."
   }
 }

@@ -1836,4 +1836,24 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get socialSearchFormatError =>
       'La respuesta de la búsqueda no tiene el formato esperado.';
+
+  @override
+  String get followListYou => 'Tú';
+
+  @override
+  String get publicFavoritesTitle => 'Favoritos';
+
+  @override
+  String get publicFavoritesEmpty => 'Todavía no tiene ningún favorito';
+
+  @override
+  String get publicFavoritesError => 'No se han podido cargar los favoritos';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No se han podido cargar los favoritos';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Los favoritos no tienen el formato esperado.';
 }

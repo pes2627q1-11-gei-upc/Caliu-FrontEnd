@@ -3021,6 +3021,42 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'La resposta de la cerca no té el format esperat.'**
   String get socialSearchFormatError;
+
+  /// Text de la interfície: followListYou.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tu'**
+  String get followListYou;
+
+  /// Text de la interfície: publicFavoritesTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits'**
+  String get publicFavoritesTitle;
+
+  /// Text de la interfície: publicFavoritesEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no té cap preferit'**
+  String get publicFavoritesEmpty;
+
+  /// Text de la interfície: publicFavoritesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesError;
+
+  /// Text de la interfície: publicFavoritesApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesApiLoadError;
+
+  /// Text de la interfície: publicFavoritesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els preferits no tenen el format esperat.'**
+  String get publicFavoritesFormatError;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import 'auth_session.dart';
+import 'event.dart';
 import 'users_api.dart';
 
 /// Perfil públic, seguir i llistes de seguidors contra el backend real
@@ -15,6 +16,7 @@ import 'users_api.dart';
 /// - `POST` i `DELETE /users/{id}/follow` → 204 (idempotents)
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` →
 ///   `{ items: [{ id, username }], total }`
+/// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pendent del backend)
 /// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
 ///   avatarUrl }], page, limit, total }`
 ///
@@ -161,8 +163,41 @@ class HttpUsersApi implements UsersApi {
           PublicUser(
             id: item['id'] as String,
             username: item['username'] as String,
+            avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
           ),
     ]);
+  }
+
+  @override
+  Future<String> fetchOwnUserId() => _resolveOwnId();
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async {
+    final id = userId == ownProfileId ? await _resolveOwnId() : userId;
+    final response = await _send(
+      'GET',
+      '/users/${Uri.encodeComponent(id)}/favorites',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
+    );
+    if (response.statusCode == 400 || response.statusCode == 404) {
+      throw _notFound;
+    }
+    _requireStatus(response, 200, 'i18n.publicFavoritesApiLoadError');
+    final items = _decodeMap(
+      response,
+      'i18n.publicFavoritesFormatError',
+    )['items'];
+    if (items is! List) {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
+    try {
+      return List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          Event.fromJson(item),
+      ]);
+    } on Object {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
   }
 
   /// Id real del compte autenticat (`GET /users/me`), desat per al token.

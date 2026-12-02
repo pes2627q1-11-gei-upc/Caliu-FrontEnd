@@ -486,5 +486,11 @@
   "socialSearchError": "The search could not be completed",
   "socialSearchSessionRequired": "Sign in to search for users",
   "socialSearchApiError": "The search could not be completed. Please try again.",
-  "socialSearchFormatError": "The search response does not have the expected format."
+  "socialSearchFormatError": "The search response does not have the expected format.",
+  "followListYou": "You",
+  "publicFavoritesTitle": "Favorites",
+  "publicFavoritesEmpty": "No favorites yet",
+  "publicFavoritesError": "Could not load the favorites",
+  "publicFavoritesApiLoadError": "Could not load the favorites",
+  "publicFavoritesFormatError": "The favorites do not have the expected format."
 }

@@ -1,4 +1,5 @@
 import 'auth_session.dart';
+import 'event.dart';
 import 'users_http_api.dart';
 
 class UsersApiException implements Exception {
@@ -118,7 +119,10 @@ class UserSearchPage {
 /// - `POST /users/{id}/follow` i `DELETE /users/{id}/follow` (H.U #61,
 ///   tasca #181): seguir és idempotent i no es pot seguir un mateix
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` (H.U #62,
-///   tasca #183) → `{ "items": [{ id, username }], total }`
+///   tasca #183) → `{ "items": [{ id, username, avatarUrl? }], total }`
+///   (`avatarUrl` pendent del backend; mentre no hi sigui, surt la inicial)
+/// - `GET /users/{id}/favorites` → `{ "items": [Event] }` (pendent del
+///   backend): preferits d'un altre usuari, sense l'estat de les alertes
 /// - `GET /users/search?q=&page=&limit=` (H.U #353, tasca #355) →
 ///   `{ "items": [{ id, username, avatarUrl }], page, limit, total }`
 /// - 404 si l'usuari no existeix; 401 sense JWT vàlid
@@ -144,6 +148,13 @@ abstract interface class UsersApi {
 
   /// Usuaris als quals segueix [userId].
   Future<List<PublicUser>> fetchFollowing(String userId);
+
+  /// Id real del compte autenticat, per no obrir el perfil propi des de les
+  /// llistes d'un altre usuari.
+  Future<String> fetchOwnUserId();
+
+  /// Preferits de l'usuari [userId], del més recent al més antic.
+  Future<List<Event>> fetchUserFavorites(String userId);
 }
 
 /// Identificador explícit del compte propi per a les llistes de seguidors i
@@ -170,7 +181,9 @@ class MockUsersApi implements UsersApi {
     Map<String, Set<String>>? follows,
     this.latency = const Duration(milliseconds: 300),
     this.currentUserId,
-  }) : _users = {for (final u in seed ?? samplePublicUsers) u.username: u} {
+    Map<String, List<Event>> favorites = const {},
+  }) : _users = {for (final u in seed ?? samplePublicUsers) u.username: u},
+       _favorites = favorites {
     final graph = follows ?? (seed == null ? sampleFollows : null);
     if (graph != null) {
       graph.forEach((follower, followed) => _graph[follower] = {...followed});
@@ -192,6 +205,9 @@ class MockUsersApi implements UsersApi {
   final Duration latency;
 
   final Map<String, PublicUser> _users;
+
+  /// Id de l'usuari → els seus preferits.
+  final Map<String, List<Event>> _favorites;
 
   /// Seguidor → ids dels usuaris que segueix.
   final Map<String, Set<String>> _graph = {};
@@ -279,6 +295,21 @@ class MockUsersApi implements UsersApi {
     return List.unmodifiable([
       for (final id in _graph[key] ?? const <String>{}) ?_userById(id),
     ]);
+  }
+
+  @override
+  Future<String> fetchOwnUserId() async {
+    await _simulateRequest('Cal iniciar sessió per veure els seguidors');
+    return _me;
+  }
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async {
+    await _simulateRequest(
+      'Cal iniciar sessió per veure perfils d\'altres usuaris',
+    );
+    final key = _resolve(userId);
+    return List.unmodifiable(_favorites[key] ?? const <Event>[]);
   }
 
   PublicUser? _userById(String id) {

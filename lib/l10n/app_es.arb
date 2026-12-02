@@ -486,5 +486,11 @@
   "socialSearchError": "No se ha podido hacer la búsqueda",
   "socialSearchSessionRequired": "Inicia sesión para buscar usuarios",
   "socialSearchApiError": "No se ha podido hacer la búsqueda. Inténtalo de nuevo.",
-  "socialSearchFormatError": "La respuesta de la búsqueda no tiene el formato esperado."
+  "socialSearchFormatError": "La respuesta de la búsqueda no tiene el formato esperado.",
+  "followListYou": "Tú",
+  "publicFavoritesTitle": "Favoritos",
+  "publicFavoritesEmpty": "Todavía no tiene ningún favorito",
+  "publicFavoritesError": "No se han podido cargar los favoritos",
+  "publicFavoritesApiLoadError": "No se han podido cargar los favoritos",
+  "publicFavoritesFormatError": "Los favoritos no tienen el formato esperado."
 }
