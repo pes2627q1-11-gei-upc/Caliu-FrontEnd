@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/user_data_sync.dart';
 import 'data/password_reset_api.dart';
 import 'forgot_password_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -15,6 +16,7 @@ class LoginScreen extends StatefulWidget {
     this.notice,
     this.authApi,
     this.authSession,
+    this.userData,
     this.passwordResetApi,
     this.showForgotPassword = passwordResetAvailable,
   });
@@ -22,6 +24,9 @@ class LoginScreen extends StatefulWidget {
   final String? notice;
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
+
+  /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
+  final UserDataSync? userData;
 
   /// Per a "He oblidat la contrasenya"; per defecte, [createPasswordResetApi].
   final PasswordResetApi? passwordResetApi;
@@ -88,6 +93,8 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
+      // Preferits i preferències del compte que acaba d'entrar (#291).
+      (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {

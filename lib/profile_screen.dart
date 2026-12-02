@@ -18,6 +18,7 @@ import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
 import 'data/locale_controller.dart';
 import 'data/preferred_radius.dart';
+import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
 import 'follow_lists_screen.dart';
@@ -108,6 +109,14 @@ class _ProfileScreenState extends State<ProfileScreen>
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+
+  /// Preferits, alertes, radi i foto del compte (H.U #27).
+  late final UserDataSync _userData = UserDataSync.of(
+    favorites: _favorites,
+    alerts: favoriteAlertsAvailable ? _alerts : null,
+    preferredRadius: _preferredRadius,
+    avatar: _avatar,
+  );
   late final LocaleController _locales =
       widget.localeController ?? LocaleController.shared;
   ApiHealth? _health;
@@ -221,14 +230,11 @@ class _ProfileScreenState extends State<ProfileScreen>
     if (registered == true) await _onSignedIn();
   }
 
-  /// Nou compte o nova sessió: carrega el perfil i els seus preferits.
+  /// Nou compte o nova sessió: carrega el perfil i les dades del compte
+  /// (preferits, alertes, el radi del mapa i la cerca #125, i la foto #35).
+  /// Si el login ja les està carregant, es comparteix la mateixa càrrega.
   Future<void> _onSignedIn() async {
-    _favorites.load();
-    // La foto és del compte que acaba d'entrar (revisió de la PR #35).
-    _avatar.load();
-    // El radi de les preferències passa a ser el del mapa i la cerca (#125).
-    _preferredRadius.load();
-    if (favoriteAlertsAvailable) _alerts.load();
+    _userData.load().ignore();
     await _loadAccount();
   }
 
@@ -356,10 +362,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     } on Exception {
       // The expired account must no longer be visible even if storage fails.
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;
@@ -459,10 +462,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     } on Exception {
       errorMessage = 'i18n.profileSessionClearError';
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;

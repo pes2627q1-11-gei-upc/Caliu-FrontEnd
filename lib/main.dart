@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/resolve_app_locale.dart';
 
-import 'data/avatar_controller.dart';
-import 'data/favorite_alerts_controller.dart';
-import 'data/favorites_controller.dart';
 import 'data/locale_controller.dart';
-import 'data/preferred_radius.dart';
+import 'data/user_data_sync.dart';
 import 'main_screen.dart';
 
 Future<void> main() async {
@@ -19,11 +16,8 @@ Future<void> main() async {
     // En arrencar, el controller comença amb locale == null.
     debugPrint('No s’ha pogut carregar l’idioma; se segueix el dispositiu.');
   }
-  AvatarController.shared.load();
-  FavoritesController.shared.load();
-  // Radi d'activitat per defecte del mapa i la cerca (H.U #9).
-  PreferredRadius.shared.load();
-  if (favoriteAlertsAvailable) FavoriteAlertsController.shared.load();
+  // Preferits, alertes, radi (H.U #9) i foto del compte desat (H.U #27).
+  UserDataSync.shared.load();
   runApp(const MyApp());
 }
 
