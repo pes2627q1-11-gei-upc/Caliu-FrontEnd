@@ -137,9 +137,7 @@ void main() {
     });
   });
 
-  testWidgets('en tornar al perfil s\'obre la pestanya Compte', (
-    tester,
-  ) async {
+  testWidgets('en tornar al perfil s\'obre la pestanya Compte', (tester) async {
     final session = _MemorySession('token-a');
     await tester.pumpWidget(
       LocalizedTestApp(

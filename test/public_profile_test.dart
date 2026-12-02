@@ -182,9 +182,7 @@ void main() {
   });
 
   group('PublicProfileScreen', () {
-    testWidgets('mostra avatar, nick i preferits, sense email', (
-      tester,
-    ) async {
+    testWidgets('mostra avatar, nick i preferits, sense email', (tester) async {
       await _pumpScreen(tester, _api());
 
       expect(find.text('@laia_museus'), findsOneWidget);
