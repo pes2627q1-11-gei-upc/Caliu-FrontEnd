@@ -1,8 +1,10 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/map_location.dart';
-import 'package:caliu/l10n/map_location_strings.dart';
+import 'package:caliu/l10n/app_localizations_ca.dart';
 import 'package:caliu/map_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,7 +85,7 @@ Future<void> _pumpMap(
   EventsApi? api,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: MapView(eventsApi: api ?? _api(), locationService: fake.service),
     ),
   );
@@ -146,7 +148,7 @@ void main() {
         findsNothing,
       );
       expect(find.byKey(const ValueKey('map-location-banner')), findsOneWidget);
-      expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
+      expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
       expect(
         find.byKey(const ValueKey('map-manual-place-search')),
         findsOneWidget,
@@ -164,7 +166,7 @@ void main() {
 
       // Rebuild: no torna a demanar.
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: MapView(
             eventsApi: _api(
               locations: const [
@@ -192,7 +194,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text(MapLocationStrings.bannerDeniedForever), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsCa().mapBannerDeniedForever),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey('map-location-settings')), findsOneWidget);
     expect(
       find.byKey(const ValueKey('map-manual-place-search')),
@@ -224,7 +229,7 @@ void main() {
     );
     expect(fake.requestCalls, 0);
 
-    await tester.tap(find.text(MapLocationStrings.rationaleContinue));
+    await tester.tap(find.text(AppLocalizationsCa().mapRationaleContinue));
     await tester.pumpAndSettle();
 
     expect(fake.requestCalls, 1);
@@ -250,7 +255,7 @@ void main() {
       find.byKey(const ValueKey('map-location-rationale')),
       findsOneWidget,
     );
-    await tester.tap(find.text(MapLocationStrings.rationaleNotNow));
+    await tester.tap(find.text(AppLocalizationsCa().mapRationaleNotNow));
     await tester.pumpAndSettle();
 
     expect(fake.requestCalls, 0);
@@ -260,7 +265,7 @@ void main() {
       find.byKey(const ValueKey('map-manual-place-search')),
       findsOneWidget,
     );
-    expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
+    expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
   });
 
   testWidgets(
@@ -325,7 +330,10 @@ void main() {
       find.descendant(of: comarcaField, matching: find.text('Garrotxa')),
       findsOneWidget,
     );
-    expect(find.text(MapLocationStrings.bannerDeniedForever), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsCa().mapBannerDeniedForever),
+      findsOneWidget,
+    );
 
     // Encara sense ubicació (p.ex. denegat normal després de settings).
     fake.permission = LocationPermission.denied;
@@ -339,7 +347,7 @@ void main() {
       tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
       isFalse,
     );
-    expect(find.text(MapLocationStrings.bannerDenied), findsOneWidget);
+    expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('map-comarca-dropdown')),

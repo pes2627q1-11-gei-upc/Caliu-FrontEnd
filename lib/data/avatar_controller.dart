@@ -15,6 +15,9 @@ class AvatarController extends ChangeNotifier {
   Uint8List? _bytes;
   bool _uploading = false;
 
+  /// Canvia a cada càrrega i en netejar: es descarten respostes antigues.
+  int _generation = 0;
+
   /// Foto actual, o null si encara no en té.
   Uint8List? get bytes => _bytes;
 
@@ -22,11 +25,15 @@ class AvatarController extends ChangeNotifier {
 
   /// Llegeix la foto del servidor. Si falla, es queda sense foto.
   Future<void> load() async {
+    final generation = ++_generation;
+    Uint8List? bytes;
     try {
-      _bytes = await _api.fetchAvatar();
+      bytes = await _api.fetchAvatar();
     } catch (_) {
-      _bytes = null;
+      bytes = null;
     }
+    if (generation != _generation) return;
+    _bytes = bytes;
     notifyListeners();
   }
 
@@ -47,6 +54,7 @@ class AvatarController extends ChangeNotifier {
 
   /// Oblida la foto (en tancar sessió).
   void clear() {
+    ++_generation;
     _bytes = null;
     notifyListeners();
   }

@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/activity_api.dart';
@@ -127,7 +129,7 @@ void main() {
           isA<ActivityApiException>()
               .having((e) => e.statusCode, 'statusCode', 500)
               .having(
-                (e) => e.message,
+                (e) => displayedMessage(e.message),
                 'message',
                 'No s\'ha pogut carregar l\'activitat',
               ),
@@ -184,7 +186,7 @@ void main() {
         HttpAttendedApi(client).fetchAttended(),
         throwsA(
           isA<AttendedApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('No s\'ha pogut connectar'),
           ),
@@ -198,7 +200,7 @@ void main() {
         HttpAttendedApi(client).fetchAttended(),
         throwsA(
           isA<AttendedApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('format esperat'),
           ),

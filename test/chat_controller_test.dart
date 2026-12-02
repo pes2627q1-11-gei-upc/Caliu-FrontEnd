@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -87,7 +89,7 @@ void main() {
 
     expect(calls, 0);
     expect(chat.messages, isEmpty);
-    expect(chat.error, contains('massa llarg'));
+    expect(displayedMessage(chat.error), contains('massa llarg'));
   });
 
   test(
@@ -101,13 +103,13 @@ void main() {
 
       await chat.send('Hola');
       expect(chat.messages.single.failed, isTrue);
-      expect(chat.error, contains('no està disponible'));
+      expect(displayedMessage(chat.error), contains('no està disponible'));
 
       fail = false;
       await chat.retry(chat.messages.single.id);
       expect(chat.messages.first.failed, isFalse);
       expect(chat.messages.last.text, 'Ara sí');
-      expect(chat.error, isNull);
+      expect(displayedMessage(chat.error), isNull);
     },
   );
 
@@ -130,7 +132,7 @@ void main() {
       (_) async => http.Response('{"error":"Ruta no trobada"}', 404),
     );
     await chat.send('Hola');
-    expect(chat.error, contains('ruta no trobada'));
+    expect(displayedMessage(chat.error), contains('ruta no trobada'));
     expect(chat.messages.single.failed, isTrue);
   });
 

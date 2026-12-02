@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/events_api.dart';
@@ -37,7 +39,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: MapView(radius: radius, eventsApi: api),
         ),
       );

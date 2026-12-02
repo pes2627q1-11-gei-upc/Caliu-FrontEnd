@@ -1,3 +1,6 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/password_reset_api.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
@@ -54,7 +57,7 @@ void main() {
     testWidgets('el login no mostra «He oblidat la contrasenya»', (
       tester,
     ) async {
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+      await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
       expect(find.text('He oblidat la contrasenya'), findsNothing);
       expect(find.text('Correu electrònic'), findsOneWidget);
     });
@@ -110,7 +113,7 @@ void main() {
         api.resetPassword(token: api.lastIssuedToken!, password: 'NovaClau1'),
         throwsA(
           isA<PasswordResetException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('caducat'),
           ),
@@ -139,7 +142,7 @@ void main() {
   group('ForgotPasswordScreen', () {
     testWidgets('valida el correu abans d\'enviar', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(home: ForgotPasswordScreen(api: _api())),
+        LocalizedTestApp(home: ForgotPasswordScreen(api: _api())),
       );
       await tester.enterText(find.byType(TextFormField), 'no-es-un-correu');
       await tester.tap(find.text('Envia les instruccions'));
@@ -151,7 +154,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ForgotPasswordScreen(
             api: _api(),
             initialEmail: 'ningu@example.cat',
@@ -170,7 +173,7 @@ void main() {
 
     testWidgets('rate limit: mostra l\'error a la pantalla', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ForgotPasswordScreen(
             api: _api(maxRequests: 0),
             initialEmail: 'prova@example.cat',
@@ -188,7 +191,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(home: NewPasswordScreen(api: _api())),
+        LocalizedTestApp(home: NewPasswordScreen(api: _api())),
       );
       await _fillNewPassword(tester, token: 'INVENTAT');
       expect(find.textContaining('El codi no és vàlid'), findsOneWidget);
@@ -200,7 +203,9 @@ void main() {
       final api = _api(
         tokens: {'CADUCAT1': _start.subtract(const Duration(minutes: 1))},
       );
-      await tester.pumpWidget(MaterialApp(home: NewPasswordScreen(api: api)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: NewPasswordScreen(api: api)),
+      );
       await _fillNewPassword(tester, token: 'CADUCAT1');
       expect(find.textContaining('ha caducat'), findsOneWidget);
     });
@@ -209,7 +214,9 @@ void main() {
       final api = _api(
         tokens: {'VALID123': _start.add(const Duration(minutes: 10))},
       );
-      await tester.pumpWidget(MaterialApp(home: NewPasswordScreen(api: api)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: NewPasswordScreen(api: api)),
+      );
       await _fillNewPassword(
         tester,
         token: 'VALID123',
@@ -229,7 +236,7 @@ void main() {
   ) async {
     final api = _api();
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: LoginScreen(passwordResetApi: api, showForgotPassword: true),
       ),
     );

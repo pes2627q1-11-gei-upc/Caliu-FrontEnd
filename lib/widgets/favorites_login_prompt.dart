@@ -1,10 +1,11 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
 
 /// Missatge que veu l'usuari a la pantalla de login quan hi arriba des d'un cor.
-const favoritesLoginNotice = 'Inicia sessió per guardar els teus preferits.';
+const favoritesLoginNotice = 'i18n.favoritesLoginNotice';
 
 /// Pantalla de login que s'obre des dels preferits. Els tests en posen una
 /// de falsa per no dependre de l'API d'autenticació.
@@ -24,20 +25,17 @@ Future<bool> requestFavoritesLogin(
     context: context,
     builder: (dialogContext) => AlertDialog(
       icon: const Icon(Icons.favorite, color: CaliuColors.red),
-      title: const Text('Guarda els teus preferits'),
-      content: const Text(
-        'Inicia sessió per guardar esdeveniments a Preferits i trobar-los '
-        'des de qualsevol dispositiu.',
-      ),
+      title: Text(AppLocalizations.of(context).favoritesLoginDialogTitle),
+      content: Text(AppLocalizations.of(context).favoritesLoginDialogBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: const Text('Ara no'),
+          child: Text(AppLocalizations.of(context).favoritesNotNow),
         ),
         FilledButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Inicia sessió'),
+          child: Text(AppLocalizations.of(context).favoritesLoginAction),
         ),
       ],
     ),

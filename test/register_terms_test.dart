@@ -7,6 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'support/localized_test_app.dart';
+
+/// Missatge d'error de la casella, en català (idioma dels tests).
+const _termsRequired =
+    'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+
 class _MemorySession implements AuthSessionStore {
   String? token;
 
@@ -60,7 +66,7 @@ void main() {
     ) async {
       final setup = _Setup();
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RegisterScreen(authApi: setup.api, authSession: setup.session),
         ),
       );
@@ -68,7 +74,7 @@ void main() {
       await _fillForm(tester);
       await _submit(tester);
 
-      expect(find.text(termsRequiredMessage), findsOneWidget);
+      expect(find.text(_termsRequired), findsOneWidget);
       expect(setup.requests, isEmpty);
       expect(setup.session.token, isNull);
     });
@@ -76,7 +82,7 @@ void main() {
     testWidgets('la casella comença desmarcada', (tester) async {
       final setup = _Setup();
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RegisterScreen(authApi: setup.api, authSession: setup.session),
         ),
       );
@@ -92,14 +98,14 @@ void main() {
     ) async {
       final setup = _Setup();
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RegisterScreen(authApi: setup.api, authSession: setup.session),
         ),
       );
 
       await _fillForm(tester);
       await _submit(tester);
-      expect(find.text(termsRequiredMessage), findsOneWidget);
+      expect(find.text(_termsRequired), findsOneWidget);
 
       // Tocar el text també marca la casella, i l'error desapareix en enviar.
       final terms = find.textContaining('He llegit i accepto');
@@ -109,7 +115,7 @@ void main() {
       await tester.pump();
       await _submit(tester);
 
-      expect(find.text(termsRequiredMessage), findsNothing);
+      expect(find.text(_termsRequired), findsNothing);
       expect(setup.requests.single.url.path, '/auth/register');
       expect(setup.session.token, 'test-token');
     });
@@ -119,7 +125,7 @@ void main() {
     ) async {
       final setup = _Setup();
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RegisterScreen(authApi: setup.api, authSession: setup.session),
         ),
       );
@@ -134,7 +140,7 @@ void main() {
       await tester.pump();
       await _submit(tester);
 
-      expect(find.text(termsRequiredMessage), findsOneWidget);
+      expect(find.text(_termsRequired), findsOneWidget);
       expect(setup.requests, isEmpty);
     });
 
@@ -143,7 +149,7 @@ void main() {
     ) async {
       var opened = 0;
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: Form(
               child: TermsAcceptanceField(onOpenTerms: () => opened++),
@@ -163,6 +169,39 @@ void main() {
         find.byKey(const ValueKey('register-terms')),
       );
       expect(checkbox.value, isFalse);
+    });
+
+    testWidgets('en anglès, la casella i l\'error surten traduïts', (
+      tester,
+    ) async {
+      final setup = _Setup();
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          locale: const Locale('en'),
+          home: RegisterScreen(authApi: setup.api, authSession: setup.session),
+        ),
+      );
+
+      expect(find.textContaining('I have read and accept the'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('register-terms')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('register-terms')));
+      await tester.pump();
+      // Envia sense acceptar: el botó és el FilledButton del formulari.
+      final button = find.byType(FilledButton);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'You must accept the terms of use and the privacy policy to create '
+          'the account.',
+        ),
+        findsOneWidget,
+      );
+      expect(setup.requests, isEmpty);
     });
   });
 }

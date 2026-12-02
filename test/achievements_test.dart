@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/achievements_screen.dart';
 import 'package:caliu/data/achievements_api.dart';
 import 'package:caliu/data/auth_api.dart';
@@ -89,7 +91,7 @@ Future<void> _pump(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: AchievementsScreen(api: api, loginBuilder: loginBuilder),
     ),
   );
@@ -128,7 +130,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ProfileScreen(
             authApi: authApi,
             authSession: session,
@@ -288,7 +290,7 @@ void main() {
 
       await tester.tap(find.text('Tornar a provar'));
       await tester.pumpAndSettle();
-      expect(find.text('1 de 1 medalles'), findsOneWidget);
+      expect(find.text('1 de 1 medalla'), findsOneWidget);
     });
 
     testWidgets('sense sessió: botó per iniciar-la i carregar', (tester) async {

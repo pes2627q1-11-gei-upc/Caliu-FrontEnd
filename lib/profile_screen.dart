@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 
 import 'achievements_screen.dart';
 import 'activity_list.dart';
@@ -14,7 +16,9 @@ import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/locale_controller.dart';
 import 'data/preferred_radius.dart';
+import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
 import 'follow_lists_screen.dart';
@@ -22,11 +26,12 @@ import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'user_search_tab.dart';
 import 'widgets/profile_avatar.dart';
 
 /// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
-/// recent (tasca #152) i historial d’assistència (tasca #169), cadascun a la
-/// seva pestanya.
+/// recent (tasca #152), historial d’assistència (tasca #169) i Social, amb
+/// el cercador d'usuaris (H.U #353), cadascun a la seva pestanya.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
@@ -41,6 +46,7 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.localeController,
     this.isActive = true,
   });
 
@@ -53,7 +59,11 @@ class ProfileScreen extends StatefulWidget {
   /// [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Per a les llistes de seguidors i seguits; per defecte, [createUsersApi].
+  /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
+
+  /// Per a les llistes de seguidors i seguits i la cerca d'usuaris; per
+  /// defecte, [createUsersApi].
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
@@ -82,7 +92,11 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen>
+    with SingleTickerProviderStateMixin {
+  /// Pestanyes del perfil. En sortir de Perfil amb la barra inferior es torna
+  /// a Compte, perquè en tornar-hi no aparegui la pestanya d'abans.
+  late final TabController _tabs = TabController(length: 5, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -95,6 +109,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+
+  /// Preferits, alertes, radi i foto del compte (H.U #27).
+  late final UserDataSync _userData = UserDataSync.of(
+    favorites: _favorites,
+    alerts: favoriteAlertsAvailable ? _alerts : null,
+    preferredRadius: _preferredRadius,
+    avatar: _avatar,
+  );
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
   ApiHealth? _health;
   AuthenticatedProfile? _profile;
   String? _token;
@@ -116,6 +140,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void didUpdateWidget(ProfileScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.isActive && !oldWidget.isActive) _syncSession();
+    if (!widget.isActive && oldWidget.isActive) _tabs.index = 0;
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
   }
 
   /// Issue #360: la sessió pot haver canviat des d'una altra pestanya. Si el
@@ -177,7 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } on Exception {
       if (!mounted || requestId != _accountRequestId) return;
       setState(() {
-        _profileError = 'No s’ha pogut llegir la sessió desada al dispositiu.';
+        _profileError = 'i18n.profileSessionReadError';
         _profileLoading = false;
       });
     }
@@ -199,14 +230,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (registered == true) await _onSignedIn();
   }
 
-  /// Nou compte o nova sessió: carrega el perfil i els seus preferits.
+  /// Nou compte o nova sessió: carrega el perfil i les dades del compte
+  /// (preferits, alertes, el radi del mapa i la cerca #125, i la foto #35).
+  /// Si el login ja les està carregant, es comparteix la mateixa càrrega.
   Future<void> _onSignedIn() async {
-    _favorites.load();
-    // La foto és del compte que acaba d'entrar (revisió de la PR #35).
-    _avatar.load();
-    // El radi de les preferències passa a ser el del mapa i la cerca (#125).
-    _preferredRadius.load();
-    if (favoriteAlertsAvailable) _alerts.load();
+    _userData.load().ignore();
     await _loadAccount();
   }
 
@@ -226,13 +254,96 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (updated == true && mounted && _token == token) await _loadAccount();
   }
 
+  Future<void> _openLanguagePicker() async {
+    final l10n = AppLocalizations.of(context);
+    final choice = await showModalBottomSheet<_LanguageChoice>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        Widget option({
+          required String label,
+          required bool isSelected,
+          required _LanguageChoice value,
+        }) {
+          return ListTile(
+            title: Text(label),
+            trailing: isSelected
+                ? Icon(
+                    Icons.check,
+                    color: Theme.of(sheetContext).colorScheme.primary,
+                  )
+                : null,
+            onTap: () => Navigator.pop(sheetContext, value),
+          );
+        }
+
+        final current = _locales.locale?.languageCode;
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    l10n.languageTitle,
+                    style: Theme.of(sheetContext).textTheme.titleMedium,
+                  ),
+                ),
+              ),
+              option(
+                label: l10n.languageDevice,
+                isSelected: current == null,
+                value: _LanguageChoice.device,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileCatalan,
+                isSelected: current == 'ca',
+                value: _LanguageChoice.ca,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileSpanish,
+                isSelected: current == 'es',
+                value: _LanguageChoice.es,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileEnglish,
+                isSelected: current == 'en',
+                value: _LanguageChoice.en,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || choice == null) return;
+    try {
+      switch (choice) {
+        case _LanguageChoice.device:
+          await _locales.setLocale(null);
+        case _LanguageChoice.ca:
+          await _locales.setLocale(const Locale('ca'));
+        case _LanguageChoice.es:
+          await _locales.setLocale(const Locale('es'));
+        case _LanguageChoice.en:
+          await _locales.setLocale(const Locale('en'));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).languageSaveError)),
+      );
+    }
+  }
+
   /// Les llistes del compte propi fan servir [ownProfileId], no l'id real.
   void _openFollowLists(FollowList list) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FollowListsScreen(
           userId: ownProfileId,
-          title: 'El meu perfil',
+          title: AppLocalizations.of(context).profileOwnTitle,
           initialList: list,
           api: widget.usersApi,
         ),
@@ -251,15 +362,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } on Exception {
       // The expired account must no longer be visible even if storage fails.
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;
       _profile = null;
-      _profileError = 'La sessió ha caducat. Inicia sessió de nou.';
+      _profileError = 'i18n.profileSessionExpired';
       _profileLoading = false;
     });
   }
@@ -272,18 +380,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Tancar sessió?'),
-        content: const Text(
-          'Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.',
-        ),
+        title: Text(AppLocalizations.of(context).profileLogoutTitle),
+        content: Text(AppLocalizations.of(context).profileLogoutBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel·la'),
+            child: Text(AppLocalizations.of(context).profileCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Tanca la sessió'),
+            child: Text(AppLocalizations.of(context).profileLogout),
           ),
         ],
       ),
@@ -309,25 +415,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final choice = await showDialog<_LogoutFailureChoice>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('No s’ha pogut confirmar el tancament'),
-          content: const Text(
-            'El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.',
+          title: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedTitle,
+          ),
+          content: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedBody,
           ),
           actions: [
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.cancel),
-              child: const Text('Mantén la sessió'),
+              child: Text(AppLocalizations.of(context).profileKeepSession),
             ),
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.retry),
-              child: const Text('Reintenta'),
+              child: Text(AppLocalizations.of(context).profileRetry),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.local),
-              child: const Text('Tanca només aquí'),
+              child: Text(AppLocalizations.of(context).profileLogoutLocal),
             ),
           ],
         ),
@@ -352,12 +460,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         await _authSession.clear();
       }
     } on Exception {
-      errorMessage = 'No s’ha pogut esborrar la sessió desada al dispositiu.';
+      errorMessage = 'i18n.profileSessionClearError';
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;
@@ -405,51 +510,82 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
     final sessionKey = _token ?? 'sense-sessio';
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        backgroundColor: CaliuColors.beige,
-        appBar: AppBar(
-          backgroundColor: CaliuColors.maroonDeep,
-          foregroundColor: Colors.white,
-          title: const Text('Perfil'),
-          bottom: const TabBar(
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
-            indicatorColor: CaliuColors.redSoft,
-            // Quatre pestanyes: menys marge i lletra més petita perquè els
-            // noms no es tallin en mòbils estrets.
-            labelPadding: EdgeInsets.symmetric(horizontal: 4),
-            labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            unselectedLabelStyle: TextStyle(fontSize: 12),
-            tabs: [
-              Tab(icon: Icon(Icons.person_outline), text: 'Compte'),
-              Tab(icon: Icon(Icons.favorite_border), text: 'Guardats'),
-              Tab(icon: Icon(Icons.history), text: 'Activitat'),
-              Tab(icon: Icon(Icons.event_available), text: 'Historial'),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            _accountTab(context),
-            FavoritesList(
-              key: ValueKey('guardats-$sessionKey'),
-              favorites: _favorites,
-              // Campana amagada fins que hi hagi notificacions reals.
-              alerts: favoriteAlertsAvailable ? _alerts : null,
+    return Scaffold(
+      backgroundColor: CaliuColors.beige,
+      appBar: AppBar(
+        backgroundColor: CaliuColors.maroonDeep,
+        foregroundColor: Colors.white,
+        title: Text(AppLocalizations.of(context).profileTitle),
+        bottom: TabBar(
+          controller: _tabs,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: CaliuColors.redSoft,
+          // Cinc pestanyes: menys marge i lletra més petita perquè els
+          // noms no es tallin en mòbils estrets.
+          labelPadding: EdgeInsets.symmetric(horizontal: 4),
+          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: TextStyle(fontSize: 12),
+          tabs: [
+            Tab(
+              icon: Icon(Icons.person_outline),
+              text: AppLocalizations.of(context).profileAccountTab,
             ),
-            ActivityList(
-              key: ValueKey('activitat-$sessionKey'),
-              api: widget.activityApi,
+            Tab(
+              icon: Icon(Icons.favorite_border),
+              text: AppLocalizations.of(context).profileSavedTab,
             ),
-            AttendedList(
-              key: ValueKey('historial-$sessionKey'),
-              api: widget.attendedApi,
+            Tab(
+              icon: Icon(Icons.history),
+              text: AppLocalizations.of(context).profileActivityTab,
+            ),
+            Tab(
+              icon: Icon(Icons.event_available),
+              text: AppLocalizations.of(context).profileHistoryTab,
+            ),
+            Tab(
+              key: const Key('profile-social-tab'),
+              icon: const Icon(Icons.people_outline),
+              text: AppLocalizations.of(context).profileSocialTab,
             ),
           ],
         ),
       ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _accountTab(context),
+          FavoritesList(
+            key: ValueKey('guardats-$sessionKey'),
+            favorites: _favorites,
+            // Campana amagada fins que hi hagi notificacions reals.
+            alerts: favoriteAlertsAvailable ? _alerts : null,
+          ),
+          ActivityList(
+            key: ValueKey('activitat-$sessionKey'),
+            api: widget.activityApi,
+          ),
+          AttendedList(
+            key: ValueKey('historial-$sessionKey'),
+            api: widget.attendedApi,
+          ),
+          _socialTab(sessionKey),
+        ],
+      ),
+    );
+  }
+
+  /// Cercador d'usuaris (H.U #353). Mentre es llegeix la sessió desada encara
+  /// no se sap si hi ha compte: no s'ensenya la invitació a entrar.
+  Widget _socialTab(String sessionKey) {
+    if (_token == null && _profileLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return UserSearchTab(
+      key: ValueKey('social-$sessionKey'),
+      api: widget.usersApi,
+      signedIn: _token != null,
+      onSignIn: _openLogin,
     );
   }
 
@@ -460,9 +596,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(20),
         children: [
           _accountCard(context),
+          ListenableBuilder(
+            listenable: _locales,
+            builder: (context, _) {
+              final l10n = AppLocalizations.of(context);
+              final currentLanguage = switch (_locales.locale?.languageCode) {
+                'ca' => AppLocalizations.of(context).profileCatalan,
+                'es' => AppLocalizations.of(context).profileSpanish,
+                'en' => AppLocalizations.of(context).profileEnglish,
+                _ => l10n.languageDevice,
+              };
+              return ListTile(
+                key: const Key('open-language'),
+                leading: const Icon(Icons.language),
+                title: Text(l10n.languageTitle),
+                subtitle: Text(currentLanguage),
+                onTap: _openLanguagePicker,
+              );
+            },
+          ),
           const SizedBox(height: 20),
           Text(
-            'Estat del servidor',
+            AppLocalizations.of(context).profileServerTitle,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w600,
@@ -470,8 +625,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Comprova que el mòbil arriba a l’API ($apiBaseUrl). '
-            'Estira cap avall per tornar a provar.',
+            AppLocalizations.of(context).profileServerInstructions(apiBaseUrl),
             style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           const SizedBox(height: 16),
@@ -486,7 +640,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           OutlinedButton.icon(
             onPressed: _loading ? null : _check,
             icon: const Icon(Icons.refresh),
-            label: const Text('Tornar a comprovar'),
+            label: Text(AppLocalizations.of(context).profileCheckAgain),
           ),
         ],
       ),
@@ -529,7 +683,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Text(
                           (profile.username?.trim().isNotEmpty ?? false)
                               ? profile.username!.trim()
-                              : 'Sense nom d’usuari',
+                              : AppLocalizations.of(context).profileUnnamedUser,
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
                                 color: CaliuColors.maroon,
@@ -544,7 +698,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Edita el nom d’usuari',
+                    tooltip: AppLocalizations.of(context).profileEditUsername,
                     onPressed: _editUsername,
                     icon: const Icon(Icons.edit_outlined),
                   ),
@@ -557,32 +711,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     key: const Key('my-followers'),
                     onPressed: () => _openFollowLists(FollowList.followers),
                     icon: const Icon(Icons.group_outlined),
-                    label: const Text('Seguidors'),
+                    label: Text(AppLocalizations.of(context).profileFollowers),
                   ),
                   TextButton.icon(
                     key: const Key('my-following'),
                     onPressed: () => _openFollowLists(FollowList.following),
                     icon: const Icon(Icons.person_add_alt),
-                    label: const Text('Seguits'),
+                    label: Text(AppLocalizations.of(context).profileFollowing),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
                 profile.preferences.isEmpty
-                    ? 'Encara no tens preferències desades.'
-                    : 'Preferències: ${profile.preferences.join(', ')}',
+                    ? AppLocalizations.of(context).profileNoPreferences
+                    : AppLocalizations.of(context)
+                          .profilePreferences(profile.preferences.join(', ')),
                 style: TextStyle(color: CaliuColors.textMuted),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _openPreferences,
                 icon: const Icon(Icons.tune),
-                label: const Text('Edita les preferències'),
+                label: Text(
+                  AppLocalizations.of(context).profileEditPreferences,
+                ),
               ),
               if (_profileError case final error?) ...[
                 const SizedBox(height: 12),
-                Text(error, style: const TextStyle(color: CaliuColors.red)),
+                Text(
+                  localizeMessage(AppLocalizations.of(context), error),
+                  style: const TextStyle(color: CaliuColors.red),
+                ),
               ],
               // Catàleg de medalles (tasca #177): amagat fins que es pugui
               // carregar el progrés real del compte.
@@ -596,7 +756,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   icon: const Icon(Icons.emoji_events_outlined),
-                  label: const Text('Assoliments'),
+                  label: Text(AppLocalizations.of(context).profileAchievements),
                 ),
               ],
               const SizedBox(height: 12),
@@ -610,7 +770,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       )
                     : const Icon(Icons.logout),
                 label: Text(
-                  _loggingOut ? 'Tancant sessió…' : 'Tanca la sessió',
+                  _loggingOut
+                      ? AppLocalizations.of(context).profileSigningOut
+                      : AppLocalizations.of(context).profileLogout,
                 ),
               ),
             ],
@@ -628,7 +790,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Accedeix al teu compte',
+              AppLocalizations.of(context).profileAccessAccount,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: CaliuColors.maroon,
                 fontWeight: FontWeight.w600,
@@ -636,13 +798,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             if (_profileError case final error?) ...[
               const SizedBox(height: 8),
-              Text(error, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), error),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _openLogin,
               icon: const Icon(Icons.login),
-              label: const Text('Inicia sessió'),
+              label: Text(AppLocalizations.of(context).profileSignIn),
               style: FilledButton.styleFrom(
                 backgroundColor: CaliuColors.maroon,
                 foregroundColor: Colors.white,
@@ -650,7 +815,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             TextButton(
               onPressed: _openRegistration,
-              child: const Text('Encara no tens compte? Registra’t'),
+              child: Text(AppLocalizations.of(context).profileRegisterPrompt),
             ),
           ],
         ),
@@ -719,8 +884,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _errorMessage =
-            'No s’ha pogut actualitzar el perfil. Torna-ho a provar.';
+        _errorMessage = 'i18n.profileUpdateError';
       });
     }
   }
@@ -728,7 +892,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Canvia el nom d’usuari'),
+      title: Text(AppLocalizations.of(context).profileChangeUsername),
       content: Form(
         key: _formKey,
         child: Column(
@@ -740,15 +904,21 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
               autofocus: true,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _saving ? null : _save(),
-              decoration: const InputDecoration(
-                labelText: 'Nom d’usuari',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).profileUsername,
                 border: OutlineInputBorder(),
               ),
-              validator: AuthValidators.username,
+              validator: (value) => AuthValidators.username(
+                value,
+                strings: AppLocalizations.of(context),
+              ),
             ),
             if (_errorMessage case final message?) ...[
               const SizedBox(height: 8),
-              Text(message, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), message),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
           ],
         ),
@@ -756,7 +926,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('Cancel·la'),
+          child: Text(AppLocalizations.of(context).profileCancel),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
@@ -766,7 +936,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Desa'),
+              : Text(AppLocalizations.of(context).profileSave),
         ),
       ],
     );
@@ -782,13 +952,16 @@ class _HealthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ok = health.ok;
     final color = ok ? const Color(0xFF2E7D32) : CaliuColors.red;
-    final title = ok ? 'Connectat' : 'No es pot connectar';
+    final title = ok
+        ? AppLocalizations.of(context).profileConnected
+        : AppLocalizations.of(context).profileDisconnected;
     final detail = ok
         ? [
             if (health.service != null) health.service!,
-            if (health.status != null) 'status: ${health.status}',
+            if (health.status != null)
+              AppLocalizations.of(context).profileServerStatus(health.status!),
           ].join(' · ')
-        : (health.error ?? 'Error desconegut');
+        : (health.error ?? 'i18n.profileUnknownError');
 
     return Card(
       color: CaliuColors.beigeCard,
@@ -823,7 +996,7 @@ class _HealthCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              detail,
+              localizeMessage(AppLocalizations.of(context), detail),
               style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
             ),
             const SizedBox(height: 8),
@@ -837,3 +1010,5 @@ class _HealthCard extends StatelessWidget {
     );
   }
 }
+
+enum _LanguageChoice { device, ca, es, en }

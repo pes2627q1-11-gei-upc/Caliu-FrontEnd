@@ -1,11 +1,13 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Missatge quan es prova de crear el compte sense acceptar els termes.
-const termsRequiredMessage =
-    'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+/// Codi del missatge quan es prova de crear el compte sense acceptar els
+/// termes. Es tradueix amb [localizeMessage].
+const termsRequiredMessage = 'i18n.registerTermsRequired';
 
 /// Casella obligatòria d'acceptació dels termes d'ús i la política de
 /// privacitat al registre (H.U #29, tasca #297).
@@ -42,7 +44,7 @@ class TermsAcceptanceField extends FormField<bool> {
        );
 }
 
-class _TermsAcceptanceView extends StatelessWidget {
+class _TermsAcceptanceView extends StatefulWidget {
   const _TermsAcceptanceView({
     required this.accepted,
     required this.errorText,
@@ -61,8 +63,27 @@ class _TermsAcceptanceView extends StatelessWidget {
   final VoidCallback? onOpenTerms;
 
   @override
+  State<_TermsAcceptanceView> createState() => _TermsAcceptanceViewState();
+}
+
+class _TermsAcceptanceViewState extends State<_TermsAcceptanceView> {
+  // Un per enllaç; s'alliberen a dispose() (no es creen a cada build).
+  final _termsLink = TapGestureRecognizer();
+  final _privacyLink = TapGestureRecognizer();
+
+  @override
+  void dispose() {
+    _termsLink.dispose();
+    _privacyLink.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final hasError = errorText != null;
+    final strings = AppLocalizations.of(context);
+    final onOpenTerms = widget.onOpenTerms;
+    final accepted = widget.accepted;
+    final hasError = widget.errorText != null;
     final textStyle = TextStyle(
       color: hasError ? CaliuColors.red : CaliuColors.textMuted,
       height: 1.35,
@@ -72,12 +93,12 @@ class _TermsAcceptanceView extends StatelessWidget {
       fontWeight: FontWeight.w600,
       decoration: onOpenTerms != null ? TextDecoration.underline : null,
     );
-    TextSpan link(String text) => TextSpan(
+    TextSpan link(String text, TapGestureRecognizer recognizer) => TextSpan(
       text: text,
       style: linkStyle,
       recognizer: onOpenTerms == null
           ? null
-          : (TapGestureRecognizer()..onTap = onOpenTerms),
+          : (recognizer..onTap = onOpenTerms),
     );
 
     return Column(
@@ -90,25 +111,27 @@ class _TermsAcceptanceView extends StatelessWidget {
               Checkbox(
                 key: const ValueKey('register-terms'),
                 value: accepted,
-                onChanged: enabled ? onChanged : null,
+                onChanged: widget.enabled ? widget.onChanged : null,
                 activeColor: CaliuColors.maroon,
                 isError: hasError,
               ),
               Expanded(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: enabled ? () => onChanged(!accepted) : null,
+                  onTap: widget.enabled
+                      ? () => widget.onChanged(!accepted)
+                      : null,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 12),
                     child: Text.rich(
                       TextSpan(
                         style: textStyle,
                         children: [
-                          const TextSpan(text: 'He llegit i accepto els '),
-                          link('termes d’ús'),
-                          const TextSpan(text: ' i la '),
-                          link('política de privacitat'),
-                          const TextSpan(text: '.'),
+                          TextSpan(text: strings.registerTermsPrefix),
+                          link(strings.registerTermsOfUse, _termsLink),
+                          TextSpan(text: strings.registerTermsAnd),
+                          link(strings.registerPrivacyPolicy, _privacyLink),
+                          TextSpan(text: strings.registerTermsSuffix),
                         ],
                       ),
                     ),
@@ -118,11 +141,11 @@ class _TermsAcceptanceView extends StatelessWidget {
             ],
           ),
         ),
-        if (errorText case final message?)
+        if (widget.errorText case final message?)
           Padding(
             padding: const EdgeInsets.only(left: 12, top: 4),
             child: Text(
-              message,
+              localizeMessage(strings, message),
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: CaliuColors.red),
             ),

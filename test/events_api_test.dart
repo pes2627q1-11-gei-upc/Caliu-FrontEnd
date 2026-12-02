@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/event.dart';
@@ -94,7 +96,7 @@ void main() {
         api.fetchEvents(const EventQuery()),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'API 500: fallada interna',
           ),
@@ -112,7 +114,7 @@ void main() {
         api.fetchEvents(const EventQuery()),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'Esdeveniment no trobat',
           ),
@@ -227,7 +229,7 @@ void main() {
         api.fetchById('inexistent'),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'Esdeveniment no trobat',
           ),

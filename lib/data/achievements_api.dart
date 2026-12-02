@@ -55,9 +55,7 @@ class Achievement {
     final title = json['title'];
     final target = json['target'];
     if (id is! String || title is! String || target is! num) {
-      throw const AchievementsApiException(
-        'L\'assoliment rebut no té el format esperat.',
-      );
+      throw const AchievementsApiException('i18n.achievementsModelFormatError');
     }
     final progress = json['progress'];
     return Achievement(

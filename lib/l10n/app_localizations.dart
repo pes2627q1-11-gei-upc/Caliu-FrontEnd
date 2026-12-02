@@ -1,0 +1,3132 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ca.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ca'),
+    Locale('en'),
+    Locale('es'),
+  ];
+
+  /// Títol de l'aplicació
+  ///
+  /// In ca, this message translates to:
+  /// **'Caliu'**
+  String get appTitle;
+
+  /// Etiqueta de la pestanya Inici a la barra inferior
+  ///
+  /// In ca, this message translates to:
+  /// **'Inici'**
+  String get navHome;
+
+  /// Etiqueta de la pestanya Mapa a la barra inferior
+  ///
+  /// In ca, this message translates to:
+  /// **'Mapa'**
+  String get navMap;
+
+  /// Etiqueta de la pestanya Perfil a la barra inferior
+  ///
+  /// In ca, this message translates to:
+  /// **'Perfil'**
+  String get navProfile;
+
+  /// Etiqueta de la pestanya Xat a la barra inferior
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat'**
+  String get navChat;
+
+  /// Títol del selector d'idioma al perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Idioma'**
+  String get languageTitle;
+
+  /// Opció per seguir l'idioma del dispositiu
+  ///
+  /// In ca, this message translates to:
+  /// **'Dispositiu'**
+  String get languageDevice;
+
+  /// Error en desar la tria del selector d’idioma
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar l’idioma. Torna-ho a provar.'**
+  String get languageSaveError;
+
+  /// Text de la interfície: profileSessionReadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut llegir la sessió desada al dispositiu.'**
+  String get profileSessionReadError;
+
+  /// Text de la interfície: profileSessionExpired.
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Inicia sessió de nou.'**
+  String get profileSessionExpired;
+
+  /// Text de la interfície: profileSessionClearError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut esborrar la sessió desada al dispositiu.'**
+  String get profileSessionClearError;
+
+  /// Text de la interfície: profileUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut actualitzar el perfil. Torna-ho a provar.'**
+  String get profileUpdateError;
+
+  /// Text de la interfície: profileUnknownError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Error desconegut'**
+  String get profileUnknownError;
+
+  /// Text de la interfície: profileCatalan.
+  ///
+  /// In ca, this message translates to:
+  /// **'Català'**
+  String get profileCatalan;
+
+  /// Text de la interfície: profileSpanish.
+  ///
+  /// In ca, this message translates to:
+  /// **'Español'**
+  String get profileSpanish;
+
+  /// Text de la interfície: profileEnglish.
+  ///
+  /// In ca, this message translates to:
+  /// **'English'**
+  String get profileEnglish;
+
+  /// Text de la interfície: profileOwnTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'El meu perfil'**
+  String get profileOwnTitle;
+
+  /// Text de la interfície: profileLogoutTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar sessió?'**
+  String get profileLogoutTitle;
+
+  /// Text de la interfície: profileLogoutBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.'**
+  String get profileLogoutBody;
+
+  /// Text de la interfície: profileCancel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·la'**
+  String get profileCancel;
+
+  /// Text de la interfície: profileLogout.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tanca la sessió'**
+  String get profileLogout;
+
+  /// Text de la interfície: profileLogoutUnconfirmedTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut confirmar el tancament'**
+  String get profileLogoutUnconfirmedTitle;
+
+  /// Text de la interfície: profileLogoutUnconfirmedBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.'**
+  String get profileLogoutUnconfirmedBody;
+
+  /// Text de la interfície: profileKeepSession.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mantén la sessió'**
+  String get profileKeepSession;
+
+  /// Text de la interfície: profileRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Reintenta'**
+  String get profileRetry;
+
+  /// Text de la interfície: profileLogoutLocal.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tanca només aquí'**
+  String get profileLogoutLocal;
+
+  /// Text de la interfície: profileTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Perfil'**
+  String get profileTitle;
+
+  /// Text de la interfície: profileAccountTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Compte'**
+  String get profileAccountTab;
+
+  /// Text de la interfície: profileSavedTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guardats'**
+  String get profileSavedTab;
+
+  /// Text de la interfície: profileActivityTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Activitat'**
+  String get profileActivityTab;
+
+  /// Text de la interfície: profileHistoryTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial'**
+  String get profileHistoryTab;
+
+  /// Text de la interfície: profileServerTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estat del servidor'**
+  String get profileServerTitle;
+
+  /// Text de la interfície: profileServerInstructions.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comprova que el mòbil arriba a l’API ({url}). Estira cap avall per tornar a provar.'**
+  String profileServerInstructions(String url);
+
+  /// Text de la interfície: profileCheckAgain.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a comprovar'**
+  String get profileCheckAgain;
+
+  /// Text de la interfície: profileUnnamedUser.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense nom d’usuari'**
+  String get profileUnnamedUser;
+
+  /// Text de la interfície: profileEditUsername.
+  ///
+  /// In ca, this message translates to:
+  /// **'Edita el nom d’usuari'**
+  String get profileEditUsername;
+
+  /// Text de la interfície: profileFollowers.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguidors'**
+  String get profileFollowers;
+
+  /// Text de la interfície: profileFollowing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguits'**
+  String get profileFollowing;
+
+  /// Text de la interfície: profileNoPreferences.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens preferències desades.'**
+  String get profileNoPreferences;
+
+  /// Text de la interfície: profilePreferences.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferències: {categories}'**
+  String profilePreferences(String categories);
+
+  /// Text de la interfície: profileEditPreferences.
+  ///
+  /// In ca, this message translates to:
+  /// **'Edita les preferències'**
+  String get profileEditPreferences;
+
+  /// Text de la interfície: profileAchievements.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliments'**
+  String get profileAchievements;
+
+  /// Text de la interfície: profileSigningOut.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancant sessió…'**
+  String get profileSigningOut;
+
+  /// Text de la interfície: profileAccessAccount.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accedeix al teu compte'**
+  String get profileAccessAccount;
+
+  /// Text de la interfície: profileSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get profileSignIn;
+
+  /// Text de la interfície: profileRegisterPrompt.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens compte? Registra’t'**
+  String get profileRegisterPrompt;
+
+  /// Text de la interfície: profileChangeUsername.
+  ///
+  /// In ca, this message translates to:
+  /// **'Canvia el nom d’usuari'**
+  String get profileChangeUsername;
+
+  /// Text de la interfície: profileUsername.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari'**
+  String get profileUsername;
+
+  /// Text de la interfície: profileSave.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa'**
+  String get profileSave;
+
+  /// Text de la interfície: profileConnected.
+  ///
+  /// In ca, this message translates to:
+  /// **'Connectat'**
+  String get profileConnected;
+
+  /// Text de la interfície: profileDisconnected.
+  ///
+  /// In ca, this message translates to:
+  /// **'No es pot connectar'**
+  String get profileDisconnected;
+
+  /// Text de la interfície: profileServerStatus.
+  ///
+  /// In ca, this message translates to:
+  /// **'estat: {status}'**
+  String profileServerStatus(String status);
+
+  /// Text de la interfície: navForYou.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per a tu'**
+  String get navForYou;
+
+  /// Text de la interfície: profileChangePhoto.
+  ///
+  /// In ca, this message translates to:
+  /// **'Canvia la foto de perfil'**
+  String get profileChangePhoto;
+
+  /// Text de la interfície: profileTakePhoto.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fes una foto'**
+  String get profileTakePhoto;
+
+  /// Text de la interfície: profileChoosePhoto.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria de la galeria'**
+  String get profileChoosePhoto;
+
+  /// Text de la interfície: profilePickerError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut obrir la càmera o la galeria'**
+  String get profilePickerError;
+
+  /// Text de la interfície: profilePhotoUpdated.
+  ///
+  /// In ca, this message translates to:
+  /// **'Foto de perfil actualitzada'**
+  String get profilePhotoUpdated;
+
+  /// Text de la interfície: profileUploadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut pujar la foto'**
+  String get profileUploadError;
+
+  /// Text de la interfície: profileCropError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut retallar la imatge'**
+  String get profileCropError;
+
+  /// Text de la interfície: profileCropTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Retalla la foto'**
+  String get profileCropTitle;
+
+  /// Text de la interfície: profileCropInstructions.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mou i amplia la foto perquè quedi dins del quadrat.'**
+  String get profileCropInstructions;
+
+  /// Text de la interfície: profileCropCancel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·la'**
+  String get profileCropCancel;
+
+  /// Text de la interfície: profileCropping.
+  ///
+  /// In ca, this message translates to:
+  /// **'Retallant…'**
+  String get profileCropping;
+
+  /// Text de la interfície: profileCropDone.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fet'**
+  String get profileCropDone;
+
+  /// Text de la interfície: authUsernameRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari és obligatori.'**
+  String get authUsernameRequired;
+
+  /// Text de la interfície: authUsernameLength.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari ha de tenir entre 3 i 30 caràcters.'**
+  String get authUsernameLength;
+
+  /// Text de la interfície: authUsernameCharacters.
+  ///
+  /// In ca, this message translates to:
+  /// **'Utilitza només lletres, números, punt, guió o guió baix.'**
+  String get authUsernameCharacters;
+
+  /// Text de la interfície: authEmailRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'El correu electrònic és obligatori.'**
+  String get authEmailRequired;
+
+  /// Text de la interfície: authEmailInvalid.
+  ///
+  /// In ca, this message translates to:
+  /// **'Introdueix un correu electrònic vàlid.'**
+  String get authEmailInvalid;
+
+  /// Text de la interfície: authPasswordRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya és obligatòria.'**
+  String get authPasswordRequired;
+
+  /// Text de la interfície: authPasswordShort.
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya ha de tenir almenys 8 caràcters.'**
+  String get authPasswordShort;
+
+  /// Text de la interfície: authPasswordLong.
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no pot superar els 72 bytes UTF-8.'**
+  String get authPasswordLong;
+
+  /// Text de la interfície: authPasswordControls.
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no pot contenir caràcters de control.'**
+  String get authPasswordControls;
+
+  /// Text de la interfície: authPasswordMismatch.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les contrasenyes no coincideixen.'**
+  String get authPasswordMismatch;
+
+  /// Text de la interfície: loginPasswordChanged.
+  ///
+  /// In ca, this message translates to:
+  /// **'Contrasenya canviada. Ja pots iniciar sessió amb la nova.'**
+  String get loginPasswordChanged;
+
+  /// Text de la interfície: loginSessionSaveError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar la sessió de forma segura. Torna-ho a provar.'**
+  String get loginSessionSaveError;
+
+  /// Text de la interfície: loginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get loginTitle;
+
+  /// Text de la interfície: loginWelcome.
+  ///
+  /// In ca, this message translates to:
+  /// **'Benvingut/da de nou'**
+  String get loginWelcome;
+
+  /// Text de la interfície: loginIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per accedir al teu perfil i les teves preferències.'**
+  String get loginIntro;
+
+  /// Text de la interfície: loginEmail.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correu electrònic'**
+  String get loginEmail;
+
+  /// Text de la interfície: loginPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Contrasenya'**
+  String get loginPassword;
+
+  /// Text de la interfície: loginShowPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mostra la contrasenya'**
+  String get loginShowPassword;
+
+  /// Text de la interfície: loginHidePassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amaga la contrasenya'**
+  String get loginHidePassword;
+
+  /// Text de la interfície: loginForgotPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'He oblidat la contrasenya'**
+  String get loginForgotPassword;
+
+  /// Text de la interfície: registerSessionSaveError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El compte s’ha creat, però no s’ha pogut desar la sessió de forma segura. Inicia sessió per continuar.'**
+  String get registerSessionSaveError;
+
+  /// Text de la interfície: registerTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Crear compte'**
+  String get registerTitle;
+
+  /// Text de la interfície: registerWelcome.
+  ///
+  /// In ca, this message translates to:
+  /// **'Uneix-te a Caliu'**
+  String get registerWelcome;
+
+  /// Text de la interfície: registerIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Crea el teu compte per accedir a les funcionalitats personalitzades.'**
+  String get registerIntro;
+
+  /// Text de la interfície: registerUsername.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari'**
+  String get registerUsername;
+
+  /// Text de la interfície: registerEmail.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correu electrònic'**
+  String get registerEmail;
+
+  /// Text de la interfície: registerPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Contrasenya'**
+  String get registerPassword;
+
+  /// Text de la interfície: registerPasswordHelp.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mínim 8 caràcters Unicode i màxim 72 bytes UTF-8.'**
+  String get registerPasswordHelp;
+
+  /// Text de la interfície: registerShowPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mostra la contrasenya'**
+  String get registerShowPassword;
+
+  /// Text de la interfície: registerHidePassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amaga la contrasenya'**
+  String get registerHidePassword;
+
+  /// Text de la interfície: registerConfirmPassword.
+  ///
+  /// In ca, this message translates to:
+  /// **'Repeteix la contrasenya'**
+  String get registerConfirmPassword;
+
+  /// Text de la interfície: passwordResetSendError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut enviar el correu. Torna-ho a provar.'**
+  String get passwordResetSendError;
+
+  /// Text de la interfície: passwordResetTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'He oblidat la contrasenya'**
+  String get passwordResetTitle;
+
+  /// Text de la interfície: passwordResetRecover.
+  ///
+  /// In ca, this message translates to:
+  /// **'Recupera el teu compte'**
+  String get passwordResetRecover;
+
+  /// Text de la interfície: passwordResetIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu el correu del teu compte i t\'enviarem un codi per establir una contrasenya nova.'**
+  String get passwordResetIntro;
+
+  /// Text de la interfície: passwordResetEmail.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correu electrònic'**
+  String get passwordResetEmail;
+
+  /// Text de la interfície: passwordResetSend.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia les instruccions'**
+  String get passwordResetSend;
+
+  /// Text de la interfície: passwordResetHaveCode.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja tinc un codi'**
+  String get passwordResetHaveCode;
+
+  /// Text de la interfície: passwordResetCheckEmail.
+  ///
+  /// In ca, this message translates to:
+  /// **'Revisa el teu correu'**
+  String get passwordResetCheckEmail;
+
+  /// Text de la interfície: passwordResetEmailSent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Si {email} correspon a un compte de Caliu, rebràs un correu amb un codi per canviar la contrasenya. El codi caduca d’aquí a una estona.'**
+  String passwordResetEmailSent(String email);
+
+  /// Text de la interfície: passwordResetEnterCode.
+  ///
+  /// In ca, this message translates to:
+  /// **'Introdueix el codi'**
+  String get passwordResetEnterCode;
+
+  /// Text de la interfície: passwordResetResend.
+  ///
+  /// In ca, this message translates to:
+  /// **'No l\'he rebut: torna a enviar'**
+  String get passwordResetResend;
+
+  /// Text de la interfície: passwordResetChangeError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.'**
+  String get passwordResetChangeError;
+
+  /// Text de la interfície: newPasswordTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nova contrasenya'**
+  String get newPasswordTitle;
+
+  /// Text de la interfície: newPasswordIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu el codi que t\'hem enviat per correu i la contrasenya nova.'**
+  String get newPasswordIntro;
+
+  /// Text de la interfície: newPasswordCode.
+  ///
+  /// In ca, this message translates to:
+  /// **'Codi del correu'**
+  String get newPasswordCode;
+
+  /// Text de la interfície: newPasswordCodeRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu el codi del correu.'**
+  String get newPasswordCodeRequired;
+
+  /// Text de la interfície: newPasswordLabel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Contrasenya nova'**
+  String get newPasswordLabel;
+
+  /// Text de la interfície: newPasswordShow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mostra la contrasenya'**
+  String get newPasswordShow;
+
+  /// Text de la interfície: newPasswordHide.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amaga la contrasenya'**
+  String get newPasswordHide;
+
+  /// Text de la interfície: newPasswordConfirm.
+  ///
+  /// In ca, this message translates to:
+  /// **'Repeteix la contrasenya nova'**
+  String get newPasswordConfirm;
+
+  /// Text de la interfície: newPasswordSave.
+  ///
+  /// In ca, this message translates to:
+  /// **'Canvia la contrasenya'**
+  String get newPasswordSave;
+
+  /// Text de la interfície: eventDatePending.
+  ///
+  /// In ca, this message translates to:
+  /// **'Data per confirmar'**
+  String get eventDatePending;
+
+  /// Text de la interfície: eventToday.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avui'**
+  String get eventToday;
+
+  /// Text de la interfície: eventTomorrow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Demà'**
+  String get eventTomorrow;
+
+  /// Text de la interfície: eventUntil.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fins al {date}'**
+  String eventUntil(String date);
+
+  /// Text de la interfície: eventDateTime.
+  ///
+  /// In ca, this message translates to:
+  /// **'{date} · {time} h'**
+  String eventDateTime(String date, String time);
+
+  /// Text de la interfície: eventKilometers.
+  ///
+  /// In ca, this message translates to:
+  /// **'{distance} km'**
+  String eventKilometers(String distance);
+
+  /// Text de la interfície: eventFree.
+  ///
+  /// In ca, this message translates to:
+  /// **'Gratuït'**
+  String get eventFree;
+
+  /// Text de la interfície: eventLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Error carregant l\'esdeveniment'**
+  String get eventLoadError;
+
+  /// Text de la interfície: eventComingSoon.
+  ///
+  /// In ca, this message translates to:
+  /// **'{action} (properament)'**
+  String eventComingSoon(String action);
+
+  /// Text de la interfície: eventInvalidOfficialUrl.
+  ///
+  /// In ca, this message translates to:
+  /// **'L’enllaç oficial no és vàlid'**
+  String get eventInvalidOfficialUrl;
+
+  /// Text de la interfície: eventOpenUrlError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut obrir l’enllaç'**
+  String get eventOpenUrlError;
+
+  /// Text de la interfície: eventLocationUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'La ubicació de l’esdeveniment no està disponible'**
+  String get eventLocationUnavailable;
+
+  /// Text de la interfície: eventRouteError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut obrir la ruta a Google Maps'**
+  String get eventRouteError;
+
+  /// Text de la interfície: eventRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get eventRetry;
+
+  /// Text de la interfície: eventShare.
+  ///
+  /// In ca, this message translates to:
+  /// **'Compartir'**
+  String get eventShare;
+
+  /// Text de la interfície: eventCalendarError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut obrir Google Calendar'**
+  String get eventCalendarError;
+
+  /// Text de la interfície: eventAddToCalendar.
+  ///
+  /// In ca, this message translates to:
+  /// **'Afegir al calendari'**
+  String get eventAddToCalendar;
+
+  /// Text de la interfície: eventShowOnMap.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure al mapa'**
+  String get eventShowOnMap;
+
+  /// Text de la interfície: eventAbout.
+  ///
+  /// In ca, this message translates to:
+  /// **'SOBRE L\'ESDEVENIMENT'**
+  String get eventAbout;
+
+  /// Text de la interfície: eventOfficialWebsite.
+  ///
+  /// In ca, this message translates to:
+  /// **'Web oficial'**
+  String get eventOfficialWebsite;
+
+  /// Text de la interfície: eventDirections.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure ruta'**
+  String get eventDirections;
+
+  /// Text de la interfície: eventViewDetails.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure fitxa'**
+  String get eventViewDetails;
+
+  /// Text de la interfície: mapRationaleTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ubicació'**
+  String get mapRationaleTitle;
+
+  /// Text de la interfície: mapRationaleBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Caliu fa servir la teva ubicació per centrar el mapa i mostrar-te esdeveniments a prop. No la compartim amb tercers.'**
+  String get mapRationaleBody;
+
+  /// Text de la interfície: mapRationaleContinue.
+  ///
+  /// In ca, this message translates to:
+  /// **'Continuar'**
+  String get mapRationaleContinue;
+
+  /// Text de la interfície: mapRationaleNotNow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara no'**
+  String get mapRationaleNotNow;
+
+  /// Text de la interfície: mapBannerDenied.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense ubicació: explora Catalunya o cerca per comarca i municipi.'**
+  String get mapBannerDenied;
+
+  /// Text de la interfície: mapBannerDeniedForever.
+  ///
+  /// In ca, this message translates to:
+  /// **'Permís d\'ubicació bloquejat. Obre la configuració per activar-lo.'**
+  String get mapBannerDeniedForever;
+
+  /// Text de la interfície: mapBannerServiceOff.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els serveis d\'ubicació estan desactivats.'**
+  String get mapBannerServiceOff;
+
+  /// Text de la interfície: mapBannerGpsFailed.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut obtenir el GPS.'**
+  String get mapBannerGpsFailed;
+
+  /// Text de la interfície: mapSettings.
+  ///
+  /// In ca, this message translates to:
+  /// **'Configuració'**
+  String get mapSettings;
+
+  /// Text de la interfície: mapRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Reintentar'**
+  String get mapRetry;
+
+  /// Text de la interfície: mapOpenSettingsTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Permís d\'ubicació'**
+  String get mapOpenSettingsTitle;
+
+  /// Text de la interfície: mapOpenSettingsBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has bloquejat l\'accés a la ubicació. Sense aquest permís no podem centrar el mapa a la teva posició.\n\nVols obrir la configuració de l\'app per activar-lo?'**
+  String get mapOpenSettingsBody;
+
+  /// Text de la interfície: mapOpenSettingsConfirm.
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir configuració'**
+  String get mapOpenSettingsConfirm;
+
+  /// Text de la interfície: mapComarcaLabel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comarca'**
+  String get mapComarcaLabel;
+
+  /// Text de la interfície: mapMunicipalityLabel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Municipi'**
+  String get mapMunicipalityLabel;
+
+  /// Text de la interfície: mapAllComarques.
+  ///
+  /// In ca, this message translates to:
+  /// **'Totes les comarques'**
+  String get mapAllComarques;
+
+  /// Text de la interfície: mapAllMunicipalities.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tots els municipis'**
+  String get mapAllMunicipalities;
+
+  /// Text de la interfície: mapLocationsLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les comarques i els municipis.'**
+  String get mapLocationsLoadError;
+
+  /// Text de la interfície: mapNoEventsForPlace.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap esdeveniment amb ubicació per a aquesta localitat.'**
+  String get mapNoEventsForPlace;
+
+  /// Text de la interfície: mapEventsLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els esdeveniments.'**
+  String get mapEventsLoadError;
+
+  /// Text de la interfície: mapNoEventsInRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap esdeveniment amb ubicació en aquest radi.'**
+  String get mapNoEventsInRadius;
+
+  /// Text de la interfície: mapOpenMapsError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut obrir Google Maps'**
+  String get mapOpenMapsError;
+
+  /// Text de la interfície: mapTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mapa'**
+  String get mapTitle;
+
+  /// Text de la interfície: mapRecenter.
+  ///
+  /// In ca, this message translates to:
+  /// **'Centrar a la meva ubicació'**
+  String get mapRecenter;
+
+  /// Text de la interfície: mapEnableLocation.
+  ///
+  /// In ca, this message translates to:
+  /// **'Activar ubicació'**
+  String get mapEnableLocation;
+
+  /// Text de la interfície: mapSearch.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca'**
+  String get mapSearch;
+
+  /// Text de la interfície: mapRefresh.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actualitzar'**
+  String get mapRefresh;
+
+  /// Text de la interfície: mapOpenInMaps.
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir a Google Maps ↗'**
+  String get mapOpenInMaps;
+
+  /// Text de la interfície: searchLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Error cercant esdeveniments'**
+  String get searchLoadError;
+
+  /// Text de la interfície: searchLocationsError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les comarques i els municipis.'**
+  String get searchLocationsError;
+
+  /// Text de la interfície: searchFilter.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtrar'**
+  String get searchFilter;
+
+  /// Text de la interfície: searchCloseFilters.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar filtres'**
+  String get searchCloseFilters;
+
+  /// Text de la interfície: searchReset.
+  ///
+  /// In ca, this message translates to:
+  /// **'Restablir tot'**
+  String get searchReset;
+
+  /// Text de la interfície: searchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca esdeveniments, llocs…'**
+  String get searchHint;
+
+  /// Text de la interfície: searchClear.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar cerca'**
+  String get searchClear;
+
+  /// Text de la interfície: searchCategories.
+  ///
+  /// In ca, this message translates to:
+  /// **'CATEGORIES'**
+  String get searchCategories;
+
+  /// Text de la interfície: searchAllCounties.
+  ///
+  /// In ca, this message translates to:
+  /// **'Totes les comarques'**
+  String get searchAllCounties;
+
+  /// Text de la interfície: searchAllMunicipalities.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tots els municipis'**
+  String get searchAllMunicipalities;
+
+  /// Text de la interfície: searchCounty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comarca'**
+  String get searchCounty;
+
+  /// Text de la interfície: searchMunicipality.
+  ///
+  /// In ca, this message translates to:
+  /// **'Municipi'**
+  String get searchMunicipality;
+
+  /// Text de la interfície: searchNoLocations.
+  ///
+  /// In ca, this message translates to:
+  /// **'No hi ha localitats disponibles.'**
+  String get searchNoLocations;
+
+  /// Text de la interfície: searchReloadLocations.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a carregar localitats'**
+  String get searchReloadLocations;
+
+  /// Text de la interfície: searchPrice.
+  ///
+  /// In ca, this message translates to:
+  /// **'PREU'**
+  String get searchPrice;
+
+  /// Text de la interfície: searchAnyPrice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tots'**
+  String get searchAnyPrice;
+
+  /// Text de la interfície: searchFree.
+  ///
+  /// In ca, this message translates to:
+  /// **'Gratuïts'**
+  String get searchFree;
+
+  /// Text de la interfície: searchPaid.
+  ///
+  /// In ca, this message translates to:
+  /// **'De pagament'**
+  String get searchPaid;
+
+  /// Text de la interfície: searchDateTime.
+  ///
+  /// In ca, this message translates to:
+  /// **'DATA I HORA'**
+  String get searchDateTime;
+
+  /// Text de la interfície: searchCounting.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comptant…'**
+  String get searchCounting;
+
+  /// Text de la interfície: searchUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'No disponible'**
+  String get searchUnavailable;
+
+  /// Text de la interfície: searchApply.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aplicar filtres'**
+  String get searchApply;
+
+  /// Text de la interfície: searchRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'RADI DE DISTÀNCIA'**
+  String get searchRadius;
+
+  /// Text de la interfície: searchLocating.
+  ///
+  /// In ca, this message translates to:
+  /// **'Obtenint ubicació…'**
+  String get searchLocating;
+
+  /// Text de la interfície: searchRemoveRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Treure radi'**
+  String get searchRemoveRadius;
+
+  /// Text de la interfície: searchTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca'**
+  String get searchTitle;
+
+  /// Text de la interfície: searchFilters.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtres'**
+  String get searchFilters;
+
+  /// Text de la interfície: searchSearching.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cercant…'**
+  String get searchSearching;
+
+  /// Text de la interfície: searchSubmit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cercar'**
+  String get searchSubmit;
+
+  /// Text de la interfície: searchRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get searchRetry;
+
+  /// Text de la interfície: searchEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap esdeveniment amb aquests criteris'**
+  String get searchEmpty;
+
+  /// Text de la interfície: searchEventCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{{count} esdeveniment} other{{count} esdeveniments}}'**
+  String searchEventCount(int count);
+
+  /// Text de la interfície: searchToday.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avui'**
+  String get searchToday;
+
+  /// Text de la interfície: searchTomorrow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Demà'**
+  String get searchTomorrow;
+
+  /// Text de la interfície: searchWeekend.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap de setmana'**
+  String get searchWeekend;
+
+  /// Text de la interfície: searchLocationRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'No podem aplicar el radi sense la teva ubicació. Activa-la i torna-ho a provar.'**
+  String get searchLocationRequired;
+
+  /// Text de la interfície: searchCountError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut calcular el recompte.'**
+  String get searchCountError;
+
+  /// Text de la interfície: preferencesLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les categories o preferències. Torna-ho a provar.'**
+  String get preferencesLoadError;
+
+  /// Text de la interfície: preferencesSaveError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut desar les preferències. Torna-ho a provar.'**
+  String get preferencesSaveError;
+
+  /// Text de la interfície: preferencesTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferències culturals'**
+  String get preferencesTitle;
+
+  /// Text de la interfície: preferencesRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna-ho a provar'**
+  String get preferencesRetry;
+
+  /// Text de la interfície: preferencesRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Radi d’activitat'**
+  String get preferencesRadius;
+
+  /// Text de la interfície: preferencesRadiusDescription.
+  ///
+  /// In ca, this message translates to:
+  /// **'El mapa i la cerca mostraran els esdeveniments a menys de {distance} km de la teva ubicació.'**
+  String preferencesRadiusDescription(String distance);
+
+  /// Text de la interfície: preferencesNoDistanceLimit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense límit de distància.'**
+  String get preferencesNoDistanceLimit;
+
+  /// Text de la interfície: preferencesNoCategories.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara mateix no hi ha categories disponibles.'**
+  String get preferencesNoCategories;
+
+  /// Text de la interfície: preferencesChooseCategories.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria les categories que t’interessen'**
+  String get preferencesChooseCategories;
+
+  /// Text de la interfície: preferencesSave.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa preferències'**
+  String get preferencesSave;
+
+  /// Text de la interfície: publicSharedEvents.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, =0{Cap acte compartit} one{1 acte compartit} other{{count} actes compartits}}'**
+  String publicSharedEvents(int count);
+
+  /// Text de la interfície: publicFollowersNoun.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{seguidor} other{seguidors}}'**
+  String publicFollowersNoun(int count);
+
+  /// Text de la interfície: publicFollowingNoun.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{seguit} other{seguits}}'**
+  String publicFollowingNoun(int count);
+
+  /// Text de la interfície: publicLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar el perfil'**
+  String get publicLoadError;
+
+  /// Text de la interfície: publicFollowError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut actualitzar el seguiment'**
+  String get publicFollowError;
+
+  /// Text de la interfície: publicUnfollowed.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has deixat de seguir {username}'**
+  String publicUnfollowed(String username);
+
+  /// Text de la interfície: publicFollowed.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara segueixes {username}'**
+  String publicFollowed(String username);
+
+  /// Text de la interfície: publicLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure perfils d\'altres usuaris.'**
+  String get publicLoginNotice;
+
+  /// Text de la interfície: publicLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure perfils d\'altres usuaris'**
+  String get publicLoginTitle;
+
+  /// Text de la interfície: publicSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get publicSignIn;
+
+  /// Text de la interfície: publicNotFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari no existeix'**
+  String get publicNotFound;
+
+  /// Text de la interfície: publicNotFoundBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Potser ha canviat de nom o ha eliminat el compte. Comprova l\'enllaç i torna-ho a provar.'**
+  String get publicNotFoundBody;
+
+  /// Text de la interfície: publicRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get publicRetry;
+
+  /// Text de la interfície: publicSharedEventsHelp.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments als quals heu anat tots dos'**
+  String get publicSharedEventsHelp;
+
+  /// Text de la interfície: publicFollowing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguint'**
+  String get publicFollowing;
+
+  /// Text de la interfície: publicFollow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguir'**
+  String get publicFollow;
+
+  /// Text de la interfície: followListCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{label} · {count}'**
+  String followListCount(String label, int count);
+
+  /// Text de la interfície: followListLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les llistes'**
+  String get followListLoadError;
+
+  /// Text de la interfície: followListFollowers.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguidors'**
+  String get followListFollowers;
+
+  /// Text de la interfície: followListFollowing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguits'**
+  String get followListFollowing;
+
+  /// Text de la interfície: followListRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get followListRetry;
+
+  /// Text de la interfície: followListNoFollowers.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no té seguidors'**
+  String get followListNoFollowers;
+
+  /// Text de la interfície: followListNoFollowing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no segueix ningú'**
+  String get followListNoFollowing;
+
+  /// Text de la interfície: followListYouFollow.
+  ///
+  /// In ca, this message translates to:
+  /// **'El segueixes'**
+  String get followListYouFollow;
+
+  /// Text de la interfície: achievementsUnlocked.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aconseguida'**
+  String get achievementsUnlocked;
+
+  /// Text de la interfície: achievementsFraction.
+  ///
+  /// In ca, this message translates to:
+  /// **'{progress}/{target}'**
+  String achievementsFraction(int progress, int target);
+
+  /// Text de la interfície: achievementsLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els assoliments'**
+  String get achievementsLoadError;
+
+  /// Text de la interfície: achievementsLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus assoliments.'**
+  String get achievementsLoginNotice;
+
+  /// Text de la interfície: achievementsTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliments'**
+  String get achievementsTitle;
+
+  /// Text de la interfície: achievementsLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus assoliments'**
+  String get achievementsLoginTitle;
+
+  /// Text de la interfície: achievementsSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get achievementsSignIn;
+
+  /// Text de la interfície: achievementsRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get achievementsRetry;
+
+  /// Text de la interfície: achievementsEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no hi ha assoliments disponibles'**
+  String get achievementsEmpty;
+
+  /// Text de la interfície: achievementsCollection.
+  ///
+  /// In ca, this message translates to:
+  /// **'{unlocked} de {total, plural, one{{total} medalla} other{{total} medalles}}'**
+  String achievementsCollection(int unlocked, int total);
+
+  /// Text de la interfície: achievementsComplete.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has completat la col·lecció!'**
+  String get achievementsComplete;
+
+  /// Text de la interfície: achievementsKeepGoing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Continua participant per completar la col·lecció.'**
+  String get achievementsKeepGoing;
+
+  /// Text de la interfície: achievementsMedalUnlocked.
+  ///
+  /// In ca, this message translates to:
+  /// **'Medalla aconseguida'**
+  String get achievementsMedalUnlocked;
+
+  /// Text de la interfície: achievementsMedalLocked.
+  ///
+  /// In ca, this message translates to:
+  /// **'Medalla bloquejada'**
+  String get achievementsMedalLocked;
+
+  /// Text de la interfície: achievementsUnlockedExclamation.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aconseguida!'**
+  String get achievementsUnlockedExclamation;
+
+  /// Text de la interfície: achievementsProgress.
+  ///
+  /// In ca, this message translates to:
+  /// **'Progrés: {progress} de {target}'**
+  String achievementsProgress(int progress, int target);
+
+  /// Text de la interfície: activityToday.
+  ///
+  /// In ca, this message translates to:
+  /// **'avui'**
+  String get activityToday;
+
+  /// Text de la interfície: activityYesterday.
+  ///
+  /// In ca, this message translates to:
+  /// **'ahir'**
+  String get activityYesterday;
+
+  /// Text de la interfície: activityDaysAgo.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{fa 1 dia} other{fa {count} dies}}'**
+  String activityDaysAgo(int count);
+
+  /// Text de la interfície: activityRecentPeriod.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Darrer mes} other{Darrers {count} mesos}}'**
+  String activityRecentPeriod(int count);
+
+  /// Text de la interfície: activityLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'activitat'**
+  String get activityLoadError;
+
+  /// Text de la interfície: activityLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure la teva activitat.'**
+  String get activityLoginNotice;
+
+  /// Text de la interfície: activityLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure la teva activitat'**
+  String get activityLoginTitle;
+
+  /// Text de la interfície: activitySignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get activitySignIn;
+
+  /// Text de la interfície: activityRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get activityRetry;
+
+  /// Text de la interfície: activityEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no hi ha activitat'**
+  String get activityEmpty;
+
+  /// Text de la interfície: activityEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquí veuràs els esdeveniments als quals assisteixis.'**
+  String get activityEmptyBody;
+
+  /// Text de la interfície: activityNoRecent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap assistència en aquest període.'**
+  String get activityNoRecent;
+
+  /// Text de la interfície: activityOlder.
+  ///
+  /// In ca, this message translates to:
+  /// **'Anteriors'**
+  String get activityOlder;
+
+  /// Text de la interfície: activitySectionCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{title} · {count}'**
+  String activitySectionCount(String title, int count);
+
+  /// Text de la interfície: activityAttendedWhen.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has assistit a · {when}'**
+  String activityAttendedWhen(String when);
+
+  /// Text de la interfície: attendedYearCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{year} · {count, plural, one{{count} esdeveniment} other{{count} esdeveniments}}'**
+  String attendedYearCount(String year, int count);
+
+  /// Text de la interfície: attendedLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'historial'**
+  String get attendedLoadError;
+
+  /// Text de la interfície: attendedLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure el teu historial.'**
+  String get attendedLoginNotice;
+
+  /// Text de la interfície: attendedLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure el teu historial'**
+  String get attendedLoginTitle;
+
+  /// Text de la interfície: attendedSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get attendedSignIn;
+
+  /// Text de la interfície: attendedRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get attendedRetry;
+
+  /// Text de la interfície: attendedEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no has assistit a cap esdeveniment'**
+  String get attendedEmpty;
+
+  /// Text de la interfície: attendedEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan assisteixis a exposicions, fires o concerts, els trobaràs aquí per recordar-los.'**
+  String get attendedEmptyBody;
+
+  /// Text de la interfície: favoritesRemoveError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut treure dels preferits'**
+  String get favoritesRemoveError;
+
+  /// Text de la interfície: favoritesRestoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut tornar a afegir als preferits'**
+  String get favoritesRestoreError;
+
+  /// Text de la interfície: favoritesRemoved.
+  ///
+  /// In ca, this message translates to:
+  /// **'\"{title}\" eliminat de preferits'**
+  String favoritesRemoved(String title);
+
+  /// Text de la interfície: favoritesUndo.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desfer'**
+  String get favoritesUndo;
+
+  /// Text de la interfície: favoritesLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus preferits'**
+  String get favoritesLoginTitle;
+
+  /// Text de la interfície: favoritesSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get favoritesSignIn;
+
+  /// Text de la interfície: favoritesRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get favoritesRetry;
+
+  /// Text de la interfície: favoritesEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens preferits'**
+  String get favoritesEmpty;
+
+  /// Text de la interfície: favoritesEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca el cor d\'un esdeveniment per guardar-lo aquí i trobar-lo fàcilment.'**
+  String get favoritesEmptyBody;
+
+  /// Text de la interfície: favoritesRemove.
+  ///
+  /// In ca, this message translates to:
+  /// **'Treure'**
+  String get favoritesRemove;
+
+  /// Text de la interfície: favoritesLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per guardar els teus preferits.'**
+  String get favoritesLoginNotice;
+
+  /// Text de la interfície: favoritesLoginDialogTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guarda els teus preferits'**
+  String get favoritesLoginDialogTitle;
+
+  /// Text de la interfície: favoritesLoginDialogBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per guardar esdeveniments a Preferits i trobar-los des de qualsevol dispositiu.'**
+  String get favoritesLoginDialogBody;
+
+  /// Text de la interfície: favoritesNotNow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara no'**
+  String get favoritesNotNow;
+
+  /// Text de la interfície: favoritesLoginAction.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get favoritesLoginAction;
+
+  /// Text de la interfície: favoritesUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut actualitzar els preferits'**
+  String get favoritesUpdateError;
+
+  /// Text de la interfície: favoritesSaved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desat'**
+  String get favoritesSaved;
+
+  /// Text de la interfície: favoritesSave.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desar'**
+  String get favoritesSave;
+
+  /// Text de la interfície: favoritesRemoveTooltip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Treure de preferits'**
+  String get favoritesRemoveTooltip;
+
+  /// Text de la interfície: favoritesAddTooltip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Afegir a preferits'**
+  String get favoritesAddTooltip;
+
+  /// Text de la interfície: favoritesAdded.
+  ///
+  /// In ca, this message translates to:
+  /// **'Afegit a preferits'**
+  String get favoritesAdded;
+
+  /// Text de la interfície: alertsUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut actualitzar les alertes'**
+  String get alertsUpdateError;
+
+  /// Text de la interfície: alertsMute.
+  ///
+  /// In ca, this message translates to:
+  /// **'Silenciar alertes'**
+  String get alertsMute;
+
+  /// Text de la interfície: alertsEnable.
+  ///
+  /// In ca, this message translates to:
+  /// **'Activar alertes'**
+  String get alertsEnable;
+
+  /// Text de la interfície: alertsEnabledFor.
+  ///
+  /// In ca, this message translates to:
+  /// **'Alertes activades per a \"{title}\"'**
+  String alertsEnabledFor(String title);
+
+  /// Text de la interfície: alertsMutedFor.
+  ///
+  /// In ca, this message translates to:
+  /// **'Alertes silenciades per a \"{title}\"'**
+  String alertsMutedFor(String title);
+
+  /// Text de la interfície: publicViewProfile.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure el perfil de {username}'**
+  String publicViewProfile(String username);
+
+  /// Text de la interfície: recommendationsLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les recomanacions. Torna-ho a provar.'**
+  String get recommendationsLoadError;
+
+  /// Text de la interfície: recommendationsLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure les teves recomanacions.'**
+  String get recommendationsLoginNotice;
+
+  /// Text de la interfície: recommendationsTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per a tu'**
+  String get recommendationsTitle;
+
+  /// Text de la interfície: recommendationsLoading.
+  ///
+  /// In ca, this message translates to:
+  /// **'Carregant recomanacions…'**
+  String get recommendationsLoading;
+
+  /// Text de la interfície: recommendationsRefresh.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actualitzar'**
+  String get recommendationsRefresh;
+
+  /// Text de la interfície: recommendationsLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure recomanacions per a tu'**
+  String get recommendationsLoginTitle;
+
+  /// Text de la interfície: recommendationsLoginBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les fem a partir dels teus preferits, les teves preferències i la teva ubicació.'**
+  String get recommendationsLoginBody;
+
+  /// Text de la interfície: recommendationsSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get recommendationsSignIn;
+
+  /// Text de la interfície: recommendationsRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get recommendationsRetry;
+
+  /// Text de la interfície: recommendationsEmptyRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'No hi ha recomanacions dins del teu radi d\'activitat'**
+  String get recommendationsEmptyRadius;
+
+  /// Text de la interfície: recommendationsEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tenim recomanacions per a tu'**
+  String get recommendationsEmpty;
+
+  /// Text de la interfície: recommendationsExpandRadius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pots ampliar el radi a Perfil → Preferències.'**
+  String get recommendationsExpandRadius;
+
+  /// Text de la interfície: recommendationsChoosePreferences.
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca alguns esdeveniments com a preferits o tria les teves categories a Perfil → Preferències.'**
+  String get recommendationsChoosePreferences;
+
+  /// Text de la interfície: recommendationsCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{{count} recomanació} other{{count} recomanacions}}'**
+  String recommendationsCount(int count);
+
+  /// Text de la interfície: homeForYou.
+  ///
+  /// In ca, this message translates to:
+  /// **'PER A TU'**
+  String get homeForYou;
+
+  /// Text de la interfície: homeRecommendations.
+  ///
+  /// In ca, this message translates to:
+  /// **'Recomanacions'**
+  String get homeRecommendations;
+
+  /// Text de la interfície: homeSeeAll.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure tot'**
+  String get homeSeeAll;
+
+  /// Text de la interfície: homeSeeAllRecommendations.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure totes les recomanacions'**
+  String get homeSeeAllRecommendations;
+
+  /// Text de la interfície: chatSuggestionToday.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què puc fer avui a Barcelona?'**
+  String get chatSuggestionToday;
+
+  /// Text de la interfície: chatSuggestionFamily.
+  ///
+  /// In ca, this message translates to:
+  /// **'Plans amb nens aquest cap de setmana'**
+  String get chatSuggestionFamily;
+
+  /// Text de la interfície: chatSuggestionConcerts.
+  ///
+  /// In ca, this message translates to:
+  /// **'Concerts gratuïts aquesta setmana'**
+  String get chatSuggestionConcerts;
+
+  /// Text de la interfície: chatNewSaved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Conversa nova. L\'anterior és a l\'historial.'**
+  String get chatNewSaved;
+
+  /// Text de la interfície: chatNewNotSaved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Conversa nova. L\'anterior no s\'ha pogut desar a l\'historial.'**
+  String get chatNewNotSaved;
+
+  /// Text de la interfície: chatTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistent Caliu'**
+  String get chatTitle;
+
+  /// Text de la interfície: chatHistory.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de converses'**
+  String get chatHistory;
+
+  /// Text de la interfície: chatNewConversation.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nova conversa'**
+  String get chatNewConversation;
+
+  /// Text de la interfície: chatWelcome.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hola! Sóc l\'assistent de Caliu'**
+  String get chatWelcome;
+
+  /// Text de la interfície: chatIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pregunta\'m què fer, on i quan, i et proposaré plans culturals.'**
+  String get chatIntro;
+
+  /// Text de la interfície: chatLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per parlar amb l\'assistent'**
+  String get chatLoginTitle;
+
+  /// Text de la interfície: chatSignIn.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get chatSignIn;
+
+  /// Text de la interfície: chatClose.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar'**
+  String get chatClose;
+
+  /// Text de la interfície: chatInputHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pregunta què fer, on i quan…'**
+  String get chatInputHint;
+
+  /// Text de la interfície: chatSend.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviar'**
+  String get chatSend;
+
+  /// Text de la interfície: chatCharacterCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{current}/{maximum}'**
+  String chatCharacterCount(int current, int maximum);
+
+  /// Text de la interfície: chatHistoryUnexpectedError.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha produït un error inesperat. Torna-ho a provar.'**
+  String get chatHistoryUnexpectedError;
+
+  /// Text de la interfície: chatHistoryTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de converses'**
+  String get chatHistoryTitle;
+
+  /// Text de la interfície: chatHistoryLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'historial'**
+  String get chatHistoryLoadError;
+
+  /// Text de la interfície: chatHistoryRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna-ho a provar'**
+  String get chatHistoryRetry;
+
+  /// Text de la interfície: chatHistoryEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens cap conversa'**
+  String get chatHistoryEmpty;
+
+  /// Text de la interfície: chatHistoryEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan facis una pregunta a l\'assistent, la conversa apareixerà aquí perquè la puguis tornar a obrir.'**
+  String get chatHistoryEmptyBody;
+
+  /// Text de la interfície: chatHistoryCurrent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Conversa actual'**
+  String get chatHistoryCurrent;
+
+  /// Text de la interfície: chatDatePassed.
+  ///
+  /// In ca, this message translates to:
+  /// **'Data ja passada'**
+  String get chatDatePassed;
+
+  /// Text de la interfície: chatWeekend.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap de setmana'**
+  String get chatWeekend;
+
+  /// Text de la interfície: chatDateRange.
+  ///
+  /// In ca, this message translates to:
+  /// **'Del {start} al {end}'**
+  String chatDateRange(String start, String end);
+
+  /// Text de la interfície: chatFree.
+  ///
+  /// In ca, this message translates to:
+  /// **'Gratuït'**
+  String get chatFree;
+
+  /// Text de la interfície: chatPriceUpTo.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fins a {amount} €'**
+  String chatPriceUpTo(String amount);
+
+  /// Text de la interfície: chatMorning.
+  ///
+  /// In ca, this message translates to:
+  /// **'Matí'**
+  String get chatMorning;
+
+  /// Text de la interfície: chatMidday.
+  ///
+  /// In ca, this message translates to:
+  /// **'Migdia'**
+  String get chatMidday;
+
+  /// Text de la interfície: chatAfternoon.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tarda'**
+  String get chatAfternoon;
+
+  /// Text de la interfície: chatEvening.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vespre'**
+  String get chatEvening;
+
+  /// Text de la interfície: chatNight.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nit'**
+  String get chatNight;
+
+  /// Text de la interfície: chatFamily.
+  ///
+  /// In ca, this message translates to:
+  /// **'Familiar'**
+  String get chatFamily;
+
+  /// Text de la interfície: chatChildren.
+  ///
+  /// In ca, this message translates to:
+  /// **'Infantil'**
+  String get chatChildren;
+
+  /// Text de la interfície: chatInterpretedFilters.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtres interpretats: {filters}'**
+  String chatInterpretedFilters(String filters);
+
+  /// Text de la interfície: chatUnderstood.
+  ///
+  /// In ca, this message translates to:
+  /// **'He entès:'**
+  String get chatUnderstood;
+
+  /// Text de la interfície: chatNotSent.
+  ///
+  /// In ca, this message translates to:
+  /// **'No enviat · Tornar a provar'**
+  String get chatNotSent;
+
+  /// Text de la interfície: chatIncompleteReply.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent no ha pogut respondre del tot.'**
+  String get chatIncompleteReply;
+
+  /// Text de la interfície: chatRetry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get chatRetry;
+
+  /// Text de la interfície: chatViewEvent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure fitxa de {title}'**
+  String chatViewEvent(String title);
+
+  /// Text de la interfície: chatTyping.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent està escrivint'**
+  String get chatTyping;
+
+  /// Text de la interfície: chatStops.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{{count} parada} other{{count} parades}}'**
+  String chatStops(int count);
+
+  /// Text de la interfície: chatMeters.
+  ///
+  /// In ca, this message translates to:
+  /// **'{distance} m'**
+  String chatMeters(String distance);
+
+  /// Text de la interfície: chatWalkingMinutes.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{{count} min a peu} other{{count} min a peu}}'**
+  String chatWalkingMinutes(int count);
+
+  /// Text de la interfície: chatItinerary.
+  ///
+  /// In ca, this message translates to:
+  /// **'Itinerari'**
+  String get chatItinerary;
+
+  /// Text de la interfície: chatOpenRoute.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure la ruta a Google Maps'**
+  String get chatOpenRoute;
+
+  /// Text de la interfície: chatViewStep.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure fitxa de {title}'**
+  String chatViewStep(String title);
+
+  /// Text de la interfície: chatConversationMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquesta conversa ja no existeix.'**
+  String get chatConversationMissing;
+
+  /// Text de la interfície: chatSessionExpired.
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió.'**
+  String get chatSessionExpired;
+
+  /// Text de la interfície: authProfileFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El perfil rebut no té el format esperat.'**
+  String get authProfileFormatError;
+
+  /// Text de la interfície: authCreateAccountError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut crear el compte.'**
+  String get authCreateAccountError;
+
+  /// Text de la interfície: authAccountConflict.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest correu electrònic o nom d’usuari ja està en ús.'**
+  String get authAccountConflict;
+
+  /// Text de la interfície: authNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get authNetworkError;
+
+  /// Text de la interfície: authSignInError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut autenticar.'**
+  String get authSignInError;
+
+  /// Text de la interfície: authUnexpectedStatus.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor ha retornat una resposta inesperada ({status}).'**
+  String authUnexpectedStatus(int status);
+
+  /// Text de la interfície: authInvalidResponse.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor ha retornat una resposta d’autenticació no vàlida.'**
+  String get authInvalidResponse;
+
+  /// Text de la interfície: authLoadProfileError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut carregar el perfil.'**
+  String get authLoadProfileError;
+
+  /// Text de la interfície: authUpdateProfileError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut actualitzar el perfil.'**
+  String get authUpdateProfileError;
+
+  /// Text de la interfície: authUsernameConflict.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest nom d’usuari ja està en ús.'**
+  String get authUsernameConflict;
+
+  /// Text de la interfície: authLoadPreferencesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les preferències.'**
+  String get authLoadPreferencesError;
+
+  /// Text de la interfície: authSavePreferencesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut desar les preferències.'**
+  String get authSavePreferencesError;
+
+  /// Text de la interfície: authPreferencesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta de categories o preferències no té el format esperat.'**
+  String get authPreferencesFormatError;
+
+  /// Text de la interfície: authLoadCategoriesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les categories.'**
+  String get authLoadCategoriesError;
+
+  /// Text de la interfície: authReviewInput.
+  ///
+  /// In ca, this message translates to:
+  /// **'Revisa les dades introduïdes.'**
+  String get authReviewInput;
+
+  /// Text de la interfície: authSessionInvalid.
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió o les credencials no són vàlides. Inicia sessió de nou.'**
+  String get authSessionInvalid;
+
+  /// Text de la interfície: authTooManyAttempts.
+  ///
+  /// In ca, this message translates to:
+  /// **'S’han fet massa intents. Espera una estona i torna-ho a provar.'**
+  String get authTooManyAttempts;
+
+  /// Text de la interfície: authServerError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor ha tingut un problema. Torna-ho a provar més tard.'**
+  String get authServerError;
+
+  /// Text de la interfície: authLogoutError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut tancar la sessió.'**
+  String get authLogoutError;
+
+  /// Text de la interfície: eventsLocationsFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resposta inesperada del catàleg de localitats'**
+  String get eventsLocationsFormatError;
+
+  /// Text de la interfície: eventsHttpStatus.
+  ///
+  /// In ca, this message translates to:
+  /// **'HTTP {status}'**
+  String eventsHttpStatus(int status);
+
+  /// Text de la interfície: eventsUnexpectedResponse.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resposta inesperada'**
+  String get eventsUnexpectedResponse;
+
+  /// Text de la interfície: eventsListFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resposta inesperada de /events'**
+  String get eventsListFormatError;
+
+  /// Text de la interfície: eventsDetailFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resposta inesperada de /events/{id}'**
+  String eventsDetailFormatError(String id);
+
+  /// Text de la interfície: eventsCategoriesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resposta inesperada de /events/categories'**
+  String get eventsCategoriesFormatError;
+
+  /// Text de la interfície: eventsConnectionError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar a {url} ({detail})'**
+  String eventsConnectionError(String url, String detail);
+
+  /// Text de la interfície: eventsNotFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniment no trobat'**
+  String get eventsNotFound;
+
+  /// Text de la interfície: eventsApiError.
+  ///
+  /// In ca, this message translates to:
+  /// **'API {status}: {detail}'**
+  String eventsApiError(int status, String detail);
+
+  /// Text de la interfície: chatRequestTimeout.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent està trigant massa a respondre. Torna-ho a provar.'**
+  String get chatRequestTimeout;
+
+  /// Text de la interfície: chatConnectionError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb l\'assistent. Comprova la connexió.'**
+  String get chatConnectionError;
+
+  /// Text de la interfície: chatUnexpectedResponse.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent ha retornat una resposta inesperada.'**
+  String get chatUnexpectedResponse;
+
+  /// Text de la interfície: chatUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent no està disponible ara mateix. Torna-ho a provar d\'aquí a una estona.'**
+  String get chatUnavailable;
+
+  /// Text de la interfície: chatResponseTimeout.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assistent ha tardat massa a respondre. Torna-ho a provar.'**
+  String get chatResponseTimeout;
+
+  /// Text de la interfície: chatEventsUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara mateix no es poden consultar els esdeveniments. Torna-ho a provar d\'aquí a una estona.'**
+  String get chatEventsUnavailable;
+
+  /// Text de la interfície: chatSessionMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquesta conversa ja no existeix. Torna a enviar el missatge per començar-ne una de nova.'**
+  String get chatSessionMissing;
+
+  /// Text de la interfície: chatInvalidMessage.
+  ///
+  /// In ca, this message translates to:
+  /// **'El missatge no és vàlid.'**
+  String get chatInvalidMessage;
+
+  /// Text de la interfície: chatApiSessionExpired.
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió.'**
+  String get chatApiSessionExpired;
+
+  /// Text de la interfície: chatRouteUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor no té el servei de xat disponible (ruta no trobada).'**
+  String get chatRouteUnavailable;
+
+  /// Text de la interfície: chatRateLimited.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has enviat massa missatges. Espera un minut i torna-ho a provar.'**
+  String get chatRateLimited;
+
+  /// Text de la interfície: chatHttpError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Error inesperat de l\'assistent (HTTP {status}).'**
+  String chatHttpError(int status);
+
+  /// Text de la interfície: chatMessageTooLong.
+  ///
+  /// In ca, this message translates to:
+  /// **'El missatge és massa llarg (màxim {maximum} caràcters).'**
+  String chatMessageTooLong(int maximum);
+
+  /// Text de la interfície: recommendationsTimeout.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les recomanacions estan trigant massa. Torna-ho a provar.'**
+  String get recommendationsTimeout;
+
+  /// Text de la interfície: recommendationsConnectionError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les recomanacions. Comprova la connexió.'**
+  String get recommendationsConnectionError;
+
+  /// Text de la interfície: recommendationsResponseError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor ha retornat una resposta inesperada.'**
+  String get recommendationsResponseError;
+
+  /// Text de la interfície: recommendationsSessionExpired.
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió.'**
+  String get recommendationsSessionExpired;
+
+  /// Text de la interfície: recommendationsUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les recomanacions ara mateix. Torna-ho a provar d\'aquí a una estona.'**
+  String get recommendationsUnavailable;
+
+  /// Text de la interfície: favoritesLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get favoritesLoadError;
+
+  /// Text de la interfície: favoritesResponseError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El servidor ha retornat una resposta inesperada'**
+  String get favoritesResponseError;
+
+  /// Text de la interfície: favoritesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La llista de preferits no té el format esperat'**
+  String get favoritesFormatError;
+
+  /// Text de la interfície: favoritesAddError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut afegir als preferits'**
+  String get favoritesAddError;
+
+  /// Text de la interfície: favoritesEventMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja no existeix'**
+  String get favoritesEventMissing;
+
+  /// Text de la interfície: favoritesApiRemoveError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut treure dels preferits'**
+  String get favoritesApiRemoveError;
+
+  /// Text de la interfície: favoritesApiAlertsError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut actualitzar les alertes'**
+  String get favoritesApiAlertsError;
+
+  /// Text de la interfície: favoritesEventNotSaved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja no és als teus preferits'**
+  String get favoritesEventNotSaved;
+
+  /// Text de la interfície: favoritesNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get favoritesNetworkError;
+
+  /// Text de la interfície: favoritesSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per gestionar els preferits'**
+  String get favoritesSessionRequired;
+
+  /// Text de la interfície: favoritesControllerLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get favoritesControllerLoadError;
+
+  /// Text de la interfície: profilePhotoSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per canviar la foto de perfil'**
+  String get profilePhotoSessionRequired;
+
+  /// Text de la interfície: profilePhotoNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get profilePhotoNetworkError;
+
+  /// Text de la interfície: profilePhotoLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar la foto de perfil'**
+  String get profilePhotoLoadError;
+
+  /// Text de la interfície: profilePhotoInvalid.
+  ///
+  /// In ca, this message translates to:
+  /// **'La imatge no és vàlida. Tria una foto JPG o PNG.'**
+  String get profilePhotoInvalid;
+
+  /// Text de la interfície: profilePhotoTooLarge.
+  ///
+  /// In ca, this message translates to:
+  /// **'La imatge és massa gran. La mida màxima és de 2 MB.'**
+  String get profilePhotoTooLarge;
+
+  /// Text de la interfície: profilePhotoUploadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut pujar la foto'**
+  String get profilePhotoUploadError;
+
+  /// Text de la interfície: profilePhotoResponseError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta del servidor no té el format esperat'**
+  String get profilePhotoResponseError;
+
+  /// Text de la interfície: publicSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per veure perfils d\'altres usuaris'**
+  String get publicSessionRequired;
+
+  /// Text de la interfície: publicApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar el perfil'**
+  String get publicApiLoadError;
+
+  /// Text de la interfície: publicProfileFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El perfil rebut no té el format esperat.'**
+  String get publicProfileFormatError;
+
+  /// Text de la interfície: publicFollowSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per seguir altres usuaris'**
+  String get publicFollowSessionRequired;
+
+  /// Text de la interfície: publicCannotFollowSelf.
+  ///
+  /// In ca, this message translates to:
+  /// **'No et pots seguir a tu mateix'**
+  String get publicCannotFollowSelf;
+
+  /// Text de la interfície: publicApiFollowError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut actualitzar el seguiment'**
+  String get publicApiFollowError;
+
+  /// Text de la interfície: followListSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per veure les llistes'**
+  String get followListSessionRequired;
+
+  /// Text de la interfície: followListApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les llistes'**
+  String get followListApiLoadError;
+
+  /// Text de la interfície: followListFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La llista no té el format esperat.'**
+  String get followListFormatError;
+
+  /// Text de la interfície: publicOwnProfileLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar el teu perfil'**
+  String get publicOwnProfileLoadError;
+
+  /// Text de la interfície: publicApiUserMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari no existeix'**
+  String get publicApiUserMissing;
+
+  /// Text de la interfície: publicSignInRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió'**
+  String get publicSignInRequired;
+
+  /// Text de la interfície: publicNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get publicNetworkError;
+
+  /// Text de la interfície: publicModelFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'El perfil rebut no té el format esperat.'**
+  String get publicModelFormatError;
+
+  /// Text de la interfície: achievementsSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per veure els teus assoliments'**
+  String get achievementsSessionRequired;
+
+  /// Text de la interfície: achievementsNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get achievementsNetworkError;
+
+  /// Text de la interfície: achievementsApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els assoliments'**
+  String get achievementsApiLoadError;
+
+  /// Text de la interfície: achievementsResponseError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta del servidor no té el format esperat'**
+  String get achievementsResponseError;
+
+  /// Text de la interfície: achievementsModelFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'assoliment rebut no té el format esperat.'**
+  String get achievementsModelFormatError;
+
+  /// Text de la interfície: activityNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get activityNetworkError;
+
+  /// Text de la interfície: activityResponseError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta del servidor no té el format esperat'**
+  String get activityResponseError;
+
+  /// Text de la interfície: activitySessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per veure la teva activitat'**
+  String get activitySessionRequired;
+
+  /// Text de la interfície: activityApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'activitat'**
+  String get activityApiLoadError;
+
+  /// Text de la interfície: attendedSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per veure el teu historial'**
+  String get attendedSessionRequired;
+
+  /// Text de la interfície: attendedApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'historial'**
+  String get attendedApiLoadError;
+
+  /// Text de la interfície: passwordResetRateLimited.
+  ///
+  /// In ca, this message translates to:
+  /// **'Massa intents. Espera uns minuts i torna-ho a provar.'**
+  String get passwordResetRateLimited;
+
+  /// Text de la interfície: passwordResetUnavailable.
+  ///
+  /// In ca, this message translates to:
+  /// **'La recuperació de contrasenya no està disponible ara mateix. Torna-ho a provar més tard.'**
+  String get passwordResetUnavailable;
+
+  /// Text de la interfície: passwordResetReviewEmail.
+  ///
+  /// In ca, this message translates to:
+  /// **'Revisa el correu electrònic i torna-ho a provar.'**
+  String get passwordResetReviewEmail;
+
+  /// Text de la interfície: passwordResetApiSendError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut enviar el correu. Torna-ho a provar.'**
+  String get passwordResetApiSendError;
+
+  /// Text de la interfície: passwordResetInvalidCode.
+  ///
+  /// In ca, this message translates to:
+  /// **'El codi no és vàlid o ha caducat. Demana\'n un de nou.'**
+  String get passwordResetInvalidCode;
+
+  /// Text de la interfície: passwordResetApiChangeError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.'**
+  String get passwordResetApiChangeError;
+
+  /// Text de la interfície: passwordResetNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get passwordResetNetworkError;
+
+  /// Text de la interfície: profilePhotoFormatInvalid.
+  ///
+  /// In ca, this message translates to:
+  /// **'Format no permès. Tria una imatge JPG, PNG o WebP.'**
+  String get profilePhotoFormatInvalid;
+
+  /// Text de la interfície: profilePhotoOriginalTooLarge.
+  ///
+  /// In ca, this message translates to:
+  /// **'La imatge és massa gran. La mida màxima és de 5 MB.'**
+  String get profilePhotoOriginalTooLarge;
+
+  /// Text de la interfície: eventUntitled.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense títol'**
+  String get eventUntitled;
+
+  /// Text de la interfície: eventDetailsLine.
+  ///
+  /// In ca, this message translates to:
+  /// **'{date} · {details}'**
+  String eventDetailsLine(String date, String details);
+
+  /// Text de la interfície: chatHistoryDateTime.
+  ///
+  /// In ca, this message translates to:
+  /// **'{date} · {time}'**
+  String chatHistoryDateTime(String date, String time);
+
+  /// Text de la interfície: profileSocialTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Social'**
+  String get profileSocialTab;
+
+  /// Text de la interfície: socialSearchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca usuaris pel nom'**
+  String get socialSearchHint;
+
+  /// Text de la interfície: socialSearchClear.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborra la cerca'**
+  String get socialSearchClear;
+
+  /// Text de la interfície: socialSearchIdleTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Troba altres usuaris'**
+  String get socialSearchIdleTitle;
+
+  /// Text de la interfície: socialSearchIdleBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.'**
+  String get socialSearchIdleBody;
+
+  /// Text de la interfície: socialSearchTooShort.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu almenys 2 caràcters'**
+  String get socialSearchTooShort;
+
+  /// Text de la interfície: socialSearchNoResults.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha trobat cap usuari'**
+  String get socialSearchNoResults;
+
+  /// Text de la interfície: socialSearchNoResultsBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Prova amb una altra part del nom d\'usuari.'**
+  String get socialSearchNoResultsBody;
+
+  /// Text de la interfície: socialSearchSignInTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per cercar usuaris'**
+  String get socialSearchSignInTitle;
+
+  /// Text de la interfície: socialSearchLoadMoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar més resultats'**
+  String get socialSearchLoadMoreError;
+
+  /// Text de la interfície: socialSearchError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca'**
+  String get socialSearchError;
+
+  /// Text de la interfície: socialSearchSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per cercar usuaris'**
+  String get socialSearchSessionRequired;
+
+  /// Text de la interfície: socialSearchApiError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca. Torna-ho a provar.'**
+  String get socialSearchApiError;
+
+  /// Text de la interfície: socialSearchFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta de la cerca no té el format esperat.'**
+  String get socialSearchFormatError;
+
+  /// Text de la interfície: followListYou.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tu'**
+  String get followListYou;
+
+  /// Text de la interfície: publicFavoritesTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits'**
+  String get publicFavoritesTitle;
+
+  /// Text de la interfície: publicFavoritesEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no té cap preferit'**
+  String get publicFavoritesEmpty;
+
+  /// Text de la interfície: publicFavoritesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesError;
+
+  /// Text de la interfície: publicFavoritesApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesApiLoadError;
+
+  /// Text de la interfície: publicFavoritesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els preferits no tenen el format esperat.'**
+  String get publicFavoritesFormatError;
+
+  /// Text de la interfície: registerTermsRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.'**
+  String get registerTermsRequired;
+
+  /// Text de la interfície: registerTermsPrefix.
+  ///
+  /// In ca, this message translates to:
+  /// **'He llegit i accepto els '**
+  String get registerTermsPrefix;
+
+  /// Text de la interfície: registerTermsOfUse.
+  ///
+  /// In ca, this message translates to:
+  /// **'termes d’ús'**
+  String get registerTermsOfUse;
+
+  /// Text de la interfície: registerTermsAnd.
+  ///
+  /// In ca, this message translates to:
+  /// **' i la '**
+  String get registerTermsAnd;
+
+  /// Text de la interfície: registerPrivacyPolicy.
+  ///
+  /// In ca, this message translates to:
+  /// **'política de privacitat'**
+  String get registerPrivacyPolicy;
+
+  /// Text de la interfície: registerTermsSuffix.
+  ///
+  /// In ca, this message translates to:
+  /// **'.'**
+  String get registerTermsSuffix;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ca', 'en', 'es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ca':
+      return AppLocalizationsCa();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

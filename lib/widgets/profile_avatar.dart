@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -45,7 +48,7 @@ class ProfileAvatar extends StatelessWidget {
         final name = username?.trim() ?? '';
         return Semantics(
           button: true,
-          label: 'Canvia la foto de perfil',
+          label: AppLocalizations.of(context).profileChangePhoto,
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: avatar.isUploading
@@ -104,6 +107,7 @@ class ProfileAvatar extends StatelessWidget {
     AvatarController avatar,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
 
     final source = await showModalBottomSheet<ImageSource>(
@@ -114,12 +118,12 @@ class ProfileAvatar extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Fes una foto'),
+              title: Text(strings.profileTakePhoto),
               onTap: () => Navigator.of(context).pop(ImageSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Tria de la galeria'),
+              title: Text(strings.profileChoosePhoto),
               onTap: () => Navigator.of(context).pop(ImageSource.gallery),
             ),
           ],
@@ -132,15 +136,19 @@ class ProfileAvatar extends StatelessWidget {
     try {
       file = await (picker ?? _defaultPicker)(source);
     } catch (_) {
-      _show(messenger, 'No s\'ha pogut obrir la càmera o la galeria');
+      _show(messenger, strings, strings.profilePickerError);
       return;
     }
     if (file == null) return;
 
     final size = await file.length();
-    final invalid = AvatarRules.validate(fileName: file.name, sizeBytes: size);
+    final invalid = AvatarRules.validate(
+      fileName: file.name,
+      sizeBytes: size,
+      strings: strings,
+    );
     if (invalid != null) {
-      _show(messenger, invalid);
+      _show(messenger, strings, invalid);
       return;
     }
 
@@ -155,17 +163,23 @@ class ProfileAvatar extends StatelessWidget {
     try {
       // El retall es desa en PNG.
       await avatar.upload(cropped, contentType: 'image/png');
-      _show(messenger, 'Foto de perfil actualitzada');
+      _show(messenger, strings, strings.profilePhotoUpdated);
     } on AvatarApiException catch (e) {
-      _show(messenger, e.message);
+      _show(messenger, strings, e.message);
     } catch (_) {
-      _show(messenger, 'No s\'ha pogut pujar la foto');
+      _show(messenger, strings, strings.profileUploadError);
     }
   }
 
-  void _show(ScaffoldMessengerState messenger, String message) {
+  void _show(
+    ScaffoldMessengerState messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

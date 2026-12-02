@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/event.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/map_event_preview.dart';
@@ -14,7 +16,7 @@ Widget _app({
   required ValueChanged<Event> onOpen,
   required VoidCallback onClose,
 }) {
-  return MaterialApp(
+  return LocalizedTestApp(
     home: Builder(
       builder: (context) => Scaffold(
         body: Center(
@@ -52,7 +54,7 @@ Widget _preview({
   required Event? selected,
   required ValueChanged<Event> onOpen,
 }) {
-  return MaterialApp(
+  return LocalizedTestApp(
     home: Scaffold(
       body: Align(
         alignment: Alignment.bottomCenter,

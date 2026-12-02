@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/chat_filters.dart';
@@ -15,23 +16,27 @@ class ChatFiltersRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = filters.labels(now ?? DateTime.now());
+    final labels = filters.labels(
+      now ?? DateTime.now(),
+      strings: AppLocalizations.of(context),
+    );
     if (labels.isEmpty) return const SizedBox.shrink();
     return Semantics(
-      label: 'Filtres interpretats: ${labels.join(', ')}',
+      label: AppLocalizations.of(context)
+          .chatInterpretedFilters(labels.join(', ')),
       child: ExcludeSemantics(
         child: Wrap(
           spacing: 6,
           runSpacing: 6,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Row(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.tune, size: 14, color: CaliuColors.textMuted),
                 SizedBox(width: 4),
                 Text(
-                  'He entès:',
+                  AppLocalizations.of(context).chatUnderstood,
                   style: TextStyle(color: CaliuColors.textMuted, fontSize: 12),
                 ),
               ],

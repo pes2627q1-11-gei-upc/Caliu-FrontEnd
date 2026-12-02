@@ -1,0 +1,1887 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Catalan Valencian (`ca`).
+class AppLocalizationsCa extends AppLocalizations {
+  AppLocalizationsCa([String locale = 'ca']) : super(locale);
+
+  @override
+  String get appTitle => 'Caliu';
+
+  @override
+  String get navHome => 'Inici';
+
+  @override
+  String get navMap => 'Mapa';
+
+  @override
+  String get navProfile => 'Perfil';
+
+  @override
+  String get navChat => 'Xat';
+
+  @override
+  String get languageTitle => 'Idioma';
+
+  @override
+  String get languageDevice => 'Dispositiu';
+
+  @override
+  String get languageSaveError =>
+      'No s’ha pogut desar l’idioma. Torna-ho a provar.';
+
+  @override
+  String get profileSessionReadError =>
+      'No s’ha pogut llegir la sessió desada al dispositiu.';
+
+  @override
+  String get profileSessionExpired =>
+      'La sessió ha caducat. Inicia sessió de nou.';
+
+  @override
+  String get profileSessionClearError =>
+      'No s’ha pogut esborrar la sessió desada al dispositiu.';
+
+  @override
+  String get profileUpdateError =>
+      'No s’ha pogut actualitzar el perfil. Torna-ho a provar.';
+
+  @override
+  String get profileUnknownError => 'Error desconegut';
+
+  @override
+  String get profileCatalan => 'Català';
+
+  @override
+  String get profileSpanish => 'Español';
+
+  @override
+  String get profileEnglish => 'English';
+
+  @override
+  String get profileOwnTitle => 'El meu perfil';
+
+  @override
+  String get profileLogoutTitle => 'Tancar sessió?';
+
+  @override
+  String get profileLogoutBody =>
+      'Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.';
+
+  @override
+  String get profileCancel => 'Cancel·la';
+
+  @override
+  String get profileLogout => 'Tanca la sessió';
+
+  @override
+  String get profileLogoutUnconfirmedTitle =>
+      'No s’ha pogut confirmar el tancament';
+
+  @override
+  String get profileLogoutUnconfirmedBody =>
+      'El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.';
+
+  @override
+  String get profileKeepSession => 'Mantén la sessió';
+
+  @override
+  String get profileRetry => 'Reintenta';
+
+  @override
+  String get profileLogoutLocal => 'Tanca només aquí';
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileAccountTab => 'Compte';
+
+  @override
+  String get profileSavedTab => 'Guardats';
+
+  @override
+  String get profileActivityTab => 'Activitat';
+
+  @override
+  String get profileHistoryTab => 'Historial';
+
+  @override
+  String get profileServerTitle => 'Estat del servidor';
+
+  @override
+  String profileServerInstructions(String url) {
+    return 'Comprova que el mòbil arriba a l’API ($url). Estira cap avall per tornar a provar.';
+  }
+
+  @override
+  String get profileCheckAgain => 'Tornar a comprovar';
+
+  @override
+  String get profileUnnamedUser => 'Sense nom d’usuari';
+
+  @override
+  String get profileEditUsername => 'Edita el nom d’usuari';
+
+  @override
+  String get profileFollowers => 'Seguidors';
+
+  @override
+  String get profileFollowing => 'Seguits';
+
+  @override
+  String get profileNoPreferences => 'Encara no tens preferències desades.';
+
+  @override
+  String profilePreferences(String categories) {
+    return 'Preferències: $categories';
+  }
+
+  @override
+  String get profileEditPreferences => 'Edita les preferències';
+
+  @override
+  String get profileAchievements => 'Assoliments';
+
+  @override
+  String get profileSigningOut => 'Tancant sessió…';
+
+  @override
+  String get profileAccessAccount => 'Accedeix al teu compte';
+
+  @override
+  String get profileSignIn => 'Inicia sessió';
+
+  @override
+  String get profileRegisterPrompt => 'Encara no tens compte? Registra’t';
+
+  @override
+  String get profileChangeUsername => 'Canvia el nom d’usuari';
+
+  @override
+  String get profileUsername => 'Nom d’usuari';
+
+  @override
+  String get profileSave => 'Desa';
+
+  @override
+  String get profileConnected => 'Connectat';
+
+  @override
+  String get profileDisconnected => 'No es pot connectar';
+
+  @override
+  String profileServerStatus(String status) {
+    return 'estat: $status';
+  }
+
+  @override
+  String get navForYou => 'Per a tu';
+
+  @override
+  String get profileChangePhoto => 'Canvia la foto de perfil';
+
+  @override
+  String get profileTakePhoto => 'Fes una foto';
+
+  @override
+  String get profileChoosePhoto => 'Tria de la galeria';
+
+  @override
+  String get profilePickerError =>
+      'No s\'ha pogut obrir la càmera o la galeria';
+
+  @override
+  String get profilePhotoUpdated => 'Foto de perfil actualitzada';
+
+  @override
+  String get profileUploadError => 'No s\'ha pogut pujar la foto';
+
+  @override
+  String get profileCropError => 'No s\'ha pogut retallar la imatge';
+
+  @override
+  String get profileCropTitle => 'Retalla la foto';
+
+  @override
+  String get profileCropInstructions =>
+      'Mou i amplia la foto perquè quedi dins del quadrat.';
+
+  @override
+  String get profileCropCancel => 'Cancel·la';
+
+  @override
+  String get profileCropping => 'Retallant…';
+
+  @override
+  String get profileCropDone => 'Fet';
+
+  @override
+  String get authUsernameRequired => 'El nom d’usuari és obligatori.';
+
+  @override
+  String get authUsernameLength =>
+      'El nom d’usuari ha de tenir entre 3 i 30 caràcters.';
+
+  @override
+  String get authUsernameCharacters =>
+      'Utilitza només lletres, números, punt, guió o guió baix.';
+
+  @override
+  String get authEmailRequired => 'El correu electrònic és obligatori.';
+
+  @override
+  String get authEmailInvalid => 'Introdueix un correu electrònic vàlid.';
+
+  @override
+  String get authPasswordRequired => 'La contrasenya és obligatòria.';
+
+  @override
+  String get authPasswordShort =>
+      'La contrasenya ha de tenir almenys 8 caràcters.';
+
+  @override
+  String get authPasswordLong =>
+      'La contrasenya no pot superar els 72 bytes UTF-8.';
+
+  @override
+  String get authPasswordControls =>
+      'La contrasenya no pot contenir caràcters de control.';
+
+  @override
+  String get authPasswordMismatch => 'Les contrasenyes no coincideixen.';
+
+  @override
+  String get loginPasswordChanged =>
+      'Contrasenya canviada. Ja pots iniciar sessió amb la nova.';
+
+  @override
+  String get loginSessionSaveError =>
+      'No s’ha pogut desar la sessió de forma segura. Torna-ho a provar.';
+
+  @override
+  String get loginTitle => 'Inicia sessió';
+
+  @override
+  String get loginWelcome => 'Benvingut/da de nou';
+
+  @override
+  String get loginIntro =>
+      'Inicia sessió per accedir al teu perfil i les teves preferències.';
+
+  @override
+  String get loginEmail => 'Correu electrònic';
+
+  @override
+  String get loginPassword => 'Contrasenya';
+
+  @override
+  String get loginShowPassword => 'Mostra la contrasenya';
+
+  @override
+  String get loginHidePassword => 'Amaga la contrasenya';
+
+  @override
+  String get loginForgotPassword => 'He oblidat la contrasenya';
+
+  @override
+  String get registerSessionSaveError =>
+      'El compte s’ha creat, però no s’ha pogut desar la sessió de forma segura. Inicia sessió per continuar.';
+
+  @override
+  String get registerTitle => 'Crear compte';
+
+  @override
+  String get registerWelcome => 'Uneix-te a Caliu';
+
+  @override
+  String get registerIntro =>
+      'Crea el teu compte per accedir a les funcionalitats personalitzades.';
+
+  @override
+  String get registerUsername => 'Nom d’usuari';
+
+  @override
+  String get registerEmail => 'Correu electrònic';
+
+  @override
+  String get registerPassword => 'Contrasenya';
+
+  @override
+  String get registerPasswordHelp =>
+      'Mínim 8 caràcters Unicode i màxim 72 bytes UTF-8.';
+
+  @override
+  String get registerShowPassword => 'Mostra la contrasenya';
+
+  @override
+  String get registerHidePassword => 'Amaga la contrasenya';
+
+  @override
+  String get registerConfirmPassword => 'Repeteix la contrasenya';
+
+  @override
+  String get passwordResetSendError =>
+      'No s\'ha pogut enviar el correu. Torna-ho a provar.';
+
+  @override
+  String get passwordResetTitle => 'He oblidat la contrasenya';
+
+  @override
+  String get passwordResetRecover => 'Recupera el teu compte';
+
+  @override
+  String get passwordResetIntro =>
+      'Escriu el correu del teu compte i t\'enviarem un codi per establir una contrasenya nova.';
+
+  @override
+  String get passwordResetEmail => 'Correu electrònic';
+
+  @override
+  String get passwordResetSend => 'Envia les instruccions';
+
+  @override
+  String get passwordResetHaveCode => 'Ja tinc un codi';
+
+  @override
+  String get passwordResetCheckEmail => 'Revisa el teu correu';
+
+  @override
+  String passwordResetEmailSent(String email) {
+    return 'Si $email correspon a un compte de Caliu, rebràs un correu amb un codi per canviar la contrasenya. El codi caduca d’aquí a una estona.';
+  }
+
+  @override
+  String get passwordResetEnterCode => 'Introdueix el codi';
+
+  @override
+  String get passwordResetResend => 'No l\'he rebut: torna a enviar';
+
+  @override
+  String get passwordResetChangeError =>
+      'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.';
+
+  @override
+  String get newPasswordTitle => 'Nova contrasenya';
+
+  @override
+  String get newPasswordIntro =>
+      'Escriu el codi que t\'hem enviat per correu i la contrasenya nova.';
+
+  @override
+  String get newPasswordCode => 'Codi del correu';
+
+  @override
+  String get newPasswordCodeRequired => 'Escriu el codi del correu.';
+
+  @override
+  String get newPasswordLabel => 'Contrasenya nova';
+
+  @override
+  String get newPasswordShow => 'Mostra la contrasenya';
+
+  @override
+  String get newPasswordHide => 'Amaga la contrasenya';
+
+  @override
+  String get newPasswordConfirm => 'Repeteix la contrasenya nova';
+
+  @override
+  String get newPasswordSave => 'Canvia la contrasenya';
+
+  @override
+  String get eventDatePending => 'Data per confirmar';
+
+  @override
+  String get eventToday => 'Avui';
+
+  @override
+  String get eventTomorrow => 'Demà';
+
+  @override
+  String eventUntil(String date) {
+    return 'Fins al $date';
+  }
+
+  @override
+  String eventDateTime(String date, String time) {
+    return '$date · $time h';
+  }
+
+  @override
+  String eventKilometers(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get eventFree => 'Gratuït';
+
+  @override
+  String get eventLoadError => 'Error carregant l\'esdeveniment';
+
+  @override
+  String eventComingSoon(String action) {
+    return '$action (properament)';
+  }
+
+  @override
+  String get eventInvalidOfficialUrl => 'L’enllaç oficial no és vàlid';
+
+  @override
+  String get eventOpenUrlError => 'No s’ha pogut obrir l’enllaç';
+
+  @override
+  String get eventLocationUnavailable =>
+      'La ubicació de l’esdeveniment no està disponible';
+
+  @override
+  String get eventRouteError => 'No s’ha pogut obrir la ruta a Google Maps';
+
+  @override
+  String get eventRetry => 'Tornar a provar';
+
+  @override
+  String get eventShare => 'Compartir';
+
+  @override
+  String get eventCalendarError => 'No s’ha pogut obrir Google Calendar';
+
+  @override
+  String get eventAddToCalendar => 'Afegir al calendari';
+
+  @override
+  String get eventShowOnMap => 'Veure al mapa';
+
+  @override
+  String get eventAbout => 'SOBRE L\'ESDEVENIMENT';
+
+  @override
+  String get eventOfficialWebsite => 'Web oficial';
+
+  @override
+  String get eventDirections => 'Veure ruta';
+
+  @override
+  String get eventViewDetails => 'Veure fitxa';
+
+  @override
+  String get mapRationaleTitle => 'Ubicació';
+
+  @override
+  String get mapRationaleBody =>
+      'Caliu fa servir la teva ubicació per centrar el mapa i mostrar-te esdeveniments a prop. No la compartim amb tercers.';
+
+  @override
+  String get mapRationaleContinue => 'Continuar';
+
+  @override
+  String get mapRationaleNotNow => 'Ara no';
+
+  @override
+  String get mapBannerDenied =>
+      'Sense ubicació: explora Catalunya o cerca per comarca i municipi.';
+
+  @override
+  String get mapBannerDeniedForever =>
+      'Permís d\'ubicació bloquejat. Obre la configuració per activar-lo.';
+
+  @override
+  String get mapBannerServiceOff =>
+      'Els serveis d\'ubicació estan desactivats.';
+
+  @override
+  String get mapBannerGpsFailed => 'No s\'ha pogut obtenir el GPS.';
+
+  @override
+  String get mapSettings => 'Configuració';
+
+  @override
+  String get mapRetry => 'Reintentar';
+
+  @override
+  String get mapOpenSettingsTitle => 'Permís d\'ubicació';
+
+  @override
+  String get mapOpenSettingsBody =>
+      'Has bloquejat l\'accés a la ubicació. Sense aquest permís no podem centrar el mapa a la teva posició.\n\nVols obrir la configuració de l\'app per activar-lo?';
+
+  @override
+  String get mapOpenSettingsConfirm => 'Obrir configuració';
+
+  @override
+  String get mapComarcaLabel => 'Comarca';
+
+  @override
+  String get mapMunicipalityLabel => 'Municipi';
+
+  @override
+  String get mapAllComarques => 'Totes les comarques';
+
+  @override
+  String get mapAllMunicipalities => 'Tots els municipis';
+
+  @override
+  String get mapLocationsLoadError =>
+      'No s\'han pogut carregar les comarques i els municipis.';
+
+  @override
+  String get mapNoEventsForPlace =>
+      'Cap esdeveniment amb ubicació per a aquesta localitat.';
+
+  @override
+  String get mapEventsLoadError =>
+      'No s\'han pogut carregar els esdeveniments.';
+
+  @override
+  String get mapNoEventsInRadius =>
+      'Cap esdeveniment amb ubicació en aquest radi.';
+
+  @override
+  String get mapOpenMapsError => 'No s\'ha pogut obrir Google Maps';
+
+  @override
+  String get mapTitle => 'Mapa';
+
+  @override
+  String get mapRecenter => 'Centrar a la meva ubicació';
+
+  @override
+  String get mapEnableLocation => 'Activar ubicació';
+
+  @override
+  String get mapSearch => 'Cerca';
+
+  @override
+  String get mapRefresh => 'Actualitzar';
+
+  @override
+  String get mapOpenInMaps => 'Obrir a Google Maps ↗';
+
+  @override
+  String get searchLoadError => 'Error cercant esdeveniments';
+
+  @override
+  String get searchLocationsError =>
+      'No s’han pogut carregar les comarques i els municipis.';
+
+  @override
+  String get searchFilter => 'Filtrar';
+
+  @override
+  String get searchCloseFilters => 'Tancar filtres';
+
+  @override
+  String get searchReset => 'Restablir tot';
+
+  @override
+  String get searchHint => 'Cerca esdeveniments, llocs…';
+
+  @override
+  String get searchClear => 'Esborrar cerca';
+
+  @override
+  String get searchCategories => 'CATEGORIES';
+
+  @override
+  String get searchAllCounties => 'Totes les comarques';
+
+  @override
+  String get searchAllMunicipalities => 'Tots els municipis';
+
+  @override
+  String get searchCounty => 'Comarca';
+
+  @override
+  String get searchMunicipality => 'Municipi';
+
+  @override
+  String get searchNoLocations => 'No hi ha localitats disponibles.';
+
+  @override
+  String get searchReloadLocations => 'Tornar a carregar localitats';
+
+  @override
+  String get searchPrice => 'PREU';
+
+  @override
+  String get searchAnyPrice => 'Tots';
+
+  @override
+  String get searchFree => 'Gratuïts';
+
+  @override
+  String get searchPaid => 'De pagament';
+
+  @override
+  String get searchDateTime => 'DATA I HORA';
+
+  @override
+  String get searchCounting => 'Comptant…';
+
+  @override
+  String get searchUnavailable => 'No disponible';
+
+  @override
+  String get searchApply => 'Aplicar filtres';
+
+  @override
+  String get searchRadius => 'RADI DE DISTÀNCIA';
+
+  @override
+  String get searchLocating => 'Obtenint ubicació…';
+
+  @override
+  String get searchRemoveRadius => 'Treure radi';
+
+  @override
+  String get searchTitle => 'Cerca';
+
+  @override
+  String get searchFilters => 'Filtres';
+
+  @override
+  String get searchSearching => 'Cercant…';
+
+  @override
+  String get searchSubmit => 'Cercar';
+
+  @override
+  String get searchRetry => 'Tornar a provar';
+
+  @override
+  String get searchEmpty => 'Cap esdeveniment amb aquests criteris';
+
+  @override
+  String searchEventCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString esdeveniments',
+      one: '$countString esdeveniment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchToday => 'Avui';
+
+  @override
+  String get searchTomorrow => 'Demà';
+
+  @override
+  String get searchWeekend => 'Cap de setmana';
+
+  @override
+  String get searchLocationRequired =>
+      'No podem aplicar el radi sense la teva ubicació. Activa-la i torna-ho a provar.';
+
+  @override
+  String get searchCountError => 'No s’ha pogut calcular el recompte.';
+
+  @override
+  String get preferencesLoadError =>
+      'No s’han pogut carregar les categories o preferències. Torna-ho a provar.';
+
+  @override
+  String get preferencesSaveError =>
+      'No s’han pogut desar les preferències. Torna-ho a provar.';
+
+  @override
+  String get preferencesTitle => 'Preferències culturals';
+
+  @override
+  String get preferencesRetry => 'Torna-ho a provar';
+
+  @override
+  String get preferencesRadius => 'Radi d’activitat';
+
+  @override
+  String preferencesRadiusDescription(String distance) {
+    return 'El mapa i la cerca mostraran els esdeveniments a menys de $distance km de la teva ubicació.';
+  }
+
+  @override
+  String get preferencesNoDistanceLimit => 'Sense límit de distància.';
+
+  @override
+  String get preferencesNoCategories =>
+      'Ara mateix no hi ha categories disponibles.';
+
+  @override
+  String get preferencesChooseCategories =>
+      'Tria les categories que t’interessen';
+
+  @override
+  String get preferencesSave => 'Desa preferències';
+
+  @override
+  String publicSharedEvents(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString actes compartits',
+      one: '1 acte compartit',
+      zero: 'Cap acte compartit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicFollowersNoun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'seguidors',
+      one: 'seguidor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicFollowingNoun(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'seguits',
+      one: 'seguit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get publicLoadError => 'No s\'ha pogut carregar el perfil';
+
+  @override
+  String get publicFollowError => 'No s\'ha pogut actualitzar el seguiment';
+
+  @override
+  String publicUnfollowed(String username) {
+    return 'Has deixat de seguir $username';
+  }
+
+  @override
+  String publicFollowed(String username) {
+    return 'Ara segueixes $username';
+  }
+
+  @override
+  String get publicLoginNotice =>
+      'Inicia sessió per veure perfils d\'altres usuaris.';
+
+  @override
+  String get publicLoginTitle =>
+      'Inicia sessió per veure perfils d\'altres usuaris';
+
+  @override
+  String get publicSignIn => 'Inicia sessió';
+
+  @override
+  String get publicNotFound => 'Aquest usuari no existeix';
+
+  @override
+  String get publicNotFoundBody =>
+      'Potser ha canviat de nom o ha eliminat el compte. Comprova l\'enllaç i torna-ho a provar.';
+
+  @override
+  String get publicRetry => 'Tornar a provar';
+
+  @override
+  String get publicSharedEventsHelp =>
+      'Esdeveniments als quals heu anat tots dos';
+
+  @override
+  String get publicFollowing => 'Seguint';
+
+  @override
+  String get publicFollow => 'Seguir';
+
+  @override
+  String followListCount(String label, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$label · $countString';
+  }
+
+  @override
+  String get followListLoadError => 'No s\'han pogut carregar les llistes';
+
+  @override
+  String get followListFollowers => 'Seguidors';
+
+  @override
+  String get followListFollowing => 'Seguits';
+
+  @override
+  String get followListRetry => 'Tornar a provar';
+
+  @override
+  String get followListNoFollowers => 'Encara no té seguidors';
+
+  @override
+  String get followListNoFollowing => 'Encara no segueix ningú';
+
+  @override
+  String get followListYouFollow => 'El segueixes';
+
+  @override
+  String get achievementsUnlocked => 'Aconseguida';
+
+  @override
+  String achievementsFraction(int progress, int target) {
+    final intl.NumberFormat progressNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String progressString = progressNumberFormat.format(progress);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$progressString/$targetString';
+  }
+
+  @override
+  String get achievementsLoadError =>
+      'No s\'han pogut carregar els assoliments';
+
+  @override
+  String get achievementsLoginNotice =>
+      'Inicia sessió per veure els teus assoliments.';
+
+  @override
+  String get achievementsTitle => 'Assoliments';
+
+  @override
+  String get achievementsLoginTitle =>
+      'Inicia sessió per veure els teus assoliments';
+
+  @override
+  String get achievementsSignIn => 'Inicia sessió';
+
+  @override
+  String get achievementsRetry => 'Tornar a provar';
+
+  @override
+  String get achievementsEmpty => 'Encara no hi ha assoliments disponibles';
+
+  @override
+  String achievementsCollection(int unlocked, int total) {
+    final intl.NumberFormat unlockedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String unlockedString = unlockedNumberFormat.format(unlocked);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString medalles',
+      one: '$totalString medalla',
+    );
+    return '$unlockedString de $_temp0';
+  }
+
+  @override
+  String get achievementsComplete => 'Has completat la col·lecció!';
+
+  @override
+  String get achievementsKeepGoing =>
+      'Continua participant per completar la col·lecció.';
+
+  @override
+  String get achievementsMedalUnlocked => 'Medalla aconseguida';
+
+  @override
+  String get achievementsMedalLocked => 'Medalla bloquejada';
+
+  @override
+  String get achievementsUnlockedExclamation => 'Aconseguida!';
+
+  @override
+  String achievementsProgress(int progress, int target) {
+    final intl.NumberFormat progressNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String progressString = progressNumberFormat.format(progress);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'Progrés: $progressString de $targetString';
+  }
+
+  @override
+  String get activityToday => 'avui';
+
+  @override
+  String get activityYesterday => 'ahir';
+
+  @override
+  String activityDaysAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fa $countString dies',
+      one: 'fa 1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String activityRecentPeriod(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Darrers $countString mesos',
+      one: 'Darrer mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityLoadError => 'No s\'ha pogut carregar l\'activitat';
+
+  @override
+  String get activityLoginNotice =>
+      'Inicia sessió per veure la teva activitat.';
+
+  @override
+  String get activityLoginTitle => 'Inicia sessió per veure la teva activitat';
+
+  @override
+  String get activitySignIn => 'Inicia sessió';
+
+  @override
+  String get activityRetry => 'Tornar a provar';
+
+  @override
+  String get activityEmpty => 'Encara no hi ha activitat';
+
+  @override
+  String get activityEmptyBody =>
+      'Aquí veuràs els esdeveniments als quals assisteixis.';
+
+  @override
+  String get activityNoRecent => 'Cap assistència en aquest període.';
+
+  @override
+  String get activityOlder => 'Anteriors';
+
+  @override
+  String activitySectionCount(String title, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$title · $countString';
+  }
+
+  @override
+  String activityAttendedWhen(String when) {
+    return 'Has assistit a · $when';
+  }
+
+  @override
+  String attendedYearCount(String year, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString esdeveniments',
+      one: '$countString esdeveniment',
+    );
+    return '$year · $_temp0';
+  }
+
+  @override
+  String get attendedLoadError => 'No s\'ha pogut carregar l\'historial';
+
+  @override
+  String get attendedLoginNotice => 'Inicia sessió per veure el teu historial.';
+
+  @override
+  String get attendedLoginTitle => 'Inicia sessió per veure el teu historial';
+
+  @override
+  String get attendedSignIn => 'Inicia sessió';
+
+  @override
+  String get attendedRetry => 'Tornar a provar';
+
+  @override
+  String get attendedEmpty => 'Encara no has assistit a cap esdeveniment';
+
+  @override
+  String get attendedEmptyBody =>
+      'Quan assisteixis a exposicions, fires o concerts, els trobaràs aquí per recordar-los.';
+
+  @override
+  String get favoritesRemoveError => 'No s\'ha pogut treure dels preferits';
+
+  @override
+  String get favoritesRestoreError =>
+      'No s\'ha pogut tornar a afegir als preferits';
+
+  @override
+  String favoritesRemoved(String title) {
+    return '\"$title\" eliminat de preferits';
+  }
+
+  @override
+  String get favoritesUndo => 'Desfer';
+
+  @override
+  String get favoritesLoginTitle =>
+      'Inicia sessió per veure els teus preferits';
+
+  @override
+  String get favoritesSignIn => 'Inicia sessió';
+
+  @override
+  String get favoritesRetry => 'Tornar a provar';
+
+  @override
+  String get favoritesEmpty => 'Encara no tens preferits';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Toca el cor d\'un esdeveniment per guardar-lo aquí i trobar-lo fàcilment.';
+
+  @override
+  String get favoritesRemove => 'Treure';
+
+  @override
+  String get favoritesLoginNotice =>
+      'Inicia sessió per guardar els teus preferits.';
+
+  @override
+  String get favoritesLoginDialogTitle => 'Guarda els teus preferits';
+
+  @override
+  String get favoritesLoginDialogBody =>
+      'Inicia sessió per guardar esdeveniments a Preferits i trobar-los des de qualsevol dispositiu.';
+
+  @override
+  String get favoritesNotNow => 'Ara no';
+
+  @override
+  String get favoritesLoginAction => 'Inicia sessió';
+
+  @override
+  String get favoritesUpdateError =>
+      'No s\'han pogut actualitzar els preferits';
+
+  @override
+  String get favoritesSaved => 'Desat';
+
+  @override
+  String get favoritesSave => 'Desar';
+
+  @override
+  String get favoritesRemoveTooltip => 'Treure de preferits';
+
+  @override
+  String get favoritesAddTooltip => 'Afegir a preferits';
+
+  @override
+  String get favoritesAdded => 'Afegit a preferits';
+
+  @override
+  String get alertsUpdateError => 'No s\'han pogut actualitzar les alertes';
+
+  @override
+  String get alertsMute => 'Silenciar alertes';
+
+  @override
+  String get alertsEnable => 'Activar alertes';
+
+  @override
+  String alertsEnabledFor(String title) {
+    return 'Alertes activades per a \"$title\"';
+  }
+
+  @override
+  String alertsMutedFor(String title) {
+    return 'Alertes silenciades per a \"$title\"';
+  }
+
+  @override
+  String publicViewProfile(String username) {
+    return 'Veure el perfil de $username';
+  }
+
+  @override
+  String get recommendationsLoadError =>
+      'No s\'han pogut carregar les recomanacions. Torna-ho a provar.';
+
+  @override
+  String get recommendationsLoginNotice =>
+      'Inicia sessió per veure les teves recomanacions.';
+
+  @override
+  String get recommendationsTitle => 'Per a tu';
+
+  @override
+  String get recommendationsLoading => 'Carregant recomanacions…';
+
+  @override
+  String get recommendationsRefresh => 'Actualitzar';
+
+  @override
+  String get recommendationsLoginTitle =>
+      'Inicia sessió per veure recomanacions per a tu';
+
+  @override
+  String get recommendationsLoginBody =>
+      'Les fem a partir dels teus preferits, les teves preferències i la teva ubicació.';
+
+  @override
+  String get recommendationsSignIn => 'Inicia sessió';
+
+  @override
+  String get recommendationsRetry => 'Tornar a provar';
+
+  @override
+  String get recommendationsEmptyRadius =>
+      'No hi ha recomanacions dins del teu radi d\'activitat';
+
+  @override
+  String get recommendationsEmpty => 'Encara no tenim recomanacions per a tu';
+
+  @override
+  String get recommendationsExpandRadius =>
+      'Pots ampliar el radi a Perfil → Preferències.';
+
+  @override
+  String get recommendationsChoosePreferences =>
+      'Marca alguns esdeveniments com a preferits o tria les teves categories a Perfil → Preferències.';
+
+  @override
+  String recommendationsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString recomanacions',
+      one: '$countString recomanació',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeForYou => 'PER A TU';
+
+  @override
+  String get homeRecommendations => 'Recomanacions';
+
+  @override
+  String get homeSeeAll => 'Veure tot';
+
+  @override
+  String get homeSeeAllRecommendations => 'Veure totes les recomanacions';
+
+  @override
+  String get chatSuggestionToday => 'Què puc fer avui a Barcelona?';
+
+  @override
+  String get chatSuggestionFamily => 'Plans amb nens aquest cap de setmana';
+
+  @override
+  String get chatSuggestionConcerts => 'Concerts gratuïts aquesta setmana';
+
+  @override
+  String get chatNewSaved => 'Conversa nova. L\'anterior és a l\'historial.';
+
+  @override
+  String get chatNewNotSaved =>
+      'Conversa nova. L\'anterior no s\'ha pogut desar a l\'historial.';
+
+  @override
+  String get chatTitle => 'Assistent Caliu';
+
+  @override
+  String get chatHistory => 'Historial de converses';
+
+  @override
+  String get chatNewConversation => 'Nova conversa';
+
+  @override
+  String get chatWelcome => 'Hola! Sóc l\'assistent de Caliu';
+
+  @override
+  String get chatIntro =>
+      'Pregunta\'m què fer, on i quan, i et proposaré plans culturals.';
+
+  @override
+  String get chatLoginTitle => 'Inicia sessió per parlar amb l\'assistent';
+
+  @override
+  String get chatSignIn => 'Inicia sessió';
+
+  @override
+  String get chatClose => 'Tancar';
+
+  @override
+  String get chatInputHint => 'Pregunta què fer, on i quan…';
+
+  @override
+  String get chatSend => 'Enviar';
+
+  @override
+  String chatCharacterCount(int current, int maximum) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat maximumNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maximumString = maximumNumberFormat.format(maximum);
+
+    return '$currentString/$maximumString';
+  }
+
+  @override
+  String get chatHistoryUnexpectedError =>
+      'S\'ha produït un error inesperat. Torna-ho a provar.';
+
+  @override
+  String get chatHistoryTitle => 'Historial de converses';
+
+  @override
+  String get chatHistoryLoadError => 'No s\'ha pogut carregar l\'historial';
+
+  @override
+  String get chatHistoryRetry => 'Torna-ho a provar';
+
+  @override
+  String get chatHistoryEmpty => 'Encara no tens cap conversa';
+
+  @override
+  String get chatHistoryEmptyBody =>
+      'Quan facis una pregunta a l\'assistent, la conversa apareixerà aquí perquè la puguis tornar a obrir.';
+
+  @override
+  String get chatHistoryCurrent => 'Conversa actual';
+
+  @override
+  String get chatDatePassed => 'Data ja passada';
+
+  @override
+  String get chatWeekend => 'Cap de setmana';
+
+  @override
+  String chatDateRange(String start, String end) {
+    return 'Del $start al $end';
+  }
+
+  @override
+  String get chatFree => 'Gratuït';
+
+  @override
+  String chatPriceUpTo(String amount) {
+    return 'Fins a $amount €';
+  }
+
+  @override
+  String get chatMorning => 'Matí';
+
+  @override
+  String get chatMidday => 'Migdia';
+
+  @override
+  String get chatAfternoon => 'Tarda';
+
+  @override
+  String get chatEvening => 'Vespre';
+
+  @override
+  String get chatNight => 'Nit';
+
+  @override
+  String get chatFamily => 'Familiar';
+
+  @override
+  String get chatChildren => 'Infantil';
+
+  @override
+  String chatInterpretedFilters(String filters) {
+    return 'Filtres interpretats: $filters';
+  }
+
+  @override
+  String get chatUnderstood => 'He entès:';
+
+  @override
+  String get chatNotSent => 'No enviat · Tornar a provar';
+
+  @override
+  String get chatIncompleteReply =>
+      'L\'assistent no ha pogut respondre del tot.';
+
+  @override
+  String get chatRetry => 'Tornar a provar';
+
+  @override
+  String chatViewEvent(String title) {
+    return 'Veure fitxa de $title';
+  }
+
+  @override
+  String get chatTyping => 'L\'assistent està escrivint';
+
+  @override
+  String chatStops(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString parades',
+      one: '$countString parada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatMeters(String distance) {
+    return '$distance m';
+  }
+
+  @override
+  String chatWalkingMinutes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString min a peu',
+      one: '$countString min a peu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatItinerary => 'Itinerari';
+
+  @override
+  String get chatOpenRoute => 'Veure la ruta a Google Maps';
+
+  @override
+  String chatViewStep(String title) {
+    return 'Veure fitxa de $title';
+  }
+
+  @override
+  String get chatConversationMissing => 'Aquesta conversa ja no existeix.';
+
+  @override
+  String get chatSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió.';
+
+  @override
+  String get authProfileFormatError =>
+      'El perfil rebut no té el format esperat.';
+
+  @override
+  String get authCreateAccountError => 'No s’ha pogut crear el compte.';
+
+  @override
+  String get authAccountConflict =>
+      'Aquest correu electrònic o nom d’usuari ja està en ús.';
+
+  @override
+  String get authNetworkError =>
+      'No s’ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get authSignInError => 'No s’ha pogut autenticar.';
+
+  @override
+  String authUnexpectedStatus(int status) {
+    return 'El servidor ha retornat una resposta inesperada ($status).';
+  }
+
+  @override
+  String get authInvalidResponse =>
+      'El servidor ha retornat una resposta d’autenticació no vàlida.';
+
+  @override
+  String get authLoadProfileError => 'No s’ha pogut carregar el perfil.';
+
+  @override
+  String get authUpdateProfileError => 'No s’ha pogut actualitzar el perfil.';
+
+  @override
+  String get authUsernameConflict => 'Aquest nom d’usuari ja està en ús.';
+
+  @override
+  String get authLoadPreferencesError =>
+      'No s’han pogut carregar les preferències.';
+
+  @override
+  String get authSavePreferencesError =>
+      'No s’han pogut desar les preferències.';
+
+  @override
+  String get authPreferencesFormatError =>
+      'La resposta de categories o preferències no té el format esperat.';
+
+  @override
+  String get authLoadCategoriesError =>
+      'No s’han pogut carregar les categories.';
+
+  @override
+  String get authReviewInput => 'Revisa les dades introduïdes.';
+
+  @override
+  String get authSessionInvalid =>
+      'La sessió o les credencials no són vàlides. Inicia sessió de nou.';
+
+  @override
+  String get authTooManyAttempts =>
+      'S’han fet massa intents. Espera una estona i torna-ho a provar.';
+
+  @override
+  String get authServerError =>
+      'El servidor ha tingut un problema. Torna-ho a provar més tard.';
+
+  @override
+  String get authLogoutError => 'No s’ha pogut tancar la sessió.';
+
+  @override
+  String get eventsLocationsFormatError =>
+      'Resposta inesperada del catàleg de localitats';
+
+  @override
+  String eventsHttpStatus(int status) {
+    return 'HTTP $status';
+  }
+
+  @override
+  String get eventsUnexpectedResponse => 'Resposta inesperada';
+
+  @override
+  String get eventsListFormatError => 'Resposta inesperada de /events';
+
+  @override
+  String eventsDetailFormatError(String id) {
+    return 'Resposta inesperada de /events/$id';
+  }
+
+  @override
+  String get eventsCategoriesFormatError =>
+      'Resposta inesperada de /events/categories';
+
+  @override
+  String eventsConnectionError(String url, String detail) {
+    return 'No s\'ha pogut connectar a $url ($detail)';
+  }
+
+  @override
+  String get eventsNotFound => 'Esdeveniment no trobat';
+
+  @override
+  String eventsApiError(int status, String detail) {
+    return 'API $status: $detail';
+  }
+
+  @override
+  String get chatRequestTimeout =>
+      'L\'assistent està trigant massa a respondre. Torna-ho a provar.';
+
+  @override
+  String get chatConnectionError =>
+      'No s\'ha pogut connectar amb l\'assistent. Comprova la connexió.';
+
+  @override
+  String get chatUnexpectedResponse =>
+      'L\'assistent ha retornat una resposta inesperada.';
+
+  @override
+  String get chatUnavailable =>
+      'L\'assistent no està disponible ara mateix. Torna-ho a provar d\'aquí a una estona.';
+
+  @override
+  String get chatResponseTimeout =>
+      'L\'assistent ha tardat massa a respondre. Torna-ho a provar.';
+
+  @override
+  String get chatEventsUnavailable =>
+      'Ara mateix no es poden consultar els esdeveniments. Torna-ho a provar d\'aquí a una estona.';
+
+  @override
+  String get chatSessionMissing =>
+      'Aquesta conversa ja no existeix. Torna a enviar el missatge per començar-ne una de nova.';
+
+  @override
+  String get chatInvalidMessage => 'El missatge no és vàlid.';
+
+  @override
+  String get chatApiSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió.';
+
+  @override
+  String get chatRouteUnavailable =>
+      'El servidor no té el servei de xat disponible (ruta no trobada).';
+
+  @override
+  String get chatRateLimited =>
+      'Has enviat massa missatges. Espera un minut i torna-ho a provar.';
+
+  @override
+  String chatHttpError(int status) {
+    return 'Error inesperat de l\'assistent (HTTP $status).';
+  }
+
+  @override
+  String chatMessageTooLong(int maximum) {
+    final intl.NumberFormat maximumNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String maximumString = maximumNumberFormat.format(maximum);
+
+    return 'El missatge és massa llarg (màxim $maximumString caràcters).';
+  }
+
+  @override
+  String get recommendationsTimeout =>
+      'Les recomanacions estan trigant massa. Torna-ho a provar.';
+
+  @override
+  String get recommendationsConnectionError =>
+      'No s\'han pogut carregar les recomanacions. Comprova la connexió.';
+
+  @override
+  String get recommendationsResponseError =>
+      'El servidor ha retornat una resposta inesperada.';
+
+  @override
+  String get recommendationsSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió.';
+
+  @override
+  String get recommendationsUnavailable =>
+      'No s\'han pogut carregar les recomanacions ara mateix. Torna-ho a provar d\'aquí a una estona.';
+
+  @override
+  String get favoritesLoadError => 'No s\'han pogut carregar els preferits';
+
+  @override
+  String get favoritesResponseError =>
+      'El servidor ha retornat una resposta inesperada';
+
+  @override
+  String get favoritesFormatError =>
+      'La llista de preferits no té el format esperat';
+
+  @override
+  String get favoritesAddError => 'No s\'ha pogut afegir als preferits';
+
+  @override
+  String get favoritesEventMissing => 'Aquest esdeveniment ja no existeix';
+
+  @override
+  String get favoritesApiRemoveError => 'No s\'ha pogut treure dels preferits';
+
+  @override
+  String get favoritesApiAlertsError =>
+      'No s\'han pogut actualitzar les alertes';
+
+  @override
+  String get favoritesEventNotSaved =>
+      'Aquest esdeveniment ja no és als teus preferits';
+
+  @override
+  String get favoritesNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get favoritesSessionRequired =>
+      'Cal iniciar sessió per gestionar els preferits';
+
+  @override
+  String get favoritesControllerLoadError =>
+      'No s\'han pogut carregar els preferits';
+
+  @override
+  String get profilePhotoSessionRequired =>
+      'Cal iniciar sessió per canviar la foto de perfil';
+
+  @override
+  String get profilePhotoNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get profilePhotoLoadError =>
+      'No s\'ha pogut carregar la foto de perfil';
+
+  @override
+  String get profilePhotoInvalid =>
+      'La imatge no és vàlida. Tria una foto JPG o PNG.';
+
+  @override
+  String get profilePhotoTooLarge =>
+      'La imatge és massa gran. La mida màxima és de 2 MB.';
+
+  @override
+  String get profilePhotoUploadError => 'No s\'ha pogut pujar la foto';
+
+  @override
+  String get profilePhotoResponseError =>
+      'La resposta del servidor no té el format esperat';
+
+  @override
+  String get publicSessionRequired =>
+      'Cal iniciar sessió per veure perfils d\'altres usuaris';
+
+  @override
+  String get publicApiLoadError => 'No s\'ha pogut carregar el perfil';
+
+  @override
+  String get publicProfileFormatError =>
+      'El perfil rebut no té el format esperat.';
+
+  @override
+  String get publicFollowSessionRequired =>
+      'Cal iniciar sessió per seguir altres usuaris';
+
+  @override
+  String get publicCannotFollowSelf => 'No et pots seguir a tu mateix';
+
+  @override
+  String get publicApiFollowError => 'No s\'ha pogut actualitzar el seguiment';
+
+  @override
+  String get followListSessionRequired =>
+      'Cal iniciar sessió per veure les llistes';
+
+  @override
+  String get followListApiLoadError => 'No s\'han pogut carregar les llistes';
+
+  @override
+  String get followListFormatError => 'La llista no té el format esperat.';
+
+  @override
+  String get publicOwnProfileLoadError =>
+      'No s\'ha pogut carregar el teu perfil';
+
+  @override
+  String get publicApiUserMissing => 'Aquest usuari no existeix';
+
+  @override
+  String get publicSignInRequired => 'Cal iniciar sessió';
+
+  @override
+  String get publicNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get publicModelFormatError =>
+      'El perfil rebut no té el format esperat.';
+
+  @override
+  String get achievementsSessionRequired =>
+      'Cal iniciar sessió per veure els teus assoliments';
+
+  @override
+  String get achievementsNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get achievementsApiLoadError =>
+      'No s\'han pogut carregar els assoliments';
+
+  @override
+  String get achievementsResponseError =>
+      'La resposta del servidor no té el format esperat';
+
+  @override
+  String get achievementsModelFormatError =>
+      'L\'assoliment rebut no té el format esperat.';
+
+  @override
+  String get activityNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get activityResponseError =>
+      'La resposta del servidor no té el format esperat';
+
+  @override
+  String get activitySessionRequired =>
+      'Cal iniciar sessió per veure la teva activitat';
+
+  @override
+  String get activityApiLoadError => 'No s\'ha pogut carregar l\'activitat';
+
+  @override
+  String get attendedSessionRequired =>
+      'Cal iniciar sessió per veure el teu historial';
+
+  @override
+  String get attendedApiLoadError => 'No s\'ha pogut carregar l\'historial';
+
+  @override
+  String get passwordResetRateLimited =>
+      'Massa intents. Espera uns minuts i torna-ho a provar.';
+
+  @override
+  String get passwordResetUnavailable =>
+      'La recuperació de contrasenya no està disponible ara mateix. Torna-ho a provar més tard.';
+
+  @override
+  String get passwordResetReviewEmail =>
+      'Revisa el correu electrònic i torna-ho a provar.';
+
+  @override
+  String get passwordResetApiSendError =>
+      'No s\'ha pogut enviar el correu. Torna-ho a provar.';
+
+  @override
+  String get passwordResetInvalidCode =>
+      'El codi no és vàlid o ha caducat. Demana\'n un de nou.';
+
+  @override
+  String get passwordResetApiChangeError =>
+      'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.';
+
+  @override
+  String get passwordResetNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get profilePhotoFormatInvalid =>
+      'Format no permès. Tria una imatge JPG, PNG o WebP.';
+
+  @override
+  String get profilePhotoOriginalTooLarge =>
+      'La imatge és massa gran. La mida màxima és de 5 MB.';
+
+  @override
+  String get eventUntitled => 'Sense títol';
+
+  @override
+  String eventDetailsLine(String date, String details) {
+    return '$date · $details';
+  }
+
+  @override
+  String chatHistoryDateTime(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Cerca usuaris pel nom';
+
+  @override
+  String get socialSearchClear => 'Esborra la cerca';
+
+  @override
+  String get socialSearchIdleTitle => 'Troba altres usuaris';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.';
+
+  @override
+  String get socialSearchTooShort => 'Escriu almenys 2 caràcters';
+
+  @override
+  String get socialSearchNoResults => 'No s\'ha trobat cap usuari';
+
+  @override
+  String get socialSearchNoResultsBody =>
+      'Prova amb una altra part del nom d\'usuari.';
+
+  @override
+  String get socialSearchSignInTitle => 'Inicia sessió per cercar usuaris';
+
+  @override
+  String get socialSearchLoadMoreError =>
+      'No s\'han pogut carregar més resultats';
+
+  @override
+  String get socialSearchError => 'No s\'ha pogut fer la cerca';
+
+  @override
+  String get socialSearchSessionRequired =>
+      'Cal iniciar sessió per cercar usuaris';
+
+  @override
+  String get socialSearchApiError =>
+      'No s\'ha pogut fer la cerca. Torna-ho a provar.';
+
+  @override
+  String get socialSearchFormatError =>
+      'La resposta de la cerca no té el format esperat.';
+
+  @override
+  String get followListYou => 'Tu';
+
+  @override
+  String get publicFavoritesTitle => 'Preferits';
+
+  @override
+  String get publicFavoritesEmpty => 'Encara no té cap preferit';
+
+  @override
+  String get publicFavoritesError => 'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Els preferits no tenen el format esperat.';
+
+  @override
+  String get registerTermsRequired =>
+      'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+
+  @override
+  String get registerTermsPrefix => 'He llegit i accepto els ';
+
+  @override
+  String get registerTermsOfUse => 'termes d’ús';
+
+  @override
+  String get registerTermsAnd => ' i la ';
+
+  @override
+  String get registerPrivacyPolicy => 'política de privacitat';
+
+  @override
+  String get registerTermsSuffix => '.';
+}
