@@ -410,6 +410,25 @@ void main() {
       expect(signIns, 1);
     });
 
+    testWidgets('401 del servidor real: es veu el text, no el codi', (
+      tester,
+    ) async {
+      final api = HttpUsersApi(
+        client: MockClient((_) async => http.Response('{}', 401)),
+        baseUrl: 'http://127.0.0.1:3000',
+        session: _MemorySession(),
+      );
+      await _pumpTab(tester, api, onSignIn: () {});
+
+      await _search(tester, 'anna');
+      expect(
+        find.text('Cal iniciar sessió per cercar usuaris'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('i18n.'), findsNothing);
+      expect(find.byKey(const Key('user-search-sign-in')), findsOneWidget);
+    });
+
     testWidgets('sense sessió no mostra el cercador', (tester) async {
       var signIns = 0;
       await _pumpTab(

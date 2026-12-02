@@ -316,7 +316,8 @@ class _UserSearchTabState extends State<UserSearchTab> {
     if (error.isUnauthorized) {
       return CenteredMessage(
         icon: Icons.lock_outline,
-        title: error.message,
+        // HttpUsersApi hi posa un codi (i18n.socialSearchSessionRequired).
+        title: localizeMessage(l10n, error.message),
         action: _signInButton(l10n),
       );
     }
