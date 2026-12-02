@@ -545,7 +545,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             ),
             Tab(
               key: const Key('profile-social-tab'),
-              icon: Icon(Icons.people_outline),
+              icon: const Icon(Icons.people_outline),
               text: AppLocalizations.of(context).profileSocialTab,
             ),
           ],
