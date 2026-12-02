@@ -94,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       await _authSession.saveToken(result.token);
       // Preferits i preferències del compte que acaba d'entrar (#291).
-      (widget.userData ?? UserDataSync.shared).load().ignore();
+      (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
