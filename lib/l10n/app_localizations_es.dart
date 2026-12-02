@@ -449,6 +449,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventShare => 'Compartir';
 
   @override
+  String get eventShareDate => 'Fecha';
+
+  @override
+  String get eventSharePlace => 'Lugar';
+
+  @override
+  String get eventShareError =>
+      'No se ha podido compartir el evento. Vuelve a intentarlo.';
+
+  @override
   String get eventCalendarError => 'No se ha podido abrir Google Calendar';
 
   @override

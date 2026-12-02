@@ -571,6 +571,18 @@
   "@eventShare": {
     "description": "Text de la interfície: eventShare."
   },
+  "eventShareDate": "Data",
+  "@eventShareDate": {
+    "description": "Etiqueta de la data al text compartit d’un esdeveniment."
+  },
+  "eventSharePlace": "Lloc",
+  "@eventSharePlace": {
+    "description": "Etiqueta del lloc al text compartit d’un esdeveniment."
+  },
+  "eventShareError": "No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.",
+  "@eventShareError": {
+    "description": "Avís quan falla el menú de compartir del dispositiu."
+  },
   "eventCalendarError": "No s’ha pogut obrir Google Calendar",
   "@eventCalendarError": {
     "description": "Text de la interfície: eventCalendarError."

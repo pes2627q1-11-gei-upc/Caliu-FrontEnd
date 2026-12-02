@@ -1,0 +1,210 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:caliu/data/event.dart';
+import 'package:caliu/data/event_sharing.dart';
+import 'package:caliu/event_detail_screen.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+import 'support/localized_test_app.dart';
+
+const _eventJson = {
+  'id': 'concert',
+  'title': 'Música & dansa',
+  'description': 'Descripció original del backend.',
+  'startDate': '2026-12-02T18:30:00',
+  'venue': 'Plaça Major',
+  'municipality': 'Vic',
+};
+const _shareChannel = MethodChannel('dev.fluttercommunity.plus/share');
+const _languages = [
+  (
+    code: 'ca',
+    tooltip: 'Compartir',
+    date: 'Data: 2 de des. del 2026 · 18:30',
+    place: 'Lloc',
+    error: 'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.',
+  ),
+  (
+    code: 'es',
+    tooltip: 'Compartir',
+    date: 'Fecha: 2 dic 2026 · 18:30',
+    place: 'Lugar',
+    error: 'No se ha podido compartir el evento. Vuelve a intentarlo.',
+  ),
+  (
+    code: 'en',
+    tooltip: 'Share',
+    date: 'Date: Dec 2, 2026 · 6:30\u202fPM',
+    place: 'Location',
+    error: 'Could not share the event. Please try again.',
+  ),
+];
+
+Future<void> _showDetail(
+  WidgetTester tester, {
+  String language = 'ca',
+  ShareEventText share = shareEventText,
+}) async {
+  await http.runWithClient(
+    () async {
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          locale: Locale(language),
+          home: EventDetailScreen(eventId: 'concert', shareEvent: share),
+        ),
+      );
+      await tester.pumpAndSettle();
+    },
+    () => MockClient(
+      (_) async => http.Response(
+        jsonEncode(_eventJson),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      ),
+    ),
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final language in _languages) {
+    testWidgets('compartir respecta les dades i el locale ${language.code}', (
+      tester,
+    ) async {
+      String? sharedText;
+      Rect? origin;
+      await _showDetail(
+        tester,
+        language: language.code,
+        share: (text, rect) async {
+          sharedText = text;
+          origin = rect;
+        },
+      );
+
+      expect(find.byIcon(Icons.share), findsOneWidget);
+      expect(find.byTooltip(language.tooltip), findsOneWidget);
+      await tester.tap(find.byTooltip(language.tooltip));
+      await tester.pumpAndSettle();
+
+      expect(
+        sharedText,
+        'Música & dansa\n\nDescripció original del backend.\n\n'
+        '${language.date}\n\n${language.place}: Plaça Major, Vic\n\nCaliu',
+      );
+      expect(origin, tester.getRect(find.byTooltip(language.tooltip)));
+      expect(origin!.isEmpty, isFalse);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('mostra un error de compartir traduït a ${language.code}', (
+      tester,
+    ) async {
+      await _showDetail(
+        tester,
+        language: language.code,
+        share: (_, _) async => throw PlatformException(code: 'SHARE_FAILED'),
+      );
+
+      await tester.tap(find.byIcon(Icons.share));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(SnackBar, language.error), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  test('sense data ni lloc no inventa dades ni enllaços', () async {
+    final strings = await AppLocalizations.delegate.load(const Locale('ca'));
+    final event = Event.fromJson({
+      'id': 'pendent',
+      'title': 'Activitat pendent',
+      'description': '   ',
+    });
+
+    expect(
+      formatEventShareText(event, strings),
+      'Activitat pendent\n\nData: Data per confirmar\n\nCaliu',
+    );
+  });
+
+  for (final result in [
+    'com.example.receiving-app',
+    'dev.fluttercommunity.plus/share/dismissed',
+    'dev.fluttercommunity.plus/share/unavailable',
+  ]) {
+    testWidgets('el servei obre share_plus i accepta el resultat $result', (
+      tester,
+    ) async {
+      MethodCall? sent;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        _shareChannel,
+        (call) async {
+          sent = call;
+          return result;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          _shareChannel,
+          null,
+        ),
+      );
+      await _showDetail(tester);
+
+      await tester.tap(find.byIcon(Icons.share));
+      await tester.pumpAndSettle();
+
+      expect(sent?.method, 'share');
+      expect(sent?.arguments['text'], contains('Música & dansa'));
+      expect(sent?.arguments['originWidth'], greaterThan(0));
+      expect(sent?.arguments['originHeight'], greaterThan(0));
+      expect(find.byType(SnackBar), findsNothing);
+    });
+  }
+
+  testWidgets('evita obrir dos menús mentre una compartició està pendent', (
+    tester,
+  ) async {
+    final pending = Completer<void>();
+    var calls = 0;
+    await _showDetail(
+      tester,
+      share: (_, _) {
+        calls++;
+        return pending.future;
+      },
+    );
+
+    await tester.tap(find.byIcon(Icons.share));
+    await tester.tap(find.byIcon(Icons.share));
+    expect(calls, 1);
+
+    pending.complete();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.share));
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+  });
+
+  testWidgets('ignora un error tardà després de tancar la fitxa', (
+    tester,
+  ) async {
+    final pending = Completer<void>();
+    await _showDetail(tester, share: (_, _) => pending.future);
+    await tester.tap(find.byIcon(Icons.share));
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    pending.completeError(PlatformException(code: 'SHARE_FAILED'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+}

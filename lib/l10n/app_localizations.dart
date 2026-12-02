@@ -892,6 +892,24 @@ abstract class AppLocalizations {
   /// **'Compartir'**
   String get eventShare;
 
+  /// Etiqueta de la data al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Data'**
+  String get eventShareDate;
+
+  /// Etiqueta del lloc al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Lloc'**
+  String get eventSharePlace;
+
+  /// Avís quan falla el menú de compartir del dispositiu.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.'**
+  String get eventShareError;
+
   /// Text de la interfície: eventCalendarError.
   ///
   /// In ca, this message translates to:
