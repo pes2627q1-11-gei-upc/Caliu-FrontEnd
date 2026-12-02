@@ -7,6 +7,7 @@ abstract final class CaliuColors {
   static const beigeCard = Color(0xFFF7F2EA);
   static const red = Color(0xFFC62828);
   static const redSoft = Color(0xFFE53935);
+  static const amber = Color(0xFFF7C33C);
   static const chip = Color(0xFF5C2E2E);
   static const textMuted = Color(0xFF6B5E55);
 
