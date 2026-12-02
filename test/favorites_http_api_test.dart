@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
@@ -62,7 +64,11 @@ String _listBody(List<Map<String, dynamic>> items) =>
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<FavoritesApiException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 void main() {

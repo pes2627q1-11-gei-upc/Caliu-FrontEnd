@@ -9,6 +9,8 @@ import 'package:caliu/going_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/localized_test_app.dart';
+
 final _now = DateTime(2026, 12, 1, 12);
 
 final _concert = Event(
@@ -61,6 +63,23 @@ class _ManualGoingApi implements GoingApi {
       (pending = Completer<void>()).future;
 }
 
+/// Compta quantes vegades es demanen els plans.
+class _CountingGoingApi extends _ManualGoingApi {
+  _CountingGoingApi(super.going);
+
+  int fetches = 0;
+
+  /// Mentre no es completa, la càrrega queda en curs.
+  final gate = Completer<void>();
+
+  @override
+  Future<List<Event>> fetchGoing() async {
+    fetches++;
+    await gate.future;
+    return super.fetchGoing();
+  }
+}
+
 /// Login fals: "Entra" desa un token i torna `true`.
 class _FakeLogin extends StatelessWidget {
   const _FakeLogin(this.session);
@@ -87,7 +106,7 @@ Future<void> _pump(
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: GoingList(going: going, now: _now, loginBuilder: loginBuilder),
       ),
@@ -145,6 +164,8 @@ void main() {
         MockGoingApi(
           session: session,
           seed: [_concert],
+          // Els plans són del compte que entra amb el login fals.
+          seedToken: 'nou-token',
           latency: Duration.zero,
         ),
         session: session,
@@ -224,6 +245,85 @@ void main() {
 
       expect(find.text('Concert al Parc'), findsOneWidget);
       expect(find.text('Error del servidor'), findsOneWidget);
+    });
+
+    testWidgets('desfer després de canviar de pestanya no peta', (
+      tester,
+    ) async {
+      final going = GoingController(
+        MockGoingApi(seed: [_concert], latency: Duration.zero),
+      );
+      var showList = true;
+      late StateSetter setOuter;
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: StatefulBuilder(
+            builder: (context, setState) {
+              setOuter = setState;
+              return Scaffold(
+                body: showList
+                    ? GoingList(going: going, now: _now)
+                    : const Text('Una altra pestanya'),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('going-remove-evt-concert')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 750));
+      // La llista es desmunta però el SnackBar continua a la vista.
+      setOuter(() => showList = false);
+      await tester.pump();
+      expect(find.text('Una altra pestanya'), findsOneWidget);
+
+      await tester.tap(find.text('Desfer'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(going.isGoing('evt-concert'), isTrue);
+    });
+
+    testWidgets('si el login ja carrega els plans, la llista no repeteix', (
+      tester,
+    ) async {
+      final api = _CountingGoingApi([_concert]);
+      final going = GoingController(api);
+      // Càrrega llançada pel login (UserDataSync) just abans de muntar-la.
+      final loading = going.load();
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: Scaffold(
+            body: GoingList(going: going, now: _now),
+          ),
+        ),
+      );
+      await tester.pump();
+      api.gate.complete();
+      await loading;
+      await tester.pumpAndSettle();
+
+      expect(api.fetches, 1);
+      expect(find.text('Concert al Parc'), findsOneWidget);
+    });
+  });
+
+  group('GoingController amb peticions creuades', () {
+    test('una càrrega que acaba durant un toc no el desfà', () async {
+      final api = _ManualGoingApi([]);
+      final going = GoingController(api);
+
+      final toggle = going.toggle(_concert);
+      expect(going.isGoing('evt-concert'), isTrue);
+      // La resposta encara no inclou el pla que s'acaba de marcar.
+      await going.load();
+      expect(going.isGoing('evt-concert'), isTrue);
+
+      api.pending!.complete();
+      await toggle;
+      expect(going.isGoing('evt-concert'), isTrue);
     });
   });
 }

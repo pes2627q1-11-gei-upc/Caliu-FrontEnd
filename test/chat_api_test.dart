@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/chat_api.dart';
@@ -100,28 +102,31 @@ void main() {
 
       final unauthorized = await errorFor(401);
       expect(unauthorized.isUnauthorized, isTrue);
-      expect(unauthorized.message, contains('sessió'));
+      expect(displayedMessage(unauthorized.message), contains('sessió'));
 
       final lost = await errorFor(404, '{}', 's1');
       expect(lost.isSessionLost, isTrue);
-      expect(lost.message, contains('conversa ja no existeix'));
+      expect(
+        displayedMessage(lost.message),
+        contains('conversa ja no existeix'),
+      );
 
       // Sense sessió, un 404 vol dir que el servidor no té la ruta del xat.
       final noRoute = await errorFor(404, '{"error":"Ruta no trobada"}');
       expect(noRoute.isSessionLost, isFalse);
-      expect(noRoute.message, contains('ruta no trobada'));
+      expect(displayedMessage(noRoute.message), contains('ruta no trobada'));
 
       final limited = await errorFor(429, '{"error":"Límit assolit"}');
-      expect(limited.message, 'Límit assolit');
+      expect(displayedMessage(limited.message), 'Límit assolit');
 
       final down = await errorFor(503);
-      expect(down.message, contains('no està disponible'));
+      expect(displayedMessage(down.message), contains('no està disponible'));
 
       final invalid = await errorFor(
         400,
         '{"error":"Camp \\"message\\" obligatori"}',
       );
-      expect(invalid.message, 'Camp "message" obligatori');
+      expect(displayedMessage(invalid.message), 'Camp "message" obligatori');
     });
 
     test('error de xarxa', () async {
@@ -130,7 +135,7 @@ void main() {
         api.sendMessage(token: 'tok', message: 'x'),
         throwsA(
           isA<ChatApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('connectar'),
           ),

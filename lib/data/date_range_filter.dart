@@ -4,13 +4,9 @@
 /// amb dates fixes. Les dates es calculen en hora local del dispositiu i
 /// [EventQuery] les envia a l'API convertides a UTC.
 enum DateRangeFilter {
-  today('Avui'),
-  tomorrow('Demà'),
-  weekend('Cap de setmana');
-
-  const DateRangeFilter(this.label);
-
-  final String label;
+  today,
+  tomorrow,
+  weekend;
 
   /// Interval [from, to] (tots dos inclosos) que correspon al filtre.
   DateRange rangeFor(DateTime now) {

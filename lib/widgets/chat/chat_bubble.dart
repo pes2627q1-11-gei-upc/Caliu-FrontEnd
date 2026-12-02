@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/chat_message.dart';
@@ -82,7 +83,7 @@ class ChatBubble extends StatelessWidget {
             TextButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('No enviat · Tornar a provar'),
+              label: Text(AppLocalizations.of(context).chatNotSent),
               style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
             ),
           // Resposta alternativa (tasca #144): l'assistent no ha pogut
@@ -146,8 +147,8 @@ class _FallbackNotice extends StatelessWidget {
             size: 16,
             color: CaliuColors.textMuted,
           ),
-          const Text(
-            'L\'assistent no ha pogut respondre del tot.',
+          Text(
+            AppLocalizations.of(context).chatIncompleteReply,
             style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           if (onRetry != null)
@@ -155,7 +156,7 @@ class _FallbackNotice extends StatelessWidget {
               key: const ValueKey('chat-fallback-retry'),
               onPressed: onRetry,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('Tornar a provar'),
+              label: Text(AppLocalizations.of(context).chatRetry),
               style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
             ),
         ],

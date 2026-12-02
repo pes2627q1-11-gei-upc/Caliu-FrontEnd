@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 import 'package:flutter/material.dart';
 
 import 'data/event.dart';
@@ -39,7 +41,12 @@ class _GoingListState extends State<GoingList> {
   @override
   void initState() {
     super.initState();
-    _going.load();
+    // Després del primer frame: la càrrega avisa els listeners i la pestanya
+    // es munta durant el build del TabBarView. Si el login ja l'ha llançada
+    // (UserDataSync), no es repeteix.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_going.isLoading) _going.load();
+    });
   }
 
   DateTime get _now => widget.now ?? DateTime.now();
@@ -66,9 +73,7 @@ class _GoingListState extends State<GoingList> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure els teus plans.',
-              ),
+            : const LoginScreen(notice: 'i18n.goingListLoginNotice'),
       ),
     );
     if (loggedIn == true) await UserDataSync.reloadGoing(_going);
@@ -78,45 +83,58 @@ class _GoingListState extends State<GoingList> {
   /// el torna a posar i s'explica l'error.
   Future<void> _remove(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Ja no hi aniràs'),
+          content: Text(strings.goingRemoved),
           action: SnackBarAction(
-            label: 'Desfer',
+            label: strings.favoritesUndo,
             textColor: CaliuColors.redSoft,
-            onPressed: () => _undo(event),
+            // «Desfer» pot arribar quan la pestanya ja s'ha desmuntat (p. ex.
+            // si s'ha canviat de pestanya): no es fa servir el context.
+            onPressed: () => _undo(event, messenger, strings),
           ),
         ),
       );
     try {
       await _going.toggle(event);
     } on GoingApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut actualitzar «Hi aniré»');
+      _showError(messenger, strings, 'i18n.goingUpdateError');
     }
   }
 
-  Future<void> _undo(Event event) async {
-    final messenger = ScaffoldMessenger.of(context);
+  Future<void> _undo(
+    Event event,
+    ScaffoldMessengerState messenger,
+    AppLocalizations strings,
+  ) async {
     // Si la petició de treure-ho encara no ha acabat, s'espera.
     await _going.settled(event.id);
     if (_going.isGoing(event.id)) return;
     try {
       await _going.toggle(event);
     } on GoingApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut tornar a marcar «Hi aniré»');
+      _showError(messenger, strings, 'i18n.goingRestoreError');
     }
   }
 
-  void _showError(ScaffoldMessengerState messenger, String message) {
+  void _showError(
+    ScaffoldMessengerState messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
+    if (!messenger.mounted) return;
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 
   void _openDetail(Event event) {
@@ -131,9 +149,9 @@ class _GoingListState extends State<GoingList> {
     );
   }
 
-  String _subtitle(Event event) {
+  String _subtitle(Event event, AppLocalizations strings) {
     final parts = <String>[
-      previewWhen(event, _now),
+      previewWhen(event, _now, strings: strings),
       if (event.shortPlace.isNotEmpty) event.shortPlace,
     ];
     return parts.join(' · ');
@@ -152,6 +170,7 @@ class _GoingListState extends State<GoingList> {
   }
 
   Widget _buildBody() {
+    final strings = AppLocalizations.of(context);
     final events = _upcoming();
 
     if (_going.isLoading && !_going.isLoaded) {
@@ -164,33 +183,31 @@ class _GoingListState extends State<GoingList> {
       if (error.isUnauthorized) {
         return CenteredMessage(
           icon: Icons.lock_outline,
-          title: 'Inicia sessió per veure els teus plans',
+          title: strings.goingListLoginTitle,
           action: FilledButton.icon(
             onPressed: _login,
             icon: const Icon(Icons.login),
-            label: const Text('Inicia sessió'),
+            label: Text(strings.favoritesLoginAction),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
           ),
         );
       }
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(strings, error.message),
         action: FilledButton(
           onPressed: _going.load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(strings.favoritesRetry),
         ),
       );
     }
 
     if (events.isEmpty) {
-      return const CenteredMessage(
+      return CenteredMessage(
         icon: Icons.event_available,
-        title: 'Encara no tens cap pla',
-        subtitle:
-            'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs '
-            'aquí per tenir els teus plans a mà.',
+        title: strings.goingEmptyTitle,
+        subtitle: strings.goingEmptyBody,
       );
     }
 
@@ -204,11 +221,11 @@ class _GoingListState extends State<GoingList> {
         return EventListTile(
           key: ValueKey(event.id),
           event: event,
-          subtitle: _subtitle(event),
+          subtitle: _subtitle(event, strings),
           onTap: () => _openDetail(event),
           trailing: IconButton(
             key: ValueKey('going-remove-${event.id}'),
-            tooltip: 'Ja no hi aniré',
+            tooltip: strings.goingRemoveTooltip,
             onPressed: _going.isPending(event.id) ? null : () => _remove(event),
             icon: const Icon(Icons.check_circle, color: CaliuColors.red),
           ),

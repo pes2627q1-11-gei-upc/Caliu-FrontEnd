@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -118,7 +120,10 @@ class EventPreviewCard extends StatelessWidget {
                                   ),
                                 ),
                               Text(
-                                event.title,
+                                localizeMessage(
+                                  AppLocalizations.of(context),
+                                  event.title,
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -130,7 +135,11 @@ class EventPreviewCard extends StatelessWidget {
                               const SizedBox(height: 6),
                               _InfoLine(
                                 icon: Icons.calendar_today_outlined,
-                                text: previewWhen(event, now ?? DateTime.now()),
+                                text: previewWhen(
+                                  event,
+                                  now ?? DateTime.now(),
+                                  strings: AppLocalizations.of(context),
+                                ),
                               ),
                               if (place.isNotEmpty) ...[
                                 const SizedBox(height: 2),
@@ -145,7 +154,8 @@ class EventPreviewCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         IconButton.filled(
                           key: openButtonKey,
-                          tooltip: 'Veure fitxa',
+                          tooltip: AppLocalizations.of(context)
+                              .eventViewDetails,
                           onPressed: onOpen,
                           style: IconButton.styleFrom(
                             backgroundColor: CaliuColors.red,

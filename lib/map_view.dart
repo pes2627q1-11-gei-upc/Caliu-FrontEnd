@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -12,7 +14,10 @@ import 'data/map_event_markers.dart';
 import 'data/map_location.dart';
 import 'data/search_radius.dart';
 import 'event_detail_screen.dart';
-import 'l10n/map_location_strings.dart';
+
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
+
 import 'search_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/map_event_preview.dart';
@@ -99,6 +104,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   LatLng _focus = _cataloniaCenter;
   _LocationMode _locationMode = _LocationMode.noLocation;
   String? _locationBanner;
+  String? _markerOpenLabel;
+  AppLocalizations? _markerStrings;
   bool _permissionDeniedForever = false;
 
   /// Cerca manual comarca/municipi (mode sense ubicació).
@@ -136,6 +143,22 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       _filterComarca.isNotEmpty || _filterMunicipality.isNotEmpty;
   bool get _showManualPlaceSearch =>
       !_showingEventLocation && !_hasUserLocation;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _markerStrings = AppLocalizations.of(context);
+    final label = _markerStrings!.mapOpenInMaps;
+    if (_markerOpenLabel != label) {
+      _markerOpenLabel = label;
+      if (_eventsById.isNotEmpty) {
+        _applyMarkersFromEvents(
+          _eventsById.values,
+          recreateClusterManager: false,
+        );
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -311,7 +334,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         return (
           focus: _cataloniaCenter,
           mode: _LocationMode.noLocation,
-          banner: MapLocationStrings.bannerServiceOff,
+          banner: 'i18n.mapBannerServiceOff',
           deniedForever: false,
         );
       }
@@ -338,7 +361,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
             return (
               focus: _cataloniaCenter,
               mode: _LocationMode.noLocation,
-              banner: MapLocationStrings.bannerDenied,
+              banner: 'i18n.mapBannerDenied',
               deniedForever: false,
             );
           }
@@ -349,7 +372,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         return (
           focus: _cataloniaCenter,
           mode: _LocationMode.noLocation,
-          banner: MapLocationStrings.bannerDenied,
+          banner: 'i18n.mapBannerDenied',
           deniedForever: false,
         );
       }
@@ -358,7 +381,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         return (
           focus: _cataloniaCenter,
           mode: _LocationMode.noLocation,
-          banner: MapLocationStrings.bannerDeniedForever,
+          banner: 'i18n.mapBannerDeniedForever',
           deniedForever: true,
         );
       }
@@ -374,7 +397,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       return (
         focus: _cataloniaCenter,
         mode: _LocationMode.noLocation,
-        banner: MapLocationStrings.bannerGpsFailed,
+        banner: 'i18n.mapBannerGpsFailed',
         deniedForever: false,
       );
     }
@@ -387,17 +410,17 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         key: const ValueKey('map-location-rationale'),
-        title: const Text(MapLocationStrings.rationaleTitle),
-        content: const Text(MapLocationStrings.rationaleBody),
+        title: Text(AppLocalizations.of(context).mapRationaleTitle),
+        content: Text(AppLocalizations.of(context).mapRationaleBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text(MapLocationStrings.rationaleNotNow),
+            child: Text(AppLocalizations.of(context).mapRationaleNotNow),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.maroon),
-            child: const Text(MapLocationStrings.rationaleContinue),
+            child: Text(AppLocalizations.of(context).mapRationaleContinue),
           ),
         ],
       ),
@@ -432,17 +455,17 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     final open = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(MapLocationStrings.openSettingsTitle),
-        content: const Text(MapLocationStrings.openSettingsBody),
+        title: Text(AppLocalizations.of(context).mapOpenSettingsTitle),
+        content: Text(AppLocalizations.of(context).mapOpenSettingsBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text(MapLocationStrings.rationaleNotNow),
+            child: Text(AppLocalizations.of(context).mapRationaleNotNow),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.maroon),
-            child: const Text(MapLocationStrings.openSettingsConfirm),
+            child: Text(AppLocalizations.of(context).mapOpenSettingsConfirm),
           ),
         ],
       ),
@@ -490,7 +513,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       if (!mounted) return;
       setState(() {
         _placeCatalogLoading = false;
-        _placeCatalogError = MapLocationStrings.locationsLoadError;
+        _placeCatalogError = 'i18n.mapLocationsLoadError';
       });
     }
   }
@@ -559,7 +582,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       if (withLocation.isNotEmpty) {
         await _fitEvents(withLocation);
       } else if (notifyIfEmpty) {
-        _showMessage(MapLocationStrings.noEventsForPlace);
+        _showMessage('i18n.mapNoEventsForPlace');
       }
     } on EventsApiException catch (e) {
       if (!mounted || generation != _loadGeneration) return;
@@ -568,7 +591,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     } catch (_) {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
-      _showMessage(MapLocationStrings.eventsLoadError);
+      _showMessage('i18n.mapEventsLoadError');
     }
   }
 
@@ -804,7 +827,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       });
 
       if (notifyIfEmpty && withLocation.isEmpty) {
-        _showMessage('Cap esdeveniment amb ubicació en aquest radi.');
+        _showMessage(AppLocalizations.of(context).mapNoEventsInRadius);
       }
     } on EventsApiException catch (e) {
       if (!mounted || generation != _loadGeneration) return;
@@ -814,7 +837,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
       if (notifyErrors) {
-        _showMessage(MapLocationStrings.eventsLoadError);
+        _showMessage('i18n.mapEventsLoadError');
       }
     }
   }
@@ -835,6 +858,9 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       events,
       clusterGeneration: _clusterGeneration,
       cluster: _clusteringEnabled,
+      openInMapsLabel: _markerOpenLabel,
+      displayTitle: (value) =>
+          localizeMessage(_markerStrings ?? defaultAppLocalizations, value),
       onTap: _selectEvent,
       onInfoWindowTap: _openInGoogleMaps,
       onClusterTap: _onClusterTap,
@@ -925,13 +951,16 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     final uri = event.googleMapsUri;
     if (uri == null) return;
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok) _showMessage('No s\'ha pogut obrir Google Maps');
+    if (!ok) _showMessage(AppLocalizations.of(context).mapOpenMapsError);
   }
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(localizeMessage(AppLocalizations.of(context), message)),
+      ),
+    );
   }
 
   Future<void> _refresh() async {
@@ -1049,10 +1078,10 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                 Expanded(
                   child: selector(
                     key: const ValueKey('map-comarca-dropdown'),
-                    label: MapLocationStrings.comarcaLabel,
+                    label: AppLocalizations.of(context).mapComarcaLabel,
                     value: _filterComarca,
                     options: comarques,
-                    emptyLabel: MapLocationStrings.allComarques,
+                    emptyLabel: AppLocalizations.of(context).mapAllComarques,
                     onChanged: (v) =>
                         unawaited(_onPlaceFilterChanged(comarca: v ?? '')),
                   ),
@@ -1061,10 +1090,11 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                 Expanded(
                   child: selector(
                     key: const ValueKey('map-municipality-dropdown'),
-                    label: MapLocationStrings.municipalityLabel,
+                    label: AppLocalizations.of(context).mapMunicipalityLabel,
                     value: _filterMunicipality,
                     options: municipis,
-                    emptyLabel: MapLocationStrings.allMunicipalities,
+                    emptyLabel: AppLocalizations.of(context)
+                        .mapAllMunicipalities,
                     onChanged: (v) =>
                         unawaited(_onPlaceFilterChanged(municipality: v ?? '')),
                   ),
@@ -1080,7 +1110,10 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
-                  _placeCatalogError!,
+                  localizeMessage(
+                    AppLocalizations.of(context),
+                    _placeCatalogError!,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: CaliuColors.maroonDeep,
@@ -1099,14 +1132,14 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Mapa'),
+        title: Text(AppLocalizations.of(context).mapTitle),
         actions: _showingEventLocation
             ? null
             : [
                 IconButton(
                   tooltip: _hasUserLocation
-                      ? 'Centrar a la meva ubicació'
-                      : 'Activar ubicació',
+                      ? AppLocalizations.of(context).mapRecenter
+                      : AppLocalizations.of(context).mapEnableLocation,
                   onPressed: _locating ? null : _onRecenterPressed,
                   icon: _locating
                       ? const SizedBox(
@@ -1124,7 +1157,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                         ),
                 ),
                 IconButton(
-                  tooltip: 'Cerca',
+                  tooltip: AppLocalizations.of(context).mapSearch,
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -1136,7 +1169,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                   icon: const Icon(Icons.search),
                 ),
                 IconButton(
-                  tooltip: 'Actualitzar',
+                  tooltip: AppLocalizations.of(context).mapRefresh,
                   onPressed: _eventsRequestInFlight ? null : _refresh,
                   icon: const Icon(Icons.refresh),
                 ),
@@ -1159,18 +1192,25 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                         color: CaliuColors.maroon,
                       ),
                       title: Text(
-                        _locationBanner!,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          _locationBanner!,
+                        ),
                         style: const TextStyle(fontSize: 13),
                       ),
                       trailing: _permissionDeniedForever
                           ? TextButton(
                               key: const ValueKey('map-location-settings'),
                               onPressed: () => _location.openAppSettings(),
-                              child: const Text(MapLocationStrings.settings),
+                              child: Text(
+                                AppLocalizations.of(context).mapSettings,
+                              ),
                             )
                           : TextButton(
                               onPressed: _locating ? null : _onRecenterPressed,
-                              child: const Text(MapLocationStrings.retry),
+                              child: Text(
+                                AppLocalizations.of(context).mapRetry,
+                              ),
                             ),
                     ),
                   ),

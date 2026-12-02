@@ -97,7 +97,16 @@ class UserDataSync {
     return _loading = loading;
   }
 
-  /// Oblida les dades del compte (en tancar o caducar la sessió).
+  /// Torna a carregar-ho tot amb el token que hi ha ara (login o registre).
+  /// No aprofita cap càrrega en curs, que podria haver sortit sense sessió o
+  /// amb el compte anterior: els controladors en descarten el resultat.
+  Future<void> reload() {
+    _loading = null;
+    return load();
+  }
+
+  /// Oblida les dades del compte (en tancar o caducar la sessió). Les
+  /// càrregues que encara són en curs ja no escriuran res.
   void clear() {
     _loading = null;
     favorites?.clear();

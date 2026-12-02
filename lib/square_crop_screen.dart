@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -43,7 +45,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No s\'ha pogut retallar la imatge')),
+        SnackBar(content: Text(AppLocalizations.of(context).profileCropError)),
       );
     }
   }
@@ -55,7 +57,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Retalla la foto'),
+        title: Text(AppLocalizations.of(context).profileCropTitle),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -67,8 +69,8 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
             return Column(
               children: [
                 const SizedBox(height: 16),
-                const Text(
-                  'Mou i amplia la foto perquè quedi dins del quadrat.',
+                Text(
+                  AppLocalizations.of(context).profileCropInstructions,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white70),
                 ),
@@ -119,7 +121,9 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                             side: const BorderSide(color: Colors.white54),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
-                          child: const Text('Cancel·la'),
+                          child: Text(
+                            AppLocalizations.of(context).profileCropCancel,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -130,7 +134,11 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                             backgroundColor: CaliuColors.red,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
-                          child: Text(_saving ? 'Retallant…' : 'Fet'),
+                          child: Text(
+                            _saving
+                                ? AppLocalizations.of(context).profileCropping
+                                : AppLocalizations.of(context).profileCropDone,
+                          ),
                         ),
                       ),
                     ],

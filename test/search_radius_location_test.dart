@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'package:caliu/data/search_radius.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,7 +103,7 @@ void main() {
     failPosition = false;
     await radius.apply(5);
     expect(radius.radiusKm, 5);
-    expect(radius.error, isNull);
+    expect(displayedMessage(radius.error), isNull);
     radius.dispose();
   });
 }

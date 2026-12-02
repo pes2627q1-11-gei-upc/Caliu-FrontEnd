@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/users_api.dart';
@@ -10,7 +12,7 @@ enum FollowList { followers, following }
 
 /// Llistes navegables de seguidors i seguits d'un usuari, amb el recompte de
 /// cadascuna (tasca #184, H.U #62). Tocar un usuari obre el seu perfil
-/// públic.
+/// públic, excepte el compte propi, que surt marcat com a "Tu".
 class FollowListsScreen extends StatefulWidget {
   const FollowListsScreen({
     super.key,
@@ -40,6 +42,9 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
   List<PublicUser>? _following;
   UsersApiException? _error;
 
+  /// Id real del compte autenticat, per no deixar obrir el perfil propi.
+  String? _ownId;
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +53,7 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
 
   Future<void> _load() async {
     setState(() => _error = null);
+    _loadOwnId();
     try {
       final results = await Future.wait([
         _api.fetchFollowers(widget.userId),
@@ -64,10 +70,19 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(
-        () => _error = const UsersApiException(
-          'No s\'han pogut carregar les llistes',
-        ),
+        () => _error = const UsersApiException('i18n.followListLoadError'),
       );
+    }
+  }
+
+  /// Les llistes del compte propi no el poden contenir: no cal buscar-lo.
+  Future<void> _loadOwnId() async {
+    if (widget.userId == ownProfileId || _ownId != null) return;
+    try {
+      final id = await _api.fetchOwnUserId();
+      if (mounted) setState(() => _ownId = id);
+    } catch (_) {
+      // Sense l'id, el perfil propi s'obriria com qualsevol altre.
     }
   }
 
@@ -85,8 +100,9 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     if (mounted) await _load();
   }
 
-  static String _tabLabel(String label, List<PublicUser>? users) =>
-      users == null ? label : '$label · ${users.length}';
+  String _tabLabel(String label, List<PublicUser>? users) => users == null
+      ? label
+      : AppLocalizations.of(context).followListCount(label, users.length);
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +120,18 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
             unselectedLabelColor: Colors.white70,
             indicatorColor: CaliuColors.redSoft,
             tabs: [
-              Tab(text: _tabLabel('Seguidors', _followers)),
-              Tab(text: _tabLabel('Seguits', _following)),
+              Tab(
+                text: _tabLabel(
+                  AppLocalizations.of(context).followListFollowers,
+                  _followers,
+                ),
+              ),
+              Tab(
+                text: _tabLabel(
+                  AppLocalizations.of(context).followListFollowing,
+                  _following,
+                ),
+              ),
             ],
           ),
         ),
@@ -119,13 +145,13 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     if (error != null) {
       return _Message(
         icon: error.isNotFound ? Icons.person_off_outlined : Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: error.isNotFound
             ? null
             : FilledButton(
                 onPressed: _load,
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-                child: const Text('Tornar a provar'),
+                child: Text(AppLocalizations.of(context).followListRetry),
               ),
       );
     }
@@ -142,13 +168,15 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
       children: [
         _UserList(
           users: followers,
-          emptyText: 'Encara no té seguidors',
+          emptyText: AppLocalizations.of(context).followListNoFollowers,
+          ownId: _ownId,
           onRefresh: _load,
           onTap: _openProfile,
         ),
         _UserList(
           users: following,
-          emptyText: 'Encara no segueix ningú',
+          emptyText: AppLocalizations.of(context).followListNoFollowing,
+          ownId: _ownId,
           onRefresh: _load,
           onTap: _openProfile,
         ),
@@ -163,10 +191,14 @@ class _UserList extends StatelessWidget {
     required this.emptyText,
     required this.onRefresh,
     required this.onTap,
+    this.ownId,
   });
 
   final List<PublicUser> users;
   final String emptyText;
+
+  /// Id del compte autenticat: la seva fila no obre cap perfil.
+  final String? ownId;
   final Future<void> Function() onRefresh;
   final ValueChanged<PublicUser> onTap;
 
@@ -193,6 +225,7 @@ class _UserList extends StatelessWidget {
                   const Divider(height: 1, indent: 72),
               itemBuilder: (context, index) {
                 final user = users[index];
+                final isMe = user.id == ownId;
                 return ListTile(
                   key: ValueKey(user.id),
                   leading: UserAvatar(
@@ -208,14 +241,18 @@ class _UserList extends StatelessWidget {
                       color: CaliuColors.maroonDeep,
                     ),
                   ),
-                  subtitle: user.isFollowing
-                      ? const Text('El segueixes')
+                  subtitle: isMe
+                      ? Text(AppLocalizations.of(context).followListYou)
+                      : user.isFollowing
+                      ? Text(AppLocalizations.of(context).followListYouFollow)
                       : null,
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                    color: CaliuColors.textMuted,
-                  ),
-                  onTap: () => onTap(user),
+                  trailing: isMe
+                      ? null
+                      : const Icon(
+                          Icons.chevron_right,
+                          color: CaliuColors.textMuted,
+                        ),
+                  onTap: isMe ? null : () => onTap(user),
                 );
               },
             ),
@@ -241,7 +278,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 56, color: CaliuColors.textMuted),
             const SizedBox(height: 16),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 17,

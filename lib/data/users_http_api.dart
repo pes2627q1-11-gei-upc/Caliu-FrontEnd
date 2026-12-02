@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import 'auth_session.dart';
+import 'event.dart';
 import 'users_api.dart';
 
 /// Perfil públic, seguir i llistes de seguidors contra el backend real
@@ -15,6 +16,9 @@ import 'users_api.dart';
 /// - `POST` i `DELETE /users/{id}/follow` → 204 (idempotents)
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` →
 ///   `{ items: [{ id, username }], total }`
+/// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pendent del backend)
+/// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
+///   avatarUrl }], page, limit, total }`
 ///
 /// El backend no té `/users/me/followers`: per al compte propi
 /// ([ownProfileId]) es busca primer l'id real amb `GET /users/me`.
@@ -41,18 +45,14 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/${Uri.encodeComponent(username)}',
-      unauthorizedMessage:
-          'Cal iniciar sessió per veure perfils d\'altres usuaris',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
     );
     // Un nom invàlid (400) tampoc pot correspondre a cap usuari.
     if (response.statusCode == 400 || response.statusCode == 404) {
       throw _notFound;
     }
-    _requireStatus(response, 200, 'No s\'ha pogut carregar el perfil');
-    final json = _decodeMap(
-      response,
-      'El perfil rebut no té el format esperat.',
-    );
+    _requireStatus(response, 200, 'i18n.publicApiLoadError');
+    final json = _decodeMap(response, 'i18n.publicProfileFormatError');
     final user = PublicUser.fromJson(json);
     return PublicUser(
       id: user.id,
@@ -60,6 +60,50 @@ class HttpUsersApi implements UsersApi {
       avatarUrl: _absoluteUrl(user.avatarUrl),
       sharedEventsCount: user.sharedEventsCount,
       isFollowing: user.isFollowing,
+    );
+  }
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async {
+    final q = query.trim();
+    final params = Uri(
+      queryParameters: {'q': q, 'page': '$page', 'limit': '$limit'},
+    ).query;
+    final response = await _send(
+      'GET',
+      '/users/search?$params',
+      unauthorizedMessage: 'i18n.socialSearchSessionRequired',
+    );
+    // Un text invàlid (400) no pot coincidir amb cap username.
+    if (response.statusCode == 400) {
+      return UserSearchPage.empty(page: page, limit: limit);
+    }
+    _requireStatus(response, 200, 'i18n.socialSearchApiError');
+    final json = _decodeMap(response, 'i18n.socialSearchFormatError');
+    final items = json['items'];
+    final total = json['total'];
+    if (items is! List || total is! num) {
+      throw const UsersApiException('i18n.socialSearchFormatError');
+    }
+    final pageValue = json['page'];
+    final limitValue = json['limit'];
+    return UserSearchPage(
+      items: List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          if (item['id'] is String && item['username'] is String)
+            PublicUser(
+              id: item['id'] as String,
+              username: item['username'] as String,
+              avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
+            ),
+      ]),
+      page: pageValue is num ? pageValue.toInt() : page,
+      limit: limitValue is num ? limitValue.toInt() : limit,
+      total: total.toInt(),
     );
   }
 
@@ -81,20 +125,20 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       method,
       '/users/${Uri.encodeComponent(userId)}/follow',
-      unauthorizedMessage: 'Cal iniciar sessió per seguir altres usuaris',
+      unauthorizedMessage: 'i18n.publicFollowSessionRequired',
     );
     switch (response.statusCode) {
       case 204:
         return;
       case 400:
         throw const UsersApiException(
-          'No et pots seguir a tu mateix',
+          'i18n.publicCannotFollowSelf',
           statusCode: 400,
         );
       case 404:
         throw _notFound;
     }
-    _requireStatus(response, 204, 'No s\'ha pogut actualitzar el seguiment');
+    _requireStatus(response, 204, 'i18n.publicApiFollowError');
   }
 
   Future<List<PublicUser>> _fetchList(String userId, String list) async {
@@ -102,16 +146,16 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/${Uri.encodeComponent(id)}/$list',
-      unauthorizedMessage: 'Cal iniciar sessió per veure les llistes',
+      unauthorizedMessage: 'i18n.followListSessionRequired',
     );
     if (response.statusCode == 400 || response.statusCode == 404) {
       throw _notFound;
     }
-    _requireStatus(response, 200, 'No s\'han pogut carregar les llistes');
-    final json = _decodeMap(response, 'La llista no té el format esperat.');
+    _requireStatus(response, 200, 'i18n.followListApiLoadError');
+    final json = _decodeMap(response, 'i18n.followListFormatError');
     final items = json['items'];
     if (items is! List) {
-      throw const UsersApiException('La llista no té el format esperat.');
+      throw const UsersApiException('i18n.followListFormatError');
     }
     return List.unmodifiable([
       for (final item in items.whereType<Map<String, dynamic>>())
@@ -119,8 +163,41 @@ class HttpUsersApi implements UsersApi {
           PublicUser(
             id: item['id'] as String,
             username: item['username'] as String,
+            avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
           ),
     ]);
+  }
+
+  @override
+  Future<String> fetchOwnUserId() => _resolveOwnId();
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async {
+    final id = userId == ownProfileId ? await _resolveOwnId() : userId;
+    final response = await _send(
+      'GET',
+      '/users/${Uri.encodeComponent(id)}/favorites',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
+    );
+    if (response.statusCode == 400 || response.statusCode == 404) {
+      throw _notFound;
+    }
+    _requireStatus(response, 200, 'i18n.publicFavoritesApiLoadError');
+    final items = _decodeMap(
+      response,
+      'i18n.publicFavoritesFormatError',
+    )['items'];
+    if (items is! List) {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
+    try {
+      return List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          Event.fromJson(item),
+      ]);
+    } on Object {
+      throw const UsersApiException('i18n.publicFavoritesFormatError');
+    }
   }
 
   /// Id real del compte autenticat (`GET /users/me`), desat per al token.
@@ -131,22 +208,19 @@ class HttpUsersApi implements UsersApi {
     final response = await _send(
       'GET',
       '/users/me',
-      unauthorizedMessage: 'Cal iniciar sessió per veure les llistes',
+      unauthorizedMessage: 'i18n.followListSessionRequired',
     );
-    _requireStatus(response, 200, 'No s\'ha pogut carregar el teu perfil');
-    final id = _decodeMap(
-      response,
-      'El perfil rebut no té el format esperat.',
-    )['id'];
+    _requireStatus(response, 200, 'i18n.publicOwnProfileLoadError');
+    final id = _decodeMap(response, 'i18n.publicProfileFormatError')['id'];
     if (id is! String) {
-      throw const UsersApiException('El perfil rebut no té el format esperat.');
+      throw const UsersApiException('i18n.publicProfileFormatError');
     }
     _ownId = (token, id);
     return id;
   }
 
   static const _notFound = UsersApiException(
-    'Aquest usuari no existeix',
+    'i18n.publicApiUserMissing',
     statusCode: 404,
   );
 
@@ -156,13 +230,13 @@ class HttpUsersApi implements UsersApi {
       token = await _session.readToken();
     } on Exception {
       throw UsersApiException(
-        unauthorizedMessage ?? 'Cal iniciar sessió',
+        unauthorizedMessage ?? 'i18n.publicSignInRequired',
         statusCode: 401,
       );
     }
     if (token == null || token.isEmpty) {
       throw UsersApiException(
-        unauthorizedMessage ?? 'Cal iniciar sessió',
+        unauthorizedMessage ?? 'i18n.publicSignInRequired',
         statusCode: 401,
       );
     }
@@ -187,10 +261,7 @@ class HttpUsersApi implements UsersApi {
         _ => throw StateError('Mètode HTTP no admès: $method'),
       }.timeout(_timeout);
     } on Exception {
-      throw const UsersApiException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const UsersApiException('i18n.publicNetworkError');
     }
     if (response.statusCode == 401) {
       throw UsersApiException(unauthorizedMessage, statusCode: 401);
@@ -212,6 +283,9 @@ class HttpUsersApi implements UsersApi {
     }
     throw UsersApiException(message);
   }
+
+  static String? _nonEmpty(Object? value) =>
+      value is String && value.isNotEmpty ? value : null;
 
   /// Les fotos poden arribar amb una ruta relativa al servidor.
   String? _absoluteUrl(String? url) {

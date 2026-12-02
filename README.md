@@ -16,6 +16,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 <p align="center">
   <a href="docs/onboarding.md"><b>Onboarding</b></a> ·
   <a href="docs/deploy.md"><b>Deploy</b></a> ·
+  <a href="docs/sonarcloud.md"><b>SonarCloud i cobertura</b></a> ·
   <a href="docs/sprint-1.md"><b>Sprint 1</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribuir</b></a> ·
   <a href="https://github.com/pes2627q1-11-gei-upc/Caliu-Backend"><b>Backend</b></a> ·
@@ -181,6 +182,13 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 | API | Caliu-Backend (`GET /events`, …) |
 
 ### Compte i preferències
+
+- A **Perfil → Compte → Idioma**, disponible també sense sessió, es pot triar
+  **Dispositiu**, **Català**, **Español** o **English**. La tria es desa localment
+  entre sessions i s’aplica sense reiniciar. Dispositiu segueix l’idioma del
+  sistema, amb català com a fallback. La interfície, les validacions i els
+  errors locals es mostren en l’idioma triat. Els textos i les dades del
+  backend es conserven tal com arriben; el mode demostració no es tradueix.
 
 - El registre (`POST /auth/register`) crea el compte i retorna `{ user, token, tokenType, expiresIn }`; l'app desa el JWT amb `flutter_secure_storage` i entra al perfil sense un segon login.
 - L'inici de sessió usa `POST /auth/login` amb email i contrasenya. En reiniciar l'app, es recupera el token segur i es consulta `GET /users/me`.

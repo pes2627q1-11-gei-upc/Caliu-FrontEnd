@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -302,7 +304,7 @@ void main() {
       });
       // Es fa push perquè en desar la pantalla fa pop.
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Builder(
             builder: (context) => TextButton(
               onPressed: () => Navigator.of(context).push(

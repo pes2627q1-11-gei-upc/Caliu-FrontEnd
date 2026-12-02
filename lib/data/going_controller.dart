@@ -30,9 +30,21 @@ class GoingController extends ChangeNotifier {
 
   /// Peticions en curs: es completen (sense error) quan acaben.
   final Map<String, Future<void>> _inFlight = {};
+
+  /// Estat optimista de les peticions en curs, perquè una càrrega que acaba
+  /// mentrestant no el trepitgi.
+  final Map<String, ({Event event, bool going})> _optimistic = {};
+
   bool _loaded = false;
   bool _loading = false;
   GoingApiException? _error;
+
+  /// Canvia en cada càrrega i en netejar: es descarten respostes antigues.
+  int _loadGeneration = 0;
+
+  /// Canvia només en netejar: una petició d'abans de tancar sessió no ha de
+  /// tornar a escriure el seu estat (ni desfer-lo) sobre el compte nou.
+  int _sessionGeneration = 0;
 
   bool get isLoaded => _loaded;
 
@@ -66,38 +78,51 @@ class GoingController extends ChangeNotifier {
     }
   }
 
-  /// Carrega els esdeveniments marcats. Si falla (p. ex. sense sessió), la
-  /// llista queda buida i l'error es guarda a [error] perquè la pestanya
-  /// del perfil (tasca #243) l'expliqui.
+  /// Carrega els esdeveniments marcats. Sense sessió la llista queda buida;
+  /// amb qualsevol altre error (p. ex. sense xarxa) es conserva l'última
+  /// llista bona, perquè els botons no es desmarquin per error. L'error es
+  /// guarda a [error] perquè la pestanya del perfil l'expliqui.
   Future<void> load() async {
+    final generation = ++_loadGeneration;
     _loading = true;
     notifyListeners();
+    List<Event>? going;
+    GoingApiException? error;
     try {
-      final going = await _api.fetchGoing();
+      going = await _api.fetchGoing();
+    } on GoingApiException catch (e) {
+      error = e;
+    } catch (_) {
+      error = const GoingApiException('i18n.goingLoadError');
+    }
+    if (generation != _loadGeneration) return;
+    if (going != null) {
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
+      // Els tocs que encara són en curs manen sobre la resposta.
+      for (final pending in _optimistic.values) {
+        _apply(pending.event, pending.going);
+      }
       _loaded = true;
-      _error = null;
-    } on GoingApiException catch (e) {
+    } else if (error!.isUnauthorized) {
       _events.clear();
-      _error = e;
-    } catch (_) {
-      _events.clear();
-      _error = const GoingApiException(
-        'No s\'han pogut carregar els teus plans',
-      );
-    } finally {
-      _loading = false;
-      notifyListeners();
+      _loaded = false;
     }
+    _error = error;
+    _loading = false;
+    notifyListeners();
   }
 
   /// Oblida l'estat local (en tancar o caducar la sessió).
   void clear() {
+    ++_loadGeneration;
+    ++_sessionGeneration;
     _events.clear();
     _inFlight.clear();
+    _optimistic.clear();
     _loaded = false;
+    _loading = false;
     _error = null;
     notifyListeners();
   }
@@ -108,29 +133,39 @@ class GoingController extends ChangeNotifier {
     final id = event.id;
     final wasGoing = isGoing(id);
     if (_inFlight.containsKey(id)) return wasGoing;
+    final session = _sessionGeneration;
     final done = Completer<void>();
     _inFlight[id] = done.future;
+    _optimistic[id] = (event: event, going: !wasGoing);
 
     _set(event, !wasGoing);
     try {
       await _api.setGoing(event, going: !wasGoing);
       return !wasGoing;
     } catch (_) {
-      _set(event, wasGoing);
+      if (session == _sessionGeneration) _set(event, wasGoing);
       rethrow;
     } finally {
-      if (identical(_inFlight[id], done.future)) _inFlight.remove(id);
+      if (session == _sessionGeneration &&
+          identical(_inFlight[id], done.future)) {
+        _inFlight.remove(id);
+        _optimistic.remove(id);
+        notifyListeners();
+      }
       done.complete();
-      notifyListeners();
     }
   }
 
   void _set(Event event, bool going) {
+    _apply(event, going);
+    notifyListeners();
+  }
+
+  void _apply(Event event, bool going) {
     if (going) {
       _events[event.id] = event;
     } else {
       _events.remove(event.id);
     }
-    notifyListeners();
   }
 }
