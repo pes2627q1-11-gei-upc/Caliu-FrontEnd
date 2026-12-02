@@ -1765,4 +1765,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatHistoryDateTime(String date, String time) {
     return '$date · $time';
   }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Search users by username';
+
+  @override
+  String get socialSearchClear => 'Clear search';
+
+  @override
+  String get socialSearchIdleTitle => 'Find other users';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Type a username to see their profile and follow them.';
+
+  @override
+  String get socialSearchTooShort => 'Type at least 2 characters';
+
+  @override
+  String get socialSearchNoResults => 'No users found';
+
+  @override
+  String get socialSearchNoResultsBody => 'Try another part of the username.';
+
+  @override
+  String get socialSearchSignInTitle => 'Sign in to search for users';
+
+  @override
+  String get socialSearchLoadMoreError => 'Could not load more results';
+
+  @override
+  String get socialSearchError => 'The search could not be completed';
+
+  @override
+  String get socialSearchSessionRequired => 'Sign in to search for users';
+
+  @override
+  String get socialSearchApiError =>
+      'The search could not be completed. Please try again.';
+
+  @override
+  String get socialSearchFormatError =>
+      'The search response does not have the expected format.';
 }

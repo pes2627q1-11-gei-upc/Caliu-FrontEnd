@@ -25,11 +25,12 @@ import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'user_search_tab.dart';
 import 'widgets/profile_avatar.dart';
 
 /// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
-/// recent (tasca #152) i historial d’assistència (tasca #169), cadascun a la
-/// seva pestanya.
+/// recent (tasca #152), historial d’assistència (tasca #169) i Social, amb
+/// el cercador d'usuaris (H.U #353), cadascun a la seva pestanya.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
@@ -60,7 +61,8 @@ class ProfileScreen extends StatefulWidget {
   /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
   final LocaleController? localeController;
 
-  /// Per a les llistes de seguidors i seguits; per defecte, [createUsersApi].
+  /// Per a les llistes de seguidors i seguits i la cerca d'usuaris; per
+  /// defecte, [createUsersApi].
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
@@ -498,7 +500,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
     final sessionKey = _token ?? 'sense-sessio';
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         backgroundColor: CaliuColors.beige,
         appBar: AppBar(
@@ -509,7 +511,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: CaliuColors.redSoft,
-            // Quatre pestanyes: menys marge i lletra més petita perquè els
+            // Cinc pestanyes: menys marge i lletra més petita perquè els
             // noms no es tallin en mòbils estrets.
             labelPadding: EdgeInsets.symmetric(horizontal: 4),
             labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
@@ -531,6 +533,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icon(Icons.event_available),
                 text: AppLocalizations.of(context).profileHistoryTab,
               ),
+              Tab(
+                key: const Key('profile-social-tab'),
+                icon: Icon(Icons.people_outline),
+                text: AppLocalizations.of(context).profileSocialTab,
+              ),
             ],
           ),
         ),
@@ -551,9 +558,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
               key: ValueKey('historial-$sessionKey'),
               api: widget.attendedApi,
             ),
+            _socialTab(sessionKey),
           ],
         ),
       ),
+    );
+  }
+
+  /// Cercador d'usuaris (H.U #353). Mentre es llegeix la sessió desada encara
+  /// no se sap si hi ha compte: no s'ensenya la invitació a entrar.
+  Widget _socialTab(String sessionKey) {
+    if (_token == null && _profileLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return UserSearchTab(
+      key: ValueKey('social-$sessionKey'),
+      api: widget.usersApi,
+      signedIn: _token != null,
+      onSignIn: _openLogin,
     );
   }
 

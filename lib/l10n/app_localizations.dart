@@ -2937,6 +2937,90 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{date} · {time}'**
   String chatHistoryDateTime(String date, String time);
+
+  /// Text de la interfície: profileSocialTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Social'**
+  String get profileSocialTab;
+
+  /// Text de la interfície: socialSearchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca usuaris pel nom'**
+  String get socialSearchHint;
+
+  /// Text de la interfície: socialSearchClear.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborra la cerca'**
+  String get socialSearchClear;
+
+  /// Text de la interfície: socialSearchIdleTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Troba altres usuaris'**
+  String get socialSearchIdleTitle;
+
+  /// Text de la interfície: socialSearchIdleBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.'**
+  String get socialSearchIdleBody;
+
+  /// Text de la interfície: socialSearchTooShort.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu almenys 2 caràcters'**
+  String get socialSearchTooShort;
+
+  /// Text de la interfície: socialSearchNoResults.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha trobat cap usuari'**
+  String get socialSearchNoResults;
+
+  /// Text de la interfície: socialSearchNoResultsBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Prova amb una altra part del nom d\'usuari.'**
+  String get socialSearchNoResultsBody;
+
+  /// Text de la interfície: socialSearchSignInTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per cercar usuaris'**
+  String get socialSearchSignInTitle;
+
+  /// Text de la interfície: socialSearchLoadMoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar més resultats'**
+  String get socialSearchLoadMoreError;
+
+  /// Text de la interfície: socialSearchError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca'**
+  String get socialSearchError;
+
+  /// Text de la interfície: socialSearchSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per cercar usuaris'**
+  String get socialSearchSessionRequired;
+
+  /// Text de la interfície: socialSearchApiError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca. Torna-ho a provar.'**
+  String get socialSearchApiError;
+
+  /// Text de la interfície: socialSearchFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta de la cerca no té el format esperat.'**
+  String get socialSearchFormatError;
 }
 
 class _AppLocalizationsDelegate

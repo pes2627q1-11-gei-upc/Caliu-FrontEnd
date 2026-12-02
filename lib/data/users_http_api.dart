@@ -15,6 +15,8 @@ import 'users_api.dart';
 /// - `POST` i `DELETE /users/{id}/follow` → 204 (idempotents)
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` →
 ///   `{ items: [{ id, username }], total }`
+/// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
+///   avatarUrl }], page, limit, total }`
 ///
 /// El backend no té `/users/me/followers`: per al compte propi
 /// ([ownProfileId]) es busca primer l'id real amb `GET /users/me`.
@@ -56,6 +58,50 @@ class HttpUsersApi implements UsersApi {
       avatarUrl: _absoluteUrl(user.avatarUrl),
       sharedEventsCount: user.sharedEventsCount,
       isFollowing: user.isFollowing,
+    );
+  }
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async {
+    final q = query.trim();
+    final params = Uri(
+      queryParameters: {'q': q, 'page': '$page', 'limit': '$limit'},
+    ).query;
+    final response = await _send(
+      'GET',
+      '/users/search?$params',
+      unauthorizedMessage: 'i18n.socialSearchSessionRequired',
+    );
+    // Un text invàlid (400) no pot coincidir amb cap username.
+    if (response.statusCode == 400) {
+      return UserSearchPage.empty(page: page, limit: limit);
+    }
+    _requireStatus(response, 200, 'i18n.socialSearchApiError');
+    final json = _decodeMap(response, 'i18n.socialSearchFormatError');
+    final items = json['items'];
+    final total = json['total'];
+    if (items is! List || total is! num) {
+      throw const UsersApiException('i18n.socialSearchFormatError');
+    }
+    final pageValue = json['page'];
+    final limitValue = json['limit'];
+    return UserSearchPage(
+      items: List.unmodifiable([
+        for (final item in items.whereType<Map<String, dynamic>>())
+          if (item['id'] is String && item['username'] is String)
+            PublicUser(
+              id: item['id'] as String,
+              username: item['username'] as String,
+              avatarUrl: _absoluteUrl(_nonEmpty(item['avatarUrl'])),
+            ),
+      ]),
+      page: pageValue is num ? pageValue.toInt() : page,
+      limit: limitValue is num ? limitValue.toInt() : limit,
+      total: total.toInt(),
     );
   }
 
@@ -202,6 +248,9 @@ class HttpUsersApi implements UsersApi {
     }
     throw UsersApiException(message);
   }
+
+  static String? _nonEmpty(Object? value) =>
+      value is String && value.isNotEmpty ? value : null;
 
   /// Les fotos poden arribar amb una ruta relativa al servidor.
   String? _absoluteUrl(String? url) {

@@ -52,6 +52,13 @@ class _ControlledApi implements UsersApi {
 
   @override
   Future<List<PublicUser>> fetchFollowing(String userId) async => const [];
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async => const UserSearchPage.empty();
 }
 
 MockUsersApi _api({String? currentUserId}) => MockUsersApi(

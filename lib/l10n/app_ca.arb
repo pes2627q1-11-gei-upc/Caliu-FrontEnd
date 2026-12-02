@@ -2184,5 +2184,61 @@
         "type": "String"
       }
     }
+  },
+  "profileSocialTab": "Social",
+  "@profileSocialTab": {
+    "description": "Text de la interfície: profileSocialTab."
+  },
+  "socialSearchHint": "Cerca usuaris pel nom",
+  "@socialSearchHint": {
+    "description": "Text de la interfície: socialSearchHint."
+  },
+  "socialSearchClear": "Esborra la cerca",
+  "@socialSearchClear": {
+    "description": "Text de la interfície: socialSearchClear."
+  },
+  "socialSearchIdleTitle": "Troba altres usuaris",
+  "@socialSearchIdleTitle": {
+    "description": "Text de la interfície: socialSearchIdleTitle."
+  },
+  "socialSearchIdleBody": "Escriu un nom d'usuari per veure'n el perfil i seguir-lo.",
+  "@socialSearchIdleBody": {
+    "description": "Text de la interfície: socialSearchIdleBody."
+  },
+  "socialSearchTooShort": "Escriu almenys 2 caràcters",
+  "@socialSearchTooShort": {
+    "description": "Text de la interfície: socialSearchTooShort."
+  },
+  "socialSearchNoResults": "No s'ha trobat cap usuari",
+  "@socialSearchNoResults": {
+    "description": "Text de la interfície: socialSearchNoResults."
+  },
+  "socialSearchNoResultsBody": "Prova amb una altra part del nom d'usuari.",
+  "@socialSearchNoResultsBody": {
+    "description": "Text de la interfície: socialSearchNoResultsBody."
+  },
+  "socialSearchSignInTitle": "Inicia sessió per cercar usuaris",
+  "@socialSearchSignInTitle": {
+    "description": "Text de la interfície: socialSearchSignInTitle."
+  },
+  "socialSearchLoadMoreError": "No s'han pogut carregar més resultats",
+  "@socialSearchLoadMoreError": {
+    "description": "Text de la interfície: socialSearchLoadMoreError."
+  },
+  "socialSearchError": "No s'ha pogut fer la cerca",
+  "@socialSearchError": {
+    "description": "Text de la interfície: socialSearchError."
+  },
+  "socialSearchSessionRequired": "Cal iniciar sessió per cercar usuaris",
+  "@socialSearchSessionRequired": {
+    "description": "Text de la interfície: socialSearchSessionRequired."
+  },
+  "socialSearchApiError": "No s'ha pogut fer la cerca. Torna-ho a provar.",
+  "@socialSearchApiError": {
+    "description": "Text de la interfície: socialSearchApiError."
+  },
+  "socialSearchFormatError": "La resposta de la cerca no té el format esperat.",
+  "@socialSearchFormatError": {
+    "description": "Text de la interfície: socialSearchFormatError."
   }
 }

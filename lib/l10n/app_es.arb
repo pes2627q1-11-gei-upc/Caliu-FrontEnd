@@ -472,5 +472,19 @@
   "profilePhotoOriginalTooLarge": "La imagen es demasiado grande. El tamaño máximo es de 5 MB.",
   "eventUntitled": "Sin título",
   "eventDetailsLine": "{date} · {details}",
-  "chatHistoryDateTime": "{date} · {time}"
+  "chatHistoryDateTime": "{date} · {time}",
+  "profileSocialTab": "Social",
+  "socialSearchHint": "Busca usuarios por nombre",
+  "socialSearchClear": "Borrar la búsqueda",
+  "socialSearchIdleTitle": "Encuentra a otros usuarios",
+  "socialSearchIdleBody": "Escribe un nombre de usuario para ver su perfil y seguirlo.",
+  "socialSearchTooShort": "Escribe al menos 2 caracteres",
+  "socialSearchNoResults": "No se ha encontrado ningún usuario",
+  "socialSearchNoResultsBody": "Prueba con otra parte del nombre de usuario.",
+  "socialSearchSignInTitle": "Inicia sesión para buscar usuarios",
+  "socialSearchLoadMoreError": "No se han podido cargar más resultados",
+  "socialSearchError": "No se ha podido hacer la búsqueda",
+  "socialSearchSessionRequired": "Inicia sesión para buscar usuarios",
+  "socialSearchApiError": "No se ha podido hacer la búsqueda. Inténtalo de nuevo.",
+  "socialSearchFormatError": "La respuesta de la búsqueda no tiene el formato esperado."
 }
