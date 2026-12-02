@@ -1,4 +1,5 @@
 import 'auth_session.dart';
+import 'event.dart';
 import 'users_http_api.dart';
 
 class UsersApiException implements Exception {
@@ -63,6 +64,52 @@ class PublicUser {
   }
 }
 
+/// Mida mínima del text de la cerca d'usuaris (H.U #353).
+const userSearchMinLength = 2;
+
+/// Mida màxima: la d'un username.
+const userSearchMaxLength = 30;
+
+/// Resultats per pàgina que demana l'app (el backend en limita 50).
+const userSearchPageSize = 20;
+
+/// Mateixos caràcters que admet un username al backend: lletres, números,
+/// punts, guions i guions baixos.
+final _userSearchShape = RegExp(
+  '^[\\p{L}\\p{N}_.-]{$userSearchMinLength,$userSearchMaxLength}\$',
+  unicode: true,
+);
+
+/// Si [query] (ja sense espais al voltant) pot coincidir amb algun username.
+/// Una cerca amb altres caràcters el backend la rebutja (400) i no pot trobar
+/// ningú, així que l'app ni la fa.
+bool isSearchableUserQuery(String query) => _userSearchShape.hasMatch(query);
+
+/// Pàgina de resultats de `GET /users/search` (tasca #358).
+class UserSearchPage {
+  const UserSearchPage({
+    required this.items,
+    required this.page,
+    required this.limit,
+    required this.total,
+  });
+
+  const UserSearchPage.empty({this.page = 1, this.limit = userSearchPageSize})
+    : items = const [],
+      total = 0;
+
+  /// Perfils públics trobats: només id, username i avatar (RNF-12).
+  final List<PublicUser> items;
+  final int page;
+  final int limit;
+
+  /// Total d'usuaris que coincideixen amb la cerca (de totes les pàgines).
+  final int total;
+
+  /// Queden resultats per carregar en pàgines següents.
+  bool get hasMore => items.isNotEmpty && page * limit < total;
+}
+
 /// Perfils públics dels usuaris de la comunitat.
 ///
 /// Endpoints del backend (OpenAPI); vegeu [HttpUsersApi]:
@@ -72,10 +119,23 @@ class PublicUser {
 /// - `POST /users/{id}/follow` i `DELETE /users/{id}/follow` (H.U #61,
 ///   tasca #181): seguir és idempotent i no es pot seguir un mateix
 /// - `GET /users/{id}/followers` i `GET /users/{id}/following` (H.U #62,
-///   tasca #183) → `{ "items": [{ id, username }], total }`
+///   tasca #183) → `{ "items": [{ id, username, avatarUrl? }], total }`
+///   (`avatarUrl` pendent del backend; mentre no hi sigui, surt la inicial)
+/// - `GET /users/{id}/favorites` → `{ "items": [Event] }` (pendent del
+///   backend): preferits d'un altre usuari, sense l'estat de les alertes
+/// - `GET /users/search?q=&page=&limit=` (H.U #353, tasca #355) →
+///   `{ "items": [{ id, username, avatarUrl }], page, limit, total }`
 /// - 404 si l'usuari no existeix; 401 sense JWT vàlid
 abstract interface class UsersApi {
   Future<PublicUser> fetchPublicProfile(String username);
+
+  /// Cerca usuaris pel nom d'usuari (coincidència parcial, sense distingir
+  /// majúscules). L'usuari autenticat no surt mai als resultats.
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  });
 
   /// Comença a seguir l'usuari [userId]. Si ja el segueix, no fa res.
   Future<void> follow(String userId);
@@ -88,6 +148,13 @@ abstract interface class UsersApi {
 
   /// Usuaris als quals segueix [userId].
   Future<List<PublicUser>> fetchFollowing(String userId);
+
+  /// Id real del compte autenticat, per no obrir el perfil propi des de les
+  /// llistes d'un altre usuari.
+  Future<String> fetchOwnUserId();
+
+  /// Preferits de l'usuari [userId], del més recent al més antic.
+  Future<List<Event>> fetchUserFavorites(String userId);
 }
 
 /// Identificador explícit del compte propi per a les llistes de seguidors i
@@ -114,7 +181,9 @@ class MockUsersApi implements UsersApi {
     Map<String, Set<String>>? follows,
     this.latency = const Duration(milliseconds: 300),
     this.currentUserId,
-  }) : _users = {for (final u in seed ?? samplePublicUsers) u.username: u} {
+    Map<String, List<Event>> favorites = const {},
+  }) : _users = {for (final u in seed ?? samplePublicUsers) u.username: u},
+       _favorites = favorites {
     final graph = follows ?? (seed == null ? sampleFollows : null);
     if (graph != null) {
       graph.forEach((follower, followed) => _graph[follower] = {...followed});
@@ -137,6 +206,9 @@ class MockUsersApi implements UsersApi {
 
   final Map<String, PublicUser> _users;
 
+  /// Id de l'usuari → els seus preferits.
+  final Map<String, List<Event>> _favorites;
+
   /// Seguidor → ids dels usuaris que segueix.
   final Map<String, Set<String>> _graph = {};
 
@@ -157,6 +229,33 @@ class MockUsersApi implements UsersApi {
       );
     }
     return user.copyWith(isFollowing: _myFollowing.contains(user.id));
+  }
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async {
+    await _simulateRequest('Cal iniciar sessió per cercar usuaris');
+    final q = query.trim();
+    if (!isSearchableUserQuery(q)) {
+      return UserSearchPage.empty(page: page, limit: limit);
+    }
+    final needle = q.toLowerCase();
+    final matches = [
+      for (final user in _users.values)
+        if (user.id != _me && user.username.toLowerCase().contains(needle))
+          user.copyWith(isFollowing: _myFollowing.contains(user.id)),
+    ];
+    matches.sort(_compareUsernames);
+    final start = (page - 1) * limit;
+    return UserSearchPage(
+      items: List.unmodifiable(matches.skip(start).take(limit)),
+      page: page,
+      limit: limit,
+      total: matches.length,
+    );
   }
 
   @override
@@ -198,6 +297,21 @@ class MockUsersApi implements UsersApi {
     ]);
   }
 
+  @override
+  Future<String> fetchOwnUserId() async {
+    await _simulateRequest('Cal iniciar sessió per veure els seguidors');
+    return _me;
+  }
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async {
+    await _simulateRequest(
+      'Cal iniciar sessió per veure perfils d\'altres usuaris',
+    );
+    final key = _resolve(userId);
+    return List.unmodifiable(_favorites[key] ?? const <Event>[]);
+  }
+
   PublicUser? _userById(String id) {
     for (final user in _users.values) {
       if (user.id == id) {
@@ -234,6 +348,9 @@ class MockUsersApi implements UsersApi {
     }
   }
 }
+
+int _compareUsernames(PublicUser a, PublicUser b) =>
+    a.username.toLowerCase().compareTo(b.username.toLowerCase());
 
 /// Usuaris simulats de la comunitat, inclòs el propi compte ([ownProfileId]).
 const samplePublicUsers = [

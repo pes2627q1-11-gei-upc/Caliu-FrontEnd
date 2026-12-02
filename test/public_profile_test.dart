@@ -1,6 +1,7 @@
 import 'support/localized_test_app.dart';
 
 import 'package:caliu/data/auth_session.dart';
+import 'package:caliu/data/event.dart';
 import 'package:caliu/data/users_api.dart';
 import 'package:caliu/public_profile_screen.dart';
 import 'package:caliu/widgets/user_avatar.dart';
@@ -68,10 +69,31 @@ class _FlakyApi implements UsersApi {
 
   @override
   Future<List<PublicUser>> fetchFollowing(String userId) async => const [];
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async => const UserSearchPage.empty();
+
+  @override
+  Future<String> fetchOwnUserId() async => 'me';
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async => const [];
 }
 
-MockUsersApi _api({AuthSessionStore? session}) =>
-    MockUsersApi(seed: const [_laia], session: session, latency: Duration.zero);
+const _concert = Event(id: 'e1', title: 'Concert al Parc');
+
+MockUsersApi _api({AuthSessionStore? session}) => MockUsersApi(
+  seed: const [_laia],
+  session: session,
+  latency: Duration.zero,
+  favorites: const {
+    'u1': [_concert],
+  },
+);
 
 Future<void> _pumpScreen(
   WidgetTester tester,
@@ -160,15 +182,15 @@ void main() {
   });
 
   group('PublicProfileScreen', () {
-    testWidgets('mostra avatar, nick i actes compartits, sense email', (
-      tester,
-    ) async {
+    testWidgets('mostra avatar, nick i preferits, sense email', (tester) async {
       await _pumpScreen(tester, _api());
 
       expect(find.text('@laia_museus'), findsOneWidget);
       expect(find.text('laia_museus'), findsOneWidget);
       expect(find.text('L'), findsOneWidget);
-      expect(find.text('4 actes compartits'), findsOneWidget);
+      expect(find.text('Preferits'), findsOneWidget);
+      expect(find.text('Concert al Parc'), findsOneWidget);
+      expect(find.text('4 actes compartits'), findsNothing);
       expect(find.textContaining('@example'), findsNothing);
     });
 
@@ -184,7 +206,7 @@ void main() {
 
       await tester.tap(find.text('Tornar a provar'));
       await tester.pumpAndSettle();
-      expect(find.text('4 actes compartits'), findsOneWidget);
+      expect(find.text('Encara no té cap preferit'), findsOneWidget);
     });
 
     testWidgets('sense sessió: botó per iniciar-la i carregar el perfil', (
@@ -206,7 +228,7 @@ void main() {
       await tester.tap(find.text('Entra'));
       await tester.pumpAndSettle();
 
-      expect(find.text('4 actes compartits'), findsOneWidget);
+      expect(find.text('Concert al Parc'), findsOneWidget);
     });
   });
 
@@ -227,7 +249,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(PublicProfileScreen), findsOneWidget);
-      expect(find.text('4 actes compartits'), findsOneWidget);
+      expect(find.text('Preferits'), findsOneWidget);
     });
 
     testWidgets('amb openProfileOnTap a fals no obre res', (tester) async {

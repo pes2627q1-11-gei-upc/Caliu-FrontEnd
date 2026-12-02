@@ -3,8 +3,8 @@ import 'dart:ui' show Rect;
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/app_localizations.dart';
-import '../l10n/localized_formats.dart';
 import 'event.dart';
+import 'event_when.dart';
 
 typedef ShareEventText = Future<void> Function(String text, Rect origin);
 
@@ -15,19 +15,18 @@ Future<void> shareEventText(String text, Rect origin) async {
 }
 
 String formatEventShareText(Event event, AppLocalizations strings) {
-  final start = event.startDate?.toLocal();
-  final date = start == null
-      ? strings.eventDatePending
-      : strings.eventDetailsLine(
-          localizedShortDate(start, strings, year: true),
-          localizedTime(start, strings),
-        );
+  final officialUrl = Uri.tryParse(event.url?.trim() ?? '');
+  final hasOfficialUrl =
+      officialUrl != null &&
+      officialUrl.host.isNotEmpty &&
+      (officialUrl.isScheme('https') || officialUrl.isScheme('http'));
   return [
     event.title,
     if (event.description?.trim().isNotEmpty == true) event.description!,
-    '${strings.eventShareDate}: $date',
+    '${strings.eventShareDate}: ${detailWhen(event, strings)}',
     if (event.placeLine.isNotEmpty)
       '${strings.eventSharePlace}: ${event.placeLine}',
+    if (hasOfficialUrl) officialUrl.toString(),
     strings.appTitle,
   ].join('\n\n');
 }

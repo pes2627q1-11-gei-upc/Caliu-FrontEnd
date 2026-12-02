@@ -136,4 +136,24 @@ void main() {
       expect(find.text('Inicia sessió'), findsOneWidget);
     });
   });
+
+  testWidgets('en tornar al perfil s\'obre la pestanya Compte', (tester) async {
+    final session = _MemorySession('token-a');
+    await tester.pumpWidget(
+      LocalizedTestApp(
+        home: Scaffold(body: _Tabs(session: session)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Guardats'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nuria_42'), findsNothing);
+
+    // Surt de Perfil amb la barra inferior i hi torna.
+    await _switchTab(tester);
+    await _switchTab(tester);
+
+    expect(find.text('Nuria_42'), findsOneWidget);
+  });
 }

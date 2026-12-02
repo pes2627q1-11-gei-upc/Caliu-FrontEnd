@@ -4,6 +4,19 @@ import 'package:caliu/l10n/localized_formats.dart';
 
 import 'event.dart';
 
+/// Data i horari de la fitxa i del text compartit, amb el mateix criteri.
+String detailWhen(Event event, AppLocalizations strings) {
+  final start = event.startDate?.toLocal();
+  final schedule = event.schedule?.trim() ?? '';
+  if (start == null) {
+    return schedule.isEmpty ? strings.eventDatePending : schedule;
+  }
+  return strings.eventDetailsLine(
+    localizedDay(start, strings, weekday: true),
+    schedule.isEmpty ? localizedTime(start, strings) : schedule,
+  );
+}
+
 /// Data de previsualització; la UI passa l’idioma actual, sense BuildContext.
 String previewWhen(Event event, DateTime now, {AppLocalizations? strings}) {
   strings ??= defaultAppLocalizations;

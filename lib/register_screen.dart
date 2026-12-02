@@ -5,13 +5,22 @@ import 'package:flutter/material.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key, this.authApi, this.authSession});
+  const RegisterScreen({
+    super.key,
+    this.authApi,
+    this.authSession,
+    this.userData,
+  });
 
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
+
+  /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
+  final UserDataSync? userData;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -56,6 +65,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
+      // Preferits i preferències del compte que acaba d'entrar (#291).
+      (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (mounted) Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
       if (!mounted) return;

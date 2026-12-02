@@ -425,11 +425,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventLoadError => 'Error al cargar el evento';
 
   @override
-  String eventComingSoon(String action) {
-    return '$action (próximamente)';
-  }
-
-  @override
   String get eventInvalidOfficialUrl => 'El enlace oficial no es válido';
 
   @override
@@ -1798,4 +1793,72 @@ class AppLocalizationsEs extends AppLocalizations {
   String chatHistoryDateTime(String date, String time) {
     return '$date · $time';
   }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Busca usuarios por nombre';
+
+  @override
+  String get socialSearchClear => 'Borrar la búsqueda';
+
+  @override
+  String get socialSearchIdleTitle => 'Encuentra a otros usuarios';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Escribe un nombre de usuario para ver su perfil y seguirlo.';
+
+  @override
+  String get socialSearchTooShort => 'Escribe al menos 2 caracteres';
+
+  @override
+  String get socialSearchNoResults => 'No se ha encontrado ningún usuario';
+
+  @override
+  String get socialSearchNoResultsBody =>
+      'Prueba con otra parte del nombre de usuario.';
+
+  @override
+  String get socialSearchSignInTitle => 'Inicia sesión para buscar usuarios';
+
+  @override
+  String get socialSearchLoadMoreError =>
+      'No se han podido cargar más resultados';
+
+  @override
+  String get socialSearchError => 'No se ha podido hacer la búsqueda';
+
+  @override
+  String get socialSearchSessionRequired =>
+      'Inicia sesión para buscar usuarios';
+
+  @override
+  String get socialSearchApiError =>
+      'No se ha podido hacer la búsqueda. Inténtalo de nuevo.';
+
+  @override
+  String get socialSearchFormatError =>
+      'La respuesta de la búsqueda no tiene el formato esperado.';
+
+  @override
+  String get followListYou => 'Tú';
+
+  @override
+  String get publicFavoritesTitle => 'Favoritos';
+
+  @override
+  String get publicFavoritesEmpty => 'Todavía no tiene ningún favorito';
+
+  @override
+  String get publicFavoritesError => 'No se han podido cargar los favoritos';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No se han podido cargar los favoritos';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Los favoritos no tienen el formato esperado.';
 }

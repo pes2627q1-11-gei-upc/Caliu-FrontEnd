@@ -20,27 +20,28 @@ const _eventJson = {
   'startDate': '2026-12-02T18:30:00',
   'venue': 'Plaça Major',
   'municipality': 'Vic',
+  'url': 'https://example.cat/events/concert',
 };
 const _shareChannel = MethodChannel('dev.fluttercommunity.plus/share');
 const _languages = [
   (
     code: 'ca',
     tooltip: 'Compartir',
-    date: 'Data: 2 de des. del 2026 · 18:30',
+    date: 'Data: Dimecres, 2 de desembre · 18:30',
     place: 'Lloc',
     error: 'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.',
   ),
   (
     code: 'es',
     tooltip: 'Compartir',
-    date: 'Fecha: 2 dic 2026 · 18:30',
+    date: 'Fecha: Miércoles, 2 de diciembre · 18:30',
     place: 'Lugar',
     error: 'No se ha podido compartir el evento. Vuelve a intentarlo.',
   ),
   (
     code: 'en',
     tooltip: 'Share',
-    date: 'Date: Dec 2, 2026 · 6:30\u202fPM',
+    date: 'Date: Wednesday, December 2 · 6:30\u202fPM',
     place: 'Location',
     error: 'Could not share the event. Please try again.',
   ),
@@ -50,6 +51,7 @@ Future<void> _showDetail(
   WidgetTester tester, {
   String language = 'ca',
   ShareEventText share = shareEventText,
+  Map<String, Object?> event = _eventJson,
 }) async {
   await http.runWithClient(
     () async {
@@ -63,7 +65,7 @@ Future<void> _showDetail(
     },
     () => MockClient(
       (_) async => http.Response(
-        jsonEncode(_eventJson),
+        jsonEncode(event),
         200,
         headers: {'content-type': 'application/json; charset=utf-8'},
       ),
@@ -97,7 +99,8 @@ void main() {
       expect(
         sharedText,
         'Música & dansa\n\nDescripció original del backend.\n\n'
-        '${language.date}\n\n${language.place}: Plaça Major, Vic\n\nCaliu',
+        '${language.date}\n\n${language.place}: Plaça Major, Vic\n\n'
+        'https://example.cat/events/concert\n\nCaliu',
       );
       expect(origin, tester.getRect(find.byTooltip(language.tooltip)));
       expect(origin!.isEmpty, isFalse);
@@ -134,6 +137,64 @@ void main() {
       'Activitat pendent\n\nData: Data per confirmar\n\nCaliu',
     );
   });
+
+  for (final (startDate, expectedWhen) in [
+    (null, 'De 18 a 21 h'),
+    ('2026-12-02T00:00:00', 'Dimecres, 2 de desembre · De 18 a 21 h'),
+  ]) {
+    testWidgets('compartir conserva l’horari de la fitxa amb data $startDate', (
+      tester,
+    ) async {
+      String? sharedText;
+      await _showDetail(
+        tester,
+        event: {
+          ..._eventJson,
+          'startDate': startDate,
+          'schedule': '  De 18 a 21 h  ',
+        },
+        share: (text, _) async => sharedText = text,
+      );
+
+      expect(find.text(expectedWhen), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.share));
+      await tester.pumpAndSettle();
+
+      expect(sharedText, contains('Data: $expectedWhen'));
+      expect(sharedText, isNot(contains('00:00')));
+      expect(sharedText, isNot(contains('Data per confirmar')));
+    });
+  }
+
+  for (final url in [
+    'https://example.cat/activitat',
+    'http://example.cat/acte',
+  ]) {
+    test('comparteix l’enllaç oficial $url', () async {
+      final strings = await AppLocalizations.delegate.load(const Locale('ca'));
+      final event = Event.fromJson({..._eventJson, 'url': '  $url  '});
+
+      expect(formatEventShareText(event, strings), endsWith('$url\n\nCaliu'));
+    });
+  }
+
+  for (final url in [
+    '',
+    '   ',
+    'javascript:alert(1)',
+    'ftp://example.cat/activitat',
+    'http://[invalid',
+  ]) {
+    test('omet un enllaç oficial buit o no HTTP/HTTPS: $url', () async {
+      final strings = await AppLocalizations.delegate.load(const Locale('ca'));
+      final event = Event.fromJson({..._eventJson, 'url': url});
+
+      expect(
+        formatEventShareText(event, strings),
+        endsWith('Lloc: Plaça Major, Vic\n\nCaliu'),
+      );
+    });
+  }
 
   for (final result in [
     'com.example.receiving-app',

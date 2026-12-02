@@ -1,6 +1,5 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
-import 'package:caliu/l10n/localized_formats.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
 import 'data/event_sharing.dart';
+import 'data/event_when.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
@@ -96,24 +96,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         if (_event == null) _error = 'i18n.eventLoadError';
       });
     }
-  }
-
-  String _formatWhen(Event event) {
-    final start = event.startDate?.toLocal();
-    if (start == null) {
-      return event.schedule?.trim().isNotEmpty == true
-          ? event.schedule!.trim()
-          : AppLocalizations.of(context).eventDatePending;
-    }
-
-    final strings = AppLocalizations.of(context);
-    final date = localizedDay(start, strings, weekday: true);
-    final time = localizedTime(start, strings);
-    final schedule = event.schedule?.trim();
-    if (schedule != null && schedule.isNotEmpty) {
-      return AppLocalizations.of(context).eventDetailsLine(date, schedule);
-    }
-    return AppLocalizations.of(context).eventDetailsLine(date, time);
   }
 
   String? _priceLabel(Event event) {
@@ -383,7 +365,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          _infoRow(Icons.schedule, _formatWhen(event)),
+                          _infoRow(
+                            Icons.schedule,
+                            detailWhen(event, AppLocalizations.of(context)),
+                          ),
                           if (calendarUri != null)
                             TextButton.icon(
                               onPressed: () => _launchExternalUrl(
