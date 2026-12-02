@@ -2937,6 +2937,90 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{date} · {time}'**
   String chatHistoryDateTime(String date, String time);
+
+  /// Text de la interfície: mobilityTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'COM ARRIBAR-HI'**
+  String get mobilityTitle;
+
+  /// Text de la interfície: mobilityShow.
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure mobilitat'**
+  String get mobilityShow;
+
+  /// Text de la interfície: mobilityScreenTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mobilitat sostenible'**
+  String get mobilityScreenTitle;
+
+  /// Text de la interfície: mobilityRoute.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ruta'**
+  String get mobilityRoute;
+
+  /// Text de la interfície: mobilitySource.
+  ///
+  /// In ca, this message translates to:
+  /// **'Dades de mobilitat de WayGo'**
+  String get mobilitySource;
+
+  /// Text de la interfície: mobilityBikeStation.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estació de bici'**
+  String get mobilityBikeStation;
+
+  /// Text de la interfície: mobilityChargingPoint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Punt de recàrrega'**
+  String get mobilityChargingPoint;
+
+  /// Text de la interfície: mobilityBikeStationsWithin.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 estació de bici a menys de {meters} m} other{{count} estacions de bici a menys de {meters} m}}'**
+  String mobilityBikeStationsWithin(int count, int meters);
+
+  /// Text de la interfície: mobilityFreeSlots.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, =0{Cap ancoratge lliure} one{1 ancoratge lliure} other{{count} ancoratges lliures}}'**
+  String mobilityFreeSlots(int count);
+
+  /// Text de la interfície: mobilityChargingPointsWithin.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 punt de recàrrega a menys de {meters} m} other{{count} punts de recàrrega a menys de {meters} m}}'**
+  String mobilityChargingPointsWithin(int count, int meters);
+
+  /// Text de la interfície: mobilityNearbyPoints.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 punt de mobilitat sostenible a la zona} other{{count} punts de mobilitat sostenible a la zona}}'**
+  String mobilityNearbyPoints(int count);
+
+  /// Text de la interfície: mobilityDistance.
+  ///
+  /// In ca, this message translates to:
+  /// **'a {meters} m'**
+  String mobilityDistance(int meters);
+
+  /// Text de la interfície: mobilityBikeDetails.
+  ///
+  /// In ca, this message translates to:
+  /// **'{electric} elèctriques · {mechanical} mecàniques · {slots} ancoratges'**
+  String mobilityBikeDetails(int electric, int mechanical, int slots);
+
+  /// Text de la interfície: mobilityChargerDetails.
+  ///
+  /// In ca, this message translates to:
+  /// **'{available} de {total} connectors lliures'**
+  String mobilityChargerDetails(int available, int total);
 }
 
 class _AppLocalizationsDelegate

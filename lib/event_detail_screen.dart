@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_mobility.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
@@ -14,6 +15,7 @@ import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
+import 'widgets/event_mobility_section.dart';
 import 'widgets/favorite_button.dart';
 
 class EventDetailScreen extends StatefulWidget {
@@ -24,6 +26,7 @@ class EventDetailScreen extends StatefulWidget {
     this.favorites,
     this.alerts,
     this.showAlerts = favoriteAlertsAvailable,
+    this.mobilityApi,
   });
 
   final String eventId;
@@ -38,6 +41,9 @@ class EventDetailScreen extends StatefulWidget {
   /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
   /// ja funcionen ([favoriteAlertsAvailable]).
   final bool showAlerts;
+
+  /// Mobilitat sostenible de WayGo. Per defecte, el backend configurat.
+  final EventMobilityApi? mobilityApi;
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -426,6 +432,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               ),
                             ),
                           ],
+                          // Com arribar-hi (WayGo): s'amaga sola si no hi ha
+                          // dades o si WayGo falla.
+                          if (event.hasLocation)
+                            EventMobilitySection(
+                              eventId: event.id,
+                              api: widget.mobilityApi,
+                            ),
                           if (event.url != null &&
                               event.url!.trim().isNotEmpty) ...[
                             const SizedBox(height: 24),

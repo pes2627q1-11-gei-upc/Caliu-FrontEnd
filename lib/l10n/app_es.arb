@@ -472,5 +472,19 @@
   "profilePhotoOriginalTooLarge": "La imagen es demasiado grande. El tamaño máximo es de 5 MB.",
   "eventUntitled": "Sin título",
   "eventDetailsLine": "{date} · {details}",
-  "chatHistoryDateTime": "{date} · {time}"
+  "chatHistoryDateTime": "{date} · {time}",
+  "mobilityTitle": "CÓMO LLEGAR",
+  "mobilityShow": "Ver movilidad",
+  "mobilityScreenTitle": "Movilidad sostenible",
+  "mobilityRoute": "Ruta",
+  "mobilitySource": "Datos de movilidad de WayGo",
+  "mobilityBikeStation": "Estación de bici",
+  "mobilityChargingPoint": "Punto de recarga",
+  "mobilityBikeStationsWithin": "{count, plural, one{1 estación de bici a menos de {meters} m} other{{count} estaciones de bici a menos de {meters} m}}",
+  "mobilityFreeSlots": "{count, plural, =0{Ningún anclaje libre} one{1 anclaje libre} other{{count} anclajes libres}}",
+  "mobilityChargingPointsWithin": "{count, plural, one{1 punto de recarga a menos de {meters} m} other{{count} puntos de recarga a menos de {meters} m}}",
+  "mobilityNearbyPoints": "{count, plural, one{1 punto de movilidad sostenible en la zona} other{{count} puntos de movilidad sostenible en la zona}}",
+  "mobilityDistance": "a {meters} m",
+  "mobilityBikeDetails": "{electric} eléctricas · {mechanical} mecánicas · {slots} anclajes",
+  "mobilityChargerDetails": "{available} de {total} conectores libres"
 }
