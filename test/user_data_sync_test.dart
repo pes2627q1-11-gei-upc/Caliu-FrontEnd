@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:caliu/data/auth_api.dart';
@@ -14,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/localized_test_app.dart';
 
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 
@@ -43,6 +46,44 @@ class _CountingFavoritesApi extends MockFavoritesApi {
   Future<List<Event>> fetchFavorites() {
     fetches++;
     return super.fetchFavorites();
+  }
+}
+
+/// Preferits que només responen quan es deixa anar [release], i retornen els
+/// del compte amb què s'ha fet la petició (el token d'aquell moment).
+class _GatedFavoritesApi extends MockFavoritesApi {
+  _GatedFavoritesApi(this._session, this._byToken)
+    : super(latency: Duration.zero);
+
+  final _MemorySession _session;
+  final Map<String?, List<Event>> _byToken;
+  final List<Completer<void>> _gates = [];
+
+  int get pending => _gates.where((g) => !g.isCompleted).length;
+
+  /// Deixa respondre la petició número [index] (en ordre d'arribada).
+  void release(int index) => _gates[index].complete();
+
+  @override
+  Future<List<Event>> fetchFavorites() async {
+    final token = _session.token;
+    final gate = Completer<void>();
+    _gates.add(gate);
+    await gate.future;
+    return _byToken[token] ?? const [];
+  }
+}
+
+/// Foto que només respon quan es deixa anar [gate].
+class _GatedAvatarApi extends MockAvatarApi {
+  _GatedAvatarApi() : super(latency: Duration.zero);
+
+  final gate = Completer<void>();
+
+  @override
+  Future<Uint8List?> fetchAvatar() async {
+    await gate.future;
+    return Uint8List.fromList([9]);
   }
 }
 
@@ -86,7 +127,7 @@ AuthApi _authApi() => AuthApi(
 );
 
 /// Obre [screen] des d'un botó, com fan les pantalles de l'app.
-Widget _opener(Widget screen) => MaterialApp(
+Widget _opener(Widget screen) => LocalizedTestApp(
   home: Builder(
     builder: (context) => Scaffold(
       body: Center(
@@ -141,6 +182,65 @@ void main() {
       );
       final own = FavoritesController(MockFavoritesApi(latency: Duration.zero));
       expect(UserDataSync.of(favorites: own), isNot(same(UserDataSync.shared)));
+    });
+
+    test(
+      'clear() amb una càrrega en curs: la resposta ja no escriu res',
+      () async {
+        final session = _MemorySession('token-a');
+        final favoritesApi = _GatedFavoritesApi(session, {
+          'token-a': [_concert],
+        });
+        final avatarApi = _GatedAvatarApi();
+        final favorites = FavoritesController(favoritesApi, session: session);
+        final avatar = AvatarController(avatarApi);
+        final sync = UserDataSync(favorites: favorites, avatar: avatar);
+
+        final loading = sync.load();
+        await Future<void>.delayed(Duration.zero);
+        expect(favorites.isLoading, isTrue);
+
+        // Es tanca la sessió abans que responguin.
+        session.token = null;
+        sync.clear();
+        favoritesApi.release(0);
+        avatarApi.gate.complete();
+        await loading;
+
+        expect(favorites.favorites, isEmpty);
+        expect(favorites.isLoaded, isFalse);
+        expect(favorites.isLoading, isFalse);
+        expect(avatar.bytes, isNull);
+      },
+    );
+
+    test('reload() no aprofita una càrrega llançada sense sessió', () async {
+      final session = _MemorySession();
+      final favoritesApi = _GatedFavoritesApi(session, {
+        'token-b': [_concert],
+      });
+      final favorites = FavoritesController(favoritesApi, session: session);
+      final sync = UserDataSync(favorites: favorites);
+
+      // Càrrega d'arrencada, sense sessió, encara en curs.
+      final startup = sync.load();
+      await Future<void>.delayed(Duration.zero);
+
+      // Login: ja hi ha token i es torna a demanar.
+      session.token = 'token-b';
+      final login = sync.reload();
+      await Future<void>.delayed(Duration.zero);
+      expect(favoritesApi.pending, 2);
+
+      // La petició nova acaba primer i l'antiga (buida) després.
+      favoritesApi.release(1);
+      await login;
+      favoritesApi.release(0);
+      await startup;
+
+      expect(favorites.favorites.map((e) => e.id), ['evt-1']);
+      expect(favorites.isLoaded, isTrue);
+      expect(favorites.isLoading, isFalse);
     });
 
     test(

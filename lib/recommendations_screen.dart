@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -174,10 +177,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     } catch (_) {
       // P. ex. si falla el secure storage: mai no es queda carregant.
       if (!mounted || request != _request) return;
-      _showError(
-        'No s\'han pogut carregar les recomanacions. Torna-ho a provar.',
-        background: background,
-      );
+      _showError('i18n.recommendationsLoadError', background: background);
     }
   }
 
@@ -196,8 +196,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       if (!background) _error = message;
     });
     if (background) {
-      ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(localizeMessage(AppLocalizations.of(context), message)),
+        ),
+      );
     }
   }
 
@@ -230,8 +233,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure les teves recomanacions.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).recommendationsLoginNotice,
               ),
       ),
     );
@@ -263,7 +266,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroon,
         foregroundColor: Colors.white,
-        title: const Text('Per a tu'),
+        title: Text(AppLocalizations.of(context).recommendationsTitle),
       ),
       body: Column(
         children: [
@@ -275,12 +278,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   Expanded(
                     child: Text(
                       _loading
-                          ? 'Carregant recomanacions…'
+                          ? AppLocalizations.of(context).recommendationsLoading
                           : _error != null || !_loadedOnce
                           ? ''
-                          : visible.length == 1
-                          ? '1 recomanació'
-                          : '${visible.length} recomanacions',
+                          : AppLocalizations.of(context)
+                                .recommendationsCount(visible.length),
                       key: const ValueKey('recommendations-count'),
                       style: const TextStyle(
                         color: CaliuColors.textMuted,
@@ -290,7 +292,9 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   ),
                   TextButton(
                     onPressed: _loading ? null : () => _load(quiet: true),
-                    child: const Text('Actualitzar'),
+                    child: Text(
+                      AppLocalizations.of(context).recommendationsRefresh,
+                    ),
                   ),
                 ],
               ),
@@ -321,14 +325,12 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     if (_needsLogin) {
       return CenteredMessage(
         icon: Icons.star_outline,
-        title: 'Inicia sessió per veure recomanacions per a tu',
-        subtitle:
-            'Les fem a partir dels teus preferits, les teves preferències i '
-            'la teva ubicació.',
+        title: AppLocalizations.of(context).recommendationsLoginTitle,
+        subtitle: AppLocalizations.of(context).recommendationsLoginBody,
         action: FilledButton.icon(
           onPressed: _login,
           icon: const Icon(Icons.login),
-          label: const Text('Inicia sessió'),
+          label: Text(AppLocalizations.of(context).recommendationsSignIn),
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
         ),
       );
@@ -337,11 +339,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     if (_error case final error?) {
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error,
+        title: localizeMessage(AppLocalizations.of(context), error),
         action: FilledButton(
           onPressed: () => _load(),
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).recommendationsRetry),
         ),
       );
     }
@@ -351,12 +353,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       return CenteredMessage(
         icon: Icons.star_outline,
         title: _usedLocation
-            ? 'No hi ha recomanacions dins del teu radi d\'activitat'
-            : 'Encara no tenim recomanacions per a tu',
+            ? AppLocalizations.of(context).recommendationsEmptyRadius
+            : AppLocalizations.of(context).recommendationsEmpty,
         subtitle: _usedLocation
-            ? 'Pots ampliar el radi a Perfil → Preferències.'
-            : 'Marca alguns esdeveniments com a preferits o tria les teves '
-                  'categories a Perfil → Preferències.',
+            ? AppLocalizations.of(context).recommendationsExpandRadius
+            : AppLocalizations.of(context).recommendationsChoosePreferences,
       );
     }
 

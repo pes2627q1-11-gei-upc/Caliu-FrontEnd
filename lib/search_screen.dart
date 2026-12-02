@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/date_range_filter.dart';
@@ -187,7 +190,7 @@ class _SearchScreenState extends State<SearchScreen> {
       if (!mounted || request != _request) return;
       setState(() {
         _loading = false;
-        _error = 'Error cercant esdeveniments';
+        _error = 'i18n.searchLoadError';
         _results = [];
         _total = 0;
       });
@@ -263,12 +266,12 @@ class _SearchScreenState extends State<SearchScreen> {
               surfaceTintColor: Colors.transparent,
               centerTitle: true,
               toolbarHeight: 64,
-              title: const Text(
-                'Filtrar',
+              title: Text(
+                AppLocalizations.of(context).searchFilter,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               leading: IconButton(
-                tooltip: 'Tancar filtres',
+                tooltip: AppLocalizations.of(context).searchCloseFilters,
                 onPressed: () => Navigator.pop(context, false),
                 icon: const Icon(Icons.close),
                 style: IconButton.styleFrom(backgroundColor: Colors.white),
@@ -282,9 +285,9 @@ class _SearchScreenState extends State<SearchScreen> {
                       _searchController.clear();
                       _resetFilters();
                     }),
-                    child: const FittedBox(
+                    child: FittedBox(
                       child: Text(
-                        'Restablir tot',
+                        AppLocalizations.of(context).searchReset,
                         style: TextStyle(color: CaliuColors.red),
                       ),
                     ),
@@ -337,7 +340,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                   EdgeInsets.symmetric(horizontal: 16),
                                 ),
                                 controller: _searchController,
-                                hintText: 'Cerca esdeveniments, llocs…',
+                                hintText: AppLocalizations.of(context)
+                                    .searchHint,
                                 leading: const Icon(
                                   Icons.search,
                                   color: CaliuColors.maroonAccent,
@@ -348,7 +352,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                 },
                                 trailing: [
                                   IconButton(
-                                    tooltip: 'Esborrar cerca',
+                                    tooltip: AppLocalizations.of(context)
+                                        .searchClear,
                                     icon: const Icon(
                                       Icons.cancel_outlined,
                                       color: CaliuColors.maroonAccent,
@@ -363,8 +368,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ),
                             const SizedBox(height: 28),
-                            const Text(
-                              'CATEGORIES',
+                            Text(
+                              AppLocalizations.of(context).searchCategories,
                               style: TextStyle(
                                 color: CaliuColors.red,
                                 fontWeight: FontWeight.w700,
@@ -465,7 +470,10 @@ class _SearchScreenState extends State<SearchScreen> {
                     _buildApplyFiltersButton(context, preview),
                     if (preview.error != null)
                       Text(
-                        preview.error!,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          preview.error!,
+                        ),
                         style: const TextStyle(color: CaliuColors.red),
                       ),
                   ],
@@ -494,8 +502,7 @@ class _SearchScreenState extends State<SearchScreen> {
       _locationsLoaded = true;
     } catch (_) {
       if (!mounted) return;
-      _locationsError =
-          'No s’han pogut carregar les comarques i els municipis.';
+      _locationsError = 'i18n.searchLocationsError';
     }
     if (!mounted) return;
     _loadingLocations = false;
@@ -527,6 +534,7 @@ class _SearchScreenState extends State<SearchScreen> {
       TextEditingController controller,
       List<String> options,
     ) {
+      final isComarca = identical(controller, _comarcaController);
       // Conserva un filtre guardat encara que ja no surti al catàleg.
       final selected = controller.text;
       final availableOptions = [
@@ -563,7 +571,9 @@ class _SearchScreenState extends State<SearchScreen> {
           DropdownMenuItem(
             value: '',
             child: Text(
-              label == 'Comarca' ? 'Totes les comarques' : 'Tots els municipis',
+              isComarca
+                  ? AppLocalizations.of(context).searchAllCounties
+                  : AppLocalizations.of(context).searchAllMunicipalities,
             ),
           ),
           ...availableOptions.map(
@@ -575,7 +585,7 @@ class _SearchScreenState extends State<SearchScreen> {
             : (value) {
                 setModalState(() {
                   controller.text = value ?? '';
-                  if (label == 'Comarca') _municipalityController.clear();
+                  if (isComarca) _municipalityController.clear();
                 });
                 _updateFilterPreview();
               },
@@ -585,12 +595,20 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        selector('Comarca', _comarcaController, comarques),
+        selector(
+          AppLocalizations.of(context).searchCounty,
+          _comarcaController,
+          comarques,
+        ),
         const SizedBox(height: 16),
-        selector('Municipi', _municipalityController, municipis),
+        selector(
+          AppLocalizations.of(context).searchMunicipality,
+          _municipalityController,
+          municipis,
+        ),
         if (_locationsLoaded && _locations.isEmpty)
-          const Text(
-            'No hi ha localitats disponibles.',
+          Text(
+            AppLocalizations.of(context).searchNoLocations,
             style: TextStyle(color: CaliuColors.maroonDeep),
           ),
         if (_loadingLocations)
@@ -600,12 +618,12 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         if (_locationsError != null) ...[
           Text(
-            _locationsError!,
+            localizeMessage(AppLocalizations.of(context), _locationsError!),
             style: const TextStyle(color: CaliuColors.red),
           ),
           TextButton(
             onPressed: _loadLocations,
-            child: const Text('Tornar a carregar localitats'),
+            child: Text(AppLocalizations.of(context).searchReloadLocations),
           ),
         ],
       ],
@@ -639,8 +657,8 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'PREU',
+        Text(
+          AppLocalizations.of(context).searchPrice,
           style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 10),
@@ -648,21 +666,33 @@ class _SearchScreenState extends State<SearchScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            option('Tots', null),
-            option('Gratuïts', EventPriceFilter.free),
-            option('De pagament', EventPriceFilter.paid),
+            option(AppLocalizations.of(context).searchAnyPrice, null),
+            option(
+              AppLocalizations.of(context).searchFree,
+              EventPriceFilter.free,
+            ),
+            option(
+              AppLocalizations.of(context).searchPaid,
+              EventPriceFilter.paid,
+            ),
           ],
         ),
       ],
     );
   }
 
+  String _dateFilterLabel(DateRangeFilter filter) => switch (filter) {
+    DateRangeFilter.today => AppLocalizations.of(context).searchToday,
+    DateRangeFilter.tomorrow => AppLocalizations.of(context).searchTomorrow,
+    DateRangeFilter.weekend => AppLocalizations.of(context).searchWeekend,
+  };
+
   Widget _buildFilterDates(StateSetter setModalState) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'DATA I HORA',
+        Text(
+          AppLocalizations.of(context).searchDateTime,
           style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 12),
@@ -697,7 +727,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              filter.label,
+                              _dateFilterLabel(filter),
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: selected
@@ -725,10 +755,10 @@ class _SearchScreenState extends State<SearchScreen> {
     EventCountPreview preview,
   ) {
     final count = preview.loading
-        ? 'Comptant…'
+        ? AppLocalizations.of(context).searchCounting
         : preview.error != null
-        ? 'No disponible'
-        : '${preview.total} ${preview.total == 1 ? 'esdeveniment' : 'esdeveniments'}';
+        ? AppLocalizations.of(context).searchUnavailable
+        : AppLocalizations.of(context).searchEventCount(preview.total ?? 0);
     return SizedBox(
       width: double.infinity,
       height: 56,
@@ -745,7 +775,11 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Aplicar filtres', maxLines: 1, softWrap: false),
+              Text(
+                AppLocalizations.of(context).searchApply,
+                maxLines: 1,
+                softWrap: false,
+              ),
               const SizedBox(width: 20),
               Text(
                 count,
@@ -763,16 +797,18 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildRadiusFilter(StateSetter setModalState) {
-    String distance(double km) => '${km.toStringAsFixed(0)} km';
+    String distance(double km) =>
+        AppLocalizations.of(context)
+            .eventKilometers(localizedNumber(km, AppLocalizations.of(context)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(height: 32),
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'RADI DE DISTÀNCIA',
+                AppLocalizations.of(context).searchRadius,
                 style: TextStyle(
                   color: CaliuColors.red,
                   fontWeight: FontWeight.w700,
@@ -807,15 +843,16 @@ class _SearchScreenState extends State<SearchScreen> {
                 : (value) => _filterRadius.apply(value.roundToDouble()),
           ),
         ),
-        if (_filterRadius.locating) const Text('Obtenint ubicació…'),
+        if (_filterRadius.locating)
+          Text(AppLocalizations.of(context).searchLocating),
         if (_filterRadius.radiusKm != null || _filterRadius.locating)
           TextButton(
             onPressed: _filterRadius.clear,
-            child: const Text('Treure radi'),
+            child: Text(AppLocalizations.of(context).searchRemoveRadius),
           ),
         if (_filterRadius.error != null)
           Text(
-            _filterRadius.error!,
+            localizeMessage(AppLocalizations.of(context), _filterRadius.error!),
             style: const TextStyle(color: CaliuColors.red),
           ),
         const Divider(height: 32),
@@ -841,7 +878,7 @@ class _SearchScreenState extends State<SearchScreen> {
           return Padding(
             padding: const EdgeInsets.only(right: 8),
             child: ChoiceChip(
-              label: Text(filter.label),
+              label: Text(_dateFilterLabel(filter)),
               selected: selected,
               onSelected: _loading ? null : (_) => _selectDateFilter(filter),
               selectedColor: CaliuColors.red,
@@ -889,7 +926,7 @@ class _SearchScreenState extends State<SearchScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroon,
         foregroundColor: Colors.white,
-        title: const Text('Cerca'),
+        title: Text(AppLocalizations.of(context).searchTitle),
       ),
       body: Column(
         children: [
@@ -897,7 +934,7 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: SearchBar(
               controller: _searchController,
-              hintText: 'Cerca esdeveniments, llocs…',
+              hintText: AppLocalizations.of(context).searchHint,
               leading: const Icon(Icons.search),
               trailing: [
                 if (_searchController.text.isNotEmpty)
@@ -910,11 +947,16 @@ class _SearchScreenState extends State<SearchScreen> {
                     },
                   ),
                 IconButton(
-                  tooltip: 'Filtres',
+                  tooltip: AppLocalizations.of(context).searchFilters,
                   onPressed: _openFilters,
                   icon: Badge(
                     isLabelVisible: activeFilters > 0,
-                    label: Text('$activeFilters'),
+                    label: Text(
+                      localizedNumber(
+                        activeFilters,
+                        AppLocalizations.of(context),
+                      ),
+                    ),
                     child: const Icon(Icons.tune),
                   ),
                 ),
@@ -931,9 +973,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 Expanded(
                   child: Text(
                     _loading
-                        ? 'Cercant…'
+                        ? AppLocalizations.of(context).searchSearching
                         : _searched
-                        ? '$_total esdeveniments'
+                        ? AppLocalizations.of(context).searchEventCount(_total)
                         : '',
                     style: const TextStyle(
                       color: CaliuColors.textMuted,
@@ -943,7 +985,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 TextButton(
                   onPressed: _loading || _radius.locating ? null : _runSearch,
-                  child: const Text('Cercar'),
+                  child: Text(AppLocalizations.of(context).searchSubmit),
                 ),
               ],
             ),
@@ -991,7 +1033,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _resultTile(Event event) {
     return EventListTile(
       event: event,
-      subtitle: eventListSubtitle(event),
+      subtitle: eventListSubtitle(event, strings: AppLocalizations.of(context)),
       onTap: () => _openDetail(event),
       trailing: FavoriteButton(event: event, controller: widget.favorites),
     );
@@ -1011,12 +1053,15 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(_error!, textAlign: TextAlign.center),
+              Text(
+                localizeMessage(AppLocalizations.of(context), _error!),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: _runSearch,
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-                child: const Text('Tornar a provar'),
+                child: Text(AppLocalizations.of(context).searchRetry),
               ),
             ],
           ),
@@ -1025,9 +1070,9 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
     if (_results.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'Cap esdeveniment amb aquests criteris',
+          AppLocalizations.of(context).searchEmpty,
           style: TextStyle(color: CaliuColors.textMuted),
         ),
       );

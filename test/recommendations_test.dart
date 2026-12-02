@@ -1,3 +1,6 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
@@ -119,7 +122,7 @@ void main() {
         ).fetchRecommendations(token: 'tok'),
         throwsA(
           isA<RecommendationsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             isNot(contains('Paràmetre')),
           ),
@@ -171,7 +174,7 @@ void main() {
       Duration refreshDelay = Duration.zero,
     }) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RecommendationsScreen(
             api: api,
             session: session ?? _Session('tok'),

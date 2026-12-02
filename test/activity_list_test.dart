@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/activity_list.dart';
 import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/auth_api.dart';
@@ -80,7 +82,7 @@ Future<void> _pump(
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: ActivityList(api: api, now: _now, loginBuilder: loginBuilder),
       ),
@@ -96,8 +98,8 @@ void main() {
       expect(activityWhen(DateTime(2026, 11, 18, 23), _now), 'ahir');
       expect(activityWhen(DateTime(2026, 11, 15), _now), 'fa 4 dies');
       expect(activityWhen(DateTime(2026, 11, 2), _now), '2 de nov.');
-      expect(activityWhen(DateTime(2026, 10, 7), _now), '7 d\'oct.');
-      expect(activityWhen(DateTime(2025, 4, 30), _now), '30 d\'abr. 2025');
+      expect(activityWhen(DateTime(2026, 10, 7), _now), '7 d’oct.');
+      expect(activityWhen(DateTime(2025, 4, 30), _now), '30 d’abr. del 2025');
     });
   });
 
@@ -190,7 +192,7 @@ void main() {
       expect(find.text('Has assistit a · avui'), findsOneWidget);
       expect(find.text('Concert al Parc'), findsOneWidget);
       expect(find.text('Parc de la Ciutadella, Barcelona'), findsOneWidget);
-      expect(find.text('Has assistit a · 30 d\'abr.'), findsOneWidget);
+      expect(find.text('Has assistit a · 30 d’abr.'), findsOneWidget);
       final recentY = tester.getTopLeft(find.text('Concert al Parc')).dy;
       final olderHeaderY = tester.getTopLeft(find.text('ANTERIORS · 1')).dy;
       final olderY = tester.getTopLeft(find.text('Fira del Llibre')).dy;
@@ -300,7 +302,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession('test-token'),

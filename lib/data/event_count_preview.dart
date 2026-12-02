@@ -34,7 +34,7 @@ class EventCountPreview extends ChangeNotifier {
         total = page.total;
       } catch (_) {
         if (_disposed || generation != _generation) return;
-        error = 'No s’ha pogut calcular el recompte.';
+        error = 'i18n.searchCountError';
       }
       loading = false;
       notifyListeners();

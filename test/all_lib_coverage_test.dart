@@ -50,6 +50,7 @@ import 'package:caliu/register_screen.dart';
 import 'package:caliu/search_screen.dart';
 import 'package:caliu/square_crop_screen.dart';
 import 'package:caliu/theme/caliu_colors.dart';
+import 'package:caliu/user_search_tab.dart';
 import 'package:caliu/widgets/alerts_toggle_button.dart';
 import 'package:caliu/widgets/caliu_chip.dart';
 import 'package:caliu/widgets/centered_message.dart';
@@ -112,6 +113,7 @@ void main() {
     expect(HttpUsersApi, isNotNull);
     expect(PublicProfileScreen, isNotNull);
     expect(FollowListsScreen, isNotNull);
+    expect(UserSearchTab, isNotNull);
     expect(UserAvatar, isNotNull);
     expect(kEventClusterManagerIdPrefix, isNotEmpty);
     expect(eventClusterManagerId(1), isNotNull);

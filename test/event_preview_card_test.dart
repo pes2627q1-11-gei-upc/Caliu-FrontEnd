@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_when.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
@@ -34,7 +36,7 @@ Future<void> _pumpCard(
   VoidCallback? onClose,
 }) {
   return tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: Align(
           alignment: Alignment.bottomCenter,
@@ -64,12 +66,12 @@ void main() {
 
     test('un altre dia: dia de la setmana, dia i mes', () {
       final e = _event(start: DateTime(2026, 11, 21, 21, 0));
-      expect(previewWhen(e, _now), 'Dissabte 21 de novembre · 21:00 h');
+      expect(previewWhen(e, _now), 'Dissabte, 21 de novembre · 21:00 h');
     });
 
     test("mesos que comencen per vocal fan servir d'", () {
       final e = _event(start: DateTime(2027, 4, 3, 10, 0));
-      expect(previewWhen(e, _now), "Dissabte 3 d'abril · 10:00 h");
+      expect(previewWhen(e, _now), "Dissabte, 3 d’abril · 10:00 h");
     });
 
     test('a les 00:00 no es mostra hora (la font no la té)', () {

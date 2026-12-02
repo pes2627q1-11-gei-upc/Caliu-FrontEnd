@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -52,30 +56,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   bool _loading = true;
   String? _error;
 
-  static const _weekdays = [
-    'Dilluns',
-    'Dimarts',
-    'Dimecres',
-    'Dijous',
-    'Divendres',
-    'Dissabte',
-    'Diumenge',
-  ];
-  static const _months = [
-    'gener',
-    'febrer',
-    'març',
-    'abril',
-    'maig',
-    'juny',
-    'juliol',
-    'agost',
-    'setembre',
-    'octubre',
-    'novembre',
-    'desembre',
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -102,14 +82,19 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         if (_event == null) _error = e.message;
       });
       if (_event != null) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(e.message)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              localizeMessage(AppLocalizations.of(context), e.message),
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        if (_event == null) _error = 'Error carregant l\'esdeveniment';
+        if (_event == null) _error = 'i18n.eventLoadError';
       });
     }
   }
@@ -119,29 +104,35 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (start == null) {
       return event.schedule?.trim().isNotEmpty == true
           ? event.schedule!.trim()
-          : 'Data per confirmar';
+          : AppLocalizations.of(context).eventDatePending;
     }
 
-    final day = _weekdays[start.weekday - 1];
-    final date = '$day, ${start.day} de ${_months[start.month - 1]}';
-    final time =
-        '${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}';
+    final strings = AppLocalizations.of(context);
+    final date = localizedDay(start, strings, weekday: true);
+    final time = localizedTime(start, strings);
     final schedule = event.schedule?.trim();
     if (schedule != null && schedule.isNotEmpty) {
-      return '$date · $schedule';
+      return AppLocalizations.of(context).eventDetailsLine(date, schedule);
     }
-    return '$date · $time';
+    return AppLocalizations.of(context).eventDetailsLine(date, time);
   }
 
   String? _priceLabel(Event event) {
     if (event.price == null) return null;
-    if (event.price == 0) return 'Gratuït';
-    return '${event.price!.toStringAsFixed(event.price! % 1 == 0 ? 0 : 2)} €';
+    if (event.price == 0) return AppLocalizations.of(context).eventFree;
+    return NumberFormat.currency(
+      locale: AppLocalizations.of(context).localeName,
+      symbol: '€',
+      decimalDigits: event.price! % 1 == 0 ? 0 : 2,
+    ).format(event.price);
   }
 
   void _stub(String label) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('$label (properament)')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).eventComingSoon(label)),
+      ),
+    );
   }
 
   Future<void> _openOfficialUrl(String rawUrl) async {
@@ -156,26 +147,31 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (uri == null || !(uri.isScheme('http') || uri.isScheme('https'))) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('L’enllaç oficial no és vàlid')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).eventInvalidOfficialUrl),
+        ),
       );
       return;
     }
 
-    await _launchExternalUrl(uri, 'No s’ha pogut obrir l’enllaç');
+    await _launchExternalUrl(
+      uri,
+      AppLocalizations.of(context).eventOpenUrlError,
+    );
   }
 
   Future<void> _openRoute(Event event) async {
     final uri = event.googleMapsDirectionsUri;
     if (uri == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('La ubicació de l’esdeveniment no està disponible'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).eventLocationUnavailable),
         ),
       );
       return;
     }
 
-    await _launchExternalUrl(uri, 'No s’ha pogut obrir la ruta a Google Maps');
+    await _launchExternalUrl(uri, AppLocalizations.of(context).eventRouteError);
   }
 
   Future<void> _launchExternalUrl(Uri uri, String errorMessage) async {
@@ -211,14 +207,17 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(_error!, textAlign: TextAlign.center),
+                Text(
+                  localizeMessage(AppLocalizations.of(context), _error!),
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: _load,
                   style: FilledButton.styleFrom(
                     backgroundColor: CaliuColors.red,
                   ),
-                  child: const Text('Tornar a provar'),
+                  child: Text(AppLocalizations.of(context).eventRetry),
                 ),
               ],
             ),
@@ -234,7 +233,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final chips = <String>{...event.categories, ...event.tags}.toList();
     final price = _priceLabel(event);
     final place = event.placeLine;
-    final calendarUri = event.googleCalendarUri();
+    final calendarUri = event.googleCalendarUri(
+      strings: AppLocalizations.of(context),
+    );
 
     return Scaffold(
       backgroundColor: CaliuColors.beige,
@@ -303,7 +304,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                             _roundIconButton(
                               icon: Icons.ios_share,
-                              onPressed: () => _stub('Compartir'),
+                              onPressed: () => _stub(
+                                AppLocalizations.of(context).eventShare,
+                              ),
                             ),
                           ],
                         ),
@@ -346,7 +349,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             const SizedBox(height: 8),
                           ],
                           Text(
-                            event.title,
+                            localizeMessage(
+                              AppLocalizations.of(context),
+                              event.title,
+                            ),
                             style: const TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
@@ -363,10 +369,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             TextButton.icon(
                               onPressed: () => _launchExternalUrl(
                                 calendarUri,
-                                'No s’ha pogut obrir Google Calendar',
+                                AppLocalizations.of(context).eventCalendarError,
                               ),
                               icon: const Icon(Icons.event_available_outlined),
-                              label: const Text('Afegir al calendari'),
+                              label: Text(
+                                AppLocalizations.of(context).eventAddToCalendar,
+                              ),
                               style: TextButton.styleFrom(
                                 foregroundColor: CaliuColors.red,
                               ),
@@ -384,7 +392,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 ),
                               ),
                               icon: const Icon(Icons.map_outlined),
-                              label: const Text('Veure al mapa'),
+                              label: Text(
+                                AppLocalizations.of(context).eventShowOnMap,
+                              ),
                               style: TextButton.styleFrom(
                                 foregroundColor: CaliuColors.red,
                               ),
@@ -406,8 +416,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           if (event.description != null &&
                               event.description!.trim().isNotEmpty) ...[
                             const SizedBox(height: 28),
-                            const Text(
-                              'SOBRE L\'ESDEVENIMENT',
+                            Text(
+                              AppLocalizations.of(context).eventAbout,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
@@ -433,7 +443,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               child: OutlinedButton.icon(
                                 onPressed: () => _openOfficialUrl(event.url!),
                                 icon: const Icon(Icons.open_in_new),
-                                label: const Text('Web oficial'),
+                                label: Text(
+                                  AppLocalizations.of(context)
+                                      .eventOfficialWebsite,
+                                ),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: CaliuColors.red,
                                   side: const BorderSide(
@@ -481,7 +494,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text('Veure ruta'),
+                    child: Text(AppLocalizations.of(context).eventDirections),
                   ),
                 ),
               ],

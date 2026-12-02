@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/event.dart';
@@ -74,14 +76,15 @@ class _FavoritesListState extends State<FavoritesList> {
   /// Lliscar la targeta: la treu dels preferits.
   Future<void> _swipeRemove(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
     final pending = _favorites.toggle(event);
     _showUndo(event);
     try {
       await pending;
     } on FavoritesApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut treure dels preferits');
+      _showError(messenger, strings, 'i18n.favoritesRemoveError');
     }
   }
 
@@ -91,9 +94,13 @@ class _FavoritesListState extends State<FavoritesList> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('"${event.title}" eliminat de preferits'),
+          content: Text(
+            AppLocalizations.of(context).favoritesRemoved(
+              localizeMessage(AppLocalizations.of(context), event.title),
+            ),
+          ),
           action: SnackBarAction(
-            label: 'Desfer',
+            label: AppLocalizations.of(context).favoritesUndo,
             textColor: CaliuColors.redSoft,
             onPressed: () => _undo(event),
           ),
@@ -103,22 +110,29 @@ class _FavoritesListState extends State<FavoritesList> {
 
   Future<void> _undo(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
     // Si la petició d'eliminar encara no ha acabat, s'espera abans de desfer.
     await _favorites.settled(event.id);
     if (_favorites.isFavorite(event.id)) return;
     try {
       await _favorites.toggle(event);
     } on FavoritesApiException catch (e) {
-      _showError(messenger, e.message);
+      _showError(messenger, strings, e.message);
     } catch (_) {
-      _showError(messenger, 'No s\'ha pogut tornar a afegir als preferits');
+      _showError(messenger, strings, 'i18n.favoritesRestoreError');
     }
   }
 
-  void _showError(ScaffoldMessengerState messenger, String message) {
+  void _showError(
+    ScaffoldMessengerState messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 
   void _openDetail(Event event) {
@@ -136,7 +150,11 @@ class _FavoritesListState extends State<FavoritesList> {
 
   String _subtitle(Event event) {
     final parts = <String>[
-      previewWhen(event, widget.now ?? DateTime.now()),
+      previewWhen(
+        event,
+        widget.now ?? DateTime.now(),
+        strings: AppLocalizations.of(context),
+      ),
       if (event.shortPlace.isNotEmpty) event.shortPlace,
     ];
     return parts.join(' · ');
@@ -167,33 +185,31 @@ class _FavoritesListState extends State<FavoritesList> {
       if (error.isUnauthorized) {
         return CenteredMessage(
           icon: Icons.lock_outline,
-          title: 'Inicia sessió per veure els teus preferits',
+          title: AppLocalizations.of(context).favoritesLoginTitle,
           action: FilledButton.icon(
             onPressed: _login,
             icon: const Icon(Icons.login),
-            label: const Text('Inicia sessió'),
+            label: Text(AppLocalizations.of(context).favoritesSignIn),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
           ),
         );
       }
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: FilledButton(
           onPressed: _favorites.load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).favoritesRetry),
         ),
       );
     }
 
     if (favorites.isEmpty) {
-      return const CenteredMessage(
+      return CenteredMessage(
         icon: Icons.favorite_border,
-        title: 'Encara no tens preferits',
-        subtitle:
-            'Toca el cor d\'un esdeveniment per guardar-lo aquí i '
-            'trobar-lo fàcilment.',
+        title: AppLocalizations.of(context).favoritesEmpty,
+        subtitle: AppLocalizations.of(context).favoritesEmptyBody,
       );
     }
 
@@ -250,7 +266,7 @@ class _SwipeBackground extends StatelessWidget {
         color: CaliuColors.red,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: const Align(
+      child: Align(
         alignment: Alignment.centerRight,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
@@ -258,7 +274,7 @@ class _SwipeBackground extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Treure',
+                AppLocalizations.of(context).favoritesRemove,
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
