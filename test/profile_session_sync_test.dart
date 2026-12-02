@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
@@ -98,7 +100,7 @@ void main() {
     ) async {
       final session = _MemorySession();
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(body: _Tabs(session: session)),
         ),
       );
@@ -119,7 +121,7 @@ void main() {
     ) async {
       final session = _MemorySession('token-a');
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(body: _Tabs(session: session)),
         ),
       );
@@ -133,5 +135,25 @@ void main() {
       expect(find.text('Nuria_42'), findsNothing);
       expect(find.text('Inicia sessió'), findsOneWidget);
     });
+  });
+
+  testWidgets('en tornar al perfil s\'obre la pestanya Compte', (tester) async {
+    final session = _MemorySession('token-a');
+    await tester.pumpWidget(
+      LocalizedTestApp(
+        home: Scaffold(body: _Tabs(session: session)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Guardats'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nuria_42'), findsNothing);
+
+    // Surt de Perfil amb la barra inferior i hi torna.
+    await _switchTab(tester);
+    await _switchTab(tester);
+
+    expect(find.text('Nuria_42'), findsOneWidget);
   });
 }

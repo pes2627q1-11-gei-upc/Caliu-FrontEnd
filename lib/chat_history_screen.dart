@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/chat_api.dart';
@@ -69,7 +71,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       _showError(e.message);
     } catch (_) {
       if (!mounted) return;
-      _showError('S\'ha produït un error inesperat. Torna-ho a provar.');
+      _showError('i18n.chatHistoryUnexpectedError');
     }
   }
 
@@ -87,7 +89,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Historial de converses'),
+        title: Text(AppLocalizations.of(context).chatHistoryTitle),
       ),
       body: _body(),
     );
@@ -103,22 +105,20 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
     if (_error != null && sessions == null) {
       return _Message(
         icon: Icons.cloud_off_outlined,
-        title: 'No s\'ha pogut carregar l\'historial',
-        text: _error!,
+        title: AppLocalizations.of(context).chatHistoryLoadError,
+        text: localizeMessage(AppLocalizations.of(context), _error!),
         action: FilledButton(
           onPressed: _load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Torna-ho a provar'),
+          child: Text(AppLocalizations.of(context).chatHistoryRetry),
         ),
       );
     }
     if (sessions == null || sessions.isEmpty) {
-      return const _Message(
+      return _Message(
         icon: Icons.forum_outlined,
-        title: 'Encara no tens cap conversa',
-        text:
-            'Quan facis una pregunta a l\'assistent, la conversa apareixerà '
-            'aquí perquè la puguis tornar a obrir.',
+        title: AppLocalizations.of(context).chatHistoryEmpty,
+        text: AppLocalizations.of(context).chatHistoryEmptyBody,
       );
     }
     final now = (widget.now ?? DateTime.now)();
@@ -154,8 +154,15 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
             subtitle: Text(
               [
                 if (date != null)
-                  '${chatDayLabel(date, now)} · ${chatTime(date)}',
-                if (current) 'Conversa actual',
+                  AppLocalizations.of(context).chatHistoryDateTime(
+                    chatDayLabel(
+                      date,
+                      now,
+                      strings: AppLocalizations.of(context),
+                    ),
+                    chatTime(date, strings: AppLocalizations.of(context)),
+                  ),
+                if (current) AppLocalizations.of(context).chatHistoryCurrent,
               ].join(' · '),
             ),
             onTap: () => Navigator.of(context).pop(session.id),
@@ -190,7 +197,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 48, color: CaliuColors.maroon),
             const SizedBox(height: 12),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 18,

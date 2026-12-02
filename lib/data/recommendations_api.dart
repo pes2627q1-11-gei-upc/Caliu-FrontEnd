@@ -63,12 +63,10 @@ class RecommendationsApi {
           .get(uri, headers: {'Authorization': 'Bearer $token'})
           .timeout(const Duration(seconds: 20));
     } on TimeoutException {
-      throw const RecommendationsApiException(
-        'Les recomanacions estan trigant massa. Torna-ho a provar.',
-      );
+      throw const RecommendationsApiException('i18n.recommendationsTimeout');
     } catch (_) {
       throw const RecommendationsApiException(
-        'No s\'han pogut carregar les recomanacions. Comprova la connexió.',
+        'i18n.recommendationsConnectionError',
       );
     }
 
@@ -81,7 +79,7 @@ class RecommendationsApi {
     }
     if (decoded is! Map<String, dynamic>) {
       throw const RecommendationsApiException(
-        'El servidor ha retornat una resposta inesperada.',
+        'i18n.recommendationsResponseError',
       );
     }
 
@@ -116,13 +114,12 @@ class RecommendationsApi {
   }
 
   static String _errorMessage(int status, dynamic decoded) {
-    if (status == 401) return 'La sessió ha caducat. Torna a iniciar sessió.';
+    if (status == 401) return 'i18n.recommendationsSessionExpired';
     if (status == 400) {
       // Un 400 només pot ser culpa de l'app: el detall va als logs.
       final detail = decoded is Map ? decoded['error'] : null;
       debugPrint('GET /recommendations 400: $detail');
     }
-    return 'No s\'han pogut carregar les recomanacions ara mateix. '
-        'Torna-ho a provar d\'aquí a una estona.';
+    return 'i18n.recommendationsUnavailable';
   }
 }

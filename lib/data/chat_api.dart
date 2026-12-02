@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/message_code.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -244,13 +246,9 @@ class ChatApi {
           : _client.post(uri, headers: headers, body: jsonEncode(body));
       return await request.timeout(timeout);
     } on TimeoutException {
-      throw const ChatApiException(
-        'L\'assistent està trigant massa a respondre. Torna-ho a provar.',
-      );
+      throw const ChatApiException('i18n.chatRequestTimeout');
     } on Exception {
-      throw const ChatApiException(
-        'No s\'ha pogut connectar amb l\'assistent. Comprova la connexió.',
-      );
+      throw const ChatApiException('i18n.chatConnectionError');
     }
   }
 
@@ -298,11 +296,9 @@ class ChatApi {
     }
   }
 
-  static const _unexpected =
-      'L\'assistent ha retornat una resposta inesperada.';
+  static const _unexpected = 'i18n.chatUnexpectedResponse';
 
-  static const _unavailable =
-      'L\'assistent no està disponible ara mateix. Torna-ho a provar d\'aquí a una estona.';
+  static const _unavailable = 'i18n.chatUnavailable';
 
   static String _errorMessage(
     http.Response response, {
@@ -316,35 +312,36 @@ class ChatApi {
     // Codis d'error del xat (OpenAPI del backend, tasca #143).
     switch (code) {
       case 'CHATBOT_TIMEOUT':
-        return 'L\'assistent ha tardat massa a respondre. Torna-ho a provar.';
+        return 'i18n.chatResponseTimeout';
       case 'EVENTS_UNAVAILABLE':
-        return 'Ara mateix no es poden consultar els esdeveniments. Torna-ho a provar d\'aquí a una estona.';
+        return 'i18n.chatEventsUnavailable';
       case 'CHATBOT_UNAVAILABLE':
       case 'CHATBOT_ERROR':
       case 'CHATBOT_INVALID_RESPONSE':
         return _unavailable;
       case 'SESSION_NOT_FOUND':
-        return 'Aquesta conversa ja no existeix. Torna a enviar el missatge per començar-ne una de nova.';
+        return 'i18n.chatSessionMissing';
     }
     switch (response.statusCode) {
       case 400:
-        return serverMessage ?? 'El missatge no és vàlid.';
+        return serverMessage ?? 'i18n.chatInvalidMessage';
       case 401:
-        return 'La sessió ha caducat. Torna a iniciar sessió.';
+        return 'i18n.chatApiSessionExpired';
       case 404:
         return hadSession
-            ? 'Aquesta conversa ja no existeix. Torna a enviar el missatge per començar-ne una de nova.'
-            : 'El servidor no té el servei de xat disponible (ruta no trobada).';
+            ? 'i18n.chatSessionMissing'
+            : 'i18n.chatRouteUnavailable';
       case 429:
-        return serverMessage ??
-            'Has enviat massa missatges. Espera un minut i torna-ho a provar.';
+        return serverMessage ?? 'i18n.chatRateLimited';
       case 502:
       case 503:
         return _unavailable;
       case 504:
-        return 'L\'assistent ha tardat massa a respondre. Torna-ho a provar.';
+        return 'i18n.chatResponseTimeout';
       default:
-        return 'Error inesperat de l\'assistent (HTTP ${response.statusCode}).';
+        return localMessageCode('chatHttpError', {
+          'status': response.statusCode,
+        });
     }
   }
 }

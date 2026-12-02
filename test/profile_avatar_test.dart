@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -45,18 +47,19 @@ class _FailingApi implements AvatarApi {
 MockAvatarApi _api({Uint8List? initial}) =>
     MockAvatarApi(initial: initial, latency: Duration.zero);
 
-Widget _app(AvatarController controller, {AvatarPicker? picker}) => MaterialApp(
-  home: Scaffold(
-    body: Center(
-      child: ProfileAvatar(
-        username: 'Nuria_42',
-        controller: controller,
-        picker: picker,
-        radius: 30,
+Widget _app(AvatarController controller, {AvatarPicker? picker}) =>
+    LocalizedTestApp(
+      home: Scaffold(
+        body: Center(
+          child: ProfileAvatar(
+            username: 'Nuria_42',
+            controller: controller,
+            picker: picker,
+            radius: 30,
+          ),
+        ),
       ),
-    ),
-  ),
-);
+    );
 
 Future<void> _chooseGallery(WidgetTester tester) async {
   await tester.tap(find.byType(ProfileAvatar));
@@ -154,7 +157,7 @@ void main() {
         baseUrl: 'http://localhost:3000',
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ProfileScreen(
             authApi: authApi,
             authSession: session,

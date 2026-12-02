@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
@@ -41,13 +45,18 @@ class RecommendationCard extends StatelessWidget {
   static const radius = 20.0;
 
   /// Text en vermell sota el títol: «quan · on · distància».
-  static String detailsLine(Event event, DateTime now) {
+  static String detailsLine(
+    Event event,
+    DateTime now, {
+    AppLocalizations? strings,
+  }) {
+    strings ??= defaultAppLocalizations;
     final place = event.shortPlace;
     return [
-      previewWhen(event, now),
+      previewWhen(event, now, strings: strings),
       if (place.isNotEmpty) place,
       if (event.distanceMeters != null)
-        '${(event.distanceMeters! / 1000).toStringAsFixed(1)} km',
+        localizedDistance(event.distanceMeters!, strings),
     ].join(' · ');
   }
 
@@ -125,7 +134,10 @@ class RecommendationCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      event.title,
+                      localizeMessage(
+                        AppLocalizations.of(context),
+                        event.title,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -137,7 +149,11 @@ class RecommendationCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      detailsLine(event, now ?? DateTime.now()),
+                      detailsLine(
+                        event,
+                        now ?? DateTime.now(),
+                        strings: AppLocalizations.of(context),
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(

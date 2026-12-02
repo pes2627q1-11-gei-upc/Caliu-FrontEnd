@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:convert';
 
 class AuthValidators {
@@ -7,51 +10,59 @@ class AuthValidators {
   );
   static final RegExp _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 
-  static String? username(String? value) {
+  static String? username(String? value, {AppLocalizations? strings}) {
+    strings ??= defaultAppLocalizations;
     final candidate = value?.trim() ?? '';
-    if (candidate.isEmpty) return 'El nom d’usuari és obligatori.';
+    if (candidate.isEmpty) return strings.authUsernameRequired;
 
     final length = candidate.runes.length;
     if (length < 3 || length > 30) {
-      return 'El nom d’usuari ha de tenir entre 3 i 30 caràcters.';
+      return strings.authUsernameLength;
     }
     if (!_usernameCharacters.hasMatch(candidate)) {
-      return 'Utilitza només lletres, números, punt, guió o guió baix.';
+      return strings.authUsernameCharacters;
     }
     return null;
   }
 
-  static String? email(String? value) {
+  static String? email(String? value, {AppLocalizations? strings}) {
+    strings ??= defaultAppLocalizations;
     final candidate = value?.trim() ?? '';
-    if (candidate.isEmpty) return 'El correu electrònic és obligatori.';
+    if (candidate.isEmpty) return strings.authEmailRequired;
     if (candidate.length > 254 || !_emailPattern.hasMatch(candidate)) {
-      return 'Introdueix un correu electrònic vàlid.';
+      return strings.authEmailInvalid;
     }
     return null;
   }
 
-  static String? password(String? value) {
+  static String? password(String? value, {AppLocalizations? strings}) {
+    strings ??= defaultAppLocalizations;
     final candidate = value ?? '';
     if (candidate.isEmpty || candidate.trim().isEmpty) {
-      return 'La contrasenya és obligatòria.';
+      return strings.authPasswordRequired;
     }
     if (candidate.runes.length < 8) {
-      return 'La contrasenya ha de tenir almenys 8 caràcters.';
+      return strings.authPasswordShort;
     }
     if (utf8.encode(candidate).length > 72) {
-      return 'La contrasenya no pot superar els 72 bytes UTF-8.';
+      return strings.authPasswordLong;
     }
     if (candidate.runes.any(
       (character) =>
           character < 0x20 || (character >= 0x7f && character <= 0x9f),
     )) {
-      return 'La contrasenya no pot contenir caràcters de control.';
+      return strings.authPasswordControls;
     }
     return null;
   }
 
-  static String? passwordConfirmation(String? value, String password) {
-    if (value != password) return 'Les contrasenyes no coincideixen.';
+  static String? passwordConfirmation(
+    String? value,
+    String password, {
+    AppLocalizations? strings,
+  }) {
+    strings ??= defaultAppLocalizations;
+    if (value != password) return strings.authPasswordMismatch;
     return null;
   }
 }

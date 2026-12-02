@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/attended_list.dart';
 import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/attended_api.dart';
@@ -97,7 +99,7 @@ Future<void> _pump(
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: AttendedList(api: api, now: _now, loginBuilder: loginBuilder),
       ),
@@ -232,7 +234,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession('test-token'),

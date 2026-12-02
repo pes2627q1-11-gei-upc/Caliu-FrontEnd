@@ -15,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'support/localized_test_app.dart';
+
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 
 class _MemorySession implements AuthSessionStore {
@@ -86,7 +88,7 @@ AuthApi _authApi() => AuthApi(
 );
 
 /// Obre [screen] des d'un botó, com fan les pantalles de l'app.
-Widget _opener(Widget screen) => MaterialApp(
+Widget _opener(Widget screen) => LocalizedTestApp(
   home: Builder(
     builder: (context) => Scaffold(
       body: Center(

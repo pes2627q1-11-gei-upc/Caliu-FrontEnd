@@ -33,20 +33,16 @@ class FavoritesHttpClient {
   /// Preferits del compte, amb l'estat de les alertes de cadascun.
   Future<List<(Event, bool)>> fetchFavorites() async {
     final response = await _send('GET', '/users/me/favorites');
-    _requireStatus(response, 200, 'No s\'han pogut carregar els preferits');
+    _requireStatus(response, 200, 'i18n.favoritesLoadError');
     final dynamic decoded;
     try {
       decoded = jsonDecode(response.body);
     } on FormatException {
-      throw const FavoritesApiException(
-        'El servidor ha retornat una resposta inesperada',
-      );
+      throw const FavoritesApiException('i18n.favoritesResponseError');
     }
     final items = decoded is Map<String, dynamic> ? decoded['items'] : null;
     if (items is! List) {
-      throw const FavoritesApiException(
-        'La llista de preferits no té el format esperat',
-      );
+      throw const FavoritesApiException('i18n.favoritesFormatError');
     }
     return [
       for (final item in items.whereType<Map<String, dynamic>>())
@@ -63,14 +59,14 @@ class FavoritesHttpClient {
     _requireStatus(
       response,
       204,
-      'No s\'ha pogut afegir als preferits',
-      notFoundMessage: 'Aquest esdeveniment ja no existeix',
+      'i18n.favoritesAddError',
+      notFoundMessage: 'i18n.favoritesEventMissing',
     );
   }
 
   Future<void> remove(String eventId) async {
     final response = await _send('DELETE', '/users/me/favorites/$eventId');
-    _requireStatus(response, 204, 'No s\'ha pogut treure dels preferits');
+    _requireStatus(response, 204, 'i18n.favoritesApiRemoveError');
   }
 
   Future<void> setAlertsEnabled(String eventId, {required bool enabled}) async {
@@ -82,8 +78,8 @@ class FavoritesHttpClient {
     _requireStatus(
       response,
       204,
-      'No s\'han pogut actualitzar les alertes',
-      notFoundMessage: 'Aquest esdeveniment ja no és als teus preferits',
+      'i18n.favoritesApiAlertsError',
+      notFoundMessage: 'i18n.favoritesEventNotSaved',
     );
   }
 
@@ -117,15 +113,12 @@ class FavoritesHttpClient {
       };
       return await request.timeout(_timeout);
     } on Exception {
-      throw const FavoritesApiException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const FavoritesApiException('i18n.favoritesNetworkError');
     }
   }
 
   static const _unauthorized = FavoritesApiException(
-    'Cal iniciar sessió per gestionar els preferits',
+    'i18n.favoritesSessionRequired',
     statusCode: 401,
   );
 
