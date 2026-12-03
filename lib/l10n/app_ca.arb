@@ -2267,5 +2267,97 @@
   "publicFavoritesFormatError": "Els preferits no tenen el format esperat.",
   "@publicFavoritesFormatError": {
     "description": "Text de la interfície: publicFavoritesFormatError."
+  },
+  "goingButtonInactive": "Hi aniré",
+  "@goingButtonInactive": {
+    "description": "Text de la interfície: goingButtonInactive."
+  },
+  "goingButtonActive": "Hi aniràs",
+  "@goingButtonActive": {
+    "description": "Text de la interfície: goingButtonActive."
+  },
+  "goingLoginDialogTitle": "Hi aniràs?",
+  "@goingLoginDialogTitle": {
+    "description": "Text de la interfície: goingLoginDialogTitle."
+  },
+  "goingLoginDialogBody": "Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.",
+  "@goingLoginDialogBody": {
+    "description": "Text de la interfície: goingLoginDialogBody."
+  },
+  "goingLoginNotice": "Inicia sessió per marcar «Hi aniré».",
+  "@goingLoginNotice": {
+    "description": "Text de la interfície: goingLoginNotice."
+  },
+  "goingUpdateError": "No s'ha pogut actualitzar «Hi aniré»",
+  "@goingUpdateError": {
+    "description": "Text de la interfície: goingUpdateError."
+  },
+  "goingSessionRequired": "Cal iniciar sessió per marcar «Hi aniré»",
+  "@goingSessionRequired": {
+    "description": "Text de la interfície: goingSessionRequired."
+  },
+  "goingEventMissing": "Esdeveniment sense identificador",
+  "@goingEventMissing": {
+    "description": "Text de la interfície: goingEventMissing."
+  },
+  "profileGoingTab": "Hi aniré",
+  "@profileGoingTab": {
+    "description": "Text de la interfície: profileGoingTab."
+  },
+  "goingListLoginNotice": "Inicia sessió per veure els teus plans.",
+  "@goingListLoginNotice": {
+    "description": "Text de la interfície: goingListLoginNotice."
+  },
+  "goingListLoginTitle": "Inicia sessió per veure els teus plans",
+  "@goingListLoginTitle": {
+    "description": "Text de la interfície: goingListLoginTitle."
+  },
+  "goingRemoved": "Ja no hi aniràs",
+  "@goingRemoved": {
+    "description": "Text de la interfície: goingRemoved."
+  },
+  "goingRemoveTooltip": "Ja no hi aniré",
+  "@goingRemoveTooltip": {
+    "description": "Text de la interfície: goingRemoveTooltip."
+  },
+  "goingRestoreError": "No s'ha pogut tornar a marcar «Hi aniré»",
+  "@goingRestoreError": {
+    "description": "Text de la interfície: goingRestoreError."
+  },
+  "goingLoadError": "No s'han pogut carregar els teus plans",
+  "@goingLoadError": {
+    "description": "Text de la interfície: goingLoadError."
+  },
+  "goingEmptyTitle": "Encara no tens cap pla",
+  "@goingEmptyTitle": {
+    "description": "Text de la interfície: goingEmptyTitle."
+  },
+  "goingEmptyBody": "Toca «Hi aniré» a la fitxa d'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.",
+  "@goingEmptyBody": {
+    "description": "Text de la interfície: goingEmptyBody."
+  },
+  "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
+  "@registerTermsRequired": {
+    "description": "Text de la interfície: registerTermsRequired."
+  },
+  "registerTermsPrefix": "He llegit i accepto els ",
+  "@registerTermsPrefix": {
+    "description": "Text de la interfície: registerTermsPrefix."
+  },
+  "registerTermsOfUse": "termes d’ús",
+  "@registerTermsOfUse": {
+    "description": "Text de la interfície: registerTermsOfUse."
+  },
+  "registerTermsAnd": " i la ",
+  "@registerTermsAnd": {
+    "description": "Text de la interfície: registerTermsAnd."
+  },
+  "registerPrivacyPolicy": "política de privacitat",
+  "@registerPrivacyPolicy": {
+    "description": "Text de la interfície: registerPrivacyPolicy."
+  },
+  "registerTermsSuffix": ".",
+  "@registerTermsSuffix": {
+    "description": "Text de la interfície: registerTermsSuffix."
   }
 }

@@ -11,11 +11,13 @@ import 'data/event_when.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/going_controller.dart';
 import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
 import 'widgets/favorite_button.dart';
+import 'widgets/going_button.dart';
 
 class EventDetailScreen extends StatefulWidget {
   const EventDetailScreen({
@@ -24,6 +26,7 @@ class EventDetailScreen extends StatefulWidget {
     this.initialEvent,
     this.favorites,
     this.alerts,
+    this.going,
     this.showAlerts = favoriteAlertsAvailable,
     this.shareEvent = shareEventText,
   });
@@ -36,6 +39,9 @@ class EventDetailScreen extends StatefulWidget {
 
   /// Per defecte, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
+
+  /// «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
+  final GoingController? going;
 
   /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
   /// ja funcionen ([favoriteAlertsAvailable]).
@@ -369,6 +375,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             Icons.schedule,
                             detailWhen(event, AppLocalizations.of(context)),
                           ),
+                          const SizedBox(height: 14),
+                          GoingButton(event: event, controller: widget.going),
+                          const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(
                               onPressed: () => _launchExternalUrl(

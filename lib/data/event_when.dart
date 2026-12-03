@@ -38,3 +38,15 @@ String previewWhen(Event event, DateTime now, {AppLocalizations? strings}) {
   if (!hasTime) return day;
   return strings.eventDateTime(day, localizedTime(start, strings));
 }
+
+/// L'esdeveniment ja ha acabat a [now]. Es fa servir la data de fi (o la
+/// d'inici si no n'hi ha). Si no té hora (00:00), dura tot aquell dia.
+/// Sense cap data, es considera que no ha acabat.
+bool eventHasEnded(Event event, DateTime now) {
+  final end = (event.endDate ?? event.startDate)?.toLocal();
+  if (end == null) return false;
+  final endsAt = end.hour == 0 && end.minute == 0
+      ? DateTime(end.year, end.month, end.day + 1)
+      : end;
+  return !endsAt.isAfter(now);
+}

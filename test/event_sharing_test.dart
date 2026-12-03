@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_sharing.dart';
+import 'package:caliu/data/going_api.dart';
+import 'package:caliu/data/going_controller.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -52,13 +54,18 @@ Future<void> _showDetail(
   String language = 'ca',
   ShareEventText share = shareEventText,
   Map<String, Object?> event = _eventJson,
+  GoingController? going,
 }) async {
   await http.runWithClient(
     () async {
       await tester.pumpWidget(
         LocalizedTestApp(
           locale: Locale(language),
-          home: EventDetailScreen(eventId: 'concert', shareEvent: share),
+          home: EventDetailScreen(
+            eventId: 'concert',
+            shareEvent: share,
+            going: going,
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -137,6 +144,40 @@ void main() {
       'Activitat pendent\n\nData: Data per confirmar\n\nCaliu',
     );
   });
+
+  testWidgets(
+    'la fitxa permet marcar Hi aniré i compartir sense perdre l’estat',
+    (tester) async {
+      final going = GoingController(
+        MockGoingApi(seed: const [], latency: Duration.zero),
+      );
+      addTearDown(going.dispose);
+      String? sharedText;
+      await _showDetail(
+        tester,
+        going: going,
+        event: {..._eventJson, 'startDate': null, 'schedule': 'De 18 a 21 h'},
+        share: (text, _) async => sharedText = text,
+      );
+
+      final goingButton = find.byKey(const ValueKey('going-button'));
+      expect(goingButton, findsOneWidget);
+      await tester.ensureVisible(goingButton);
+      await tester.tap(goingButton);
+      await tester.pumpAndSettle();
+      expect(going.isGoing('concert'), isTrue);
+
+      final shareButton = find.byIcon(Icons.share);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, 800));
+      await tester.pumpAndSettle();
+      await tester.tap(shareButton);
+      await tester.pumpAndSettle();
+
+      expect(sharedText, contains('Música & dansa'));
+      expect(sharedText, contains('Data: De 18 a 21 h'));
+      expect(going.isGoing('concert'), isTrue);
+    },
+  );
 
   for (final (startDate, expectedWhen) in [
     (null, 'De 18 a 21 h'),

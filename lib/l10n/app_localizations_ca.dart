@@ -1870,4 +1870,76 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get publicFavoritesFormatError =>
       'Els preferits no tenen el format esperat.';
+
+  @override
+  String get goingButtonInactive => 'Hi aniré';
+
+  @override
+  String get goingButtonActive => 'Hi aniràs';
+
+  @override
+  String get goingLoginDialogTitle => 'Hi aniràs?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.';
+
+  @override
+  String get goingLoginNotice => 'Inicia sessió per marcar «Hi aniré».';
+
+  @override
+  String get goingUpdateError => 'No s\'ha pogut actualitzar «Hi aniré»';
+
+  @override
+  String get goingSessionRequired => 'Cal iniciar sessió per marcar «Hi aniré»';
+
+  @override
+  String get goingEventMissing => 'Esdeveniment sense identificador';
+
+  @override
+  String get profileGoingTab => 'Hi aniré';
+
+  @override
+  String get goingListLoginNotice => 'Inicia sessió per veure els teus plans.';
+
+  @override
+  String get goingListLoginTitle => 'Inicia sessió per veure els teus plans';
+
+  @override
+  String get goingRemoved => 'Ja no hi aniràs';
+
+  @override
+  String get goingRemoveTooltip => 'Ja no hi aniré';
+
+  @override
+  String get goingRestoreError => 'No s\'ha pogut tornar a marcar «Hi aniré»';
+
+  @override
+  String get goingLoadError => 'No s\'han pogut carregar els teus plans';
+
+  @override
+  String get goingEmptyTitle => 'Encara no tens cap pla';
+
+  @override
+  String get goingEmptyBody =>
+      'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.';
+
+  @override
+  String get registerTermsRequired =>
+      'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+
+  @override
+  String get registerTermsPrefix => 'He llegit i accepto els ';
+
+  @override
+  String get registerTermsOfUse => 'termes d’ús';
+
+  @override
+  String get registerTermsAnd => ' i la ';
+
+  @override
+  String get registerPrivacyPolicy => 'política de privacitat';
+
+  @override
+  String get registerTermsSuffix => '.';
 }

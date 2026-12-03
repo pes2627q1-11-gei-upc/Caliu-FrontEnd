@@ -107,7 +107,12 @@ void main() {
     );
     await tester.enterText(find.byType(TextFormField).at(2), 'Exemple42');
     await tester.enterText(find.byType(TextFormField).at(3), 'Exemple42');
-    await tester.tap(find.widgetWithText(FilledButton, 'Crear compte'));
+    // Acceptar els termes és obligatori (tasca #297).
+    await tester.tap(find.byKey(const ValueKey('register-terms')));
+    final submit = find.widgetWithText(FilledButton, 'Crear compte');
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
     await tester.pumpAndSettle();
 
     expect(session.token, 'test-token');

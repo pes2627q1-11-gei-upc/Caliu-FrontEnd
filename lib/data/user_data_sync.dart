@@ -1,10 +1,12 @@
 import 'avatar_controller.dart';
 import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
+import 'going_controller.dart';
 import 'preferred_radius.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
-/// preferits, alertes dels preferits, radi de les preferències i foto.
+/// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
+/// i foto.
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -15,6 +17,7 @@ class UserDataSync {
     this.alerts,
     this.preferredRadius,
     this.avatar,
+    this.going,
   });
 
   /// Instància de l'app, amb els controladors compartits.
@@ -23,6 +26,7 @@ class UserDataSync {
     alerts: favoriteAlertsAvailable ? FavoriteAlertsController.shared : null,
     preferredRadius: PreferredRadius.shared,
     avatar: AvatarController.shared,
+    going: GoingController.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
@@ -33,13 +37,15 @@ class UserDataSync {
     FavoriteAlertsController? alerts,
     PreferredRadius? preferredRadius,
     AvatarController? avatar,
+    GoingController? going,
   }) {
     final s = shared;
     if ((favorites == null || identical(favorites, s.favorites)) &&
         (alerts == null || identical(alerts, s.alerts)) &&
         (preferredRadius == null ||
             identical(preferredRadius, s.preferredRadius)) &&
-        (avatar == null || identical(avatar, s.avatar))) {
+        (avatar == null || identical(avatar, s.avatar)) &&
+        (going == null || identical(going, s.going))) {
       return s;
     }
     return UserDataSync(
@@ -47,6 +53,7 @@ class UserDataSync {
       alerts: alerts ?? s.alerts,
       preferredRadius: preferredRadius ?? s.preferredRadius,
       avatar: avatar ?? s.avatar,
+      going: going ?? s.going,
     );
   }
 
@@ -56,11 +63,16 @@ class UserDataSync {
   static Future<void> reloadFavorites(FavoritesController favorites) =>
       identical(favorites, shared.favorites) ? shared.load() : favorites.load();
 
+  /// Com [reloadFavorites], per a «Hi aniré» (H.U #17).
+  static Future<void> reloadGoing(GoingController going) =>
+      identical(going, shared.going) ? shared.load() : going.load();
+
   /// Els controladors que són null no es carreguen ni es netegen.
   final FavoritesController? favorites;
   final FavoriteAlertsController? alerts;
   final PreferredRadius? preferredRadius;
   final AvatarController? avatar;
+  final GoingController? going;
 
   Future<void>? _loading;
 
@@ -78,6 +90,7 @@ class UserDataSync {
           ?alerts?.load(),
           ?preferredRadius?.load(),
           ?avatar?.load(),
+          ?going?.load(),
         ]).whenComplete(() {
           if (identical(_loading, loading)) _loading = null;
         });
@@ -100,5 +113,6 @@ class UserDataSync {
     alerts?.clear();
     preferredRadius?.clear();
     avatar?.clear();
+    going?.clear();
   }
 }
