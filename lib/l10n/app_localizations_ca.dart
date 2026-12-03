@@ -1867,6 +1867,31 @@ class AppLocalizationsCa extends AppLocalizations {
       'Els preferits no tenen el format esperat.';
 
   @override
+  String get goingButtonInactive => 'Hi aniré';
+
+  @override
+  String get goingButtonActive => 'Hi aniràs';
+
+  @override
+  String get goingLoginDialogTitle => 'Hi aniràs?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.';
+
+  @override
+  String get goingLoginNotice => 'Inicia sessió per marcar «Hi aniré».';
+
+  @override
+  String get goingUpdateError => 'No s\'ha pogut actualitzar «Hi aniré»';
+
+  @override
+  String get goingSessionRequired => 'Cal iniciar sessió per marcar «Hi aniré»';
+
+  @override
+  String get goingEventMissing => 'Esdeveniment sense identificador';
+
+  @override
   String get registerTermsRequired =>
       'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
 

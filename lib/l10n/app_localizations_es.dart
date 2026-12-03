@@ -1858,6 +1858,31 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los favoritos no tienen el formato esperado.';
 
   @override
+  String get goingButtonInactive => 'Iré';
+
+  @override
+  String get goingButtonActive => 'Irás';
+
+  @override
+  String get goingLoginDialogTitle => '¿Irás?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Inicia sesión para marcar «Iré» y tener tus planes en cualquier dispositivo.';
+
+  @override
+  String get goingLoginNotice => 'Inicia sesión para marcar «Iré».';
+
+  @override
+  String get goingUpdateError => 'No se ha podido actualizar «Iré»';
+
+  @override
+  String get goingSessionRequired => 'Debes iniciar sesión para marcar «Iré»';
+
+  @override
+  String get goingEventMissing => 'Evento sin identificador';
+
+  @override
   String get registerTermsRequired =>
       'Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.';
 

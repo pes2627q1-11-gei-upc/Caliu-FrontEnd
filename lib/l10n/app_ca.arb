@@ -2265,6 +2265,38 @@
   "@publicFavoritesFormatError": {
     "description": "Text de la interfície: publicFavoritesFormatError."
   },
+  "goingButtonInactive": "Hi aniré",
+  "@goingButtonInactive": {
+    "description": "Text de la interfície: goingButtonInactive."
+  },
+  "goingButtonActive": "Hi aniràs",
+  "@goingButtonActive": {
+    "description": "Text de la interfície: goingButtonActive."
+  },
+  "goingLoginDialogTitle": "Hi aniràs?",
+  "@goingLoginDialogTitle": {
+    "description": "Text de la interfície: goingLoginDialogTitle."
+  },
+  "goingLoginDialogBody": "Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.",
+  "@goingLoginDialogBody": {
+    "description": "Text de la interfície: goingLoginDialogBody."
+  },
+  "goingLoginNotice": "Inicia sessió per marcar «Hi aniré».",
+  "@goingLoginNotice": {
+    "description": "Text de la interfície: goingLoginNotice."
+  },
+  "goingUpdateError": "No s'ha pogut actualitzar «Hi aniré»",
+  "@goingUpdateError": {
+    "description": "Text de la interfície: goingUpdateError."
+  },
+  "goingSessionRequired": "Cal iniciar sessió per marcar «Hi aniré»",
+  "@goingSessionRequired": {
+    "description": "Text de la interfície: goingSessionRequired."
+  },
+  "goingEventMissing": "Esdeveniment sense identificador",
+  "@goingEventMissing": {
+    "description": "Text de la interfície: goingEventMissing."
+  },
   "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
   "@registerTermsRequired": {
     "description": "Text de la interfície: registerTermsRequired."

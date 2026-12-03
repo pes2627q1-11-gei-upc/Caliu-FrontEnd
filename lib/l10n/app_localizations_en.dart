@@ -1831,6 +1831,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'The favorites do not have the expected format.';
 
   @override
+  String get goingButtonInactive => 'I\'m going';
+
+  @override
+  String get goingButtonActive => 'You\'re going';
+
+  @override
+  String get goingLoginDialogTitle => 'Are you going?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Sign in to mark “I\'m going” and have your plans on any device.';
+
+  @override
+  String get goingLoginNotice => 'Sign in to mark “I\'m going”.';
+
+  @override
+  String get goingUpdateError => 'Could not update “I\'m going”';
+
+  @override
+  String get goingSessionRequired => 'You need to sign in to mark “I\'m going”';
+
+  @override
+  String get goingEventMissing => 'Event without an identifier';
+
+  @override
   String get registerTermsRequired =>
       'You must accept the terms of use and the privacy policy to create the account.';
 
