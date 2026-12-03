@@ -1829,4 +1829,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get publicFavoritesFormatError =>
       'The favorites do not have the expected format.';
+
+  @override
+  String get registerTermsRequired =>
+      'You must accept the terms of use and the privacy policy to create the account.';
+
+  @override
+  String get registerTermsPrefix => 'I have read and accept the ';
+
+  @override
+  String get registerTermsOfUse => 'terms of use';
+
+  @override
+  String get registerTermsAnd => ' and the ';
+
+  @override
+  String get registerPrivacyPolicy => 'privacy policy';
+
+  @override
+  String get registerTermsSuffix => '.';
 }

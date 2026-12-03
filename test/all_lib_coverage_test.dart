@@ -58,6 +58,7 @@ import 'package:caliu/widgets/event_list_tile.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/favorite_button.dart';
 import 'package:caliu/widgets/favorites_login_prompt.dart';
+import 'package:caliu/widgets/terms_acceptance_field.dart';
 import 'package:caliu/widgets/home_recommendations.dart';
 import 'package:caliu/widgets/map_event_preview.dart';
 import 'package:caliu/chat_history_screen.dart';
@@ -145,6 +146,7 @@ void main() {
     expect(bindPreferredRadius, isA<Function>());
     expect(ProfileScreen, isNotNull);
     expect(RegisterScreen, isNotNull);
+    expect(TermsAcceptanceField, isNotNull);
     expect(SearchScreen, isNotNull);
     expect(CaliuColors, isNotNull);
     expect(CaliuChip, isNotNull);

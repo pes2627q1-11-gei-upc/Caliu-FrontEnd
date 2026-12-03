@@ -2264,5 +2264,29 @@
   "publicFavoritesFormatError": "Els preferits no tenen el format esperat.",
   "@publicFavoritesFormatError": {
     "description": "Text de la interfície: publicFavoritesFormatError."
+  },
+  "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
+  "@registerTermsRequired": {
+    "description": "Text de la interfície: registerTermsRequired."
+  },
+  "registerTermsPrefix": "He llegit i accepto els ",
+  "@registerTermsPrefix": {
+    "description": "Text de la interfície: registerTermsPrefix."
+  },
+  "registerTermsOfUse": "termes d’ús",
+  "@registerTermsOfUse": {
+    "description": "Text de la interfície: registerTermsOfUse."
+  },
+  "registerTermsAnd": " i la ",
+  "@registerTermsAnd": {
+    "description": "Text de la interfície: registerTermsAnd."
+  },
+  "registerPrivacyPolicy": "política de privacitat",
+  "@registerPrivacyPolicy": {
+    "description": "Text de la interfície: registerPrivacyPolicy."
+  },
+  "registerTermsSuffix": ".",
+  "@registerTermsSuffix": {
+    "description": "Text de la interfície: registerTermsSuffix."
   }
 }

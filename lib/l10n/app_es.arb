@@ -492,5 +492,11 @@
   "publicFavoritesEmpty": "Todavía no tiene ningún favorito",
   "publicFavoritesError": "No se han podido cargar los favoritos",
   "publicFavoritesApiLoadError": "No se han podido cargar los favoritos",
-  "publicFavoritesFormatError": "Los favoritos no tienen el formato esperado."
+  "publicFavoritesFormatError": "Los favoritos no tienen el formato esperado.",
+  "registerTermsRequired": "Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.",
+  "registerTermsPrefix": "He leído y acepto los ",
+  "registerTermsOfUse": "términos de uso",
+  "registerTermsAnd": " y la ",
+  "registerPrivacyPolicy": "política de privacidad",
+  "registerTermsSuffix": "."
 }

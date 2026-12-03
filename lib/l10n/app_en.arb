@@ -492,5 +492,11 @@
   "publicFavoritesEmpty": "No favorites yet",
   "publicFavoritesError": "Could not load the favorites",
   "publicFavoritesApiLoadError": "Could not load the favorites",
-  "publicFavoritesFormatError": "The favorites do not have the expected format."
+  "publicFavoritesFormatError": "The favorites do not have the expected format.",
+  "registerTermsRequired": "You must accept the terms of use and the privacy policy to create the account.",
+  "registerTermsPrefix": "I have read and accept the ",
+  "registerTermsOfUse": "terms of use",
+  "registerTermsAnd": " and the ",
+  "registerPrivacyPolicy": "privacy policy",
+  "registerTermsSuffix": "."
 }
