@@ -1,7 +1,5 @@
-import 'package:caliu/l10n/app_messages.dart';
-import 'package:caliu/l10n/default_app_localizations.dart';
-
 import 'dart:math' as math;
+import 'dart:ui' show Offset;
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -108,12 +106,11 @@ class EventMarkerSet {
 /// Llista buida → conjunts buits (treu el manager; evita clúster fantasma).
 EventMarkerSet buildEventMarkerSet(
   Iterable<Event> events, {
-  String? openInMapsLabel,
-  String Function(String)? displayTitle,
+  BitmapDescriptor Function(Event event)? iconForEvent,
+  String? selectedEventId,
   required int clusterGeneration,
   required bool cluster,
   required void Function(Event event) onTap,
-  void Function(Event event)? onInfoWindowTap,
   void Function(Cluster cluster)? onClusterTap,
 }) {
   final withLocation = events.where((event) => event.hasLocation).toList();
@@ -137,17 +134,10 @@ EventMarkerSet buildEventMarkerSet(
             markerId: MarkerId(event.id),
             position: event.location!,
             clusterManagerId: cluster ? managerId : null,
-            infoWindow: InfoWindow(
-              title:
-                  displayTitle?.call(event.title) ??
-                  localizeMessage(defaultAppLocalizations, event.title),
-              snippet: event.shortPlace.isEmpty
-                  ? (openInMapsLabel ?? defaultAppLocalizations.mapOpenInMaps)
-                  : '${event.shortPlace} ↗',
-              onTap: onInfoWindowTap == null
-                  ? null
-                  : () => onInfoWindowTap(event),
-            ),
+            infoWindow: InfoWindow.noText,
+            icon: iconForEvent?.call(event) ?? BitmapDescriptor.defaultMarker,
+            anchor: const Offset(0.5, 0.5),
+            zIndexInt: event.id == selectedEventId ? 1 : 0,
             onTap: () => onTap(event),
           ),
         )
