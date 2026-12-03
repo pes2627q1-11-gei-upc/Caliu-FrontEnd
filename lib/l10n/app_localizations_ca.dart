@@ -1890,4 +1890,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get goingEventMissing => 'Esdeveniment sense identificador';
+
+  @override
+  String get registerTermsRequired =>
+      'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+
+  @override
+  String get registerTermsPrefix => 'He llegit i accepto els ';
+
+  @override
+  String get registerTermsOfUse => 'termes d’ús';
+
+  @override
+  String get registerTermsAnd => ' i la ';
+
+  @override
+  String get registerPrivacyPolicy => 'política de privacitat';
+
+  @override
+  String get registerTermsSuffix => '.';
 }

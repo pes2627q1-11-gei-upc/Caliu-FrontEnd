@@ -500,5 +500,11 @@
   "goingLoginNotice": "Sign in to mark «I'm going».",
   "goingUpdateError": "Could not update «I'm going»",
   "goingSessionRequired": "You need to sign in to mark «I'm going»",
-  "goingEventMissing": "Event without an identifier"
+  "goingEventMissing": "Event without an identifier",
+  "registerTermsRequired": "You must accept the terms of use and the privacy policy to create the account.",
+  "registerTermsPrefix": "I have read and accept the ",
+  "registerTermsOfUse": "terms of use",
+  "registerTermsAnd": " and the ",
+  "registerPrivacyPolicy": "privacy policy",
+  "registerTermsSuffix": "."
 }

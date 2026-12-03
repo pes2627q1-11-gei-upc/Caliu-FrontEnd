@@ -1881,4 +1881,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goingEventMissing => 'Evento sin identificador';
+
+  @override
+  String get registerTermsRequired =>
+      'Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.';
+
+  @override
+  String get registerTermsPrefix => 'He leído y acepto los ';
+
+  @override
+  String get registerTermsOfUse => 'términos de uso';
+
+  @override
+  String get registerTermsAnd => ' y la ';
+
+  @override
+  String get registerPrivacyPolicy => 'política de privacidad';
+
+  @override
+  String get registerTermsSuffix => '.';
 }

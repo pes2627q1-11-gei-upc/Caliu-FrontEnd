@@ -500,5 +500,11 @@
   "goingLoginNotice": "Inicia sesión para marcar «Iré».",
   "goingUpdateError": "No se ha podido actualizar «Iré»",
   "goingSessionRequired": "Debes iniciar sesión para marcar «Iré»",
-  "goingEventMissing": "Evento sin identificador"
+  "goingEventMissing": "Evento sin identificador",
+  "registerTermsRequired": "Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.",
+  "registerTermsPrefix": "He leído y acepto los ",
+  "registerTermsOfUse": "términos de uso",
+  "registerTermsAnd": " y la ",
+  "registerPrivacyPolicy": "política de privacidad",
+  "registerTermsSuffix": "."
 }

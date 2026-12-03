@@ -307,8 +307,13 @@ void main() {
       await tester.enterText(fields.at(1), 'nuria@example.cat');
       await tester.enterText(fields.at(2), 'Exemple42');
       await tester.enterText(fields.at(3), 'Exemple42');
+      // Termes obligatoris (tasca #297).
+      final terms = find.byKey(const ValueKey('register-terms'));
+      await tester.ensureVisible(terms);
+      await tester.tap(terms);
       final submit = find.byType(FilledButton);
       await tester.ensureVisible(submit);
+      await tester.pumpAndSettle();
       await tester.tap(submit);
       await tester.pumpAndSettle();
 

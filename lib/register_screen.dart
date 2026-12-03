@@ -7,17 +7,23 @@ import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
 import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/terms_acceptance_field.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({
     super.key,
     this.authApi,
     this.authSession,
+    this.onOpenTerms,
     this.userData,
   });
 
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
+
+  /// Obre el text dels termes i la política de privacitat (tasca #298).
+  /// Mentre no existeixi la pantalla, la casella es mostra sense enllaç.
+  final VoidCallback? onOpenTerms;
 
   /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
   final UserDataSync? userData;
@@ -208,6 +214,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
               _passwordController.text,
               strings: AppLocalizations.of(context),
             ),
+          ),
+          const SizedBox(height: 12),
+          // Obligatòria (RGPD, H.U #29): sense acceptar-la, el formulari no
+          // valida i no es crea el compte (tasca #297).
+          TermsAcceptanceField(
+            enabled: !_isSubmitting,
+            onOpenTerms: widget.onOpenTerms,
           ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),
