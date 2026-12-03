@@ -3159,6 +3159,42 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.'**
   String get goingEmptyBody;
+
+  /// Text de la interfície: registerTermsRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.'**
+  String get registerTermsRequired;
+
+  /// Text de la interfície: registerTermsPrefix.
+  ///
+  /// In ca, this message translates to:
+  /// **'He llegit i accepto els '**
+  String get registerTermsPrefix;
+
+  /// Text de la interfície: registerTermsOfUse.
+  ///
+  /// In ca, this message translates to:
+  /// **'termes d’ús'**
+  String get registerTermsOfUse;
+
+  /// Text de la interfície: registerTermsAnd.
+  ///
+  /// In ca, this message translates to:
+  /// **' i la '**
+  String get registerTermsAnd;
+
+  /// Text de la interfície: registerPrivacyPolicy.
+  ///
+  /// In ca, this message translates to:
+  /// **'política de privacitat'**
+  String get registerPrivacyPolicy;
+
+  /// Text de la interfície: registerTermsSuffix.
+  ///
+  /// In ca, this message translates to:
+  /// **'.'**
+  String get registerTermsSuffix;
 }
 
 class _AppLocalizationsDelegate

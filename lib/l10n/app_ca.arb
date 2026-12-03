@@ -2332,5 +2332,29 @@
   "goingEmptyBody": "Toca «Hi aniré» a la fitxa d'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.",
   "@goingEmptyBody": {
     "description": "Text de la interfície: goingEmptyBody."
+  },
+  "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
+  "@registerTermsRequired": {
+    "description": "Text de la interfície: registerTermsRequired."
+  },
+  "registerTermsPrefix": "He llegit i accepto els ",
+  "@registerTermsPrefix": {
+    "description": "Text de la interfície: registerTermsPrefix."
+  },
+  "registerTermsOfUse": "termes d’ús",
+  "@registerTermsOfUse": {
+    "description": "Text de la interfície: registerTermsOfUse."
+  },
+  "registerTermsAnd": " i la ",
+  "@registerTermsAnd": {
+    "description": "Text de la interfície: registerTermsAnd."
+  },
+  "registerPrivacyPolicy": "política de privacitat",
+  "@registerPrivacyPolicy": {
+    "description": "Text de la interfície: registerPrivacyPolicy."
+  },
+  "registerTermsSuffix": ".",
+  "@registerTermsSuffix": {
+    "description": "Text de la interfície: registerTermsSuffix."
   }
 }
