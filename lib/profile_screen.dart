@@ -16,12 +16,14 @@ import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/going_controller.dart';
 import 'data/locale_controller.dart';
 import 'data/preferred_radius.dart';
 import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
 import 'follow_lists_screen.dart';
+import 'going_list.dart';
 import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
@@ -46,6 +48,7 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.going,
     this.localeController,
     this.isActive = true,
   });
@@ -88,6 +91,9 @@ class ProfileScreen extends StatefulWidget {
   /// Per defecte, [createAttendedApi].
   final AttendedApi? attendedApi;
 
+  /// Plans «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
+  final GoingController? going;
+
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
@@ -96,7 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   /// Pestanyes del perfil. En sortir de Perfil amb la barra inferior es torna
   /// a Compte, perquè en tornar-hi no aparegui la pestanya d'abans.
-  late final TabController _tabs = TabController(length: 5, vsync: this);
+  late final TabController _tabs = TabController(length: 6, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -109,13 +115,15 @@ class _ProfileScreenState extends State<ProfileScreen>
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+  late final GoingController _going = widget.going ?? GoingController.shared;
 
-  /// Preferits, alertes, radi i foto del compte (H.U #27).
+  /// Preferits, alertes, «Hi aniré», radi i foto del compte (H.U #27).
   late final UserDataSync _userData = UserDataSync.of(
     favorites: _favorites,
     alerts: favoriteAlertsAvailable ? _alerts : null,
     preferredRadius: _preferredRadius,
     avatar: _avatar,
+    going: _going,
   );
   late final LocaleController _locales =
       widget.localeController ?? LocaleController.shared;
@@ -521,9 +529,11 @@ class _ProfileScreenState extends State<ProfileScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
           indicatorColor: CaliuColors.redSoft,
-          // Cinc pestanyes: menys marge i lletra més petita perquè els
-          // noms no es tallin en mòbils estrets.
-          labelPadding: EdgeInsets.symmetric(horizontal: 4),
+          // Sis pestanyes: en mòbils estrets no hi caben senceres, així que
+          // es poden desplaçar en lloc de tallar els noms.
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          labelPadding: EdgeInsets.symmetric(horizontal: 12),
           labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
           unselectedLabelStyle: TextStyle(fontSize: 12),
           tabs: [
@@ -534,6 +544,10 @@ class _ProfileScreenState extends State<ProfileScreen>
             Tab(
               icon: Icon(Icons.favorite_border),
               text: AppLocalizations.of(context).profileSavedTab,
+            ),
+            Tab(
+              icon: Icon(Icons.event_note_outlined),
+              text: AppLocalizations.of(context).profileGoingTab,
             ),
             Tab(
               icon: Icon(Icons.history),
@@ -561,6 +575,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             // Campana amagada fins que hi hagi notificacions reals.
             alerts: favoriteAlertsAvailable ? _alerts : null,
           ),
+          GoingList(key: ValueKey('hi-anire-$sessionKey'), going: _going),
           ActivityList(
             key: ValueKey('activitat-$sessionKey'),
             api: widget.activityApi,

@@ -1883,6 +1883,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goingEventMissing => 'Evento sin identificador';
 
   @override
+  String get profileGoingTab => 'Iré';
+
+  @override
+  String get goingListLoginNotice => 'Inicia sesión para ver tus planes.';
+
+  @override
+  String get goingListLoginTitle => 'Inicia sesión para ver tus planes';
+
+  @override
+  String get goingRemoved => 'Ya no irás';
+
+  @override
+  String get goingRemoveTooltip => 'Ya no iré';
+
+  @override
+  String get goingRestoreError => 'No se ha podido volver a marcar «Iré»';
+
+  @override
+  String get goingLoadError => 'No se han podido cargar tus planes';
+
+  @override
+  String get goingEmptyTitle => 'Todavía no tienes ningún plan';
+
+  @override
+  String get goingEmptyBody =>
+      'Toca «Iré» en la ficha de un evento y lo encontrarás aquí para tener tus planes a mano.';
+
+  @override
   String get registerTermsRequired =>
       'Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.';
 

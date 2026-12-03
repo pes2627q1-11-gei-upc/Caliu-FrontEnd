@@ -1856,6 +1856,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goingEventMissing => 'Event without an identifier';
 
   @override
+  String get profileGoingTab => 'I\'m going';
+
+  @override
+  String get goingListLoginNotice => 'Sign in to see your plans.';
+
+  @override
+  String get goingListLoginTitle => 'Sign in to see your plans';
+
+  @override
+  String get goingRemoved => 'You\'re no longer going';
+
+  @override
+  String get goingRemoveTooltip => 'I\'m not going anymore';
+
+  @override
+  String get goingRestoreError => 'Could not mark “I\'m going” again';
+
+  @override
+  String get goingLoadError => 'Could not load your plans';
+
+  @override
+  String get goingEmptyTitle => 'You don\'t have any plans yet';
+
+  @override
+  String get goingEmptyBody =>
+      'Tap “I\'m going” on an event and you\'ll find it here, with all your plans at hand.';
+
+  @override
   String get registerTermsRequired =>
       'You must accept the terms of use and the privacy policy to create the account.';
 

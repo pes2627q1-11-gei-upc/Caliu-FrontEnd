@@ -3,6 +3,7 @@ import 'package:caliu/l10n/app_messages.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
+import '../data/event_when.dart';
 import '../data/going_api.dart';
 import '../data/going_controller.dart';
 import '../data/user_data_sync.dart';
@@ -42,21 +43,12 @@ class GoingButton extends StatelessWidget {
   /// Per als tests; per defecte, l'hora actual.
   final DateTime? now;
 
-  /// L'esdeveniment ja ha acabat: no té sentit dir que hi aniràs.
-  bool get _hasEnded {
-    final end = (event.endDate ?? event.startDate)?.toLocal();
-    if (end == null) return false;
-    final current = now ?? DateTime.now();
-    // Sense hora (00:00), l'esdeveniment dura tot el dia.
-    final endsAt = end.hour == 0 && end.minute == 0
-        ? DateTime(end.year, end.month, end.day + 1)
-        : end;
-    return !endsAt.isAfter(current);
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (_hasEnded) return const SizedBox.shrink();
+    // Si ja ha acabat, no té sentit dir que hi aniràs.
+    if (eventHasEnded(event, now ?? DateTime.now())) {
+      return const SizedBox.shrink();
+    }
     final going = controller ?? GoingController.shared;
     return ListenableBuilder(
       listenable: going,

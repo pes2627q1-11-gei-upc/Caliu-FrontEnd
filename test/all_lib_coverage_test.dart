@@ -32,6 +32,7 @@ import 'package:caliu/data/favorites_http_api.dart';
 import 'package:caliu/data/map_event_markers.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/favorites_list.dart';
+import 'package:caliu/going_list.dart';
 import 'package:caliu/follow_lists_screen.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
@@ -137,6 +138,7 @@ void main() {
     expect(GoingController, isNotNull);
     expect(MockGoingApi, isNotNull);
     expect(FavoritesList, isNotNull);
+    expect(GoingList, isNotNull);
     expect(ActivityList, isNotNull);
     expect(AttendedList, isNotNull);
     expect(MockAttendedApi, isNotNull);

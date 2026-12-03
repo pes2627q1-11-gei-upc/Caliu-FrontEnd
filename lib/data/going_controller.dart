@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'auth_session.dart';
@@ -25,7 +27,17 @@ class GoingController extends ChangeNotifier {
 
   /// Ordre d'inserció: l'últim és el marcat més recentment.
   final Map<String, Event> _events = {};
-  final Set<String> _pending = {};
+
+  /// Peticions en curs: es completen (sense error) quan acaben.
+  final Map<String, Future<void>> _inFlight = {};
+
+  /// Estat optimista de les peticions en curs, perquè una càrrega que acaba
+  /// mentrestant no el trepitgi.
+  final Map<String, ({Event event, bool going})> _optimistic = {};
+
+  bool _loaded = false;
+  bool _loading = false;
+  GoingApiException? _error;
 
   /// Canvia en cada càrrega i en netejar: es descarten respostes antigues.
   int _loadGeneration = 0;
@@ -34,13 +46,25 @@ class GoingController extends ChangeNotifier {
   /// tornar a escriure el seu estat (ni desfer-lo) sobre el compte nou.
   int _sessionGeneration = 0;
 
+  bool get isLoaded => _loaded;
+
+  bool get isLoading => _loading;
+
+  /// Error de l'última càrrega (null si ha anat bé).
+  GoingApiException? get error => _error;
+
   /// Esdeveniments «Hi aniré», el més recent primer.
   List<Event> get events => List.unmodifiable(_events.values.toList().reversed);
 
   bool isGoing(String eventId) => _events.containsKey(eventId);
 
   /// Hi ha una petició en curs per a aquest esdeveniment.
-  bool isPending(String eventId) => _pending.contains(eventId);
+  bool isPending(String eventId) => _inFlight.containsKey(eventId);
+
+  /// Espera que acabi la petició en curs per a aquest esdeveniment, si n'hi
+  /// ha (p. ex. "Desfer" just després de desmarcar-lo a la llista #243).
+  Future<void> settled(String eventId) =>
+      _inFlight[eventId] ?? Future<void>.value();
 
   /// Hi ha un token desat? Si no, cal demanar login abans de marcar.
   Future<bool> hasSession() async {
@@ -56,28 +80,37 @@ class GoingController extends ChangeNotifier {
 
   /// Carrega els esdeveniments marcats. Sense sessió la llista queda buida;
   /// amb qualsevol altre error (p. ex. sense xarxa) es conserva l'última
-  /// llista bona, perquè els botons no es desmarquin per error.
+  /// llista bona, perquè els botons no es desmarquin per error. L'error es
+  /// guarda a [error] perquè la pestanya del perfil l'expliqui.
   Future<void> load() async {
     final generation = ++_loadGeneration;
+    _loading = true;
+    notifyListeners();
     List<Event>? going;
-    var unauthorized = false;
+    GoingApiException? error;
     try {
       going = await _api.fetchGoing();
     } on GoingApiException catch (e) {
-      unauthorized = e.isUnauthorized;
+      error = e;
     } catch (_) {
-      // Es conserva el que hi havia.
+      error = const GoingApiException('i18n.goingLoadError');
     }
     if (generation != _loadGeneration) return;
     if (going != null) {
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
-    } else if (unauthorized) {
+      // Els tocs que encara són en curs manen sobre la resposta.
+      for (final pending in _optimistic.values) {
+        _apply(pending.event, pending.going);
+      }
+      _loaded = true;
+    } else if (error!.isUnauthorized) {
       _events.clear();
-    } else {
-      return;
+      _loaded = false;
     }
+    _error = error;
+    _loading = false;
     notifyListeners();
   }
 
@@ -86,7 +119,11 @@ class GoingController extends ChangeNotifier {
     ++_loadGeneration;
     ++_sessionGeneration;
     _events.clear();
-    _pending.clear();
+    _inFlight.clear();
+    _optimistic.clear();
+    _loaded = false;
+    _loading = false;
+    _error = null;
     notifyListeners();
   }
 
@@ -95,9 +132,12 @@ class GoingController extends ChangeNotifier {
   Future<bool> toggle(Event event) async {
     final id = event.id;
     final wasGoing = isGoing(id);
-    if (!_pending.add(id)) return wasGoing;
-
+    if (_inFlight.containsKey(id)) return wasGoing;
     final session = _sessionGeneration;
+    final done = Completer<void>();
+    _inFlight[id] = done.future;
+    _optimistic[id] = (event: event, going: !wasGoing);
+
     _set(event, !wasGoing);
     try {
       await _api.setGoing(event, going: !wasGoing);
@@ -106,19 +146,26 @@ class GoingController extends ChangeNotifier {
       if (session == _sessionGeneration) _set(event, wasGoing);
       rethrow;
     } finally {
-      if (session == _sessionGeneration) {
-        _pending.remove(id);
+      if (session == _sessionGeneration &&
+          identical(_inFlight[id], done.future)) {
+        _inFlight.remove(id);
+        _optimistic.remove(id);
         notifyListeners();
       }
+      done.complete();
     }
   }
 
   void _set(Event event, bool going) {
+    _apply(event, going);
+    notifyListeners();
+  }
+
+  void _apply(Event event, bool going) {
     if (going) {
       _events[event.id] = event;
     } else {
       _events.remove(event.id);
     }
-    notifyListeners();
   }
 }

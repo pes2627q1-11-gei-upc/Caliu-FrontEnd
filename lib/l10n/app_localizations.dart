@@ -3106,6 +3106,60 @@ abstract class AppLocalizations {
   /// **'Esdeveniment sense identificador'**
   String get goingEventMissing;
 
+  /// Text de la interfície: profileGoingTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get profileGoingTab;
+
+  /// Text de la interfície: goingListLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans.'**
+  String get goingListLoginNotice;
+
+  /// Text de la interfície: goingListLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans'**
+  String get goingListLoginTitle;
+
+  /// Text de la interfície: goingRemoved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniràs'**
+  String get goingRemoved;
+
+  /// Text de la interfície: goingRemoveTooltip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniré'**
+  String get goingRemoveTooltip;
+
+  /// Text de la interfície: goingRestoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut tornar a marcar «Hi aniré»'**
+  String get goingRestoreError;
+
+  /// Text de la interfície: goingLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els teus plans'**
+  String get goingLoadError;
+
+  /// Text de la interfície: goingEmptyTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens cap pla'**
+  String get goingEmptyTitle;
+
+  /// Text de la interfície: goingEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.'**
+  String get goingEmptyBody;
+
   /// Text de la interfície: registerTermsRequired.
   ///
   /// In ca, this message translates to:
