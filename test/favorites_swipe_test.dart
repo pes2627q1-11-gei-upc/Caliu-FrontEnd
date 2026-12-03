@@ -9,6 +9,8 @@ import 'package:caliu/favorites_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/favorites_mocks.dart';
+
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 const _fira = Event(id: 'evt-2', title: 'Fira del Llibre');
 

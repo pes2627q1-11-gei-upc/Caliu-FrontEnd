@@ -3,7 +3,6 @@ import 'support/localized_test_app.dart';
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/users_api.dart';
 import 'package:caliu/follow_lists_screen.dart';
@@ -13,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 const _me = PublicUser(id: 'me', username: 'jo');
 const _laia = PublicUser(id: 'u1', username: 'laia_museus');

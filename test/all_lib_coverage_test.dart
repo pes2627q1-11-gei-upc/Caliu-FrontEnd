@@ -124,13 +124,13 @@ void main() {
     expect(eventClusterManagerId(1), isNotNull);
     expect(kMapMaxZoom, greaterThan(kStopClusteringZoom));
     expect(focusForClusterTap, isA<Function>());
-    expect(MockFavoritesApi, isNotNull);
+    expect(createFavoritesApi, isA<Function>());
     expect(HttpFavoritesApi, isNotNull);
     expect(FavoritesController, isNotNull);
     expect(FavoriteButton, isNotNull);
     expect(AlertsToggleButton, isNotNull);
     expect(FavoriteAlertsController, isNotNull);
-    expect(MockFavoriteAlertsApi, isNotNull);
+    expect(createFavoriteAlertsApi, isA<Function>());
     expect(requestFavoritesLogin, isA<Function>());
     expect(requestLogin, isA<Function>());
     expect(GoingButton, isNotNull);

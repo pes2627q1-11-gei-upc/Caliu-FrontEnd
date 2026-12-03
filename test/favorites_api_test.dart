@@ -3,6 +3,8 @@ import 'package:caliu/data/event.dart';
 import 'package:caliu/data/favorites_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/favorites_mocks.dart';
+
 class _FakeSession implements AuthSessionStore {
   _FakeSession(this.token);
 
