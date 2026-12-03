@@ -34,6 +34,7 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.passwordResetSendError' => strings.passwordResetSendError,
       'i18n.passwordResetChangeError' => strings.passwordResetChangeError,
       'i18n.eventLoadError' => strings.eventLoadError,
+      'i18n.eventShareError' => strings.eventShareError,
       'i18n.mapBannerDenied' => strings.mapBannerDenied,
       'i18n.mapBannerDeniedForever' => strings.mapBannerDeniedForever,
       'i18n.mapBannerServiceOff' => strings.mapBannerServiceOff,

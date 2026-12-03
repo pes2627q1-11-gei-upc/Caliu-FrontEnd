@@ -1,12 +1,13 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
-import 'package:caliu/l10n/localized_formats.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_sharing.dart';
+import 'data/event_when.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
@@ -27,6 +28,7 @@ class EventDetailScreen extends StatefulWidget {
     this.alerts,
     this.going,
     this.showAlerts = favoriteAlertsAvailable,
+    this.shareEvent = shareEventText,
   });
 
   final String eventId;
@@ -45,6 +47,8 @@ class EventDetailScreen extends StatefulWidget {
   /// ja funcionen ([favoriteAlertsAvailable]).
   final bool showAlerts;
 
+  final ShareEventText shareEvent;
+
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
 }
@@ -55,6 +59,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   late Event? _event = widget.initialEvent;
   bool _loading = true;
   String? _error;
+  bool _sharing = false;
 
   @override
   void initState() {
@@ -99,24 +104,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
   }
 
-  String _formatWhen(Event event) {
-    final start = event.startDate?.toLocal();
-    if (start == null) {
-      return event.schedule?.trim().isNotEmpty == true
-          ? event.schedule!.trim()
-          : AppLocalizations.of(context).eventDatePending;
-    }
-
-    final strings = AppLocalizations.of(context);
-    final date = localizedDay(start, strings, weekday: true);
-    final time = localizedTime(start, strings);
-    final schedule = event.schedule?.trim();
-    if (schedule != null && schedule.isNotEmpty) {
-      return AppLocalizations.of(context).eventDetailsLine(date, schedule);
-    }
-    return AppLocalizations.of(context).eventDetailsLine(date, time);
-  }
-
   String? _priceLabel(Event event) {
     if (event.price == null) return null;
     if (event.price == 0) return AppLocalizations.of(context).eventFree;
@@ -127,12 +114,30 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     ).format(event.price);
   }
 
-  void _stub(String label) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context).eventComingSoon(label)),
-      ),
-    );
+  Future<void> _shareEvent(Event event, BuildContext buttonContext) async {
+    if (_sharing) return;
+    _sharing = true;
+    try {
+      final box = buttonContext.findRenderObject() as RenderBox;
+      await widget.shareEvent(
+        formatEventShareText(event, AppLocalizations.of(context)),
+        box.localToGlobal(Offset.zero) & box.size,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizeMessage(
+              AppLocalizations.of(context),
+              'i18n.eventShareError',
+            ),
+          ),
+        ),
+      );
+    } finally {
+      _sharing = false;
+    }
   }
 
   Future<void> _openOfficialUrl(String rawUrl) async {
@@ -302,10 +307,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 );
                               },
                             ),
-                            _roundIconButton(
-                              icon: Icons.ios_share,
-                              onPressed: () => _stub(
-                                AppLocalizations.of(context).eventShare,
+                            Builder(
+                              builder: (buttonContext) => Tooltip(
+                                message: AppLocalizations.of(context)
+                                    .eventShare,
+                                child: _roundIconButton(
+                                  icon: Icons.share,
+                                  onPressed: () =>
+                                      _shareEvent(event, buttonContext),
+                                ),
                               ),
                             ),
                           ],
@@ -361,7 +371,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          _infoRow(Icons.schedule, _formatWhen(event)),
+                          _infoRow(
+                            Icons.schedule,
+                            detailWhen(event, AppLocalizations.of(context)),
+                          ),
                           const SizedBox(height: 14),
                           GoingButton(event: event, controller: widget.going),
                           const SizedBox(height: 6),

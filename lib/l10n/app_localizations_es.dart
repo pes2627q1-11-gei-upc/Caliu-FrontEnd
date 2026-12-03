@@ -425,11 +425,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventLoadError => 'Error al cargar el evento';
 
   @override
-  String eventComingSoon(String action) {
-    return '$action (próximamente)';
-  }
-
-  @override
   String get eventInvalidOfficialUrl => 'El enlace oficial no es válido';
 
   @override
@@ -447,6 +442,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventShare => 'Compartir';
+
+  @override
+  String get eventShareDate => 'Fecha';
+
+  @override
+  String get eventSharePlace => 'Lugar';
+
+  @override
+  String get eventShareError =>
+      'No se ha podido compartir el evento. Vuelve a intentarlo.';
 
   @override
   String get eventCalendarError => 'No se ha podido abrir Google Calendar';

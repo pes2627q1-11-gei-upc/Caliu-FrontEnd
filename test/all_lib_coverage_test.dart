@@ -18,6 +18,7 @@ import 'package:caliu/data/avatar_http_api.dart';
 import 'package:caliu/data/date_range_filter.dart';
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_query.dart';
+import 'package:caliu/data/event_sharing.dart';
 import 'package:caliu/data/event_when.dart';
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/favorite_alerts_api.dart';
@@ -110,6 +111,9 @@ void main() {
     expect(EventPriceFilter.free, 'free');
     expect(EventPriceFilter.paid, 'paid');
     expect(previewWhen, isA<Function>());
+    expect(detailWhen, isA<Function>());
+    expect(formatEventShareText, isA<Function>());
+    expect(shareEventText, isA<Function>());
     expect(EventsApi, isNotNull);
     expect(MockPasswordResetApi, isNotNull);
     expect(HttpPasswordResetApi, isNotNull);
