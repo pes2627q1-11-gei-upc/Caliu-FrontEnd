@@ -48,7 +48,11 @@ class ProfileScreen extends StatefulWidget {
     this.preferredRadius,
     this.localeController,
     this.isActive = true,
+    this.onAccountDeleted,
   });
+
+  /// Després d'eliminar el compte (tasca #309): [MainScreen] torna a Inici.
+  final VoidCallback? onAccountDeleted;
 
   /// Si és la pestanya visible. L'`IndexedStack` de [MainScreen] conserva
   /// aquesta pantalla viva: en tornar-hi es revisa la sessió desada, per si
@@ -127,7 +131,13 @@ class _ProfileScreenState extends State<ProfileScreen>
   bool _profileLoading = true;
   bool _loggingOut = false;
   bool _logoutDialogOpen = false;
+  bool _deletingAccount = false;
+  bool _deleteDialogOpen = false;
   int _accountRequestId = 0;
+
+  /// Mentre es tanca la sessió o s'elimina el compte, cap de les dues accions
+  /// es pot tornar a començar.
+  bool get _leavingAccount => _loggingOut || _deletingAccount;
 
   @override
   void initState() {
@@ -153,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   /// token desat no és el que mostra el perfil, es recarrega el compte (i els
   /// preferits, la foto, etc. del compte que hi ha ara).
   Future<void> _syncSession() async {
-    if (_profileLoading || _loggingOut) return;
+    if (_profileLoading || _leavingAccount) return;
     final String? token;
     try {
       token = await _authSession.readToken();
@@ -374,7 +384,12 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _logout() async {
     final token = _token;
-    if (token == null || _loggingOut || _logoutDialogOpen) return;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
 
     _logoutDialogOpen = true;
     final confirmed = await showDialog<bool>(
@@ -469,8 +484,112 @@ class _ProfileScreenState extends State<ProfileScreen>
       _profile = null;
       _profileLoading = false;
       _loggingOut = false;
+      _deletingAccount = false;
       _profileError = errorMessage;
     });
+  }
+
+  /// H.U #33, tasca #308: dues confirmacions abans d'eliminar el compte.
+  Future<void> _deleteAccount() async {
+    final token = _token;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
+
+    _deleteDialogOpen = true;
+    final confirmed =
+        await _confirmDeletion(
+          title: (l10n) => l10n.profileDeleteAccountTitle,
+          body: (l10n) => l10n.profileDeleteAccountBody,
+          confirm: (l10n) => l10n.profileDeleteAccountContinue,
+          confirmKey: const Key('delete-account-continue'),
+        ) &&
+        mounted &&
+        await _confirmDeletion(
+          title: (l10n) => l10n.profileDeleteAccountConfirmTitle,
+          body: (l10n) => l10n.profileDeleteAccountConfirmBody,
+          confirm: (l10n) => l10n.profileDeleteAccountConfirm,
+          confirmKey: const Key('delete-account-confirm'),
+        );
+    _deleteDialogOpen = false;
+    if (!confirmed || !mounted || _token != token) return;
+
+    await _performDeleteAccount(token);
+  }
+
+  Future<bool> _confirmDeletion({
+    required String Function(AppLocalizations) title,
+    required String Function(AppLocalizations) body,
+    required String Function(AppLocalizations) confirm,
+    required Key confirmKey,
+  }) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final l10n = AppLocalizations.of(context);
+        return AlertDialog(
+          title: Text(title(l10n)),
+          content: Text(body(l10n)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.profileCancel),
+            ),
+            FilledButton(
+              key: confirmKey,
+              style: FilledButton.styleFrom(
+                backgroundColor: CaliuColors.red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(confirm(l10n)),
+            ),
+          ],
+        );
+      },
+    );
+    return confirmed == true;
+  }
+
+  /// Tasca #309: si el servidor l'elimina, es tanca la sessió local, es
+  /// buiden les dades del compte i es torna a Inici.
+  Future<void> _performDeleteAccount(String token) async {
+    if (_leavingAccount || _token != token) return;
+    setState(() {
+      _deletingAccount = true;
+      _profileError = null;
+    });
+
+    try {
+      await _authApi.deleteAccount(token);
+    } on AuthApiException catch (error) {
+      if (!mounted) return;
+      setState(() => _deletingAccount = false);
+      if (error.statusCode == 401) {
+        await _expireSession(token);
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizeMessage(AppLocalizations.of(context), error.message),
+          ),
+        ),
+      );
+      return;
+    }
+
+    await _clearLocalSession(token);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).profileAccountDeleted),
+      ),
+    );
+    widget.onAccountDeleted?.call();
   }
 
   Future<void> _editUsername() async {
@@ -761,7 +880,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ],
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: _loggingOut ? null : _logout,
+                onPressed: _leavingAccount ? null : _logout,
                 icon: _loggingOut
                     ? const SizedBox(
                         width: 18,
@@ -773,6 +892,25 @@ class _ProfileScreenState extends State<ProfileScreen>
                   _loggingOut
                       ? AppLocalizations.of(context).profileSigningOut
                       : AppLocalizations.of(context).profileLogout,
+                ),
+              ),
+              // H.U #33: eliminar el compte, amb doble confirmació (#308).
+              const SizedBox(height: 8),
+              TextButton.icon(
+                key: const Key('delete-account'),
+                style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
+                onPressed: _leavingAccount ? null : _deleteAccount,
+                icon: _deletingAccount
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.delete_forever_outlined),
+                label: Text(
+                  _deletingAccount
+                      ? AppLocalizations.of(context).profileDeletingAccount
+                      : AppLocalizations.of(context).profileDeleteAccount,
                 ),
               ),
             ],

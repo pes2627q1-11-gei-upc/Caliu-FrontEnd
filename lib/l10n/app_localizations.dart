@@ -358,6 +358,60 @@ abstract class AppLocalizations {
   /// **'Tancant sessió…'**
   String get profileSigningOut;
 
+  /// Botó per eliminar el compte (H.U #33).
+  ///
+  /// In ca, this message translates to:
+  /// **'Elimina el compte'**
+  String get profileDeleteAccount;
+
+  /// Text del botó mentre s’elimina el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Eliminant el compte…'**
+  String get profileDeletingAccount;
+
+  /// Títol de la primera confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols eliminar el compte?'**
+  String get profileDeleteAccountTitle;
+
+  /// Text de la primera confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.'**
+  String get profileDeleteAccountBody;
+
+  /// Botó per passar a la segona confirmació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Continua'**
+  String get profileDeleteAccountContinue;
+
+  /// Títol de la segona confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'N’estàs segur?'**
+  String get profileDeleteAccountConfirmTitle;
+
+  /// Text de la segona confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.'**
+  String get profileDeleteAccountConfirmBody;
+
+  /// Botó final per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Elimina definitivament'**
+  String get profileDeleteAccountConfirm;
+
+  /// Avís després d’eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'S’ha eliminat el compte'**
+  String get profileAccountDeleted;
+
   /// Text de la interfície: profileAccessAccount.
   ///
   /// In ca, this message translates to:
@@ -2445,6 +2499,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No s’ha pogut tancar la sessió.'**
   String get authLogoutError;
+
+  /// Error en eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut eliminar el compte. Torna-ho a provar.'**
+  String get authDeleteAccountError;
 
   /// Text de la interfície: eventsLocationsFormatError.
   ///

@@ -195,6 +195,7 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - El perfil es consulta i modifica amb `GET /users/me` i `PATCH /users/me` (només username). No s'utilitza cap ruta `/profile`.
 - Les preferències es consulten i substitueixen amb `GET`/`PUT /users/me/preferences`; el selector obté el catàleg de `GET /events/categories`.
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
+- **Eliminar el compte** (H.U #33) demana dues confirmacions i envia `DELETE /users/me` (tasca #306 del backend). Si el servidor respon 204, s'esborra el token i les dades del compte del dispositiu i l'app torna a Inici. Si falla, la sessió es manté i es mostra l'error.
 - Totes les peticions autenticades envien `Authorization: Bearer <token>`. Per ús públic, configura una URL HTTPS.
 
 ## Estructura (`lib/`)

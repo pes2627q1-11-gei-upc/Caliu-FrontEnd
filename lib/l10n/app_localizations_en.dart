@@ -150,6 +150,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSigningOut => 'Signing out…';
 
   @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get profileDeletingAccount => 'Deleting account…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Your profile, favourites, plans and all your history will be deleted. This cannot be undone.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continue';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'Are you sure?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'This is the last confirmation. Once deleted, you won’t be able to recover your account or your data.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get profileAccountDeleted => 'Your account has been deleted';
+
+  @override
   String get profileAccessAccount => 'Access your account';
 
   @override
@@ -1457,6 +1486,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLogoutError => 'Could not sign out.';
+
+  @override
+  String get authDeleteAccountError =>
+      'Could not delete the account. Please try again.';
 
   @override
   String get eventsLocationsFormatError =>

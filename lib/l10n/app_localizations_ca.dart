@@ -151,6 +151,35 @@ class AppLocalizationsCa extends AppLocalizations {
   String get profileSigningOut => 'Tancant sessió…';
 
   @override
+  String get profileDeleteAccount => 'Elimina el compte';
+
+  @override
+  String get profileDeletingAccount => 'Eliminant el compte…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Vols eliminar el compte?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continua';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'N’estàs segur?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Elimina definitivament';
+
+  @override
+  String get profileAccountDeleted => 'S’ha eliminat el compte';
+
+  @override
   String get profileAccessAccount => 'Accedeix al teu compte';
 
   @override
@@ -1476,6 +1505,10 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get authLogoutError => 'No s’ha pogut tancar la sessió.';
+
+  @override
+  String get authDeleteAccountError =>
+      'No s’ha pogut eliminar el compte. Torna-ho a provar.';
 
   @override
   String get eventsLocationsFormatError =>

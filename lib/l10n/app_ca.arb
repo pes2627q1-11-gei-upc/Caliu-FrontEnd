@@ -182,6 +182,42 @@
   "@profileSigningOut": {
     "description": "Text de la interfície: profileSigningOut."
   },
+  "profileDeleteAccount": "Elimina el compte",
+  "@profileDeleteAccount": {
+    "description": "Botó per eliminar el compte (H.U #33)."
+  },
+  "profileDeletingAccount": "Eliminant el compte…",
+  "@profileDeletingAccount": {
+    "description": "Text del botó mentre s’elimina el compte."
+  },
+  "profileDeleteAccountTitle": "Vols eliminar el compte?",
+  "@profileDeleteAccountTitle": {
+    "description": "Títol de la primera confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountBody": "S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.",
+  "@profileDeleteAccountBody": {
+    "description": "Text de la primera confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountContinue": "Continua",
+  "@profileDeleteAccountContinue": {
+    "description": "Botó per passar a la segona confirmació."
+  },
+  "profileDeleteAccountConfirmTitle": "N’estàs segur?",
+  "@profileDeleteAccountConfirmTitle": {
+    "description": "Títol de la segona confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountConfirmBody": "És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.",
+  "@profileDeleteAccountConfirmBody": {
+    "description": "Text de la segona confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountConfirm": "Elimina definitivament",
+  "@profileDeleteAccountConfirm": {
+    "description": "Botó final per eliminar el compte."
+  },
+  "profileAccountDeleted": "S’ha eliminat el compte",
+  "@profileAccountDeleted": {
+    "description": "Avís després d’eliminar el compte."
+  },
   "profileAccessAccount": "Accedeix al teu compte",
   "@profileAccessAccount": {
     "description": "Text de la interfície: profileAccessAccount."
@@ -1803,6 +1839,10 @@
   "authLogoutError": "No s’ha pogut tancar la sessió.",
   "@authLogoutError": {
     "description": "Text de la interfície: authLogoutError."
+  },
+  "authDeleteAccountError": "No s’ha pogut eliminar el compte. Torna-ho a provar.",
+  "@authDeleteAccountError": {
+    "description": "Error en eliminar el compte."
   },
   "eventsLocationsFormatError": "Resposta inesperada del catàleg de localitats",
   "@eventsLocationsFormatError": {

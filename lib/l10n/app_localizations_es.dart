@@ -152,6 +152,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileSigningOut => 'Cerrando sesión…';
 
   @override
+  String get profileDeleteAccount => 'Eliminar la cuenta';
+
+  @override
+  String get profileDeletingAccount => 'Eliminando la cuenta…';
+
+  @override
+  String get profileDeleteAccountTitle => '¿Quieres eliminar la cuenta?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Se borrarán tu perfil, tus favoritos, tus planes y todo tu historial. Esta acción no se puede deshacer.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continuar';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => '¿Estás seguro?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'Es la última confirmación. Una vez eliminada, no podrás recuperar la cuenta ni los datos.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Eliminar definitivamente';
+
+  @override
+  String get profileAccountDeleted => 'Se ha eliminado la cuenta';
+
+  @override
   String get profileAccessAccount => 'Accede a tu cuenta';
 
   @override
@@ -1472,6 +1501,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authLogoutError => 'No se ha podido cerrar la sesión.';
+
+  @override
+  String get authDeleteAccountError =>
+      'No se ha podido eliminar la cuenta. Vuelve a intentarlo.';
 
   @override
   String get eventsLocationsFormatError =>
