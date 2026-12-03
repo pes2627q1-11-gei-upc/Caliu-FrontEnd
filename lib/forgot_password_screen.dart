@@ -115,7 +115,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           const SizedBox(height: 8),
           Text(
             AppLocalizations.of(context).passwordResetIntro,
-            style: TextStyle(color: CaliuColors.textMuted),
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 24),
           TextFormField(
@@ -125,8 +125,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onFieldSubmitted: (_) => _send(),
             decoration: InputDecoration(
               labelText: AppLocalizations.of(context).passwordResetEmail,
-              prefixIcon: Icon(Icons.email_outlined),
-              border: OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.email_outlined),
+              border: const OutlineInputBorder(),
             ),
             validator: (value) => AuthValidators.email(
               value,

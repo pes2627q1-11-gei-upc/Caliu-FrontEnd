@@ -951,6 +951,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     final uri = event.googleMapsUri;
     if (uri == null) return;
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!mounted) return;
     if (!ok) _showMessage(AppLocalizations.of(context).mapOpenMapsError);
   }
 

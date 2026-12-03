@@ -270,7 +270,7 @@ class AuthApi {
     if (decoded is! Map<String, dynamic> ||
         decoded[key] is! List ||
         (decoded[key] as List).any((value) => value is! String)) {
-      throw AuthApiException('i18n.authPreferencesFormatError');
+      throw const AuthApiException('i18n.authPreferencesFormatError');
     }
     return List<String>.from(decoded[key] as List);
   }

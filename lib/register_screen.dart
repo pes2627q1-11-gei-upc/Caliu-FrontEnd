@@ -128,7 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           const SizedBox(height: 8),
           Text(
             AppLocalizations.of(context).registerIntro,
-            style: TextStyle(color: CaliuColors.textMuted),
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 24),
           TextFormField(
@@ -136,8 +136,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(
               labelText: AppLocalizations.of(context).registerUsername,
-              prefixIcon: Icon(Icons.person_outline),
-              border: OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.person_outline),
+              border: const OutlineInputBorder(),
             ),
             validator: (value) => AuthValidators.username(
               value,
@@ -151,8 +151,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(
               labelText: AppLocalizations.of(context).registerEmail,
-              prefixIcon: Icon(Icons.email_outlined),
-              border: OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.email_outlined),
+              border: const OutlineInputBorder(),
             ),
             validator: (value) => AuthValidators.email(
               value,

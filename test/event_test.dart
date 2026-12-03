@@ -311,7 +311,7 @@ void main() {
 
   group('EventQuery', () {
     test('toQueryParameters omet radi si no hi ha lat/lng', () {
-      final q = EventQuery(q: 'farinera', radiusKm: 50, page: 2);
+      final q = const EventQuery(q: 'farinera', radiusKm: 50, page: 2);
       final params = q.toQueryParameters();
       expect(params['q'], 'farinera');
       expect(params['page'], '2');
@@ -320,7 +320,7 @@ void main() {
     });
 
     test('inclou lat/lng i radi quan hi són', () {
-      final q = EventQuery(lat: 41.4, lng: 2.1, radiusKm: 15);
+      final q = const EventQuery(lat: 41.4, lng: 2.1, radiusKm: 15);
       final params = q.toQueryParameters();
       expect(params['lat'], '41.4');
       expect(params['lng'], '2.1');

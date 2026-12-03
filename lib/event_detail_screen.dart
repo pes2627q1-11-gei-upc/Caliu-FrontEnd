@@ -418,7 +418,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             const SizedBox(height: 28),
                             Text(
                               AppLocalizations.of(context).eventAbout,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.8,

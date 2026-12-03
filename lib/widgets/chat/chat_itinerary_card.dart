@@ -65,7 +65,7 @@ class ChatItineraryCard extends StatelessWidget {
                     children: [
                       Text(
                         AppLocalizations.of(context).chatItinerary,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
                           color: CaliuColors.maroonDeep,
