@@ -52,6 +52,34 @@
   "@languageSaveError": {
     "description": "Error en desar la tria del selector d’idioma"
   },
+  "locationPrefTitle": "Usar la meva ubicació",
+  "@locationPrefTitle": {
+    "description": "Títol de l'interruptor d'ubicació al perfil (#301)"
+  },
+  "locationPrefOnSubtitle": "El mapa es centra on ets.",
+  "@locationPrefOnSubtitle": {
+    "description": "Subtítol quan l'ús de la ubicació està activat"
+  },
+  "locationPrefOffSubtitle": "Desactivada: el mapa funciona sense ubicació.",
+  "@locationPrefOffSubtitle": {
+    "description": "Subtítol quan l'ús de la ubicació està desactivat"
+  },
+  "locationPrefOsNote": "Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.",
+  "@locationPrefOsNote": {
+    "description": "Avís que el permís d'ubicació el gestiona el sistema operatiu"
+  },
+  "locationPrefOpenSettings": "Obrir configuració del sistema",
+  "@locationPrefOpenSettings": {
+    "description": "Botó per obrir la configuració del sistema des del perfil"
+  },
+  "locationSaveError": "No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.",
+  "@locationSaveError": {
+    "description": "Error en desar l'interruptor d'ubicació"
+  },
+  "mapBannerDisabledByUser": "Has desactivat la ubicació. Pots tornar-la a activar al Perfil.",
+  "@mapBannerDisabledByUser": {
+    "description": "Banner del mapa quan l'usuari ha desactivat la ubicació a l'app"
+  },
   "profileSessionReadError": "No s’ha pogut llegir la sessió desada al dispositiu.",
   "@profileSessionReadError": {
     "description": "Text de la interfície: profileSessionReadError."

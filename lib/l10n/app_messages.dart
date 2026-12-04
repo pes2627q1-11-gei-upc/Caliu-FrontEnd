@@ -39,6 +39,8 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.mapBannerDeniedForever' => strings.mapBannerDeniedForever,
       'i18n.mapBannerServiceOff' => strings.mapBannerServiceOff,
       'i18n.mapBannerGpsFailed' => strings.mapBannerGpsFailed,
+      'i18n.mapBannerDisabledByUser' => strings.mapBannerDisabledByUser,
+      'i18n.locationSaveError' => strings.locationSaveError,
       'i18n.mapLocationsLoadError' => strings.mapLocationsLoadError,
       'i18n.mapNoEventsForPlace' => strings.mapNoEventsForPlace,
       'i18n.mapEventsLoadError' => strings.mapEventsLoadError,

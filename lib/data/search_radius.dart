@@ -3,15 +3,26 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'event_query.dart';
+import 'location_preference.dart';
 
 /// Estat compartit per la cerca i el mapa; no modifica les preferències.
 class SearchRadius extends ChangeNotifier {
-  SearchRadius({Future<LatLng> Function()? locate})
-    : _locate = locate ?? _currentPosition;
+  SearchRadius({
+    Future<LatLng> Function()? locate,
+    LocationPreference? preference,
+    bool followPreference = true,
+  }) : _preference = preference ?? LocationPreference.shared,
+       _locate =
+           locate ??
+           (() => _currentPosition(preference ?? LocationPreference.shared)) {
+    if (followPreference) _preference.addListener(_preferenceChanged);
+  }
 
   static const minKm = 0.1;
   static const maxKm = 500.0;
   static const unavailableMessage = 'i18n.searchLocationRequired';
+  static const disabledMessage = 'i18n.mapBannerDisabledByUser';
+  final LocationPreference _preference;
   final Future<LatLng> Function() _locate;
   LatLng? center;
   double? radiusKm;
@@ -24,10 +35,22 @@ class SearchRadius extends ChangeNotifier {
   int _generation = 0;
 
   /// Còpia d'edició: comparteix el proveïdor de GPS, però no notifica el mapa.
-  SearchRadius fork() => SearchRadius(locate: _locate)
-    ..center = center
-    ..radiusKm = radiusKm
-    ..price = price;
+  SearchRadius fork() =>
+      SearchRadius(
+          locate: _locate,
+          preference: _preference,
+          followPreference: false,
+        )
+        ..center = center
+        ..radiusKm = radiusKm
+        ..price = price;
+
+  /// #301: sense ubicació no es pot seguir filtrant amb l'última posició.
+  void _preferenceChanged() {
+    if (_preference.enabled || _disposed) return;
+    if (center == null && radiusKm == null && !locating) return;
+    clear();
+  }
 
   void adopt(SearchRadius draft) {
     ++_generation;
@@ -73,7 +96,7 @@ class SearchRadius extends ChangeNotifier {
       radiusKm = km;
     } catch (_) {
       if (_disposed || generation != _generation) return;
-      error = unavailableMessage;
+      error = _preference.enabled ? unavailableMessage : disabledMessage;
     }
     if (_disposed || generation != _generation) return;
     locating = false;
@@ -95,7 +118,11 @@ class SearchRadius extends ChangeNotifier {
     clear();
   }
 
-  static Future<LatLng> _currentPosition() async {
+  static Future<LatLng> _currentPosition(LocationPreference preference) async {
+    await preference.load();
+    if (!preference.enabled) {
+      throw StateError('Location denied');
+    }
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw StateError('Location disabled');
     }
@@ -118,6 +145,7 @@ class SearchRadius extends ChangeNotifier {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
+    _preference.removeListener(_preferenceChanged);
     super.dispose();
   }
 }

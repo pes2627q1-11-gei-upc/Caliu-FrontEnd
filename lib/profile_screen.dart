@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/app_messages.dart';
@@ -18,6 +20,7 @@ import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
 import 'data/going_controller.dart';
 import 'data/locale_controller.dart';
+import 'data/map_location.dart';
 import 'data/preferred_radius.dart';
 import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
@@ -51,6 +54,7 @@ class ProfileScreen extends StatefulWidget {
     this.preferredRadius,
     this.going,
     this.localeController,
+    this.locationService,
     this.isActive = true,
   });
 
@@ -65,6 +69,10 @@ class ProfileScreen extends StatefulWidget {
 
   /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
   final LocaleController? localeController;
+
+  /// Preferència d'ubicació i accés a la configuració del sistema (#301).
+  /// Per defecte, un [MapLocationService] amb [LocationPreference.shared].
+  final MapLocationService? locationService;
 
   /// Per a les llistes de seguidors i seguits i la cerca d'usuaris; per
   /// defecte, [createUsersApi].
@@ -128,6 +136,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   );
   late final LocaleController _locales =
       widget.localeController ?? LocaleController.shared;
+  late final MapLocationService _location =
+      widget.locationService ?? MapLocationService();
   ApiHealth? _health;
   AuthenticatedProfile? _profile;
   String? _token;
@@ -143,6 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     super.initState();
     _check();
     _loadAccount();
+    unawaited(_location.preference.load());
   }
 
   @override
@@ -344,6 +355,63 @@ class _ProfileScreenState extends State<ProfileScreen>
         SnackBar(content: Text(AppLocalizations.of(context).languageSaveError)),
       );
     }
+  }
+
+  Future<void> _setLocationEnabled(bool value) async {
+    try {
+      await _location.preference.setEnabled(value);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).locationSaveError)),
+      );
+    }
+  }
+
+  Widget _locationSetting(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _location.preference,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
+        final enabled = _location.preference.enabled;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              key: const Key('toggle-location'),
+              secondary: const Icon(Icons.my_location),
+              title: Text(l10n.locationPrefTitle),
+              subtitle: Text(
+                enabled
+                    ? l10n.locationPrefOnSubtitle
+                    : l10n.locationPrefOffSubtitle,
+              ),
+              value: enabled,
+              onChanged: _setLocationEnabled,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+              child: Text(
+                l10n.locationPrefOsNote,
+                style: const TextStyle(
+                  color: CaliuColors.textMuted,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('open-location-settings'),
+                onPressed: () => _location.openAppSettings(),
+                icon: const Icon(Icons.settings),
+                label: Text(l10n.locationPrefOpenSettings),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   /// Les llistes del compte propi fan servir [ownProfileId], no l'id real.
@@ -634,6 +702,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               );
             },
           ),
+          _locationSetting(context),
           if (!_profileLoading && _profile != null && _token != null)
             NotificationSettingsSection(
               token: _token!,

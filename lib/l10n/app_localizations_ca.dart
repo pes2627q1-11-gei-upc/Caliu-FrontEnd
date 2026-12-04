@@ -52,6 +52,31 @@ class AppLocalizationsCa extends AppLocalizations {
       'No s’ha pogut desar l’idioma. Torna-ho a provar.';
 
   @override
+  String get locationPrefTitle => 'Usar la meva ubicació';
+
+  @override
+  String get locationPrefOnSubtitle => 'El mapa es centra on ets.';
+
+  @override
+  String get locationPrefOffSubtitle =>
+      'Desactivada: el mapa funciona sense ubicació.';
+
+  @override
+  String get locationPrefOsNote =>
+      'Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.';
+
+  @override
+  String get locationPrefOpenSettings => 'Obrir configuració del sistema';
+
+  @override
+  String get locationSaveError =>
+      'No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.';
+
+  @override
+  String get mapBannerDisabledByUser =>
+      'Has desactivat la ubicació. Pots tornar-la a activar al Perfil.';
+
+  @override
   String get profileSessionReadError =>
       'No s’ha pogut llegir la sessió desada al dispositiu.';
 
