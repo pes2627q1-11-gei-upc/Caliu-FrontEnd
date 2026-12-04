@@ -2072,8 +2072,5 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get checkInLocationRequired =>
-      'Cal la ubicació del dispositiu per fer check-in. Activa-la des del mapa i torna a aquesta fitxa. Només s’enviarà al servidor quan confirmis l’assistència.';
-
-  @override
-  String get checkInOpenMap => 'Obrir el mapa';
+      'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.';
 }

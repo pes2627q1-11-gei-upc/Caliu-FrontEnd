@@ -2032,8 +2032,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkInLocationRequired =>
-      'Check-in requires your device location. Enable it from the map, then return to these details. It will only be sent to the server when you confirm attendance.';
-
-  @override
-  String get checkInOpenMap => 'Open the map';
+      'Check-in requires your device location. Allow location access in your device settings and try again. It will only be sent to the server when you confirm attendance.';
 }

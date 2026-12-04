@@ -3409,14 +3409,8 @@ abstract class AppLocalizations {
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
   /// In ca, this message translates to:
-  /// **'Cal la ubicació del dispositiu per fer check-in. Activa-la des del mapa i torna a aquesta fitxa. Només s’enviarà al servidor quan confirmis l’assistència.'**
+  /// **'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.'**
   String get checkInLocationRequired;
-
-  /// Check-in de l’esdeveniment (#246 / #247).
-  ///
-  /// In ca, this message translates to:
-  /// **'Obrir el mapa'**
-  String get checkInOpenMap;
 }
 
 class _AppLocalizationsDelegate

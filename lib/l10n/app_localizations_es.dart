@@ -2062,8 +2062,5 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checkInLocationRequired =>
-      'Necesitas la ubicación del dispositivo para hacer check-in. Actívala desde el mapa y vuelve a esta ficha. Solo se enviará al servidor cuando confirmes la asistencia.';
-
-  @override
-  String get checkInOpenMap => 'Abrir el mapa';
+      'Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.';
 }

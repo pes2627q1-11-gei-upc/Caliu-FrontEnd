@@ -551,6 +551,5 @@
   "checkInNetworkError": "No se ha podido conectar para confirmar la asistencia. Inténtalo de nuevo.",
   "checkInResponseError": "No se ha podido interpretar la respuesta del check-in. Inténtalo de nuevo.",
   "checkInError": "No se ha podido confirmar la asistencia. Inténtalo de nuevo.",
-  "checkInLocationRequired": "Necesitas la ubicación del dispositivo para hacer check-in. Actívala desde el mapa y vuelve a esta ficha. Solo se enviará al servidor cuando confirmes la asistencia.",
-  "checkInOpenMap": "Abrir el mapa"
+  "checkInLocationRequired": "Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia."
 }

@@ -5,7 +5,6 @@ import '../data/check_in_api.dart';
 import '../data/map_location.dart';
 import '../l10n/app_localizations.dart';
 import '../login_screen.dart';
-import '../map_view.dart';
 import '../theme/caliu_colors.dart';
 import 'login_prompt.dart';
 
@@ -17,7 +16,6 @@ class CheckInButton extends StatefulWidget {
     this.api,
     this.locationService,
     this.currentPosition,
-    this.locationPermissionBuilder,
     this.loginBuilder,
   });
 
@@ -25,7 +23,6 @@ class CheckInButton extends StatefulWidget {
   final CheckInApi? api;
   final MapLocationService? locationService;
   final Future<Position> Function()? currentPosition;
-  final WidgetBuilder? locationPermissionBuilder;
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -72,49 +69,20 @@ class _CheckInButtonState extends State<CheckInButton> {
       permission == LocationPermission.always;
 
   Future<bool> _ensureLocationPermission() async {
-    // Integració #301: abans de consultar GPS/permisos, comprovar useLocation.
-    // Si és false, mostrar un missatge per activar-la i retornar false.
-    // La preferència encara no existeix a development; no se'n simula el valor.
+    if (!await _location.isLocationAllowed()) {
+      if (mounted) _show(AppLocalizations.of(context).mapBannerDisabledByUser);
+      return false;
+    }
     if (!await _location.isServiceEnabled()) {
       if (mounted) _show(AppLocalizations.of(context).mapBannerServiceOff);
       return false;
     }
-    if (_granted(await _location.checkPermission())) return true;
-    if (!mounted) return false;
-    final strings = AppLocalizations.of(context);
-    final openMap = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(strings.mapRationaleTitle),
-        content: Text(strings.checkInLocationRequired),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(strings.mapRationaleNotNow),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(strings.checkInOpenMap),
-          ),
-        ],
-      ),
-    );
-    if (openMap != true || !mounted) return false;
-    // #299 és privat de MapView: s'invoca la pantalla existent, sense moure,
-    // duplicar ni modificar el seu flux de permisos, denegacions i configuració.
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder:
-            widget.locationPermissionBuilder ??
-            (_) => MapView(locationService: _location),
-      ),
-    );
-    if (!mounted) return false;
-    if (!await _location.isServiceEnabled()) {
-      if (mounted) _show(AppLocalizations.of(context).mapBannerServiceOff);
-      return false;
+    var permission = await _location.checkPermission();
+    if (!_granted(permission) &&
+        permission != LocationPermission.deniedForever) {
+      permission = await _location.requestPermission();
     }
-    final granted = _granted(await _location.checkPermission());
+    final granted = _granted(permission);
     if (!granted && mounted) {
       _show(AppLocalizations.of(context).checkInLocationRequired);
     }

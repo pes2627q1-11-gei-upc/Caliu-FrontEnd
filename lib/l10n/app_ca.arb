@@ -2497,12 +2497,8 @@
   "@checkInError": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
   },
-  "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Activa-la des del mapa i torna a aquesta fitxa. Només s’enviarà al servidor quan confirmis l’assistència.",
+  "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.",
   "@checkInLocationRequired": {
-    "description": "Check-in de l’esdeveniment (#246 / #247)."
-  },
-  "checkInOpenMap": "Obrir el mapa",
-  "@checkInOpenMap": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
   }
 }

@@ -551,6 +551,5 @@
   "checkInNetworkError": "Could not connect to confirm attendance. Please try again.",
   "checkInResponseError": "Could not read the check-in response. Please try again.",
   "checkInError": "Could not confirm attendance. Please try again.",
-  "checkInLocationRequired": "Check-in requires your device location. Enable it from the map, then return to these details. It will only be sent to the server when you confirm attendance.",
-  "checkInOpenMap": "Open the map"
+  "checkInLocationRequired": "Check-in requires your device location. Allow location access in your device settings and try again. It will only be sent to the server when you confirm attendance."
 }

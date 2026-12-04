@@ -2,18 +2,17 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:caliu/data/check_in_api.dart';
-import 'package:caliu/data/events_api.dart';
+import 'package:caliu/data/location_preference.dart';
 import 'package:caliu/data/map_location.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/l10n/app_localizations.dart';
-import 'package:caliu/map_view.dart';
 import 'package:caliu/widgets/check_in_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/check_in_fakes.dart';
 import 'support/localized_test_app.dart';
@@ -23,11 +22,29 @@ const _button = ValueKey('check-in-button');
 MapLocationService _location({
   bool enabled = true,
   LocationPermission permission = LocationPermission.whileInUse,
+  LocationPermission? requestResult,
+  void Function()? onRequest,
+  LocationPreference? preference,
 }) => MapLocationService(
   isServiceEnabled: () async => enabled,
   checkPermission: () async => permission,
-  requestPermission: () async => fail('Els permisos pertanyen al flux #299'),
+  requestPermission: () async {
+    onRequest?.call();
+    return requestResult ?? fail('No s’ha de demanar el permís');
+  },
+  preference: preference,
 );
+
+Future<LocationPreference> _preference({required bool enabled}) async {
+  SharedPreferences.setMockInitialValues({
+    LocationPreference.preferenceKey: enabled,
+  });
+  final preference = LocationPreference(
+    preferences: await SharedPreferences.getInstance(),
+  );
+  addTearDown(preference.dispose);
+  return preference;
+}
 
 Future<void> _pump(
   WidgetTester tester, {
@@ -35,7 +52,6 @@ Future<void> _pump(
   String language = 'ca',
   MapLocationService? location,
   Future<Position> Function()? position,
-  WidgetBuilder? permissionBuilder,
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
@@ -47,7 +63,6 @@ Future<void> _pump(
           api: api,
           locationService: location ?? _location(),
           currentPosition: position ?? () async => checkInPosition(),
-          locationPermissionBuilder: permissionBuilder,
           loginBuilder: loginBuilder,
         ),
       ),
@@ -73,6 +88,8 @@ CheckInApi _api(
 );
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   for (final language in ['ca', 'es', 'en']) {
     testWidgets('$language: cada resultat HTTP té el missatge corresponent', (
       tester,
@@ -156,12 +173,13 @@ void main() {
         tester,
         language: language,
         api: api,
-        location: _location(permission: LocationPermission.denied),
+        location: _location(
+          permission: LocationPermission.denied,
+          requestResult: LocationPermission.denied,
+        ),
       );
       expect(find.text(strings.checkInLocationRequired), findsOneWidget);
-      await tester.tap(find.text(strings.mapRationaleNotNow));
-      await tester.pumpAndSettle();
-      expect(find.byType(MapView), findsNothing);
+      expect(find.byType(AlertDialog), findsNothing);
       expect(
         tester.widget<OutlinedButton>(find.byKey(_button)).onPressed,
         isNotNull,
@@ -276,89 +294,69 @@ void main() {
   });
 
   testWidgets(
-    'crida #299 al mapa i només envia després de concedir el permís',
+    'permís denegat: es demana directament i només envia si es concedeix',
     (tester) async {
-      var permission = LocationPermission.denied;
       var requested = 0;
-      var wasAsked = false;
       var calls = 0;
-      final location = MapLocationService(
-        isServiceEnabled: () async => true,
-        checkPermission: () async => permission,
-        wasPermissionRequested: () async => wasAsked,
-        markPermissionRequested: () async => wasAsked = true,
-        requestPermission: () async {
-          requested++;
-          return permission = LocationPermission.whileInUse;
-        },
-        currentPosition: () async => const LatLng(41.387, 2.1701),
-      );
-      final events = EventsApi(
-        client: MockClient(
-          (_) async => http.Response(
-            '{"items":[],"locations":[],"total":0,"page":1,"limit":250}',
-            200,
-          ),
-        ),
-      );
       await _pump(
         tester,
         api: _api((_) async {
           calls++;
           return http.Response(jsonEncode(checkInResponse()), 201);
         }),
-        location: location,
-        permissionBuilder: (_) => Scaffold(
-          appBar: AppBar(),
-          body: MapView(locationService: location, eventsApi: events),
+        location: _location(
+          permission: LocationPermission.denied,
+          requestResult: LocationPermission.whileInUse,
+          onRequest: () => requested++,
         ),
       );
-      await tester.tap(find.text('Obrir el mapa'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(
-        find.byKey(const ValueKey('map-location-rationale')),
-        findsOneWidget,
-      );
-      expect(requested, 0);
-      expect(calls, 0);
-      await tester.tap(find.text('Continuar'));
-      await tester.pumpAndSettle();
       expect(requested, 1);
-      expect(wasAsked, isTrue);
-      expect(calls, 0);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
       expect(calls, 1);
+      expect(find.byType(AlertDialog), findsNothing);
       expect(find.text('Assistència confirmada!'), findsOneWidget);
     },
   );
 
-  testWidgets(
-    'denegat permanentment: obre el flux existent, sense tornar a demanar',
-    (tester) async {
-      var opened = 0;
-      await _pump(
-        tester,
-        api: _api((_) async => fail('No HTTP')),
-        location: _location(permission: LocationPermission.deniedForever),
-        permissionBuilder: (context) {
-          opened++;
-          return Scaffold(appBar: AppBar(), body: const Text('Flux #299'));
-        },
-      );
-      await tester.tap(find.text('Obrir el mapa'));
-      await tester.pumpAndSettle();
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(opened, greaterThan(0));
-      expect(
-        find.textContaining('Cal la ubicació del dispositiu'),
-        findsOneWidget,
-      );
-    },
-  );
+  testWidgets('denegat permanentment: no torna a demanar ni envia HTTP', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      api: _api((_) async => fail('No HTTP')),
+      location: _location(permission: LocationPermission.deniedForever),
+      position: () async => fail('No GPS'),
+    );
+    expect(
+      find.textContaining('Cal la ubicació del dispositiu'),
+      findsOneWidget,
+    );
+    expect(find.byType(AlertDialog), findsNothing);
+  });
 
+  for (final language in ['ca', 'es', 'en']) {
+    testWidgets(
+      '$language: «Usar la meva ubicació» desactivat no llegeix GPS ni envia',
+      (tester) async {
+        final strings = await AppLocalizations.delegate.load(Locale(language));
+        final preference = await _preference(enabled: false);
+        await _pump(
+          tester,
+          language: language,
+          api: _api((_) async => fail('No HTTP')),
+          location: _location(
+            permission: LocationPermission.denied,
+            preference: preference,
+          ),
+          position: () async => fail('No s’ha de llegir el GPS'),
+        );
+        expect(find.text(strings.mapBannerDisabledByUser), findsOneWidget);
+        expect(
+          tester.widget<OutlinedButton>(find.byKey(_button)).onPressed,
+          isNotNull,
+        );
+      },
+    );
+  }
   testWidgets(
     'sortir durant el GPS no envia ni actualitza un widget desmuntat',
     (tester) async {
