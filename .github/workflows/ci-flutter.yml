@@ -73,3 +73,63 @@ jobs:
       - name: Avisa de les PR externes sense anàlisi Sonar
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: echo "::notice::SonarCloud s'omet a les PR de forks; els tests i el llindar de cobertura s'han executat."
+
+  # Web de testing: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
+  # Només si analyze-test ha passat (format, analyze, tests, cobertura i SonarCloud).
+  # Concurrència només aquí (grup pages), no al workflow: un push nou no cancel·la analyze-test.
+  # build cancel·la una publicació anterior; deploy espera i no cancel·la el build del mateix run.
+  build:
+    needs: analyze-test
+    if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/version-web-build.test.mjs
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # Mateixa clau de Google Maps que l'app Android, guardada com a secret del repo.
+      - name: Genera web/maps_config.js
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+        run: |
+          if [ -z "$MAPS_API_KEY" ]; then echo "::warning::Falta el secret MAPS_API_KEY: el mapa no es carregarà"; fi
+          printf 'window.MAPS_API_KEY = "%s";\n' "$MAPS_API_KEY" > web/maps_config.js
+      - run: >
+          flutter build web --release
+          --base-href /Caliu-FrontEnd/
+          --dart-define=API_BASE_URL=https://caliu-api.onrender.com
+      - name: Versiona els fitxers web per evitar codi antic en cache
+        run: node scripts/version-web-build.mjs build/web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

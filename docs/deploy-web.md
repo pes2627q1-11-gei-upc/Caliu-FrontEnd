@@ -87,29 +87,20 @@ Fem servir **la mateixa clau que l'app Android** (`MAPS_API_KEY` d'`android/loca
 ## 4. Deploy web automàtic (GitHub Pages)
 
 Cada push a `development` compila la versió web i la publica a
-`https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/`.
+`https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/`,
+només si el job `analyze-test` ha passat (format, anàlisi, tests, cobertura i SonarCloud).
+També es pot llançar a mà (`workflow_dispatch`).
 
-**4.1. Fitxer `.github/workflows/deploy-web.yml`** (ja és al repo):
+**4.1. Jobs `build` i `deploy` a `.github/workflows/ci-flutter.yml`:**
 ```yaml
-name: Deploy web (testing)
-
-on:
-  push:
-    branches: [development]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   build:
+    needs: analyze-test
+    if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -128,6 +119,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -188,5 +182,5 @@ descarregar fitxers versionats que ja no existeixen al nou artefacte.
 | 3 | Frontend | `.env.example` + `--dart-define-from-file` + `scripts/run-web.ps1` | Fet |
 | 4 | Admin Google Cloud | Maps JavaScript API activada + clau sense restricció d'app Android | Pendent |
 | 5 | Admin repo | Secret `MAPS_API_KEY` (*Settings → Secrets and variables → Actions*) | Pendent |
-| 6 | Frontend | Workflow `deploy-web.yml` | Fet |
+| 6 | Frontend | Publicació web dins de `ci-flutter.yml` (després del CI) | Fet |
 | 7 | Admin repo | Activar GitHub Pages (Source: GitHub Actions) | Pendent |
