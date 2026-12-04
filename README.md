@@ -199,6 +199,25 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
 - Totes les peticions autenticades envien `Authorization: Bearer <token>`. Per ús públic, configura una URL HTTPS.
 
+## Calendari personal (H.U #236)
+
+Des de **Perfil → Compte → Calendari** es poden consultar els esdeveniments
+preferits i els marcats amb **«Hi aniré»**. No inclou l'historial d'assistència.
+La graella mensual marca tots els dies de cada activitat; tocar un dia en
+mostra la llista i tocar un esdeveniment n'obre la fitxa. Els mesos, els dies
+i els estats buits segueixen l'idioma de l'app (ca/es/en).
+
+El repositori consulta `GET /users/me/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD`
+amb el JWT de la sessió actual. El rang inclou `from` i exclou `to`, en
+`Europe/Madrid`, i la resposta és `{ items: [{ _id, title, startDate, endDate }] }`.
+Els actes que travessen diversos dies es retallen al mes visible i es mostren
+un sol cop per dia. La fitxa consulta `GET /events/{id}` per carregar les dades
+completes. Si falta sessió es demana iniciar-la; els altres errors mostren una
+opció de reintentar. No hi ha dades de demostració ni cap fallback simulat.
+
+Els tests del calendari fan servir el repositori real amb un client HTTP
+simulat; no necessiten backend, comptes reals ni connexió a serveis externs.
+
 ## Estructura (`lib/`)
 
 ```

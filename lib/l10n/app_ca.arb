@@ -2359,5 +2359,38 @@
   "registerTermsSuffix": ".",
   "@registerTermsSuffix": {
     "description": "Text de la interfície: registerTermsSuffix."
+  },
+  "calendarTitle": "Calendari",
+  "calendarLogin": "Inicia sessió per veure el teu calendari",
+  "calendarLoadError": "No s’ha pogut carregar el calendari. Torna-ho a provar.",
+  "calendarEmptyMonth": "Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».",
+  "calendarEmptyDay": "No tens esdeveniments per a aquest dia.",
+  "calendarEventSource": "Preferits i «Hi aniré»",
+  "calendarEventCount": "{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}",
+  "@calendarTitle": {
+    "description": "Calendari d’interaccions: calendarTitle."
+  },
+  "@calendarLogin": {
+    "description": "Calendari d’interaccions: calendarLogin."
+  },
+  "@calendarLoadError": {
+    "description": "Calendari d’interaccions: calendarLoadError."
+  },
+  "@calendarEmptyMonth": {
+    "description": "Calendari d’interaccions: calendarEmptyMonth."
+  },
+  "@calendarEmptyDay": {
+    "description": "Calendari d’interaccions: calendarEmptyDay."
+  },
+  "@calendarEventSource": {
+    "description": "Calendari d’interaccions: calendarEventSource."
+  },
+  "@calendarEventCount": {
+    "description": "Calendari d’interaccions: calendarEventCount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

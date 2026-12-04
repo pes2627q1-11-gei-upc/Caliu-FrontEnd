@@ -5,6 +5,7 @@ import 'package:caliu/l10n/app_messages.dart';
 import 'achievements_screen.dart';
 import 'activity_list.dart';
 import 'attended_list.dart';
+import 'calendar_screen.dart';
 import 'config.dart';
 import 'data/achievements_api.dart';
 import 'data/activity_api.dart';
@@ -12,6 +13,7 @@ import 'data/attended_api.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/calendar_api.dart';
 import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
@@ -614,6 +616,23 @@ class _ProfileScreenState extends State<ProfileScreen>
         padding: const EdgeInsets.all(20),
         children: [
           _accountCard(context),
+          ListTile(
+            key: const Key('open-calendar'),
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(AppLocalizations.of(context).calendarTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final api = CalendarApi(session: _authSession);
+              try {
+                await Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => CalendarScreen(api: api)),
+                );
+              } finally {
+                api.close();
+              }
+              if (mounted) _syncSession();
+            },
+          ),
           ListenableBuilder(
             listenable: _locales,
             builder: (context, _) {

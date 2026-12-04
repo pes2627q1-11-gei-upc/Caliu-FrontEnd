@@ -1905,4 +1905,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerTermsSuffix => '.';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarLogin => 'Sign in to see your calendar';
+
+  @override
+  String get calendarLoadError =>
+      'Could not load the calendar. Please try again.';
+
+  @override
+  String get calendarEmptyMonth =>
+      'You have no favorite events or plans marked as going this month.';
+
+  @override
+  String get calendarEmptyDay => 'You have no events for this day.';
+
+  @override
+  String get calendarEventSource => 'Favorites and going';
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+      zero: 'No events',
+    );
+    return '$_temp0';
+  }
 }
