@@ -86,6 +86,8 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.authServerError' => strings.authServerError,
       'i18n.authLogoutError' => strings.authLogoutError,
       'i18n.authDeleteAccountError' => strings.authDeleteAccountError,
+      'i18n.authDeleteAccountWrongPassword' =>
+        strings.authDeleteAccountWrongPassword,
       'i18n.eventsLocationsFormatError' => strings.eventsLocationsFormatError,
       'i18n.eventsHttpStatus' => strings.eventsHttpStatus(
         arguments['status'] as int,

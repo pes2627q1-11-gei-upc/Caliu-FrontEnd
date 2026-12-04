@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDeleteAccountConfirmBody =>
-      'This is the last confirmation. Once deleted, you won’t be able to recover your account or your data.';
+      'This is the last confirmation. Enter your password to delete your account. Once deleted, you won’t be able to recover your account or your data.';
 
   @override
   String get profileDeleteAccountConfirm => 'Delete permanently';
@@ -1490,6 +1490,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authDeleteAccountError =>
       'Could not delete the account. Please try again.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'The password is incorrect.';
 
   @override
   String get eventsLocationsFormatError =>

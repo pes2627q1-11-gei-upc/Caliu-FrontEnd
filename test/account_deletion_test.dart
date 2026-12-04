@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
@@ -44,18 +45,54 @@ void main() {
         await _authApi((request) async {
           sent = request;
           return http.Response('', status);
-        }).deleteAccount('jwt-token');
+        }).deleteAccount('jwt-token', password: 'secret123');
 
         expect(sent?.method, 'DELETE');
         expect(sent?.url.path, '/users/me');
         expect(sent?.headers['authorization'], 'Bearer jwt-token');
+        expect(sent?.headers['content-type'], startsWith('application/json'));
+        expect(jsonDecode(sent!.body), {'password': 'secret123'});
       });
     }
+
+    test('una contrasenya incorrecta (403) dona el seu missatge', () async {
+      await expectLater(
+        _authApi(
+          (_) async => http.Response(
+            '{"error":"Cal tornar a confirmar la identitat"}',
+            403,
+          ),
+        ).deleteAccount('jwt-token', password: 'secret123'),
+        throwsA(
+          isA<AuthApiException>()
+              .having((error) => error.statusCode, 'statusCode', 403)
+              .having(
+                (error) => error.message,
+                'message',
+                'i18n.authDeleteAccountWrongPassword',
+              ),
+        ),
+      );
+    });
+
+    test('massa intents (429) ho diu', () async {
+      await expectLater(
+        _authApi((_) async => http.Response('', 429))
+            .deleteAccount('jwt-token', password: 'secret123'),
+        throwsA(
+          isA<AuthApiException>().having(
+            (error) => error.message,
+            'message',
+            'i18n.authTooManyAttempts',
+          ),
+        ),
+      );
+    });
 
     test('una sessió no vàlida arriba amb el codi 401', () async {
       await expectLater(
         _authApi((_) async => http.Response('', 401))
-            .deleteAccount('jwt-token'),
+            .deleteAccount('jwt-token', password: 'secret123'),
         throwsA(
           isA<AuthApiException>()
               .having((error) => error.statusCode, 'statusCode', 401)
@@ -72,7 +109,7 @@ void main() {
       test('un error $status dona el missatge d\'eliminar el compte', () async {
         await expectLater(
           _authApi((_) async => http.Response('', status))
-              .deleteAccount('jwt-token'),
+              .deleteAccount('jwt-token', password: 'secret123'),
           throwsA(
             isA<AuthApiException>().having(
               (error) => error.message,
@@ -87,7 +124,7 @@ void main() {
     test('sense xarxa dona l\'error de xarxa', () async {
       await expectLater(
         _authApi((_) async => throw http.ClientException('sense xarxa'))
-            .deleteAccount('jwt-token'),
+            .deleteAccount('jwt-token', password: 'secret123'),
         throwsA(
           isA<AuthApiException>().having(
             (error) => error.message,
@@ -107,7 +144,7 @@ void main() {
 
     Future<void> pumpProfile(
       WidgetTester tester, {
-      int deleteStatus = 204,
+      List<int> deleteStatuses = const [204],
       String locale = 'ca',
       Future<void>? deleteGate,
     }) async {
@@ -132,7 +169,11 @@ void main() {
         if (request.url.path == '/users/me' && request.method == 'DELETE') {
           deletes.add(request);
           await deleteGate;
-          return http.Response('', deleteStatus);
+          final status =
+              deleteStatuses[deletes.length - 1 < deleteStatuses.length
+                  ? deletes.length - 1
+                  : deleteStatuses.length - 1];
+          return http.Response('', status);
         }
         throw StateError('Crida inesperada: ${request.method} ${request.url}');
       });
@@ -164,14 +205,30 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> confirmBoth(WidgetTester tester) async {
+    Future<void> openPasswordStep(WidgetTester tester) async {
       await openDeletion(tester);
       expect(find.text('Vols eliminar el compte?'), findsOneWidget);
       await tester.tap(find.byKey(const Key('delete-account-continue')));
       await tester.pumpAndSettle();
       expect(find.text('N’estàs segur?'), findsOneWidget);
+    }
+
+    Future<void> submitPassword(
+      WidgetTester tester, [
+      String password = 'secret123',
+    ]) async {
+      await tester.enterText(
+        find.byKey(const Key('delete-account-password')),
+        password,
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const Key('delete-account-confirm')));
       await tester.pumpAndSettle();
+    }
+
+    Future<void> confirmBoth(WidgetTester tester) async {
+      await openPasswordStep(tester);
+      await submitPassword(tester);
     }
 
     testWidgets(
@@ -184,6 +241,7 @@ void main() {
 
         expect(deletes, hasLength(1));
         expect(deletes.single.headers['authorization'], 'Bearer token-a');
+        expect(jsonDecode(deletes.single.body), {'password': 'secret123'});
         expect(session.token, isNull);
         expect(favorites.isFavorite('event-1'), isFalse);
         expect(deletedCallbacks, 1);
@@ -222,17 +280,58 @@ void main() {
       expect(find.text('compte_a'), findsOneWidget);
     });
 
+    testWidgets('sense contrasenya no es pot confirmar', (tester) async {
+      await pumpProfile(tester);
+      await openPasswordStep(tester);
+
+      final confirm = tester.widget<FilledButton>(
+        find.byKey(const Key('delete-account-confirm')),
+      );
+      expect(confirm.onPressed, isNull);
+      expect(deletes, isEmpty);
+    });
+
+    testWidgets(
+      'amb la contrasenya incorrecta avisa i deixa tornar-ho a provar',
+      (tester) async {
+        await pumpProfile(tester, deleteStatuses: const [403, 204]);
+        await openPasswordStep(tester);
+        await submitPassword(tester, 'dolenta');
+
+        expect(find.text('La contrasenya no és correcta.'), findsOneWidget);
+        expect(find.text('N’estàs segur?'), findsOneWidget);
+        expect(session.token, 'token-a');
+        expect(deletedCallbacks, 0);
+
+        await submitPassword(tester, 'secret123');
+
+        expect(deletes, hasLength(2));
+        expect(jsonDecode(deletes.last.body), {'password': 'secret123'});
+        expect(session.token, isNull);
+        expect(deletedCallbacks, 1);
+      },
+    );
+
     testWidgets('si el servidor falla, avisa i manté la sessió', (
       tester,
     ) async {
-      await pumpProfile(tester, deleteStatus: 500);
+      await pumpProfile(tester, deleteStatuses: const [500]);
       await confirmBoth(tester);
 
       expect(deletes, hasLength(1));
       expect(session.token, 'token-a');
       expect(deletedCallbacks, 0);
+      expect(
+        find.text(
+          'El servidor ha tingut un problema. Torna-ho a provar més tard.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('N’estàs segur?'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel·la'));
+      await tester.pumpAndSettle();
       expect(find.text('compte_a'), findsOneWidget);
-      expect(find.byType(SnackBar), findsOneWidget);
       final button = tester.widget<TextButton>(
         find.byKey(const Key('delete-account')),
       );
@@ -242,7 +341,7 @@ void main() {
     testWidgets('si el compte no es pot eliminar, mostra l\'error traduït', (
       tester,
     ) async {
-      await pumpProfile(tester, deleteStatus: 404, locale: 'en');
+      await pumpProfile(tester, deleteStatuses: const [404], locale: 'en');
       await tester.ensureVisible(find.byKey(const Key('delete-account')));
       expect(find.text('Delete account'), findsOneWidget);
       await tester.tap(find.byKey(const Key('delete-account')));
@@ -250,14 +349,11 @@ void main() {
       expect(find.text('Delete your account?'), findsOneWidget);
       await tester.tap(find.byKey(const Key('delete-account-continue')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Delete permanently'));
-      await tester.pumpAndSettle();
+      expect(find.text('Password'), findsOneWidget);
+      await submitPassword(tester);
 
       expect(
-        find.widgetWithText(
-          SnackBar,
-          'Could not delete the account. Please try again.',
-        ),
+        find.text('Could not delete the account. Please try again.'),
         findsOneWidget,
       );
       expect(session.token, 'token-a');
@@ -266,7 +362,7 @@ void main() {
     testWidgets('amb la sessió caducada la tanca sense tornar a Inici', (
       tester,
     ) async {
-      await pumpProfile(tester, deleteStatus: 401);
+      await pumpProfile(tester, deleteStatuses: const [401]);
       await confirmBoth(tester);
 
       expect(session.token, isNull);
@@ -278,17 +374,27 @@ void main() {
     testWidgets('mentre s\'elimina no es pot tornar a prémer', (tester) async {
       final gate = Completer<void>();
       await pumpProfile(tester, deleteGate: gate.future);
-      await openDeletion(tester);
-      await tester.tap(find.byKey(const Key('delete-account-continue')));
-      await tester.pumpAndSettle();
+      await openPasswordStep(tester);
+      await tester.enterText(
+        find.byKey(const Key('delete-account-password')),
+        'secret123',
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const Key('delete-account-confirm')));
       await tester.pump();
 
       expect(find.text('Eliminant el compte…'), findsOneWidget);
-      final button = tester.widget<TextButton>(
-        find.byKey(const Key('delete-account')),
+      final confirm = tester.widget<FilledButton>(
+        find.byKey(const Key('delete-account-confirm')),
       );
-      expect(button.onPressed, isNull);
+      expect(confirm.onPressed, isNull);
+      expect(find.widgetWithText(TextButton, 'Cancel·la'), findsOneWidget);
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Cancel·la'))
+            .onPressed,
+        isNull,
+      );
       expect(deletes, hasLength(1));
 
       gate.complete();

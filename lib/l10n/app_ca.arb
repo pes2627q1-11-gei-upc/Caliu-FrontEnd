@@ -206,7 +206,7 @@
   "@profileDeleteAccountConfirmTitle": {
     "description": "Títol de la segona confirmació per eliminar el compte."
   },
-  "profileDeleteAccountConfirmBody": "És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.",
+  "profileDeleteAccountConfirmBody": "És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.",
   "@profileDeleteAccountConfirmBody": {
     "description": "Text de la segona confirmació per eliminar el compte."
   },
@@ -1843,6 +1843,10 @@
   "authDeleteAccountError": "No s’ha pogut eliminar el compte. Torna-ho a provar.",
   "@authDeleteAccountError": {
     "description": "Error en eliminar el compte."
+  },
+  "authDeleteAccountWrongPassword": "La contrasenya no és correcta.",
+  "@authDeleteAccountWrongPassword": {
+    "description": "Error en eliminar el compte amb una contrasenya incorrecta (403)."
   },
   "eventsLocationsFormatError": "Resposta inesperada del catàleg de localitats",
   "@eventsLocationsFormatError": {

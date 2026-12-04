@@ -172,7 +172,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileDeleteAccountConfirmBody =>
-      'Es la última confirmación. Una vez eliminada, no podrás recuperar la cuenta ni los datos.';
+      'Es la última confirmación. Escribe tu contraseña para eliminar la cuenta. Una vez eliminada, no podrás recuperar la cuenta ni los datos.';
 
   @override
   String get profileDeleteAccountConfirm => 'Eliminar definitivamente';
@@ -1505,6 +1505,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get authDeleteAccountError =>
       'No se ha podido eliminar la cuenta. Vuelve a intentarlo.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'La contraseña no es correcta.';
 
   @override
   String get eventsLocationsFormatError =>

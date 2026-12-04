@@ -397,7 +397,7 @@ abstract class AppLocalizations {
   /// Text de la segona confirmació per eliminar el compte.
   ///
   /// In ca, this message translates to:
-  /// **'És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.'**
+  /// **'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.'**
   String get profileDeleteAccountConfirmBody;
 
   /// Botó final per eliminar el compte.
@@ -2505,6 +2505,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No s’ha pogut eliminar el compte. Torna-ho a provar.'**
   String get authDeleteAccountError;
+
+  /// Error en eliminar el compte amb una contrasenya incorrecta (403).
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no és correcta.'**
+  String get authDeleteAccountWrongPassword;
 
   /// Text de la interfície: eventsLocationsFormatError.
   ///

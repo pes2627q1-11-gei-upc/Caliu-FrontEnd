@@ -171,7 +171,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get profileDeleteAccountConfirmBody =>
-      'És l’última confirmació. Un cop eliminat, no podràs recuperar el compte ni les dades.';
+      'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.';
 
   @override
   String get profileDeleteAccountConfirm => 'Elimina definitivament';
@@ -1509,6 +1509,9 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get authDeleteAccountError =>
       'No s’ha pogut eliminar el compte. Torna-ho a provar.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'La contrasenya no és correcta.';
 
   @override
   String get eventsLocationsFormatError =>
