@@ -96,16 +96,59 @@ void main() {
       final preference = LocationPreference(
         preferences: await SharedPreferences.getInstance(),
       );
+      await preference.load();
       final radius = SearchRadius(preference: preference);
       await radius.apply(5);
       expect(calls, isEmpty);
       expect(radius.center, isNull);
       expect(radius.radiusKm, isNull);
-      expect(radius.error, SearchRadius.unavailableMessage);
+      expect(radius.error, SearchRadius.disabledMessage);
       radius.dispose();
       preference.dispose();
     },
   );
+
+  test('desactivar la ubicació buida el radi actiu', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preference = LocationPreference(
+      preferences: await SharedPreferences.getInstance(),
+    );
+    final radius = SearchRadius(preference: preference);
+    await radius.apply(5);
+    expect(radius.center, const LatLng(42, 1));
+    expect(radius.radiusKm, 5);
+    radius.price = 'free';
+    var notified = 0;
+    radius.addListener(() => notified++);
+
+    await preference.setEnabled(false);
+
+    expect(radius.center, isNull);
+    expect(radius.radiusKm, isNull);
+    expect(radius.price, 'free');
+    expect(notified, 1);
+
+    await preference.setEnabled(true);
+    expect(notified, 1);
+    radius.dispose();
+    preference.dispose();
+  });
+
+  test("l'esborrany de Filtrar no segueix la preferència", () async {
+    SharedPreferences.setMockInitialValues({});
+    final preference = LocationPreference(
+      preferences: await SharedPreferences.getInstance(),
+    );
+    final radius = SearchRadius(preference: preference);
+    await radius.apply(5);
+    final draft = radius.fork();
+    await preference.setEnabled(false);
+    expect(radius.radiusKm, isNull);
+    expect(draft.radiusKm, 5);
+    draft.dispose();
+    radius.dispose();
+    preference.dispose();
+  });
 
   test('servei desactivat no demana permisos ni aplica radi', () async {
     enabled = false;
