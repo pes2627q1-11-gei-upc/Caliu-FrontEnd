@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 8),
                       Text(
                         AppLocalizations.of(context).loginIntro,
-                        style: TextStyle(color: CaliuColors.textMuted),
+                        style: const TextStyle(color: CaliuColors.textMuted),
                       ),
                       if (widget.notice case final notice?) ...[
                         const SizedBox(height: 16),
@@ -161,8 +161,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
                           labelText: AppLocalizations.of(context).loginEmail,
-                          prefixIcon: Icon(Icons.email_outlined),
-                          border: OutlineInputBorder(),
+                          prefixIcon: const Icon(Icons.email_outlined),
+                          border: const OutlineInputBorder(),
                         ),
                         validator: (value) => AuthValidators.email(
                           value,

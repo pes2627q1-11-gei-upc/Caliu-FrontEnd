@@ -533,28 +533,31 @@ class _ProfileScreenState extends State<ProfileScreen>
           // es poden desplaçar en lloc de tallar els noms.
           isScrollable: true,
           tabAlignment: TabAlignment.start,
-          labelPadding: EdgeInsets.symmetric(horizontal: 12),
-          labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-          unselectedLabelStyle: TextStyle(fontSize: 12),
+          labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+          labelStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+          unselectedLabelStyle: const TextStyle(fontSize: 12),
           tabs: [
             Tab(
-              icon: Icon(Icons.person_outline),
+              icon: const Icon(Icons.person_outline),
               text: AppLocalizations.of(context).profileAccountTab,
             ),
             Tab(
-              icon: Icon(Icons.favorite_border),
+              icon: const Icon(Icons.favorite_border),
               text: AppLocalizations.of(context).profileSavedTab,
             ),
             Tab(
-              icon: Icon(Icons.event_note_outlined),
+              icon: const Icon(Icons.event_note_outlined),
               text: AppLocalizations.of(context).profileGoingTab,
             ),
             Tab(
-              icon: Icon(Icons.history),
+              icon: const Icon(Icons.history),
               text: AppLocalizations.of(context).profileActivityTab,
             ),
             Tab(
-              icon: Icon(Icons.event_available),
+              icon: const Icon(Icons.event_available),
               text: AppLocalizations.of(context).profileHistoryTab,
             ),
             Tab(
@@ -641,7 +644,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           const SizedBox(height: 8),
           Text(
             AppLocalizations.of(context).profileServerInstructions(apiBaseUrl),
-            style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           const SizedBox(height: 16),
           if (_loading)
@@ -707,7 +710,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         ),
                         Text(
                           profile.email,
-                          style: TextStyle(color: CaliuColors.textMuted),
+                          style: const TextStyle(color: CaliuColors.textMuted),
                         ),
                       ],
                     ),
@@ -742,7 +745,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     ? AppLocalizations.of(context).profileNoPreferences
                     : AppLocalizations.of(context)
                           .profilePreferences(profile.preferences.join(', ')),
-                style: TextStyle(color: CaliuColors.textMuted),
+                style: const TextStyle(color: CaliuColors.textMuted),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
@@ -921,7 +924,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
               onFieldSubmitted: (_) => _saving ? null : _save(),
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(context).profileUsername,
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               validator: (value) => AuthValidators.username(
                 value,
@@ -1012,7 +1015,10 @@ class _HealthCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               localizeMessage(AppLocalizations.of(context), detail),
-              style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
             ),
             const SizedBox(height: 8),
             SelectableText(

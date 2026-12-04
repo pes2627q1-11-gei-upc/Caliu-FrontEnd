@@ -95,7 +95,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     children: [
                       Text(
                         AppLocalizations.of(context).newPasswordIntro,
-                        style: TextStyle(color: CaliuColors.textMuted),
+                        style: const TextStyle(color: CaliuColors.textMuted),
                       ),
                       const SizedBox(height: 24),
                       TextFormField(
@@ -108,8 +108,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         decoration: InputDecoration(
                           labelText: AppLocalizations.of(context)
                               .newPasswordCode,
-                          prefixIcon: Icon(Icons.key_outlined),
-                          border: OutlineInputBorder(),
+                          prefixIcon: const Icon(Icons.key_outlined),
+                          border: const OutlineInputBorder(),
                         ),
                         validator: (value) =>
                             (value == null || value.trim().isEmpty)
@@ -154,8 +154,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         decoration: InputDecoration(
                           labelText: AppLocalizations.of(context)
                               .newPasswordConfirm,
-                          prefixIcon: Icon(Icons.lock_outline),
-                          border: OutlineInputBorder(),
+                          prefixIcon: const Icon(Icons.lock_outline),
+                          border: const OutlineInputBorder(),
                         ),
                         validator: (value) =>
                             AuthValidators.passwordConfirmation(

@@ -269,19 +269,19 @@ class _SwipeBackground extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerRight,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 AppLocalizations.of(context).favoritesRemove,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              SizedBox(width: 8),
-              Icon(Icons.heart_broken_outlined, color: Colors.white),
+              const SizedBox(width: 8),
+              const Icon(Icons.heart_broken_outlined, color: Colors.white),
             ],
           ),
         ),

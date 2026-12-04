@@ -35,7 +35,7 @@ void main() {
   for (final language in ['en', 'es']) {
     testWidgets('bloc 2: login i validacions en $language', (tester) async {
       await tester.pumpWidget(
-        LocalizedTestApp(locale: Locale(language), home: LoginScreen()),
+        LocalizedTestApp(locale: Locale(language), home: const LoginScreen()),
       );
       await tester.pumpAndSettle();
       expect(

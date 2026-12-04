@@ -149,7 +149,7 @@ class _FallbackNotice extends StatelessWidget {
           ),
           Text(
             AppLocalizations.of(context).chatIncompleteReply,
-            style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           if (onRetry != null)
             TextButton.icon(
