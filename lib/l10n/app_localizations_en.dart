@@ -10,6 +10,23 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notifications';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Nearby events';
+
+  @override
+  String get notificationSettingsChatMessages => 'Chat messages';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'Notification preferences could not be loaded. Please try again.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'The notification preference could not be saved. The change has been undone. Please try again.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override

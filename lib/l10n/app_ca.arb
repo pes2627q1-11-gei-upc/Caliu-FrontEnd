@@ -1,5 +1,25 @@
 {
   "@@locale": "ca",
+  "notificationSettingsTitle": "Notificacions",
+  "@notificationSettingsTitle": {
+    "description": "Títol de la secció de preferències de notificació del perfil"
+  },
+  "notificationSettingsNearbyEvents": "Esdeveniments propers",
+  "@notificationSettingsNearbyEvents": {
+    "description": "Interruptor de notificacions d'esdeveniments propers"
+  },
+  "notificationSettingsChatMessages": "Missatges del xat",
+  "@notificationSettingsChatMessages": {
+    "description": "Interruptor de notificacions de missatges del xat"
+  },
+  "notificationSettingsLoadError": "No s’han pogut carregar les preferències de notificació. Torna-ho a provar.",
+  "@notificationSettingsLoadError": {
+    "description": "Error en carregar les preferències de notificació"
+  },
+  "notificationSettingsSaveError": "No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.",
+  "@notificationSettingsSaveError": {
+    "description": "Error en desar una notificació després de revertir el canvi optimista"
+  },
   "appTitle": "Caliu",
   "@appTitle": {
     "description": "Títol de l'aplicació"

@@ -10,6 +10,23 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notificacions';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Esdeveniments propers';
+
+  @override
+  String get notificationSettingsChatMessages => 'Missatges del xat';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'No s’han pogut carregar les preferències de notificació. Torna-ho a provar.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override
