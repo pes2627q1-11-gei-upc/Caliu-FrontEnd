@@ -167,6 +167,7 @@
   "mapOpenSettingsBody": "Has bloqueado el acceso a la ubicación. Sin este permiso no podemos centrar el mapa en tu posición.\n\n¿Quieres abrir los ajustes de la app para activarlo?",
   "mapOpenSettingsConfirm": "Abrir ajustes",
   "mapComarcaLabel": "Comarca",
+  "mapLocalityHint": "Comarca o municipio",
   "mapMunicipalityLabel": "Municipio",
   "mapAllComarques": "Todas las comarcas",
   "mapAllMunicipalities": "Todos los municipios",

@@ -706,6 +706,10 @@
   "@mapComarcaLabel": {
     "description": "Text de la interfície: mapComarcaLabel."
   },
+  "mapLocalityHint": "Comarca o municipi",
+  "@mapLocalityHint": {
+    "description": "Text de la interfície: mapLocalityHint."
+  },
   "mapMunicipalityLabel": "Municipi",
   "@mapMunicipalityLabel": {
     "description": "Text de la interfície: mapMunicipalityLabel."

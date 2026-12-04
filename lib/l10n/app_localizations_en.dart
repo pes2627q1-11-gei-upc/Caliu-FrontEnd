@@ -556,6 +556,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapComarcaLabel => 'County';
 
   @override
+  String get mapLocalityHint => 'County or municipality';
+
+  @override
   String get mapMunicipalityLabel => 'Municipality';
 
   @override

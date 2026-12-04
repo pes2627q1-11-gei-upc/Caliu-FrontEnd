@@ -1102,6 +1102,12 @@ abstract class AppLocalizations {
   /// **'Comarca'**
   String get mapComarcaLabel;
 
+  /// Text de la interfície: mapLocalityHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comarca o municipi'**
+  String get mapLocalityHint;
+
   /// Text de la interfície: mapMunicipalityLabel.
   ///
   /// In ca, this message translates to:
