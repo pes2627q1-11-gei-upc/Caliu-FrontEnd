@@ -207,6 +207,8 @@ La graella mensual marca tots els dies de cada activitat; tocar un dia en
 mostra la llista i tocar un esdeveniment n'obre la fitxa. Els mesos, els dies
 i els estats buits segueixen l'idioma de l'app (ca/es/en).
 
+> **Avís:** de moment el calendari només mostra els **Preferits**. El «Hi aniré» encara fa servir `MockGoingApi` (en memòria) fins a la #241 i no arriba al backend; els textos diuen «Preferits i Hi aniré», però els «Hi aniré» no es guarden al servidor.
+
 El repositori consulta `GET /users/me/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD`
 amb el JWT de la sessió actual. El rang inclou `from` i exclou `to`, en
 `Europe/Madrid`, i la resposta és `{ items: [{ _id, title, startDate, endDate }] }`.
