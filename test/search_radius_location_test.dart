@@ -1,9 +1,11 @@
 import 'support/localized_message.dart';
 
+import 'package:caliu/data/location_preference.dart';
 import 'package:caliu/data/search_radius.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +17,7 @@ void main() {
   var failPosition = false;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     calls.clear();
     enabled = true;
     permission = 0;
@@ -83,6 +86,26 @@ void main() {
       },
     );
   }
+
+  test(
+    'ubicació desactivada a Perfil: no toca el GPS ni aplica radi',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        LocationPreference.preferenceKey: false,
+      });
+      final preference = LocationPreference(
+        preferences: await SharedPreferences.getInstance(),
+      );
+      final radius = SearchRadius(preference: preference);
+      await radius.apply(5);
+      expect(calls, isEmpty);
+      expect(radius.center, isNull);
+      expect(radius.radiusKm, isNull);
+      expect(radius.error, SearchRadius.unavailableMessage);
+      radius.dispose();
+      preference.dispose();
+    },
+  );
 
   test('servei desactivat no demana permisos ni aplica radi', () async {
     enabled = false;

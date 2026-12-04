@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
+import 'location_preference.dart';
+
 /// Ubicació per ordenar les recomanacions per proximitat.
 typedef RecommendationsLocation = ({double lat, double lng});
 
@@ -9,7 +11,12 @@ typedef RecommendationsLocation = ({double lat, double lng});
 /// ha, una de nova amb límit de temps. Null si no hi ha permís o servei.
 ///
 /// La fan servir la pestanya «Per a tu» i la secció de recomanacions d'Inici.
-Future<RecommendationsLocation?> recommendationsLocationIfAllowed() async {
+Future<RecommendationsLocation?> recommendationsLocationIfAllowed({
+  LocationPreference? preference,
+}) async {
+  final pref = preference ?? LocationPreference.shared;
+  await pref.load();
+  if (!pref.enabled) return null;
   if (!await Geolocator.isLocationServiceEnabled()) return null;
   final permission = await Geolocator.checkPermission();
   if (permission != LocationPermission.always &&
