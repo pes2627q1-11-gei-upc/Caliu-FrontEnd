@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_mobility.dart';
 import 'data/event_sharing.dart';
 import 'data/event_when.dart';
 import 'data/events_api.dart';
@@ -16,6 +17,7 @@ import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
+import 'widgets/event_mobility_section.dart';
 import 'widgets/favorite_button.dart';
 import 'widgets/going_button.dart';
 
@@ -28,6 +30,7 @@ class EventDetailScreen extends StatefulWidget {
     this.alerts,
     this.going,
     this.showAlerts = favoriteAlertsAvailable,
+    this.mobilityApi,
     this.shareEvent = shareEventText,
   });
 
@@ -48,6 +51,9 @@ class EventDetailScreen extends StatefulWidget {
   final bool showAlerts;
 
   final ShareEventText shareEvent;
+
+  /// Mobilitat sostenible de WayGo. Per defecte, el backend configurat.
+  final EventMobilityApi? mobilityApi;
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -448,6 +454,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               ),
                             ),
                           ],
+                          // Com arribar-hi (WayGo): s'amaga sola si no hi ha
+                          // dades o si WayGo falla.
+                          if (event.hasLocation)
+                            EventMobilitySection(
+                              eventId: event.id,
+                              api: widget.mobilityApi,
+                            ),
                           if (event.url != null &&
                               event.url!.trim().isNotEmpty) ...[
                             const SizedBox(height: 24),

@@ -517,5 +517,19 @@
   "registerTermsOfUse": "terms of use",
   "registerTermsAnd": " and the ",
   "registerPrivacyPolicy": "privacy policy",
-  "registerTermsSuffix": "."
+  "registerTermsSuffix": ".",
+  "mobilityTitle": "GETTING THERE",
+  "mobilityShow": "See mobility options",
+  "mobilityScreenTitle": "Sustainable mobility",
+  "mobilityRoute": "Route",
+  "mobilitySource": "Mobility data from WayGo",
+  "mobilityBikeStation": "Bike station",
+  "mobilityChargingPoint": "Charging point",
+  "mobilityBikeStationsWithin": "{count, plural, one{1 bike station within {meters} m} other{{count} bike stations within {meters} m}}",
+  "mobilityFreeSlots": "{count, plural, =0{No free docks} one{1 free dock} other{{count} free docks}}",
+  "mobilityChargingPointsWithin": "{count, plural, one{1 charging point within {meters} m} other{{count} charging points within {meters} m}}",
+  "mobilityNearbyPoints": "{count, plural, one{1 sustainable mobility point nearby} other{{count} sustainable mobility points nearby}}",
+  "mobilityDistance": "{meters} m away",
+  "mobilityBikeDetails": "{electric} e-bikes · {mechanical} bikes · {slots} docks",
+  "mobilityChargerDetails": "{available} of {total} connectors free"
 }
