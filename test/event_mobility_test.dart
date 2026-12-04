@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:caliu/data/event_mobility.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/widgets/event_mobility_section.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -422,4 +422,125 @@ void main() {
       expect(find.text('COM ARRIBAR-HI'), findsNothing);
     });
   });
+  group('Revisió de la PR #77', () {
+    test('sense withinMeters (o 0), el resum fa servir 500 m', () {
+      for (final within in [null, 0]) {
+        final mobility = EventMobility.fromJson(
+          _mobility(
+            summary: {
+              'bikeStations': 1,
+              'freeSlots': 3,
+              'chargingPoints': 0,
+              'withinMeters': within,
+            },
+          ),
+        )!;
+        expect(mobility.summary.withinMeters, 500);
+      }
+    });
+
+    testWidgets('dos punts sense id a la mateixa distància tenen marcador', (
+      tester,
+    ) async {
+      final point = {..._station(distance: 80), 'id': null};
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: EventMobilityScreen(
+            mobility: EventMobility.fromJson(
+              _mobility(points: [point, point]),
+            )!,
+          ),
+        ),
+      );
+
+      final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+      // L'esdeveniment i els dos punts, cap trepitjat.
+      expect(map.markers, hasLength(3));
+    });
+
+    testWidgets(
+      'sense origin, el mapa es centra al primer punt amb coordenades',
+      (tester) async {
+        final withoutPosition = {..._charger, 'lat': null, 'lng': null};
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            home: EventMobilityScreen(
+              mobility: EventMobility.fromJson({
+                ..._mobility(points: [withoutPosition, _station()]),
+                'origin': null,
+              })!,
+            ),
+          ),
+        );
+
+        final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
+        expect(map.initialCameraPosition.target, const LatLng(41.3864, 2.1705));
+        expect(map.markers, hasLength(1));
+      },
+    );
+
+    testWidgets('sense cap coordenada, no es mostra el mini-mapa', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: EventMobilityScreen(
+            mobility: EventMobility.fromJson({
+              ..._mobility(
+                points: [
+                  {..._station(), 'lat': null, 'lng': null},
+                ],
+              ),
+              'origin': null,
+            })!,
+          ),
+        ),
+      );
+
+      expect(find.byType(GoogleMap), findsNothing);
+      expect(find.byType(MobilityPointTile), findsOneWidget);
+    });
+
+    testWidgets('si canvia l’esdeveniment, torna a demanar la mobilitat', (
+      tester,
+    ) async {
+      final api = _FakeMobilityApi({
+        'evt-1': EventMobility.fromJson(_mobility())!,
+        'evt-2': null,
+      });
+      Widget section(String id) => LocalizedTestApp(
+        home: Scaffold(
+          body: EventMobilitySection(eventId: id, api: api),
+        ),
+      );
+
+      await tester.pumpWidget(section('evt-1'));
+      await tester.pumpAndSettle();
+      expect(find.text('Veure mobilitat'), findsOneWidget);
+
+      await tester.pumpWidget(section('evt-2'));
+      // Mentre carrega el nou esdeveniment, no es mostren les dades de l'anterior.
+      expect(find.text('Veure mobilitat'), findsNothing);
+      await tester.pumpAndSettle();
+
+      expect(api.requested, ['evt-1', 'evt-2']);
+      expect(find.text('Veure mobilitat'), findsNothing);
+    });
+  });
+}
+
+class _FakeMobilityApi extends EventMobilityApi {
+  _FakeMobilityApi(this._byEvent);
+
+  final Map<String, EventMobility?> _byEvent;
+  final requested = <String>[];
+
+  @override
+  Future<EventMobility?> fetchForEvent(
+    String eventId, {
+    int limit = EventMobilityApi.defaultLimit,
+  }) async {
+    requested.add(eventId);
+    return _byEvent[eventId];
+  }
 }

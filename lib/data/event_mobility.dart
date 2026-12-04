@@ -100,6 +100,9 @@ class MobilitySummary {
   final int chargingPoints;
   final int withinMeters;
 
+  /// Distància del resum quan el backend no la indica.
+  static const int defaultWithinMeters = 500;
+
   bool get isEmpty => bikeStations == 0 && chargingPoints == 0;
 }
 
@@ -153,7 +156,10 @@ class EventMobility {
         bikeStations: _int(rawSummary['bikeStations']),
         freeSlots: _int(rawSummary['freeSlots']),
         chargingPoints: _int(rawSummary['chargingPoints']),
-        withinMeters: _int(rawSummary['withinMeters']),
+        // Sense valor (o 0), el del backend: «a menys de 500 m».
+        withinMeters: _int(rawSummary['withinMeters']) > 0
+            ? _int(rawSummary['withinMeters'])
+            : MobilitySummary.defaultWithinMeters,
       ),
       points: points,
       total: _int(json['total']) > points.length

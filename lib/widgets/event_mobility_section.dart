@@ -184,10 +184,11 @@ class EventMobilityScreen extends StatelessWidget {
           icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
           zIndexInt: 1,
         ),
-      for (final point in mobility.points)
+      // Per índex: dos punts sense id a la mateixa distància no es trepitgen.
+      for (final (index, point) in mobility.points.indexed)
         if (point.position != null)
           Marker(
-            markerId: MarkerId('mobility-${point.id}-${point.distanceMeters}'),
+            markerId: MarkerId('mobility-$index'),
             position: point.position!,
             icon: BitmapDescriptor.defaultMarkerWithHue(
               point.isBikeStation
