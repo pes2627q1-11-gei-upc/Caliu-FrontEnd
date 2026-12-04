@@ -529,5 +529,12 @@
   "registerTermsOfUse": "terms of use",
   "registerTermsAnd": " and the ",
   "registerPrivacyPolicy": "privacy policy",
-  "registerTermsSuffix": "."
+  "registerTermsSuffix": ".",
+  "calendarTitle": "Calendar",
+  "calendarLogin": "Sign in to see your calendar",
+  "calendarLoadError": "Could not load the calendar. Please try again.",
+  "calendarEmptyMonth": "You have no favorite events or plans marked as going this month.",
+  "calendarEmptyDay": "You have no events for this day.",
+  "calendarEventSource": "Favorites and going",
+  "calendarEventCount": "{count, plural, =0{No events} =1{1 event} other{{count} events}}"
 }

@@ -3279,6 +3279,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'.'**
   String get registerTermsSuffix;
+
+  /// Calendari d’interaccions: calendarTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Calendari'**
+  String get calendarTitle;
+
+  /// Calendari d’interaccions: calendarLogin.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure el teu calendari'**
+  String get calendarLogin;
+
+  /// Calendari d’interaccions: calendarLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut carregar el calendari. Torna-ho a provar.'**
+  String get calendarLoadError;
+
+  /// Calendari d’interaccions: calendarEmptyMonth.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».'**
+  String get calendarEmptyMonth;
+
+  /// Calendari d’interaccions: calendarEmptyDay.
+  ///
+  /// In ca, this message translates to:
+  /// **'No tens esdeveniments per a aquest dia.'**
+  String get calendarEmptyDay;
+
+  /// Calendari d’interaccions: calendarEventSource.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits i «Hi aniré»'**
+  String get calendarEventSource;
+
+  /// Calendari d’interaccions: calendarEventCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}'**
+  String calendarEventCount(int count);
 }
 
 class _AppLocalizationsDelegate

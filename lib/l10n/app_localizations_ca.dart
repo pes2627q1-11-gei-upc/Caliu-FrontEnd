@@ -1984,4 +1984,36 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get registerTermsSuffix => '.';
+
+  @override
+  String get calendarTitle => 'Calendari';
+
+  @override
+  String get calendarLogin => 'Inicia sessió per veure el teu calendari';
+
+  @override
+  String get calendarLoadError =>
+      'No s’ha pogut carregar el calendari. Torna-ho a provar.';
+
+  @override
+  String get calendarEmptyMonth =>
+      'Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».';
+
+  @override
+  String get calendarEmptyDay => 'No tens esdeveniments per a aquest dia.';
+
+  @override
+  String get calendarEventSource => 'Preferits i «Hi aniré»';
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esdeveniments',
+      one: '1 esdeveniment',
+      zero: 'Cap esdeveniment',
+    );
+    return '$_temp0';
+  }
 }

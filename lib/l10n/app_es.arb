@@ -529,5 +529,12 @@
   "registerTermsOfUse": "términos de uso",
   "registerTermsAnd": " y la ",
   "registerPrivacyPolicy": "política de privacidad",
-  "registerTermsSuffix": "."
+  "registerTermsSuffix": ".",
+  "calendarTitle": "Calendario",
+  "calendarLogin": "Inicia sesión para ver tu calendario",
+  "calendarLoadError": "No se ha podido cargar el calendario. Inténtalo de nuevo.",
+  "calendarEmptyMonth": "Este mes no tienes eventos favoritos ni planes «Iré».",
+  "calendarEmptyDay": "No tienes eventos para este día.",
+  "calendarEventSource": "Favoritos e «Iré»",
+  "calendarEventCount": "{count, plural, =0{Ningún evento} =1{1 evento} other{{count} eventos}}"
 }
