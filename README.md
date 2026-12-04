@@ -184,6 +184,14 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 
 ### Compte i preferències
 
+- A **Perfil → Compte → Notificacions**, amb la sessió iniciada, es poden activar
+  o desactivar les notificacions d'**esdeveniments propers** i **missatges del xat**.
+  Els valors es carreguen amb `GET /users/me/settings`; cada interruptor envia
+  només el seu camp (`nearbyEvents` o `chatMessages`) amb `PATCH /users/me/settings`
+  (backend #274). El canvi és immediat i, si falla, es reverteix i es mostra un
+  error. Si falla la càrrega, es pot reintentar. No es desen còpies locals ni es
+  modifica el permís d'ubicació del dispositiu.
+
 - A **Perfil → Compte → Idioma**, disponible també sense sessió, es pot triar
   **Dispositiu**, **Català**, **Español** o **English**. La tria es desa localment
   entre sessions i s’aplica sense reiniciar. Dispositiu segueix l’idioma del

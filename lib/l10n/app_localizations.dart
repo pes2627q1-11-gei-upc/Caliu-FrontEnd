@@ -100,6 +100,36 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// Títol de la secció de preferències de notificació del perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Notificacions'**
+  String get notificationSettingsTitle;
+
+  /// Interruptor de notificacions d'esdeveniments propers
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments propers'**
+  String get notificationSettingsNearbyEvents;
+
+  /// Interruptor de notificacions de missatges del xat
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatges del xat'**
+  String get notificationSettingsChatMessages;
+
+  /// Error en carregar les preferències de notificació
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les preferències de notificació. Torna-ho a provar.'**
+  String get notificationSettingsLoadError;
+
+  /// Error en desar una notificació després de revertir el canvi optimista
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.'**
+  String get notificationSettingsSaveError;
+
   /// Títol de l'aplicació
   ///
   /// In ca, this message translates to:

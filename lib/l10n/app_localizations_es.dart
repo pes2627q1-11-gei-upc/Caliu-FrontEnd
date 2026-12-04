@@ -10,6 +10,23 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notificaciones';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Eventos cercanos';
+
+  @override
+  String get notificationSettingsChatMessages => 'Mensajes del chat';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'No se han podido cargar las preferencias de notificación. Vuelve a intentarlo.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'No se ha podido guardar la preferencia de notificación. Se ha deshecho el cambio. Vuelve a intentarlo.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override

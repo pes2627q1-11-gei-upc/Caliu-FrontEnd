@@ -1,5 +1,10 @@
 {
   "@@locale": "es",
+  "notificationSettingsTitle": "Notificaciones",
+  "notificationSettingsNearbyEvents": "Eventos cercanos",
+  "notificationSettingsChatMessages": "Mensajes del chat",
+  "notificationSettingsLoadError": "No se han podido cargar las preferencias de notificación. Vuelve a intentarlo.",
+  "notificationSettingsSaveError": "No se ha podido guardar la preferencia de notificación. Se ha deshecho el cambio. Vuelve a intentarlo.",
   "appTitle": "Caliu",
   "navHome": "Inicio",
   "navMap": "Mapa",
