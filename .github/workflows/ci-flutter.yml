@@ -76,8 +76,8 @@ jobs:
 
   # Web de testing: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
   # Només si analyze-test ha passat (format, analyze, tests, cobertura i SonarCloud).
-  # Concurrència només aquí (grup pages), no al workflow: un push nou no cancel·la analyze-test.
-  # build cancel·la una publicació anterior; deploy espera i no cancel·la el build del mateix run.
+  # Concurrència als jobs, no al workflow: un push nou no cancel·la analyze-test.
+  # build va al grup pages-build; només deploy usa pages, així un build nou no cancel·la un deploy en curs.
   build:
     needs: analyze-test
     if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
@@ -87,7 +87,7 @@ jobs:
       pages: write
       id-token: write
     concurrency:
-      group: pages
+      group: pages-build
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

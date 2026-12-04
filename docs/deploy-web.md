@@ -99,7 +99,7 @@ jobs:
     if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     concurrency:
-      group: pages
+      group: pages-build
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
