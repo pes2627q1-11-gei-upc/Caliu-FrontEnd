@@ -99,7 +99,7 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: flutter pub get
+      - run: flutter pub get --enforce-lockfile
       # Mateixa clau de Google Maps que l'app Android, guardada com a secret del repo.
       - name: Genera web/maps_config.js
         env:
