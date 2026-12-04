@@ -1,13 +1,11 @@
-import 'package:caliu/l10n/default_app_localizations.dart';
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_marker_icons.dart';
 import 'data/event_query.dart';
 import 'data/events_api.dart';
 import 'data/map_event_markers.dart';
@@ -104,8 +102,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   LatLng _focus = _cataloniaCenter;
   _LocationMode _locationMode = _LocationMode.noLocation;
   String? _locationBanner;
-  String? _markerOpenLabel;
-  AppLocalizations? _markerStrings;
+  double? _markerPixelRatio;
+  Map<(String, bool), BitmapDescriptor> _markerIcons = {};
   bool _permissionDeniedForever = false;
 
   /// Cerca manual comarca/municipi (mode sense ubicació).
@@ -147,17 +145,33 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _markerStrings = AppLocalizations.of(context);
-    final label = _markerStrings!.mapOpenInMaps;
-    if (_markerOpenLabel != label) {
-      _markerOpenLabel = label;
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    if (_markerPixelRatio != pixelRatio) {
+      _markerPixelRatio = pixelRatio;
+      unawaited(_prepareMarkerIcons(pixelRatio));
+    }
+  }
+
+  Future<void> _prepareMarkerIcons(double pixelRatio) async {
+    final icons = await Future.wait([
+      for (final category in eventMarkerStyles.keys)
+        for (final selected in [false, true])
+          EventMarkerIcons.load(
+            category,
+            selected: selected,
+            devicePixelRatio: pixelRatio,
+          ).then((icon) => MapEntry((category, selected), icon)),
+    ]);
+    if (!mounted || _markerPixelRatio != pixelRatio) return;
+    setState(() {
+      _markerIcons = Map.fromEntries(icons);
       if (_eventsById.isNotEmpty) {
         _applyMarkersFromEvents(
           _eventsById.values,
           recreateClusterManager: false,
         );
       }
-    }
+    });
   }
 
   @override
@@ -858,11 +872,14 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       events,
       clusterGeneration: _clusterGeneration,
       cluster: _clusteringEnabled,
-      openInMapsLabel: _markerOpenLabel,
-      displayTitle: (value) =>
-          localizeMessage(_markerStrings ?? defaultAppLocalizations, value),
+      selectedEventId: _selected?.id,
+      iconForEvent: (event) =>
+          _markerIcons[(
+            eventMarkerCategory(event.categories.firstOrNull),
+            event.id == _selected?.id,
+          )] ??
+          BitmapDescriptor.defaultMarker,
       onTap: _selectEvent,
-      onInfoWindowTap: _openInGoogleMaps,
       onClusterTap: _onClusterTap,
     );
     _clusterManagers = markerSet.clusterManagers;
@@ -924,12 +941,24 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }
 
   void _selectEvent(Event event) {
-    setState(() => _selected = _eventsById[event.id] ?? event);
+    setState(() {
+      _selected = _eventsById[event.id] ?? event;
+      _applyMarkersFromEvents(
+        _eventsById.values,
+        recreateClusterManager: false,
+      );
+    });
   }
 
   void _clearSelection() {
     if (_selected == null) return;
-    setState(() => _selected = null);
+    setState(() {
+      _selected = null;
+      _applyMarkersFromEvents(
+        _eventsById.values,
+        recreateClusterManager: false,
+      );
+    });
   }
 
   void _openDetail(Event event) {
@@ -945,13 +974,6 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         ),
       ),
     );
-  }
-
-  Future<void> _openInGoogleMaps(Event event) async {
-    final uri = event.googleMapsUri;
-    if (uri == null) return;
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok) _showMessage(AppLocalizations.of(context).mapOpenMapsError);
   }
 
   void _showMessage(String message) {

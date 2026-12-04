@@ -51,7 +51,7 @@ class FavoriteAlertsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Oblida l'estat local (en tancar o caducar la sessió).
+  /// Oblida l'estat carregat en memòria (en tancar o caducar la sessió).
   void clear() {
     ++_generation;
     _muted.clear();

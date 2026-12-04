@@ -4,7 +4,6 @@ import 'package:caliu/data/chat_controller.dart';
 import 'package:caliu/recommendations_screen.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/favorites_list.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 
 import 'dart:convert';
@@ -20,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/localized_test_app.dart';
+import 'support/favorites_mocks.dart';
 
 class _TestSession implements AuthSessionStore {
   String? token;
@@ -35,7 +35,7 @@ void main() {
   for (final language in ['en', 'es']) {
     testWidgets('bloc 2: login i validacions en $language', (tester) async {
       await tester.pumpWidget(
-        LocalizedTestApp(locale: Locale(language), home: LoginScreen()),
+        LocalizedTestApp(locale: Locale(language), home: const LoginScreen()),
       );
       await tester.pumpAndSettle();
       expect(

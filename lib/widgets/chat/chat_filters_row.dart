@@ -33,11 +33,14 @@ class ChatFiltersRow extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.tune, size: 14, color: CaliuColors.textMuted),
-                SizedBox(width: 4),
+                const Icon(Icons.tune, size: 14, color: CaliuColors.textMuted),
+                const SizedBox(width: 4),
                 Text(
                   AppLocalizations.of(context).chatUnderstood,
-                  style: TextStyle(color: CaliuColors.textMuted, fontSize: 12),
+                  style: const TextStyle(
+                    color: CaliuColors.textMuted,
+                    fontSize: 12,
+                  ),
                 ),
               ],
             ),

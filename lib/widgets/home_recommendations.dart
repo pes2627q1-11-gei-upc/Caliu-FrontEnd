@@ -226,17 +226,17 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
                     children: [
                       Text(
                         AppLocalizations.of(context).homeForYou,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: CaliuColors.red,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
                         AppLocalizations.of(context).homeRecommendations,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: CaliuColors.maroonDeep,
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -311,21 +311,21 @@ class _SeeAllCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 26,
                   backgroundColor: CaliuColors.red,
                   foregroundColor: Colors.white,
                   child: Icon(Icons.arrow_forward),
                 ),
-                SizedBox(height: 14),
+                const SizedBox(height: 14),
                 Text(
                   AppLocalizations.of(context).homeSeeAllRecommendations,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

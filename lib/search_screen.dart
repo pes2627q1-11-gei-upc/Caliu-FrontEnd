@@ -268,7 +268,7 @@ class _SearchScreenState extends State<SearchScreen> {
               toolbarHeight: 64,
               title: Text(
                 AppLocalizations.of(context).searchFilter,
-                style: TextStyle(fontWeight: FontWeight.w700),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               leading: IconButton(
                 tooltip: AppLocalizations.of(context).searchCloseFilters,
@@ -288,7 +288,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     child: FittedBox(
                       child: Text(
                         AppLocalizations.of(context).searchReset,
-                        style: TextStyle(color: CaliuColors.red),
+                        style: const TextStyle(color: CaliuColors.red),
                       ),
                     ),
                   ),
@@ -370,7 +370,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             const SizedBox(height: 28),
                             Text(
                               AppLocalizations.of(context).searchCategories,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: CaliuColors.red,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -609,7 +609,7 @@ class _SearchScreenState extends State<SearchScreen> {
         if (_locationsLoaded && _locations.isEmpty)
           Text(
             AppLocalizations.of(context).searchNoLocations,
-            style: TextStyle(color: CaliuColors.maroonDeep),
+            style: const TextStyle(color: CaliuColors.maroonDeep),
           ),
         if (_loadingLocations)
           const Padding(
@@ -659,7 +659,10 @@ class _SearchScreenState extends State<SearchScreen> {
       children: [
         Text(
           AppLocalizations.of(context).searchPrice,
-          style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
+          style: const TextStyle(
+            color: CaliuColors.red,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -693,7 +696,10 @@ class _SearchScreenState extends State<SearchScreen> {
       children: [
         Text(
           AppLocalizations.of(context).searchDateTime,
-          style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
+          style: const TextStyle(
+            color: CaliuColors.red,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 12),
         LayoutBuilder(
@@ -809,7 +815,7 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(
               child: Text(
                 AppLocalizations.of(context).searchRadius,
-                style: TextStyle(
+                style: const TextStyle(
                   color: CaliuColors.red,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1073,7 +1079,7 @@ class _SearchScreenState extends State<SearchScreen> {
       return Center(
         child: Text(
           AppLocalizations.of(context).searchEmpty,
-          style: TextStyle(color: CaliuColors.textMuted),
+          style: const TextStyle(color: CaliuColors.textMuted),
         ),
       );
     }

@@ -904,12 +904,6 @@ abstract class AppLocalizations {
   /// **'Error carregant l\'esdeveniment'**
   String get eventLoadError;
 
-  /// Text de la interfície: eventComingSoon.
-  ///
-  /// In ca, this message translates to:
-  /// **'{action} (properament)'**
-  String eventComingSoon(String action);
-
   /// Text de la interfície: eventInvalidOfficialUrl.
   ///
   /// In ca, this message translates to:
@@ -945,6 +939,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Compartir'**
   String get eventShare;
+
+  /// Etiqueta de la data al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Data'**
+  String get eventShareDate;
+
+  /// Etiqueta del lloc al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Lloc'**
+  String get eventSharePlace;
+
+  /// Avís quan falla el menú de compartir del dispositiu.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.'**
+  String get eventShareError;
 
   /// Text de la interfície: eventCalendarError.
   ///
@@ -3123,6 +3135,108 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Els preferits no tenen el format esperat.'**
   String get publicFavoritesFormatError;
+
+  /// Text de la interfície: goingButtonInactive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get goingButtonInactive;
+
+  /// Text de la interfície: goingButtonActive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs'**
+  String get goingButtonActive;
+
+  /// Text de la interfície: goingLoginDialogTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs?'**
+  String get goingLoginDialogTitle;
+
+  /// Text de la interfície: goingLoginDialogBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.'**
+  String get goingLoginDialogBody;
+
+  /// Text de la interfície: goingLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré».'**
+  String get goingLoginNotice;
+
+  /// Text de la interfície: goingUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut actualitzar «Hi aniré»'**
+  String get goingUpdateError;
+
+  /// Text de la interfície: goingSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per marcar «Hi aniré»'**
+  String get goingSessionRequired;
+
+  /// Text de la interfície: goingEventMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniment sense identificador'**
+  String get goingEventMissing;
+
+  /// Text de la interfície: profileGoingTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get profileGoingTab;
+
+  /// Text de la interfície: goingListLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans.'**
+  String get goingListLoginNotice;
+
+  /// Text de la interfície: goingListLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans'**
+  String get goingListLoginTitle;
+
+  /// Text de la interfície: goingRemoved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniràs'**
+  String get goingRemoved;
+
+  /// Text de la interfície: goingRemoveTooltip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniré'**
+  String get goingRemoveTooltip;
+
+  /// Text de la interfície: goingRestoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut tornar a marcar «Hi aniré»'**
+  String get goingRestoreError;
+
+  /// Text de la interfície: goingLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els teus plans'**
+  String get goingLoadError;
+
+  /// Text de la interfície: goingEmptyTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens cap pla'**
+  String get goingEmptyTitle;
+
+  /// Text de la interfície: goingEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.'**
+  String get goingEmptyBody;
 
   /// Text de la interfície: registerTermsRequired.
   ///

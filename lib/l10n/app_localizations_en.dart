@@ -450,11 +450,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventLoadError => 'Could not load the event';
 
   @override
-  String eventComingSoon(String action) {
-    return '$action (coming soon)';
-  }
-
-  @override
   String get eventInvalidOfficialUrl => 'The official link is invalid';
 
   @override
@@ -471,6 +466,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventShare => 'Share';
+
+  @override
+  String get eventShareDate => 'Date';
+
+  @override
+  String get eventSharePlace => 'Location';
+
+  @override
+  String get eventShareError => 'Could not share the event. Please try again.';
 
   @override
   String get eventCalendarError => 'Could not open Google Calendar';
@@ -1865,6 +1869,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get publicFavoritesFormatError =>
       'The favorites do not have the expected format.';
+
+  @override
+  String get goingButtonInactive => 'I\'m going';
+
+  @override
+  String get goingButtonActive => 'You\'re going';
+
+  @override
+  String get goingLoginDialogTitle => 'Are you going?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Sign in to mark “I\'m going” and have your plans on any device.';
+
+  @override
+  String get goingLoginNotice => 'Sign in to mark “I\'m going”.';
+
+  @override
+  String get goingUpdateError => 'Could not update “I\'m going”';
+
+  @override
+  String get goingSessionRequired => 'You need to sign in to mark “I\'m going”';
+
+  @override
+  String get goingEventMissing => 'Event without an identifier';
+
+  @override
+  String get profileGoingTab => 'I\'m going';
+
+  @override
+  String get goingListLoginNotice => 'Sign in to see your plans.';
+
+  @override
+  String get goingListLoginTitle => 'Sign in to see your plans';
+
+  @override
+  String get goingRemoved => 'You\'re no longer going';
+
+  @override
+  String get goingRemoveTooltip => 'I\'m not going anymore';
+
+  @override
+  String get goingRestoreError => 'Could not mark “I\'m going” again';
+
+  @override
+  String get goingLoadError => 'Could not load your plans';
+
+  @override
+  String get goingEmptyTitle => 'You don\'t have any plans yet';
+
+  @override
+  String get goingEmptyBody =>
+      'Tap “I\'m going” on an event and you\'ll find it here, with all your plans at hand.';
 
   @override
   String get registerTermsRequired =>

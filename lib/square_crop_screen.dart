@@ -72,7 +72,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                 Text(
                   AppLocalizations.of(context).profileCropInstructions,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
+                  style: const TextStyle(color: Colors.white70),
                 ),
                 Expanded(
                   child: Center(
