@@ -6,7 +6,6 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/event.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/user_data_sync.dart';
 import 'package:caliu/login_screen.dart';
@@ -17,6 +16,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'support/localized_test_app.dart';
+import 'support/favorites_mocks.dart';
 
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 

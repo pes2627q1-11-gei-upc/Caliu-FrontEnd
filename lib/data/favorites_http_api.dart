@@ -138,7 +138,8 @@ class FavoritesHttpClient {
   }
 }
 
-/// Preferits contra el backend real (substitueix [MockFavoritesApi]).
+/// Preferits contra el backend (tasca #207). L'app no en desa cap còpia al
+/// dispositiu (tasca #292).
 class HttpFavoritesApi implements FavoritesApi {
   HttpFavoritesApi(this._client);
 
@@ -161,8 +162,8 @@ class HttpFavoritesApi implements FavoritesApi {
       (await _client.fetchFavorites()).any((f) => f.$1.id == eventId);
 }
 
-/// Alertes dels preferits contra el backend real (substitueix
-/// [MockFavoriteAlertsApi]). L'estat surt del mateix `GET` dels preferits.
+/// Alertes dels preferits contra el backend (tasca #207). L'estat surt del
+/// mateix `GET` dels preferits.
 class HttpFavoriteAlertsApi implements FavoriteAlertsApi {
   HttpFavoriteAlertsApi(this._client);
 
