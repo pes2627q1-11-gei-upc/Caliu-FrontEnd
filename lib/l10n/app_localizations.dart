@@ -178,6 +178,48 @@ abstract class AppLocalizations {
   /// **'No s’ha pogut desar l’idioma. Torna-ho a provar.'**
   String get languageSaveError;
 
+  /// Títol de l'interruptor d'ubicació al perfil (#301)
+  ///
+  /// In ca, this message translates to:
+  /// **'Usar la meva ubicació'**
+  String get locationPrefTitle;
+
+  /// Subtítol quan l'ús de la ubicació està activat
+  ///
+  /// In ca, this message translates to:
+  /// **'El mapa es centra on ets.'**
+  String get locationPrefOnSubtitle;
+
+  /// Subtítol quan l'ús de la ubicació està desactivat
+  ///
+  /// In ca, this message translates to:
+  /// **'Desactivada: el mapa funciona sense ubicació.'**
+  String get locationPrefOffSubtitle;
+
+  /// Avís que el permís d'ubicació el gestiona el sistema operatiu
+  ///
+  /// In ca, this message translates to:
+  /// **'Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.'**
+  String get locationPrefOsNote;
+
+  /// Botó per obrir la configuració del sistema des del perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir configuració del sistema'**
+  String get locationPrefOpenSettings;
+
+  /// Error en desar l'interruptor d'ubicació
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.'**
+  String get locationSaveError;
+
+  /// Banner del mapa quan l'usuari ha desactivat la ubicació a l'app
+  ///
+  /// In ca, this message translates to:
+  /// **'Has desactivat la ubicació. Pots tornar-la a activar al Perfil.'**
+  String get mapBannerDisabledByUser;
+
   /// Text de la interfície: profileSessionReadError.
   ///
   /// In ca, this message translates to:

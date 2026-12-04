@@ -52,6 +52,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the language. Please try again.';
 
   @override
+  String get locationPrefTitle => 'Use my location';
+
+  @override
+  String get locationPrefOnSubtitle => 'The map centers on where you are.';
+
+  @override
+  String get locationPrefOffSubtitle => 'Off: the map works without location.';
+
+  @override
+  String get locationPrefOsNote =>
+      'Caliu cannot remove the system permission. To revoke it completely, do it in your device settings.';
+
+  @override
+  String get locationPrefOpenSettings => 'Open system settings';
+
+  @override
+  String get locationSaveError =>
+      'Could not save the location preference. Please try again.';
+
+  @override
+  String get mapBannerDisabledByUser =>
+      'You turned location off. You can turn it back on in Profile.';
+
+  @override
   String get profileSessionReadError =>
       'Could not read the session saved on this device.';
 
