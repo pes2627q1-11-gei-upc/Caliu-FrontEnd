@@ -140,7 +140,7 @@ L'app final és **només Android**, però també es compila per a web perquè la
 
 **https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/**
 
-- Es publica automàticament a **cada merge a `development`** (workflow [`deploy-web.yml`](.github/workflows/deploy-web.yml), 3–5 min).
+- Es publica a **cada push a `development`** si el CI passa (format, anàlisi, tests i SonarCloud). Workflow [`ci-flutter.yml`](.github/workflows/ci-flutter.yml). També es pot llançar a mà.
 - Fa servir l'API de Render (`https://caliu-api.onrender.com`).
 - Si no veus l'últim canvi: **Ctrl + Shift + R** (el navegador guarda la versió anterior uns minuts).
 
