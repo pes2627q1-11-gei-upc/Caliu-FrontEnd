@@ -876,6 +876,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achievementsRetry => 'Volver a intentar';
 
   @override
+  String get achievementsRefresh => 'Actualizar';
+
+  @override
   String get achievementsEmpty => 'Todavía no hay logros disponibles';
 
   @override

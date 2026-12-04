@@ -6,7 +6,6 @@ import 'achievements_screen.dart';
 import 'activity_list.dart';
 import 'attended_list.dart';
 import 'config.dart';
-import 'data/achievements_api.dart';
 import 'data/activity_api.dart';
 import 'data/attended_api.dart';
 import 'data/auth_api.dart';
@@ -762,21 +761,19 @@ class _ProfileScreenState extends State<ProfileScreen>
                   style: const TextStyle(color: CaliuColors.red),
                 ),
               ],
-              // Catàleg de medalles (tasca #177): amagat fins que es pugui
-              // carregar el progrés real del compte.
-              if (achievementsAvailable) ...[
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  key: const Key('open-achievements'),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const AchievementsScreen(),
-                    ),
+              // Catàleg de medalles (tasca #177) amb el progrés real del
+              // compte, que el backend actualitza en cada check-in (#248).
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('open-achievements'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AchievementsScreen(),
                   ),
-                  icon: const Icon(Icons.emoji_events_outlined),
-                  label: Text(AppLocalizations.of(context).profileAchievements),
                 ),
-              ],
+                icon: const Icon(Icons.emoji_events_outlined),
+                label: Text(AppLocalizations.of(context).profileAchievements),
+              ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _loggingOut ? null : _logout,

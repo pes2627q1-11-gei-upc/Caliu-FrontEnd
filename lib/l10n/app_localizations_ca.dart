@@ -879,6 +879,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get achievementsRetry => 'Tornar a provar';
 
   @override
+  String get achievementsRefresh => 'Actualitza';
+
+  @override
   String get achievementsEmpty => 'Encara no hi ha assoliments disponibles';
 
   @override

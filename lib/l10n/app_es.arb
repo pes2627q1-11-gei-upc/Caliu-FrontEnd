@@ -248,6 +248,7 @@
   "achievementsLoginTitle": "Inicia sesión para ver tus logros",
   "achievementsSignIn": "Iniciar sesión",
   "achievementsRetry": "Volver a intentar",
+  "achievementsRefresh": "Actualizar",
   "achievementsEmpty": "Todavía no hay logros disponibles",
   "achievementsCollection": "{unlocked} de {total, plural, one{{total} medalla} other{{total} medallas}}",
   "achievementsComplete": "¡Has completado la colección!",

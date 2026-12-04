@@ -248,6 +248,7 @@
   "achievementsLoginTitle": "Sign in to view your achievements",
   "achievementsSignIn": "Sign in",
   "achievementsRetry": "Try again",
+  "achievementsRefresh": "Refresh",
   "achievementsEmpty": "No achievements are available yet",
   "achievementsCollection": "{unlocked} of {total, plural, one{{total} medal} other{{total} medals}}",
   "achievementsComplete": "You completed the collection!",

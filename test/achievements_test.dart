@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'support/localized_test_app.dart';
 
 import 'package:caliu/achievements_screen.dart';
@@ -69,6 +71,42 @@ class _FakeLogin extends StatelessWidget {
   }
 }
 
+const _halfPlusOne = Achievement(
+  id: 'half',
+  title: 'Explorador cultural',
+  description: 'Assisteix a 5 actes culturals.',
+  target: 5,
+  progress: 4,
+  icon: 'explore',
+);
+const _halfUnlocked = Achievement(
+  id: 'half',
+  title: 'Explorador cultural',
+  description: 'Assisteix a 5 actes culturals.',
+  target: 5,
+  progress: 5,
+  icon: 'explore',
+);
+
+/// Respon cada crida amb el següent element: una llista, un error o un
+/// Future pendent. L'últim es repeteix.
+class _ScriptedApi implements AchievementsApi {
+  _ScriptedApi(this.responses);
+
+  final List<Object> responses;
+  int calls = 0;
+
+  @override
+  Future<List<Achievement>> fetchAchievements() async {
+    final response =
+        responses[calls < responses.length ? calls : responses.length - 1];
+    calls++;
+    if (response is AchievementsApiException) throw response;
+    if (response is Future<List<Achievement>>) return response;
+    return response as List<Achievement>;
+  }
+}
+
 class _FlakyApi implements AchievementsApi {
   int failures = 1;
 
@@ -102,12 +140,10 @@ MockAchievementsApi _api(List<Achievement> seed, {AuthSessionStore? session}) =>
     MockAchievementsApi(seed: seed, session: session, latency: Duration.zero);
 
 void main() {
-  group('Accés amagat fins que hi hagi progrés real (revisió PR #34)', () {
-    test('per defecte, els assoliments no estan disponibles', () {
-      expect(achievementsAvailable, isFalse);
-    });
-
-    testWidgets('el perfil no mostra el botó «Assoliments»', (tester) async {
+  group('Accés des del perfil amb el progrés real (tasca #251)', () {
+    testWidgets('el perfil mostra el botó «Assoliments» i obre la pantalla', (
+      tester,
+    ) async {
       final session = _MemorySession()..token = 'test-token';
       final authApi = AuthApi(
         client: MockClient((request) async {
@@ -144,8 +180,157 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Nuria_42'), findsOneWidget);
-      expect(find.text('Assoliments'), findsNothing);
-      expect(find.byKey(const Key('open-achievements')), findsNothing);
+      final button = find.byKey(const Key('open-achievements'));
+      await tester.ensureVisible(button);
+      expect(button, findsOneWidget);
+
+      await tester.tap(button);
+      // L'API per defecte llegeix la sessió del dispositiu, que als tests no
+      // respon: només cal comprovar que s'obre la pantalla.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(AchievementsScreen), findsOneWidget);
+    });
+  });
+
+  group('Refresc del progrés (tasca #251)', () {
+    testWidgets('el botó «Actualitza» mostra el progrés nou', (tester) async {
+      final api = _ScriptedApi([
+        const [_done, _half],
+        const [_done, _halfPlusOne],
+      ]);
+      await _pump(tester, api);
+      expect(find.text('3/5'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Actualitza'));
+      await tester.pumpAndSettle();
+
+      expect(api.calls, 2);
+      expect(find.text('4/5'), findsOneWidget);
+      expect(find.text('3/5'), findsNothing);
+    });
+
+    testWidgets('estirar cap avall també recarrega', (tester) async {
+      final api = _ScriptedApi([
+        const [_done, _half],
+        const [_done, _halfUnlocked],
+      ]);
+      await _pump(tester, api);
+      expect(find.text('1 de 2 medalles'), findsOneWidget);
+
+      await tester.fling(
+        find.byType(CustomScrollView),
+        const Offset(0, 400),
+        1000,
+      );
+      await tester.pumpAndSettle();
+
+      expect(api.calls, 2);
+      expect(find.text('2 de 2 medalles'), findsOneWidget);
+    });
+
+    testWidgets('en tornar a l\'app es recarrega el progrés', (tester) async {
+      final api = _ScriptedApi([
+        const [_done, _half],
+        const [_done, _halfPlusOne],
+      ]);
+      await _pump(tester, api);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(api.calls, 2);
+      expect(find.text('4/5'), findsOneWidget);
+    });
+
+    testWidgets('si el refresc falla, es mantenen les medalles i s\'avisa', (
+      tester,
+    ) async {
+      final api = _ScriptedApi([
+        const [_done, _half],
+        const AchievementsApiException('Error de xarxa', statusCode: 503),
+      ]);
+      await _pump(tester, api);
+
+      await tester.tap(find.byTooltip('Actualitza'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 de 2 medalles'), findsOneWidget);
+      expect(find.text('3/5'), findsOneWidget);
+      expect(find.widgetWithText(SnackBar, 'Error de xarxa'), findsOneWidget);
+    });
+
+    testWidgets('si la sessió ha caducat, demana iniciar-la', (tester) async {
+      final api = _ScriptedApi([
+        const [_done, _half],
+        const AchievementsApiException(
+          'i18n.achievementsSessionRequired',
+          statusCode: 401,
+        ),
+      ]);
+      await _pump(tester, api);
+
+      await tester.tap(find.byTooltip('Actualitza'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Inicia sessió per veure els teus assoliments'),
+        findsOneWidget,
+      );
+      expect(find.text('1 de 2 medalles'), findsNothing);
+    });
+
+    testWidgets('mentre actualitza, el botó no es pot tornar a prémer', (
+      tester,
+    ) async {
+      final pending = Completer<List<Achievement>>();
+      final api = _ScriptedApi([
+        const [_done, _half],
+        pending.future,
+      ]);
+      await _pump(tester, api);
+
+      await tester.tap(find.byTooltip('Actualitza'));
+      await tester.pump();
+      final button = tester.widget<IconButton>(
+        find.byKey(const Key('achievements-refresh')),
+      );
+      expect(button.onPressed, isNull);
+      expect(find.text('1 de 2 medalles'), findsOneWidget);
+
+      pending.complete(const [_done, _halfPlusOne]);
+      await tester.pumpAndSettle();
+      expect(find.text('4/5'), findsOneWidget);
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('achievements-refresh')))
+            .onPressed,
+        isNotNull,
+      );
+    });
+
+    testWidgets('una resposta antiga no sobreescriu la més nova', (
+      tester,
+    ) async {
+      final slow = Completer<List<Achievement>>();
+      final api = _ScriptedApi([
+        const [_done, _half],
+        slow.future,
+        const [_done, _halfUnlocked],
+      ]);
+      await _pump(tester, api);
+
+      await tester.tap(find.byTooltip('Actualitza'));
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text('2 de 2 medalles'), findsOneWidget);
+
+      slow.complete(const [_done, _half]);
+      await tester.pumpAndSettle();
+      expect(find.text('2 de 2 medalles'), findsOneWidget);
     });
   });
 

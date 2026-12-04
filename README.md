@@ -28,6 +28,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 - **Mapa** amb esdeveniments propers (geolocalització) i **clustering** de marcadors (#114; el zoom en tocar un clúster és la #115).
 - **Fitxa** d’esdeveniment amb imatge, categories, lloc i enllaç web oficial quan hi ha `url`. **Veure ruta** obre les indicacions a Google Maps quan l’esdeveniment té una ubicació o un lloc concret.
 - **Compartir** des de la fitxa obre el menú del dispositiu amb les dades originals, la mateixa data i horari que la fitxa, les etiquetes traduïdes i l’enllaç oficial HTTP/HTTPS quan està disponible. No genera cap enllaç públic de Caliu.
+- **Assoliments** des de **Perfil → Compte**: catàleg de medalles amb el progrés real del compte (`GET /achievements`). El check-in hi compta a l'instant, i la pantalla es recarrega en estirar cap avall, amb el botó «Actualitza» i en tornar a l'app (#251).
 - **Cerca i filtres** (text, categories/chips, radi).
 - Parla amb el backend **només** per HTTP/JSON; contracte: OpenAPI del repo backend.
 - **Veure al mapa** des de la fitxa centra el mapa de Caliu en l’esdeveniment i obre la previsualització del marcador quan hi ha coordenades.

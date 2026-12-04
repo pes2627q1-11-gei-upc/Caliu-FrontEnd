@@ -10,6 +10,11 @@ import 'theme/caliu_colors.dart';
 /// Catàleg complet d'assoliments amb el progrés de l'usuari (tasca #177,
 /// H.U #59): recompte, medalles amb barra de progrés i, en gris, les que
 /// encara no s'han desbloquejat.
+///
+/// El backend actualitza el progrés en cada check-in (H.U #18). La pantalla
+/// el torna a demanar (tasca #251) en estirar cap avall, amb el botó
+/// «Actualitza» i quan l'app torna al primer pla. Si un refresc falla, es
+/// mantenen les medalles que ja es mostraven i s'avisa amb un SnackBar.
 class AchievementsScreen extends StatefulWidget {
   const AchievementsScreen({super.key, this.api, this.loginBuilder});
 
@@ -23,35 +28,73 @@ class AchievementsScreen extends StatefulWidget {
   State<AchievementsScreen> createState() => _AchievementsScreenState();
 }
 
-class _AchievementsScreenState extends State<AchievementsScreen> {
+class _AchievementsScreenState extends State<AchievementsScreen>
+    with WidgetsBindingObserver {
   late final AchievementsApi _api = widget.api ?? createAchievementsApi();
 
   List<Achievement>? _achievements;
   AchievementsApiException? _error;
+  bool _refreshing = false;
+
+  /// Només s'aplica la resposta de l'última petició.
+  int _requestId = 0;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Tasca #251: en tornar a l'app (p. ex. després d'un check-in) es
+  /// recarrega el progrés.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _load();
+  }
+
   Future<void> _load() async {
-    setState(() => _error = null);
+    final requestId = ++_requestId;
+    final hadData = _achievements != null && _error == null;
+    setState(() {
+      _refreshing = hadData;
+      if (!hadData) _error = null;
+    });
+    AchievementsApiException? failure;
+    List<Achievement>? achievements;
     try {
-      final achievements = await _api.fetchAchievements();
-      if (!mounted) return;
-      setState(() => _achievements = achievements);
+      achievements = await _api.fetchAchievements();
     } on AchievementsApiException catch (e) {
-      if (!mounted) return;
-      setState(() => _error = e);
+      failure = e;
     } catch (_) {
-      if (!mounted) return;
-      setState(
-        () => _error = const AchievementsApiException(
-          'i18n.achievementsLoadError',
+      failure = const AchievementsApiException('i18n.achievementsLoadError');
+    }
+    if (!mounted || requestId != _requestId) return;
+
+    // Un refresc que falla no amaga el progrés que ja es veia, tret que la
+    // sessió hagi caducat: llavors cal tornar a iniciar-la.
+    if (failure != null && hadData && !failure.isUnauthorized) {
+      setState(() => _refreshing = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizeMessage(AppLocalizations.of(context), failure.message),
+          ),
         ),
       );
+      return;
     }
+    setState(() {
+      _refreshing = false;
+      _error = failure;
+      if (achievements != null) _achievements = achievements;
+    });
   }
 
   Future<void> _login() async {
@@ -84,6 +127,23 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
         title: Text(AppLocalizations.of(context).achievementsTitle),
+        actions: [
+          IconButton(
+            key: const Key('achievements-refresh'),
+            tooltip: AppLocalizations.of(context).achievementsRefresh,
+            onPressed: _refreshing ? null : _load,
+            icon: _refreshing
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.refresh),
+          ),
+        ],
       ),
       body: _buildBody(),
     );

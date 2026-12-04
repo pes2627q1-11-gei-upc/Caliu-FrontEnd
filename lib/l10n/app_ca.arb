@@ -1086,6 +1086,10 @@
   "@achievementsRetry": {
     "description": "Text de la interfície: achievementsRetry."
   },
+  "achievementsRefresh": "Actualitza",
+  "@achievementsRefresh": {
+    "description": "Botó per tornar a carregar el progrés dels assoliments (tasca #251)."
+  },
   "achievementsEmpty": "Encara no hi ha assoliments disponibles",
   "@achievementsEmpty": {
     "description": "Text de la interfície: achievementsEmpty."

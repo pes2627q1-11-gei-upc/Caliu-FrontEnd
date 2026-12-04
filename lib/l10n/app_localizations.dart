@@ -1588,6 +1588,12 @@ abstract class AppLocalizations {
   /// **'Tornar a provar'**
   String get achievementsRetry;
 
+  /// Botó per tornar a carregar el progrés dels assoliments (tasca #251).
+  ///
+  /// In ca, this message translates to:
+  /// **'Actualitza'**
+  String get achievementsRefresh;
+
   /// Text de la interfície: achievementsEmpty.
   ///
   /// In ca, this message translates to:

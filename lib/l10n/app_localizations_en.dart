@@ -866,6 +866,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achievementsRetry => 'Try again';
 
   @override
+  String get achievementsRefresh => 'Refresh';
+
+  @override
   String get achievementsEmpty => 'No achievements are available yet';
 
   @override
