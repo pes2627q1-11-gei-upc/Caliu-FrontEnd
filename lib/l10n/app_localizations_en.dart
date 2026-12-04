@@ -1978,4 +1978,62 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get checkInButton => 'Check in';
+
+  @override
+  String get checkInLoading => 'Verifying attendance…';
+
+  @override
+  String get checkInConfirmed => 'Attendance confirmed!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'Your attendance was already confirmed.';
+
+  @override
+  String get checkInTooFar =>
+      'You are too far away. Move within 200 m of the event and try again.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'Check-in is only available during the event, with a 30-minute margin before and after.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'Your location is not accurate enough. Find a place with a better GPS signal and try again.';
+
+  @override
+  String get checkInNoLocation =>
+      'This event has no location, so check-in is unavailable.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'The check-in data is invalid. Please try again.';
+
+  @override
+  String get checkInSessionRequired => 'Sign in to confirm your attendance.';
+
+  @override
+  String get checkInNotFound =>
+      'The event was not found. Open its details again.';
+
+  @override
+  String get checkInNetworkError =>
+      'Could not connect to confirm attendance. Please try again.';
+
+  @override
+  String get checkInResponseError =>
+      'Could not read the check-in response. Please try again.';
+
+  @override
+  String get checkInError => 'Could not confirm attendance. Please try again.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Check-in requires your device location. Enable it from the map, then return to these details. It will only be sent to the server when you confirm attendance.';
+
+  @override
+  String get checkInOpenMap => 'Open the map';
 }

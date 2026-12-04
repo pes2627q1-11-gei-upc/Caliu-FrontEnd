@@ -536,5 +536,21 @@
   "calendarEmptyMonth": "You have no favorite events or plans marked as going this month.",
   "calendarEmptyDay": "You have no events for this day.",
   "calendarEventSource": "Favorites and going",
-  "calendarEventCount": "{count, plural, =0{No events} =1{1 event} other{{count} events}}"
+  "calendarEventCount": "{count, plural, =0{No events} =1{1 event} other{{count} events}}",
+  "checkInButton": "Check in",
+  "checkInLoading": "Verifying attendance…",
+  "checkInConfirmed": "Attendance confirmed!",
+  "checkInAlreadyConfirmed": "Your attendance was already confirmed.",
+  "checkInTooFar": "You are too far away. Move within 200 m of the event and try again.",
+  "checkInOutsideTimeWindow": "Check-in is only available during the event, with a 30-minute margin before and after.",
+  "checkInLowAccuracy": "Your location is not accurate enough. Find a place with a better GPS signal and try again.",
+  "checkInNoLocation": "This event has no location, so check-in is unavailable.",
+  "checkInInvalidRequest": "The check-in data is invalid. Please try again.",
+  "checkInSessionRequired": "Sign in to confirm your attendance.",
+  "checkInNotFound": "The event was not found. Open its details again.",
+  "checkInNetworkError": "Could not connect to confirm attendance. Please try again.",
+  "checkInResponseError": "Could not read the check-in response. Please try again.",
+  "checkInError": "Could not confirm attendance. Please try again.",
+  "checkInLocationRequired": "Check-in requires your device location. Enable it from the map, then return to these details. It will only be sent to the server when you confirm attendance.",
+  "checkInOpenMap": "Open the map"
 }

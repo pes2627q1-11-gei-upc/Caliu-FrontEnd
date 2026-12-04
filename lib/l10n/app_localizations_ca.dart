@@ -2016,4 +2016,64 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get checkInButton => 'Fer check-in';
+
+  @override
+  String get checkInLoading => 'Verificant assistència…';
+
+  @override
+  String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'La teva assistència ja estava confirmada.';
+
+  @override
+  String get checkInTooFar =>
+      'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.';
+
+  @override
+  String get checkInNoLocation =>
+      'Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'Les dades del check-in no són vàlides. Torna-ho a provar.';
+
+  @override
+  String get checkInSessionRequired =>
+      'Inicia sessió per confirmar la teva assistència.';
+
+  @override
+  String get checkInNotFound =>
+      'No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.';
+
+  @override
+  String get checkInNetworkError =>
+      'No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInResponseError =>
+      'No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.';
+
+  @override
+  String get checkInError =>
+      'No s’ha pogut confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Cal la ubicació del dispositiu per fer check-in. Activa-la des del mapa i torna a aquesta fitxa. Només s’enviarà al servidor quan confirmis l’assistència.';
+
+  @override
+  String get checkInOpenMap => 'Obrir el mapa';
 }

@@ -536,5 +536,21 @@
   "calendarEmptyMonth": "Este mes no tienes eventos favoritos ni planes «Iré».",
   "calendarEmptyDay": "No tienes eventos para este día.",
   "calendarEventSource": "Favoritos e «Iré»",
-  "calendarEventCount": "{count, plural, =0{Ningún evento} =1{1 evento} other{{count} eventos}}"
+  "calendarEventCount": "{count, plural, =0{Ningún evento} =1{1 evento} other{{count} eventos}}",
+  "checkInButton": "Hacer check-in",
+  "checkInLoading": "Verificando asistencia…",
+  "checkInConfirmed": "¡Asistencia confirmada!",
+  "checkInAlreadyConfirmed": "Tu asistencia ya estaba confirmada.",
+  "checkInTooFar": "Estás demasiado lejos. Acércate a menos de 200 m del evento e inténtalo de nuevo.",
+  "checkInOutsideTimeWindow": "El check-in solo está disponible durante el evento, con 30 minutos de margen antes y después.",
+  "checkInLowAccuracy": "La ubicación no es suficientemente precisa. Busca un lugar con mejor señal GPS e inténtalo de nuevo.",
+  "checkInNoLocation": "Este evento no tiene ubicación y no se puede hacer check-in.",
+  "checkInInvalidRequest": "Los datos del check-in no son válidos. Inténtalo de nuevo.",
+  "checkInSessionRequired": "Inicia sesión para confirmar tu asistencia.",
+  "checkInNotFound": "No se ha encontrado el evento. Vuelve a abrir su ficha.",
+  "checkInNetworkError": "No se ha podido conectar para confirmar la asistencia. Inténtalo de nuevo.",
+  "checkInResponseError": "No se ha podido interpretar la respuesta del check-in. Inténtalo de nuevo.",
+  "checkInError": "No se ha podido confirmar la asistencia. Inténtalo de nuevo.",
+  "checkInLocationRequired": "Necesitas la ubicación del dispositivo para hacer check-in. Actívala desde el mapa y vuelve a esta ficha. Solo se enviará al servidor cuando confirmes la asistencia.",
+  "checkInOpenMap": "Abrir el mapa"
 }
