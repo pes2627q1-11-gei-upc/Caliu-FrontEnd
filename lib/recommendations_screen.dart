@@ -10,6 +10,7 @@ import 'data/event.dart';
 import 'data/favorites_controller.dart';
 import 'data/recommendations_api.dart';
 import 'data/recommendations_location.dart';
+import 'data/user_data_sync.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -22,11 +23,9 @@ export 'data/recommendations_location.dart' show RecommendationsLocation;
 /// els preferits, les preferències i la ubicació de l'usuari.
 ///
 /// No mostra els esdeveniments que ja són preferits: el backend exclou els
-/// que té desats, però els preferits de l'app encara són locals
-/// (`MockFavoritesApi`) i es filtren aquí; en marcar-ne un, desapareix a
-/// l'instant. Quan canvien els preferits es tornen a demanar les
-/// recomanacions (tasca #160): ara només hi té efecte el filtre local, i
-/// quan els preferits es desin al backend també s'ajustarà l'ordre.
+/// que té desats, i aquí també es filtren els de [FavoritesController] perquè,
+/// en marcar-ne un, desaparegui a l'instant sense esperar la resposta. Quan
+/// canvien els preferits es tornen a demanar les recomanacions (tasca #160).
 class RecommendationsScreen extends StatefulWidget {
   const RecommendationsScreen({
     super.key,
@@ -238,7 +237,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       ),
     );
     if (loggedIn == true && mounted) {
-      await _favorites.load();
+      await UserDataSync.reloadFavorites(_favorites);
       // Carregar els preferits pot programar un refresc: ja carreguem ara.
       _refreshTimer?.cancel();
       if (mounted) await _load();

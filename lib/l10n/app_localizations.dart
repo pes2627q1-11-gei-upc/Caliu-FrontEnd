@@ -850,12 +850,6 @@ abstract class AppLocalizations {
   /// **'Error carregant l\'esdeveniment'**
   String get eventLoadError;
 
-  /// Text de la interfície: eventComingSoon.
-  ///
-  /// In ca, this message translates to:
-  /// **'{action} (properament)'**
-  String eventComingSoon(String action);
-
   /// Text de la interfície: eventInvalidOfficialUrl.
   ///
   /// In ca, this message translates to:
@@ -891,6 +885,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Compartir'**
   String get eventShare;
+
+  /// Etiqueta de la data al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Data'**
+  String get eventShareDate;
+
+  /// Etiqueta del lloc al text compartit d’un esdeveniment.
+  ///
+  /// In ca, this message translates to:
+  /// **'Lloc'**
+  String get eventSharePlace;
+
+  /// Avís quan falla el menú de compartir del dispositiu.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.'**
+  String get eventShareError;
 
   /// Text de la interfície: eventCalendarError.
   ///
@@ -2937,6 +2949,264 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{date} · {time}'**
   String chatHistoryDateTime(String date, String time);
+
+  /// Text de la interfície: profileSocialTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Social'**
+  String get profileSocialTab;
+
+  /// Text de la interfície: socialSearchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca usuaris pel nom'**
+  String get socialSearchHint;
+
+  /// Text de la interfície: socialSearchClear.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborra la cerca'**
+  String get socialSearchClear;
+
+  /// Text de la interfície: socialSearchIdleTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Troba altres usuaris'**
+  String get socialSearchIdleTitle;
+
+  /// Text de la interfície: socialSearchIdleBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.'**
+  String get socialSearchIdleBody;
+
+  /// Text de la interfície: socialSearchTooShort.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu almenys 2 caràcters'**
+  String get socialSearchTooShort;
+
+  /// Text de la interfície: socialSearchNoResults.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha trobat cap usuari'**
+  String get socialSearchNoResults;
+
+  /// Text de la interfície: socialSearchNoResultsBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Prova amb una altra part del nom d\'usuari.'**
+  String get socialSearchNoResultsBody;
+
+  /// Text de la interfície: socialSearchSignInTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per cercar usuaris'**
+  String get socialSearchSignInTitle;
+
+  /// Text de la interfície: socialSearchLoadMoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar més resultats'**
+  String get socialSearchLoadMoreError;
+
+  /// Text de la interfície: socialSearchError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca'**
+  String get socialSearchError;
+
+  /// Text de la interfície: socialSearchSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per cercar usuaris'**
+  String get socialSearchSessionRequired;
+
+  /// Text de la interfície: socialSearchApiError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut fer la cerca. Torna-ho a provar.'**
+  String get socialSearchApiError;
+
+  /// Text de la interfície: socialSearchFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'La resposta de la cerca no té el format esperat.'**
+  String get socialSearchFormatError;
+
+  /// Text de la interfície: followListYou.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tu'**
+  String get followListYou;
+
+  /// Text de la interfície: publicFavoritesTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits'**
+  String get publicFavoritesTitle;
+
+  /// Text de la interfície: publicFavoritesEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no té cap preferit'**
+  String get publicFavoritesEmpty;
+
+  /// Text de la interfície: publicFavoritesError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesError;
+
+  /// Text de la interfície: publicFavoritesApiLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els preferits'**
+  String get publicFavoritesApiLoadError;
+
+  /// Text de la interfície: publicFavoritesFormatError.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els preferits no tenen el format esperat.'**
+  String get publicFavoritesFormatError;
+
+  /// Text de la interfície: goingButtonInactive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get goingButtonInactive;
+
+  /// Text de la interfície: goingButtonActive.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs'**
+  String get goingButtonActive;
+
+  /// Text de la interfície: goingLoginDialogTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniràs?'**
+  String get goingLoginDialogTitle;
+
+  /// Text de la interfície: goingLoginDialogBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.'**
+  String get goingLoginDialogBody;
+
+  /// Text de la interfície: goingLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per marcar «Hi aniré».'**
+  String get goingLoginNotice;
+
+  /// Text de la interfície: goingUpdateError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut actualitzar «Hi aniré»'**
+  String get goingUpdateError;
+
+  /// Text de la interfície: goingSessionRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal iniciar sessió per marcar «Hi aniré»'**
+  String get goingSessionRequired;
+
+  /// Text de la interfície: goingEventMissing.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniment sense identificador'**
+  String get goingEventMissing;
+
+  /// Text de la interfície: profileGoingTab.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get profileGoingTab;
+
+  /// Text de la interfície: goingListLoginNotice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans.'**
+  String get goingListLoginNotice;
+
+  /// Text de la interfície: goingListLoginTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure els teus plans'**
+  String get goingListLoginTitle;
+
+  /// Text de la interfície: goingRemoved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniràs'**
+  String get goingRemoved;
+
+  /// Text de la interfície: goingRemoveTooltip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja no hi aniré'**
+  String get goingRemoveTooltip;
+
+  /// Text de la interfície: goingRestoreError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut tornar a marcar «Hi aniré»'**
+  String get goingRestoreError;
+
+  /// Text de la interfície: goingLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els teus plans'**
+  String get goingLoadError;
+
+  /// Text de la interfície: goingEmptyTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens cap pla'**
+  String get goingEmptyTitle;
+
+  /// Text de la interfície: goingEmptyBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.'**
+  String get goingEmptyBody;
+
+  /// Text de la interfície: registerTermsRequired.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.'**
+  String get registerTermsRequired;
+
+  /// Text de la interfície: registerTermsPrefix.
+  ///
+  /// In ca, this message translates to:
+  /// **'He llegit i accepto els '**
+  String get registerTermsPrefix;
+
+  /// Text de la interfície: registerTermsOfUse.
+  ///
+  /// In ca, this message translates to:
+  /// **'termes d’ús'**
+  String get registerTermsOfUse;
+
+  /// Text de la interfície: registerTermsAnd.
+  ///
+  /// In ca, this message translates to:
+  /// **' i la '**
+  String get registerTermsAnd;
+
+  /// Text de la interfície: registerPrivacyPolicy.
+  ///
+  /// In ca, this message translates to:
+  /// **'política de privacitat'**
+  String get registerPrivacyPolicy;
+
+  /// Text de la interfície: registerTermsSuffix.
+  ///
+  /// In ca, this message translates to:
+  /// **'.'**
+  String get registerTermsSuffix;
 
   /// Text de la interfície: mobilityTitle.
   ///

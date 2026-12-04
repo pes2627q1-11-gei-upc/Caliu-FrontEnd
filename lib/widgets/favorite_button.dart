@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/event.dart';
 import '../data/favorites_api.dart';
 import '../data/favorites_controller.dart';
+import '../data/user_data_sync.dart';
 import '../theme/caliu_colors.dart';
 import 'favorites_login_prompt.dart';
 
@@ -136,7 +137,7 @@ class FavoriteButton extends StatelessWidget {
     );
     if (!loggedIn) return;
 
-    await favorites.load();
+    await UserDataSync.reloadFavorites(favorites);
     if (favorites.isFavorite(event.id)) return;
     try {
       await favorites.toggle(event);

@@ -3,6 +3,7 @@ import 'support/localized_test_app.dart';
 import 'dart:async';
 
 import 'package:caliu/data/auth_session.dart';
+import 'package:caliu/data/event.dart';
 import 'package:caliu/data/users_api.dart';
 import 'package:caliu/public_profile_screen.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,19 @@ class _ControlledApi implements UsersApi {
 
   @override
   Future<List<PublicUser>> fetchFollowing(String userId) async => const [];
+
+  @override
+  Future<UserSearchPage> searchUsers(
+    String query, {
+    int page = 1,
+    int limit = userSearchPageSize,
+  }) async => const UserSearchPage.empty();
+
+  @override
+  Future<String> fetchOwnUserId() async => 'me';
+
+  @override
+  Future<List<Event>> fetchUserFavorites(String userId) async => const [];
 }
 
 MockUsersApi _api({String? currentUserId}) => MockUsersApi(

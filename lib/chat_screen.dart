@@ -160,13 +160,13 @@ class _ChatScreenState extends State<ChatScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_awesome, size: 20),
-            SizedBox(width: 8),
+            const Icon(Icons.auto_awesome, size: 20),
+            const SizedBox(width: 8),
             Text(AppLocalizations.of(context).chatTitle),
             // Respostes d'exemple sense backend (--dart-define=CHAT_DEMO=true).
             if (chatDemoMode) ...[
-              SizedBox(width: 8),
-              Text('· demo', style: TextStyle(fontSize: 14)),
+              const SizedBox(width: 8),
+              const Text('· demo', style: TextStyle(fontSize: 14)),
             ],
           ],
         ),
@@ -315,7 +315,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             AppLocalizations.of(context).chatWelcome,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: CaliuColors.maroonDeep,
@@ -325,7 +325,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             AppLocalizations.of(context).chatIntro,
             textAlign: TextAlign.center,
-            style: TextStyle(color: CaliuColors.textMuted),
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 20),
           Wrap(
@@ -372,7 +372,7 @@ class _LoginPrompt extends StatelessWidget {
             Text(
               AppLocalizations.of(context).chatLoginTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: CaliuColors.maroonDeep,

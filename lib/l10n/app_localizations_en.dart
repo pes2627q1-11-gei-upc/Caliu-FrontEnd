@@ -421,11 +421,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventLoadError => 'Could not load the event';
 
   @override
-  String eventComingSoon(String action) {
-    return '$action (coming soon)';
-  }
-
-  @override
   String get eventInvalidOfficialUrl => 'The official link is invalid';
 
   @override
@@ -442,6 +437,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventShare => 'Share';
+
+  @override
+  String get eventShareDate => 'Date';
+
+  @override
+  String get eventSharePlace => 'Location';
+
+  @override
+  String get eventShareError => 'Could not share the event. Please try again.';
 
   @override
   String get eventCalendarError => 'Could not open Google Calendar';
@@ -1765,6 +1769,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatHistoryDateTime(String date, String time) {
     return '$date · $time';
   }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Search users by username';
+
+  @override
+  String get socialSearchClear => 'Clear search';
+
+  @override
+  String get socialSearchIdleTitle => 'Find other users';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Type a username to see their profile and follow them.';
+
+  @override
+  String get socialSearchTooShort => 'Type at least 2 characters';
+
+  @override
+  String get socialSearchNoResults => 'No users found';
+
+  @override
+  String get socialSearchNoResultsBody => 'Try another part of the username.';
+
+  @override
+  String get socialSearchSignInTitle => 'Sign in to search for users';
+
+  @override
+  String get socialSearchLoadMoreError => 'Could not load more results';
+
+  @override
+  String get socialSearchError => 'The search could not be completed';
+
+  @override
+  String get socialSearchSessionRequired => 'Sign in to search for users';
+
+  @override
+  String get socialSearchApiError =>
+      'The search could not be completed. Please try again.';
+
+  @override
+  String get socialSearchFormatError =>
+      'The search response does not have the expected format.';
+
+  @override
+  String get followListYou => 'You';
+
+  @override
+  String get publicFavoritesTitle => 'Favorites';
+
+  @override
+  String get publicFavoritesEmpty => 'No favorites yet';
+
+  @override
+  String get publicFavoritesError => 'Could not load the favorites';
+
+  @override
+  String get publicFavoritesApiLoadError => 'Could not load the favorites';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'The favorites do not have the expected format.';
+
+  @override
+  String get goingButtonInactive => 'I\'m going';
+
+  @override
+  String get goingButtonActive => 'You\'re going';
+
+  @override
+  String get goingLoginDialogTitle => 'Are you going?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Sign in to mark “I\'m going” and have your plans on any device.';
+
+  @override
+  String get goingLoginNotice => 'Sign in to mark “I\'m going”.';
+
+  @override
+  String get goingUpdateError => 'Could not update “I\'m going”';
+
+  @override
+  String get goingSessionRequired => 'You need to sign in to mark “I\'m going”';
+
+  @override
+  String get goingEventMissing => 'Event without an identifier';
+
+  @override
+  String get profileGoingTab => 'I\'m going';
+
+  @override
+  String get goingListLoginNotice => 'Sign in to see your plans.';
+
+  @override
+  String get goingListLoginTitle => 'Sign in to see your plans';
+
+  @override
+  String get goingRemoved => 'You\'re no longer going';
+
+  @override
+  String get goingRemoveTooltip => 'I\'m not going anymore';
+
+  @override
+  String get goingRestoreError => 'Could not mark “I\'m going” again';
+
+  @override
+  String get goingLoadError => 'Could not load your plans';
+
+  @override
+  String get goingEmptyTitle => 'You don\'t have any plans yet';
+
+  @override
+  String get goingEmptyBody =>
+      'Tap “I\'m going” on an event and you\'ll find it here, with all your plans at hand.';
+
+  @override
+  String get registerTermsRequired =>
+      'You must accept the terms of use and the privacy policy to create the account.';
+
+  @override
+  String get registerTermsPrefix => 'I have read and accept the ';
+
+  @override
+  String get registerTermsOfUse => 'terms of use';
+
+  @override
+  String get registerTermsAnd => ' and the ';
+
+  @override
+  String get registerPrivacyPolicy => 'privacy policy';
+
+  @override
+  String get registerTermsSuffix => '.';
 
   @override
   String get mobilityTitle => 'GETTING THERE';

@@ -4,15 +4,19 @@ import 'package:caliu/l10n/localized_formats.dart';
 import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
+import 'data/event.dart';
+import 'data/event_when.dart';
 import 'data/users_api.dart';
+import 'event_detail_screen.dart';
 import 'follow_lists_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/event_list_tile.dart';
 import 'widgets/user_avatar.dart';
 
-/// Perfil públic d'un altre usuari (tasca #179, H.U #60): avatar, nick i
-/// recompte d'actes compartits, amb el botó Seguir (tasca #182, H.U #61).
-/// No mostra cap dada privada com l'email.
+/// Perfil públic d'un altre usuari (tasca #179, H.U #60): avatar, nick,
+/// recomptes de seguidors i els seus preferits, amb el botó Seguir (tasca
+/// #182, H.U #61). No mostra cap dada privada com l'email.
 class PublicProfileScreen extends StatefulWidget {
   const PublicProfileScreen({
     super.key,
@@ -57,6 +61,14 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   int? _followersCount;
   int? _followingCount;
 
+  /// Invalida els recomptes demanats abans de seguir o deixar de seguir: si
+  /// arribessin després, en trepitjarien el canvi.
+  int _countsRequestId = 0;
+
+  /// Preferits de l'usuari. Null mentre es carreguen.
+  List<Event>? _favorites;
+  bool _favoritesFailed = false;
+
   @override
   void initState() {
     super.initState();
@@ -76,7 +88,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
         _fetched = true;
         _loading = false;
       });
-      await _loadCounts(user.id);
+      await Future.wait([_loadCounts(user.id), _loadFavorites(user.id)]);
     } on UsersApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -95,12 +107,13 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   /// El recompte es calcula a partir de les llistes, perquè coincideixi
   /// sempre amb el nombre d'elements que es veuran en obrir-les.
   Future<void> _loadCounts(String userId) async {
+    final requestId = ++_countsRequestId;
     try {
       final results = await Future.wait([
         _api.fetchFollowers(userId),
         _api.fetchFollowing(userId),
       ]);
-      if (!mounted) return;
+      if (!mounted || requestId != _countsRequestId) return;
       setState(() {
         _followersCount = results[0].length;
         _followingCount = results[1].length;
@@ -108,6 +121,29 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     } catch (_) {
       // Els recomptes són secundaris: si fallen, no es mostren.
     }
+  }
+
+  Future<void> _loadFavorites(String userId) async {
+    try {
+      final favorites = await _api.fetchUserFavorites(userId);
+      if (!mounted) return;
+      setState(() {
+        _favorites = favorites;
+        _favoritesFailed = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _favoritesFailed = true);
+    }
+  }
+
+  void _openEvent(Event event) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            EventDetailScreen(eventId: event.id, initialEvent: event),
+      ),
+    );
   }
 
   Future<void> _openFollowLists(FollowList list) async {
@@ -133,6 +169,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (user == null || _followPending) return;
     final messenger = ScaffoldMessenger.of(context);
     final wasFollowing = user.isFollowing;
+    // Un recompte que encara no ha arribat ja no inclouria aquest canvi.
+    ++_countsRequestId;
     setState(() {
       _followPending = true;
       _user = user.copyWith(isFollowing: !wasFollowing);
@@ -180,7 +218,11 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
           ),
         );
     } finally {
-      if (mounted) setState(() => _followPending = false);
+      if (mounted) {
+        setState(() => _followPending = false);
+        // El servidor té l'última paraula sobre els recomptes.
+        _loadCounts(user.id);
+      }
     }
   }
 
@@ -314,35 +356,57 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
             ),
           ],
         ],
-        const SizedBox(height: 24),
-        if (_fetched)
-          Card(
-            color: CaliuColors.beigeCard,
-            elevation: 0,
-            child: ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: CaliuColors.maroon,
-                foregroundColor: Colors.white,
-                child: Icon(Icons.event_available),
-              ),
-              title: Text(
-                sharedEventsLabel(
-                  user.sharedEventsCount,
-                  strings: AppLocalizations.of(context),
-                ),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: CaliuColors.maroonDeep,
-                ),
-              ),
-              subtitle: Text(
-                AppLocalizations.of(context).publicSharedEventsHelp,
-              ),
+        if (_fetched) ...[
+          const SizedBox(height: 28),
+          Text(
+            AppLocalizations.of(context).publicFavoritesTitle,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: CaliuColors.maroon,
+              fontWeight: FontWeight.w700,
             ),
           ),
+          const SizedBox(height: 12),
+          ..._favoritesSection(),
+        ],
       ],
     );
   }
+
+  List<Widget> _favoritesSection() {
+    final strings = AppLocalizations.of(context);
+    if (_favoritesFailed) {
+      return [_mutedText(strings.publicFavoritesError)];
+    }
+    final favorites = _favorites;
+    if (favorites == null) {
+      return const [
+        Center(child: CircularProgressIndicator(color: CaliuColors.red)),
+      ];
+    }
+    if (favorites.isEmpty) return [_mutedText(strings.publicFavoritesEmpty)];
+    final now = DateTime.now();
+    return [
+      for (final event in favorites)
+        Padding(
+          key: ValueKey('public-favorite-${event.id}'),
+          padding: const EdgeInsets.only(bottom: 10),
+          child: EventListTile(
+            event: event,
+            subtitle: [
+              previewWhen(event, now, strings: strings),
+              if (event.shortPlace.isNotEmpty) event.shortPlace,
+            ].join(' · '),
+            onTap: () => _openEvent(event),
+          ),
+        ),
+    ];
+  }
+
+  Widget _mutedText(String text) => Text(
+    text,
+    textAlign: TextAlign.center,
+    style: const TextStyle(color: CaliuColors.textMuted),
+  );
 }
 
 /// "Seguir" (ple) o "Seguint" (contornejat). Tornar-lo a tocar deixa de

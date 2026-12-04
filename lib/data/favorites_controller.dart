@@ -38,6 +38,10 @@ class FavoritesController extends ChangeNotifier {
   bool _loading = false;
   FavoritesApiException? _error;
 
+  /// Canvia a cada càrrega i en netejar: una resposta d'una càrrega anterior
+  /// (p. ex. d'abans de tancar sessió) no ha d'escriure res.
+  int _generation = 0;
+
   bool get isLoaded => _loaded;
 
   bool get isLoading => _loading;
@@ -71,8 +75,10 @@ class FavoritesController extends ChangeNotifier {
     }
   }
 
-  /// Oblida els preferits locals (en tancar o caducar la sessió).
+  /// Oblida els preferits carregats en memòria (en tancar o caducar la sessió).
   void clear() {
+    ++_generation;
+    _loading = false;
     _events.clear();
     _inFlight.clear();
     _loaded = false;
@@ -83,24 +89,30 @@ class FavoritesController extends ChangeNotifier {
   /// Carrega els preferits del servidor. Si falla, la llista queda buida i
   /// l'error es guarda a [error] perquè la pantalla de Preferits l'expliqui.
   Future<void> load() async {
+    final generation = ++_generation;
     _loading = true;
     notifyListeners();
     try {
       final favorites = await _api.fetchFavorites();
+      if (generation != _generation) return;
       _events
         ..clear()
         ..addEntries(favorites.reversed.map((e) => MapEntry(e.id, e)));
       _loaded = true;
       _error = null;
     } on FavoritesApiException catch (e) {
+      if (generation != _generation) return;
       _events.clear();
       _error = e;
     } catch (_) {
+      if (generation != _generation) return;
       _events.clear();
       _error = const FavoritesApiException('i18n.favoritesControllerLoadError');
     } finally {
-      _loading = false;
-      notifyListeners();
+      if (generation == _generation) {
+        _loading = false;
+        notifyListeners();
+      }
     }
   }
 

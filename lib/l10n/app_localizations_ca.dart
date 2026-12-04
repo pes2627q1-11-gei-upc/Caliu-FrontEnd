@@ -424,11 +424,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get eventLoadError => 'Error carregant l\'esdeveniment';
 
   @override
-  String eventComingSoon(String action) {
-    return '$action (properament)';
-  }
-
-  @override
   String get eventInvalidOfficialUrl => 'L’enllaç oficial no és vàlid';
 
   @override
@@ -446,6 +441,16 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventShare => 'Compartir';
+
+  @override
+  String get eventShareDate => 'Data';
+
+  @override
+  String get eventSharePlace => 'Lloc';
+
+  @override
+  String get eventShareError =>
+      'No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.';
 
   @override
   String get eventCalendarError => 'No s’ha pogut obrir Google Calendar';
@@ -1797,6 +1802,146 @@ class AppLocalizationsCa extends AppLocalizations {
   String chatHistoryDateTime(String date, String time) {
     return '$date · $time';
   }
+
+  @override
+  String get profileSocialTab => 'Social';
+
+  @override
+  String get socialSearchHint => 'Cerca usuaris pel nom';
+
+  @override
+  String get socialSearchClear => 'Esborra la cerca';
+
+  @override
+  String get socialSearchIdleTitle => 'Troba altres usuaris';
+
+  @override
+  String get socialSearchIdleBody =>
+      'Escriu un nom d\'usuari per veure\'n el perfil i seguir-lo.';
+
+  @override
+  String get socialSearchTooShort => 'Escriu almenys 2 caràcters';
+
+  @override
+  String get socialSearchNoResults => 'No s\'ha trobat cap usuari';
+
+  @override
+  String get socialSearchNoResultsBody =>
+      'Prova amb una altra part del nom d\'usuari.';
+
+  @override
+  String get socialSearchSignInTitle => 'Inicia sessió per cercar usuaris';
+
+  @override
+  String get socialSearchLoadMoreError =>
+      'No s\'han pogut carregar més resultats';
+
+  @override
+  String get socialSearchError => 'No s\'ha pogut fer la cerca';
+
+  @override
+  String get socialSearchSessionRequired =>
+      'Cal iniciar sessió per cercar usuaris';
+
+  @override
+  String get socialSearchApiError =>
+      'No s\'ha pogut fer la cerca. Torna-ho a provar.';
+
+  @override
+  String get socialSearchFormatError =>
+      'La resposta de la cerca no té el format esperat.';
+
+  @override
+  String get followListYou => 'Tu';
+
+  @override
+  String get publicFavoritesTitle => 'Preferits';
+
+  @override
+  String get publicFavoritesEmpty => 'Encara no té cap preferit';
+
+  @override
+  String get publicFavoritesError => 'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesApiLoadError =>
+      'No s\'han pogut carregar els preferits';
+
+  @override
+  String get publicFavoritesFormatError =>
+      'Els preferits no tenen el format esperat.';
+
+  @override
+  String get goingButtonInactive => 'Hi aniré';
+
+  @override
+  String get goingButtonActive => 'Hi aniràs';
+
+  @override
+  String get goingLoginDialogTitle => 'Hi aniràs?';
+
+  @override
+  String get goingLoginDialogBody =>
+      'Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.';
+
+  @override
+  String get goingLoginNotice => 'Inicia sessió per marcar «Hi aniré».';
+
+  @override
+  String get goingUpdateError => 'No s\'ha pogut actualitzar «Hi aniré»';
+
+  @override
+  String get goingSessionRequired => 'Cal iniciar sessió per marcar «Hi aniré»';
+
+  @override
+  String get goingEventMissing => 'Esdeveniment sense identificador';
+
+  @override
+  String get profileGoingTab => 'Hi aniré';
+
+  @override
+  String get goingListLoginNotice => 'Inicia sessió per veure els teus plans.';
+
+  @override
+  String get goingListLoginTitle => 'Inicia sessió per veure els teus plans';
+
+  @override
+  String get goingRemoved => 'Ja no hi aniràs';
+
+  @override
+  String get goingRemoveTooltip => 'Ja no hi aniré';
+
+  @override
+  String get goingRestoreError => 'No s\'ha pogut tornar a marcar «Hi aniré»';
+
+  @override
+  String get goingLoadError => 'No s\'han pogut carregar els teus plans';
+
+  @override
+  String get goingEmptyTitle => 'Encara no tens cap pla';
+
+  @override
+  String get goingEmptyBody =>
+      'Toca «Hi aniré» a la fitxa d\'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.';
+
+  @override
+  String get registerTermsRequired =>
+      'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
+
+  @override
+  String get registerTermsPrefix => 'He llegit i accepto els ';
+
+  @override
+  String get registerTermsOfUse => 'termes d’ús';
+
+  @override
+  String get registerTermsAnd => ' i la ';
+
+  @override
+  String get registerPrivacyPolicy => 'política de privacitat';
+
+  @override
+  String get registerTermsSuffix => '.';
 
   @override
   String get mobilityTitle => 'COM ARRIBAR-HI';

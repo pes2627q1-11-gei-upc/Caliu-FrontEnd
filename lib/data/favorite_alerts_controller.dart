@@ -25,6 +25,9 @@ class FavoriteAlertsController extends ChangeNotifier {
   final Set<String> _muted = {};
   final Set<String> _pending = {};
 
+  /// Canvia a cada càrrega i en netejar: es descarten respostes antigues.
+  int _generation = 0;
+
   /// Per defecte, les alertes d'un preferit estan actives.
   bool alertsEnabled(String eventId) => !_muted.contains(eventId);
 
@@ -34,19 +37,23 @@ class FavoriteAlertsController extends ChangeNotifier {
   /// Carrega quins preferits tenen les alertes silenciades. Si falla (p. ex.
   /// sense sessió), es considera que totes estan actives.
   Future<void> load() async {
+    final generation = ++_generation;
+    Set<String> muted;
     try {
-      final muted = await _api.fetchMuted();
-      _muted
-        ..clear()
-        ..addAll(muted);
+      muted = await _api.fetchMuted();
     } catch (_) {
-      _muted.clear();
+      muted = {};
     }
+    if (generation != _generation) return;
+    _muted
+      ..clear()
+      ..addAll(muted);
     notifyListeners();
   }
 
-  /// Oblida l'estat local (en tancar o caducar la sessió).
+  /// Oblida l'estat carregat en memòria (en tancar o caducar la sessió).
   void clear() {
+    ++_generation;
     _muted.clear();
     _pending.clear();
     notifyListeners();

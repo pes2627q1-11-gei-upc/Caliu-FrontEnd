@@ -5,7 +5,6 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/locale_controller.dart';
 import 'package:caliu/main.dart';
@@ -17,6 +16,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/locale_preferences_stub.dart';
+import 'support/favorites_mocks.dart';
 
 class _MemorySession implements AuthSessionStore {
   _MemorySession([this.token]);

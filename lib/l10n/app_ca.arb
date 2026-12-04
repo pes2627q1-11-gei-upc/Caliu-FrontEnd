@@ -538,15 +538,6 @@
   "@eventLoadError": {
     "description": "Text de la interfície: eventLoadError."
   },
-  "eventComingSoon": "{action} (properament)",
-  "@eventComingSoon": {
-    "description": "Text de la interfície: eventComingSoon.",
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
   "eventInvalidOfficialUrl": "L’enllaç oficial no és vàlid",
   "@eventInvalidOfficialUrl": {
     "description": "Text de la interfície: eventInvalidOfficialUrl."
@@ -570,6 +561,18 @@
   "eventShare": "Compartir",
   "@eventShare": {
     "description": "Text de la interfície: eventShare."
+  },
+  "eventShareDate": "Data",
+  "@eventShareDate": {
+    "description": "Etiqueta de la data al text compartit d’un esdeveniment."
+  },
+  "eventSharePlace": "Lloc",
+  "@eventSharePlace": {
+    "description": "Etiqueta del lloc al text compartit d’un esdeveniment."
+  },
+  "eventShareError": "No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.",
+  "@eventShareError": {
+    "description": "Avís quan falla el menú de compartir del dispositiu."
   },
   "eventCalendarError": "No s’ha pogut obrir Google Calendar",
   "@eventCalendarError": {
@@ -2184,6 +2187,178 @@
         "type": "String"
       }
     }
+  },
+  "profileSocialTab": "Social",
+  "@profileSocialTab": {
+    "description": "Text de la interfície: profileSocialTab."
+  },
+  "socialSearchHint": "Cerca usuaris pel nom",
+  "@socialSearchHint": {
+    "description": "Text de la interfície: socialSearchHint."
+  },
+  "socialSearchClear": "Esborra la cerca",
+  "@socialSearchClear": {
+    "description": "Text de la interfície: socialSearchClear."
+  },
+  "socialSearchIdleTitle": "Troba altres usuaris",
+  "@socialSearchIdleTitle": {
+    "description": "Text de la interfície: socialSearchIdleTitle."
+  },
+  "socialSearchIdleBody": "Escriu un nom d'usuari per veure'n el perfil i seguir-lo.",
+  "@socialSearchIdleBody": {
+    "description": "Text de la interfície: socialSearchIdleBody."
+  },
+  "socialSearchTooShort": "Escriu almenys 2 caràcters",
+  "@socialSearchTooShort": {
+    "description": "Text de la interfície: socialSearchTooShort."
+  },
+  "socialSearchNoResults": "No s'ha trobat cap usuari",
+  "@socialSearchNoResults": {
+    "description": "Text de la interfície: socialSearchNoResults."
+  },
+  "socialSearchNoResultsBody": "Prova amb una altra part del nom d'usuari.",
+  "@socialSearchNoResultsBody": {
+    "description": "Text de la interfície: socialSearchNoResultsBody."
+  },
+  "socialSearchSignInTitle": "Inicia sessió per cercar usuaris",
+  "@socialSearchSignInTitle": {
+    "description": "Text de la interfície: socialSearchSignInTitle."
+  },
+  "socialSearchLoadMoreError": "No s'han pogut carregar més resultats",
+  "@socialSearchLoadMoreError": {
+    "description": "Text de la interfície: socialSearchLoadMoreError."
+  },
+  "socialSearchError": "No s'ha pogut fer la cerca",
+  "@socialSearchError": {
+    "description": "Text de la interfície: socialSearchError."
+  },
+  "socialSearchSessionRequired": "Cal iniciar sessió per cercar usuaris",
+  "@socialSearchSessionRequired": {
+    "description": "Text de la interfície: socialSearchSessionRequired."
+  },
+  "socialSearchApiError": "No s'ha pogut fer la cerca. Torna-ho a provar.",
+  "@socialSearchApiError": {
+    "description": "Text de la interfície: socialSearchApiError."
+  },
+  "socialSearchFormatError": "La resposta de la cerca no té el format esperat.",
+  "@socialSearchFormatError": {
+    "description": "Text de la interfície: socialSearchFormatError."
+  },
+  "followListYou": "Tu",
+  "@followListYou": {
+    "description": "Text de la interfície: followListYou."
+  },
+  "publicFavoritesTitle": "Preferits",
+  "@publicFavoritesTitle": {
+    "description": "Text de la interfície: publicFavoritesTitle."
+  },
+  "publicFavoritesEmpty": "Encara no té cap preferit",
+  "@publicFavoritesEmpty": {
+    "description": "Text de la interfície: publicFavoritesEmpty."
+  },
+  "publicFavoritesError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesError": {
+    "description": "Text de la interfície: publicFavoritesError."
+  },
+  "publicFavoritesApiLoadError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesApiLoadError": {
+    "description": "Text de la interfície: publicFavoritesApiLoadError."
+  },
+  "publicFavoritesFormatError": "Els preferits no tenen el format esperat.",
+  "@publicFavoritesFormatError": {
+    "description": "Text de la interfície: publicFavoritesFormatError."
+  },
+  "goingButtonInactive": "Hi aniré",
+  "@goingButtonInactive": {
+    "description": "Text de la interfície: goingButtonInactive."
+  },
+  "goingButtonActive": "Hi aniràs",
+  "@goingButtonActive": {
+    "description": "Text de la interfície: goingButtonActive."
+  },
+  "goingLoginDialogTitle": "Hi aniràs?",
+  "@goingLoginDialogTitle": {
+    "description": "Text de la interfície: goingLoginDialogTitle."
+  },
+  "goingLoginDialogBody": "Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.",
+  "@goingLoginDialogBody": {
+    "description": "Text de la interfície: goingLoginDialogBody."
+  },
+  "goingLoginNotice": "Inicia sessió per marcar «Hi aniré».",
+  "@goingLoginNotice": {
+    "description": "Text de la interfície: goingLoginNotice."
+  },
+  "goingUpdateError": "No s'ha pogut actualitzar «Hi aniré»",
+  "@goingUpdateError": {
+    "description": "Text de la interfície: goingUpdateError."
+  },
+  "goingSessionRequired": "Cal iniciar sessió per marcar «Hi aniré»",
+  "@goingSessionRequired": {
+    "description": "Text de la interfície: goingSessionRequired."
+  },
+  "goingEventMissing": "Esdeveniment sense identificador",
+  "@goingEventMissing": {
+    "description": "Text de la interfície: goingEventMissing."
+  },
+  "profileGoingTab": "Hi aniré",
+  "@profileGoingTab": {
+    "description": "Text de la interfície: profileGoingTab."
+  },
+  "goingListLoginNotice": "Inicia sessió per veure els teus plans.",
+  "@goingListLoginNotice": {
+    "description": "Text de la interfície: goingListLoginNotice."
+  },
+  "goingListLoginTitle": "Inicia sessió per veure els teus plans",
+  "@goingListLoginTitle": {
+    "description": "Text de la interfície: goingListLoginTitle."
+  },
+  "goingRemoved": "Ja no hi aniràs",
+  "@goingRemoved": {
+    "description": "Text de la interfície: goingRemoved."
+  },
+  "goingRemoveTooltip": "Ja no hi aniré",
+  "@goingRemoveTooltip": {
+    "description": "Text de la interfície: goingRemoveTooltip."
+  },
+  "goingRestoreError": "No s'ha pogut tornar a marcar «Hi aniré»",
+  "@goingRestoreError": {
+    "description": "Text de la interfície: goingRestoreError."
+  },
+  "goingLoadError": "No s'han pogut carregar els teus plans",
+  "@goingLoadError": {
+    "description": "Text de la interfície: goingLoadError."
+  },
+  "goingEmptyTitle": "Encara no tens cap pla",
+  "@goingEmptyTitle": {
+    "description": "Text de la interfície: goingEmptyTitle."
+  },
+  "goingEmptyBody": "Toca «Hi aniré» a la fitxa d'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.",
+  "@goingEmptyBody": {
+    "description": "Text de la interfície: goingEmptyBody."
+  },
+  "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
+  "@registerTermsRequired": {
+    "description": "Text de la interfície: registerTermsRequired."
+  },
+  "registerTermsPrefix": "He llegit i accepto els ",
+  "@registerTermsPrefix": {
+    "description": "Text de la interfície: registerTermsPrefix."
+  },
+  "registerTermsOfUse": "termes d’ús",
+  "@registerTermsOfUse": {
+    "description": "Text de la interfície: registerTermsOfUse."
+  },
+  "registerTermsAnd": " i la ",
+  "@registerTermsAnd": {
+    "description": "Text de la interfície: registerTermsAnd."
+  },
+  "registerPrivacyPolicy": "política de privacitat",
+  "@registerPrivacyPolicy": {
+    "description": "Text de la interfície: registerPrivacyPolicy."
+  },
+  "registerTermsSuffix": ".",
+  "@registerTermsSuffix": {
+    "description": "Text de la interfície: registerTermsSuffix."
   },
   "mobilityTitle": "COM ARRIBAR-HI",
   "@mobilityTitle": {

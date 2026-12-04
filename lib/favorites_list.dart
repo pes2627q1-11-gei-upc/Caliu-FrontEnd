@@ -7,6 +7,7 @@ import 'data/event_when.dart';
 import 'data/favorites_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/user_data_sync.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -69,7 +70,7 @@ class _FavoritesListState extends State<FavoritesList> {
             : const LoginScreen(notice: favoritesLoginNotice),
       ),
     );
-    if (loggedIn == true) await _favorites.load();
+    if (loggedIn == true) await UserDataSync.reloadFavorites(_favorites);
   }
 
   /// Lliscar la targeta: la treu dels preferits.
@@ -268,19 +269,19 @@ class _SwipeBackground extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerRight,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 AppLocalizations.of(context).favoritesRemove,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              SizedBox(width: 8),
-              Icon(Icons.heart_broken_outlined, color: Colors.white),
+              const SizedBox(width: 8),
+              const Icon(Icons.heart_broken_outlined, color: Colors.white),
             ],
           ),
         ),

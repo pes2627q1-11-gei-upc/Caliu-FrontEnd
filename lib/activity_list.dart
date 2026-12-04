@@ -183,10 +183,10 @@ class _ActivityListState extends State<ActivityList> {
         _SectionHeader(title: recentTitle, count: recent.length),
         if (recent.isEmpty)
           Padding(
-            padding: EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 10),
             child: Text(
               AppLocalizations.of(context).activityNoRecent,
-              style: TextStyle(color: CaliuColors.textMuted),
+              style: const TextStyle(color: CaliuColors.textMuted),
             ),
           ),
         ...recent.map(tile),
