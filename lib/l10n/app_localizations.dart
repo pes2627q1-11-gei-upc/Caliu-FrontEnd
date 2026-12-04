@@ -3321,6 +3321,96 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}'**
   String calendarEventCount(int count);
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Fer check-in'**
+  String get checkInButton;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Verificant assistència…'**
+  String get checkInLoading;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistència confirmada!'**
+  String get checkInConfirmed;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'La teva assistència ja estava confirmada.'**
+  String get checkInAlreadyConfirmed;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.'**
+  String get checkInTooFar;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.'**
+  String get checkInOutsideTimeWindow;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.'**
+  String get checkInLowAccuracy;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.'**
+  String get checkInNoLocation;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Les dades del check-in no són vàlides. Torna-ho a provar.'**
+  String get checkInInvalidRequest;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per confirmar la teva assistència.'**
+  String get checkInSessionRequired;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.'**
+  String get checkInNotFound;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.'**
+  String get checkInNetworkError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.'**
+  String get checkInResponseError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut confirmar l’assistència. Torna-ho a provar.'**
+  String get checkInError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.'**
+  String get checkInLocationRequired;
 }
 
 class _AppLocalizationsDelegate

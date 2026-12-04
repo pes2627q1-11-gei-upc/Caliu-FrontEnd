@@ -2007,4 +2007,60 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get checkInButton => 'Hacer check-in';
+
+  @override
+  String get checkInLoading => 'Verificando asistencia…';
+
+  @override
+  String get checkInConfirmed => '¡Asistencia confirmada!';
+
+  @override
+  String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
+
+  @override
+  String get checkInTooFar =>
+      'Estás demasiado lejos. Acércate a menos de 200 m del evento e inténtalo de nuevo.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'El check-in solo está disponible durante el evento, con 30 minutos de margen antes y después.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'La ubicación no es suficientemente precisa. Busca un lugar con mejor señal GPS e inténtalo de nuevo.';
+
+  @override
+  String get checkInNoLocation =>
+      'Este evento no tiene ubicación y no se puede hacer check-in.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'Los datos del check-in no son válidos. Inténtalo de nuevo.';
+
+  @override
+  String get checkInSessionRequired =>
+      'Inicia sesión para confirmar tu asistencia.';
+
+  @override
+  String get checkInNotFound =>
+      'No se ha encontrado el evento. Vuelve a abrir su ficha.';
+
+  @override
+  String get checkInNetworkError =>
+      'No se ha podido conectar para confirmar la asistencia. Inténtalo de nuevo.';
+
+  @override
+  String get checkInResponseError =>
+      'No se ha podido interpretar la respuesta del check-in. Inténtalo de nuevo.';
+
+  @override
+  String get checkInError =>
+      'No se ha podido confirmar la asistencia. Inténtalo de nuevo.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.';
 }

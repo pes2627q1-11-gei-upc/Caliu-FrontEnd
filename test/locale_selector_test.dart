@@ -101,6 +101,10 @@ Future<_ProfileFixture> _pumpProfile(
   return fixture;
 }
 
+final _accountScrollable = find
+    .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+    .first;
+
 Finder _option(String label) => find.descendant(
   of: find.byType(BottomSheet),
   matching: find.widgetWithText(ListTile, label),
@@ -300,6 +304,11 @@ void main() {
     expect(find.text('Account'), findsOneWidget);
     expect(find.text('Access your account'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Server status'),
+      200,
+      scrollable: _accountScrollable,
+    );
     expect(find.text('Server status'), findsOneWidget);
   });
   testWidgets('Perfil i navegació es mostren en castellà', (tester) async {
@@ -310,6 +319,11 @@ void main() {
     expect(find.text('Cuenta'), findsOneWidget);
     expect(find.text('Accede a tu cuenta'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Estado del servidor'),
+      200,
+      scrollable: _accountScrollable,
+    );
     expect(find.text('Estado del servidor'), findsOneWidget);
   });
 }
