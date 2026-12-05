@@ -193,6 +193,35 @@ class AppLocalizationsCa extends AppLocalizations {
   String get profileSigningOut => 'Tancant sessió…';
 
   @override
+  String get profileDeleteAccount => 'Elimina el compte';
+
+  @override
+  String get profileDeletingAccount => 'Eliminant el compte…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Vols eliminar el compte?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continua';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'N’estàs segur?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Elimina definitivament';
+
+  @override
+  String get profileAccountDeleted => 'S’ha eliminat el compte';
+
+  @override
   String get profileAccessAccount => 'Accedeix al teu compte';
 
   @override
@@ -924,6 +953,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get achievementsRetry => 'Tornar a provar';
 
   @override
+  String get achievementsRefresh => 'Actualitza';
+
+  @override
   String get achievementsEmpty => 'Encara no hi ha assoliments disponibles';
 
   @override
@@ -1528,6 +1560,13 @@ class AppLocalizationsCa extends AppLocalizations {
   String get authLogoutError => 'No s’ha pogut tancar la sessió.';
 
   @override
+  String get authDeleteAccountError =>
+      'No s’ha pogut eliminar el compte. Torna-ho a provar.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'La contrasenya no és correcta.';
+
+  @override
   String get eventsLocationsFormatError =>
       'Resposta inesperada del catàleg de localitats';
 
@@ -2019,4 +2058,61 @@ class AppLocalizationsCa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get checkInButton => 'Fer check-in';
+
+  @override
+  String get checkInLoading => 'Verificant assistència…';
+
+  @override
+  String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'La teva assistència ja estava confirmada.';
+
+  @override
+  String get checkInTooFar =>
+      'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.';
+
+  @override
+  String get checkInNoLocation =>
+      'Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'Les dades del check-in no són vàlides. Torna-ho a provar.';
+
+  @override
+  String get checkInSessionRequired =>
+      'Inicia sessió per confirmar la teva assistència.';
+
+  @override
+  String get checkInNotFound =>
+      'No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.';
+
+  @override
+  String get checkInNetworkError =>
+      'No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInResponseError =>
+      'No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.';
+
+  @override
+  String get checkInError =>
+      'No s’ha pogut confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.';
 }

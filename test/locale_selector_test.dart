@@ -101,6 +101,10 @@ Future<_ProfileFixture> _pumpProfile(
   return fixture;
 }
 
+final _accountScrollable = find
+    .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+    .first;
+
 Finder _option(String label) => find.descendant(
   of: find.byType(BottomSheet),
   matching: find.widgetWithText(ListTile, label),
@@ -108,7 +112,8 @@ Finder _option(String label) => find.descendant(
 
 Future<void> _openPicker(WidgetTester tester) async {
   final entry = find.byKey(const Key('open-language'));
-  await tester.ensureVisible(entry);
+  // La llista del perfil és lazy: l'entrada pot no estar construïda encara.
+  await tester.scrollUntilVisible(entry, 200, scrollable: _accountScrollable);
   await tester.tap(entry);
   await tester.pumpAndSettle();
 }

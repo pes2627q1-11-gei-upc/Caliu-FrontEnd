@@ -191,6 +191,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSigningOut => 'Signing out…';
 
   @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get profileDeletingAccount => 'Deleting account…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Your profile, favourites, plans and all your history will be deleted. This cannot be undone.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continue';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'Are you sure?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'This is the last confirmation. Enter your password to delete your account. Once deleted, you won’t be able to recover your account or your data.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get profileAccountDeleted => 'Your account has been deleted';
+
+  @override
   String get profileAccessAccount => 'Access your account';
 
   @override
@@ -910,6 +939,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achievementsRetry => 'Try again';
 
   @override
+  String get achievementsRefresh => 'Refresh';
+
+  @override
   String get achievementsEmpty => 'No achievements are available yet';
 
   @override
@@ -1507,6 +1539,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authLogoutError => 'Could not sign out.';
 
   @override
+  String get authDeleteAccountError =>
+      'Could not delete the account. Please try again.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'The password is incorrect.';
+
+  @override
   String get eventsLocationsFormatError =>
       'Unexpected location catalogue response';
 
@@ -1981,4 +2020,59 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get checkInButton => 'Check in';
+
+  @override
+  String get checkInLoading => 'Verifying attendance…';
+
+  @override
+  String get checkInConfirmed => 'Attendance confirmed!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'Your attendance was already confirmed.';
+
+  @override
+  String get checkInTooFar =>
+      'You are too far away. Move within 200 m of the event and try again.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'Check-in is only available during the event, with a 30-minute margin before and after.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'Your location is not accurate enough. Find a place with a better GPS signal and try again.';
+
+  @override
+  String get checkInNoLocation =>
+      'This event has no location, so check-in is unavailable.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'The check-in data is invalid. Please try again.';
+
+  @override
+  String get checkInSessionRequired => 'Sign in to confirm your attendance.';
+
+  @override
+  String get checkInNotFound =>
+      'The event was not found. Open its details again.';
+
+  @override
+  String get checkInNetworkError =>
+      'Could not connect to confirm attendance. Please try again.';
+
+  @override
+  String get checkInResponseError =>
+      'Could not read the check-in response. Please try again.';
+
+  @override
+  String get checkInError => 'Could not confirm attendance. Please try again.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Check-in requires your device location. Allow location access in your device settings and try again. It will only be sent to the server when you confirm attendance.';
 }

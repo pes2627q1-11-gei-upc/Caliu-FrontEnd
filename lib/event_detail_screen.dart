@@ -16,6 +16,7 @@ import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
+import 'widgets/check_in_button.dart';
 import 'widgets/favorite_button.dart';
 import 'widgets/going_button.dart';
 
@@ -377,6 +378,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                           const SizedBox(height: 14),
                           GoingButton(event: event, controller: widget.going),
+                          CheckInButton(eventId: event.id),
                           const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(

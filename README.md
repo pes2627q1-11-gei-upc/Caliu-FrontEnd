@@ -28,6 +28,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 - **Mapa** amb esdeveniments propers (geolocalització) i **clustering** de marcadors (#114; el zoom en tocar un clúster és la #115).
 - **Fitxa** d’esdeveniment amb imatge, categories, lloc i enllaç web oficial quan hi ha `url`. **Veure ruta** obre les indicacions a Google Maps quan l’esdeveniment té una ubicació o un lloc concret.
 - **Compartir** des de la fitxa obre el menú del dispositiu amb les dades originals, la mateixa data i horari que la fitxa, les etiquetes traduïdes i l’enllaç oficial HTTP/HTTPS quan està disponible. No genera cap enllaç públic de Caliu.
+- **Assoliments** des de **Perfil → Compte**: catàleg de medalles amb el progrés real del compte (`GET /achievements`). El check-in hi compta a l'instant, i la pantalla es recarrega en estirar cap avall, amb el botó «Actualitza» i en tornar a l'app (#251).
 - **Cerca i filtres** (text, categories/chips, radi).
 - Parla amb el backend **només** per HTTP/JSON; contracte: OpenAPI del repo backend.
 - **Veure al mapa** des de la fitxa centra el mapa de Caliu en l’esdeveniment i obre la previsualització del marcador quan hi ha coordenades.
@@ -205,6 +206,7 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - Les preferències es consulten i substitueixen amb `GET`/`PUT /users/me/preferences`; el selector obté el catàleg de `GET /events/categories`.
 - Els preferits, les alertes, les preferències i el radi només es desen al backend (H.U #27). Al dispositiu només es guarden el token de sessió, l'idioma de l'app, si ja s'ha demanat el permís d'ubicació i si l'usuari vol usar la ubicació (`use_location`, a `shared_preferences`). Les implementacions simulades de preferits i alertes són a `test/support/favorites_mocks.dart` i només les fan servir els tests.
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
+- **Eliminar el compte** (H.U #33) demana dues confirmacions; a la segona cal escriure la contrasenya, que s'envia a `DELETE /users/me` com a `{ "password" }` (tasca #306 del backend; amb una contrasenya incorrecta respon 403 i es pot tornar a provar). Si el servidor respon 204, s'esborra el token i les dades del compte del dispositiu i l'app torna a Inici. Si falla, la sessió es manté i es mostra l'error.
 - Totes les peticions autenticades envien `Authorization: Bearer <token>`. Per ús públic, configura una URL HTTPS.
 
 ## Calendari personal (H.U #236)
