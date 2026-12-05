@@ -247,6 +247,18 @@ void main() {
         expect(deletedCallbacks, 1);
         expect(find.text('S’ha eliminat el compte'), findsOneWidget);
         expect(find.text('compte_a'), findsNothing);
+        // El perfil conserva el desplaçament fins al botó d'eliminar: el
+        // d'iniciar sessió queda a dalt de tot de la llista.
+        await tester.scrollUntilVisible(
+          find.text('Inicia sessió'),
+          -300,
+          scrollable: find
+              .ancestor(
+                of: find.text('Estat del servidor'),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
         expect(find.text('Inicia sessió'), findsOneWidget);
       },
     );
