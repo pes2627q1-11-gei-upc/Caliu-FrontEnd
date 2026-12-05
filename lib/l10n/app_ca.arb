@@ -2328,6 +2328,18 @@
   "@goingLoadError": {
     "description": "Text de la interfície: goingLoadError."
   },
+  "goingNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@goingNetworkError": {
+    "description": "Text de la interfície: goingNetworkError."
+  },
+  "goingEventNotFound": "Aquest esdeveniment ja no existeix",
+  "@goingEventNotFound": {
+    "description": "Text de la interfície: goingEventNotFound."
+  },
+  "goingEventEnded": "Aquest esdeveniment ja ha acabat o s'ha arxivat",
+  "@goingEventEnded": {
+    "description": "Text de la interfície: goingEventEnded."
+  },
   "goingEmptyTitle": "Encara no tens cap pla",
   "@goingEmptyTitle": {
     "description": "Text de la interfície: goingEmptyTitle."

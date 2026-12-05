@@ -1918,6 +1918,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get goingLoadError => 'No s\'han pogut carregar els teus plans';
 
   @override
+  String get goingNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get goingEventNotFound => 'Aquest esdeveniment ja no existeix';
+
+  @override
+  String get goingEventEnded =>
+      'Aquest esdeveniment ja ha acabat o s\'ha arxivat';
+
+  @override
   String get goingEmptyTitle => 'Encara no tens cap pla';
 
   @override

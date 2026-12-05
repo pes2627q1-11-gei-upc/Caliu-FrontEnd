@@ -196,6 +196,7 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - El perfil es consulta i modifica amb `GET /users/me` i `PATCH /users/me` (només username). No s'utilitza cap ruta `/profile`.
 - Les preferències es consulten i substitueixen amb `GET`/`PUT /users/me/preferences`; el selector obté el catàleg de `GET /events/categories`.
 - Els preferits, les alertes, les preferències i el radi només es desen al backend (H.U #27). Al dispositiu només es guarden el token de sessió, l'idioma de l'app i si ja s'ha demanat el permís d'ubicació. Les implementacions simulades de preferits i alertes són a `test/support/favorites_mocks.dart` i només les fan servir els tests.
+- **Hi aniré** (H.U #17) es desa al backend (tasca #241): el botó de la fitxa fa `PUT`/`DELETE /events/{id}/going` i la pestanya del perfil llegeix `GET /users/me/going`. Si l'acte ja ha acabat o s'ha arxivat (409), el botó torna a l'estat anterior i ho explica. La versió simulada és a `test/support/going_mocks.dart`, només per als tests.
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
 - Totes les peticions autenticades envien `Authorization: Bearer <token>`. Per ús públic, configura una URL HTTPS.
 

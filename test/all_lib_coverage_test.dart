@@ -86,6 +86,7 @@ import 'package:caliu/widgets/profile_avatar.dart';
 import 'package:caliu/widgets/recommendation_card.dart';
 import 'package:caliu/widgets/user_avatar.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:caliu/data/going_http_api.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
@@ -140,7 +141,8 @@ void main() {
     expect(requestLogin, isA<Function>());
     expect(GoingButton, isNotNull);
     expect(GoingController, isNotNull);
-    expect(MockGoingApi, isNotNull);
+    expect(createGoingApi, isA<Function>());
+    expect(HttpGoingApi, isNotNull);
     expect(FavoritesList, isNotNull);
     expect(GoingList, isNotNull);
     expect(ActivityList, isNotNull);
