@@ -58,7 +58,11 @@ class ProfileScreen extends StatefulWidget {
     this.localeController,
     this.locationService,
     this.isActive = true,
+    this.onAccountDeleted,
   });
+
+  /// Després d'eliminar el compte (tasca #309): [MainScreen] torna a Inici.
+  final VoidCallback? onAccountDeleted;
 
   /// Si és la pestanya visible. L'`IndexedStack` de [MainScreen] conserva
   /// aquesta pantalla viva: en tornar-hi es revisa la sessió desada, per si
@@ -148,7 +152,13 @@ class _ProfileScreenState extends State<ProfileScreen>
   bool _profileLoading = true;
   bool _loggingOut = false;
   bool _logoutDialogOpen = false;
+  bool _deletingAccount = false;
+  bool _deleteDialogOpen = false;
   int _accountRequestId = 0;
+
+  /// Mentre es tanca la sessió o s'elimina el compte, cap de les dues accions
+  /// es pot tornar a començar.
+  bool get _leavingAccount => _loggingOut || _deletingAccount;
 
   @override
   void initState() {
@@ -175,7 +185,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   /// token desat no és el que mostra el perfil, es recarrega el compte (i els
   /// preferits, la foto, etc. del compte que hi ha ara).
   Future<void> _syncSession() async {
-    if (_profileLoading || _loggingOut) return;
+    if (_profileLoading || _leavingAccount) return;
     final String? token;
     try {
       token = await _authSession.readToken();
@@ -453,7 +463,12 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _logout() async {
     final token = _token;
-    if (token == null || _loggingOut || _logoutDialogOpen) return;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
 
     _logoutDialogOpen = true;
     final confirmed = await showDialog<bool>(
@@ -548,8 +563,89 @@ class _ProfileScreenState extends State<ProfileScreen>
       _profile = null;
       _profileLoading = false;
       _loggingOut = false;
+      _deletingAccount = false;
       _profileError = errorMessage;
     });
+  }
+
+  /// H.U #33, tasca #308: dues confirmacions abans d'eliminar el compte. La
+  /// segona demana la contrasenya, perquè el backend (#306) torna a
+  /// comprovar la identitat abans d'esborrar res.
+  Future<void> _deleteAccount() async {
+    final token = _token;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
+
+    _deleteDialogOpen = true;
+    try {
+      final firstConfirmation = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          final l10n = AppLocalizations.of(context);
+          return AlertDialog(
+            title: Text(l10n.profileDeleteAccountTitle),
+            content: Text(l10n.profileDeleteAccountBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l10n.profileCancel),
+              ),
+              FilledButton(
+                key: const Key('delete-account-continue'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: CaliuColors.red,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l10n.profileDeleteAccountContinue),
+              ),
+            ],
+          );
+        },
+      );
+      if (firstConfirmation != true || !mounted || _token != token) return;
+
+      final outcome = await showDialog<_DeleteOutcome>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => _DeleteAccountDialog(
+          onDelete: (password) =>
+              _authApi.deleteAccount(token, password: password),
+        ),
+      );
+      if (!mounted) return;
+      switch (outcome) {
+        case _DeleteOutcome.deleted:
+          await _finishAccountDeletion(token);
+        case _DeleteOutcome.sessionExpired:
+          await _expireSession(token);
+        case null:
+          break;
+      }
+    } finally {
+      _deleteDialogOpen = false;
+    }
+  }
+
+  /// Tasca #309: el servidor ja ha eliminat el compte. Es tanca la sessió
+  /// local, es buiden les dades del compte i es torna a Inici.
+  Future<void> _finishAccountDeletion(String token) async {
+    setState(() {
+      _deletingAccount = true;
+      _profileError = null;
+    });
+    await _clearLocalSession(token);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).profileAccountDeleted),
+      ),
+    );
+    widget.onAccountDeleted?.call();
   }
 
   Future<void> _editUsername() async {
@@ -873,7 +969,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ],
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: _loggingOut ? null : _logout,
+                onPressed: _leavingAccount ? null : _logout,
                 icon: _loggingOut
                     ? const SizedBox(
                         width: 18,
@@ -885,6 +981,25 @@ class _ProfileScreenState extends State<ProfileScreen>
                   _loggingOut
                       ? AppLocalizations.of(context).profileSigningOut
                       : AppLocalizations.of(context).profileLogout,
+                ),
+              ),
+              // H.U #33: eliminar el compte, amb doble confirmació (#308).
+              const SizedBox(height: 8),
+              TextButton.icon(
+                key: const Key('delete-account'),
+                style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
+                onPressed: _leavingAccount ? null : _deleteAccount,
+                icon: _deletingAccount
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.delete_forever_outlined),
+                label: Text(
+                  _deletingAccount
+                      ? AppLocalizations.of(context).profileDeletingAccount
+                      : AppLocalizations.of(context).profileDeleteAccount,
                 ),
               ),
             ],
@@ -937,6 +1052,129 @@ class _ProfileScreenState extends State<ProfileScreen>
 }
 
 enum _LogoutFailureChoice { cancel, retry, local }
+
+enum _DeleteOutcome { deleted, sessionExpired }
+
+/// Segona confirmació per eliminar el compte (tasca #308): demana la
+/// contrasenya i fa la petició. Si la contrasenya no és correcta o falla la
+/// xarxa, el diàleg es queda obert amb l'error per tornar-ho a provar.
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({required this.onDelete});
+
+  final Future<void> Function(String password) onDelete;
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _password = TextEditingController();
+  bool _deleting = false;
+  bool _obscure = true;
+  String? _errorMessage;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _delete() async {
+    if (_deleting || _password.text.isEmpty) return;
+    setState(() {
+      _deleting = true;
+      _errorMessage = null;
+    });
+    try {
+      await widget.onDelete(_password.text);
+      if (mounted) Navigator.pop(context, _DeleteOutcome.deleted);
+    } on AuthApiException catch (error) {
+      if (!mounted) return;
+      if (error.statusCode == 401) {
+        Navigator.pop(context, _DeleteOutcome.sessionExpired);
+        return;
+      }
+      setState(() {
+        _deleting = false;
+        _errorMessage = error.message;
+      });
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _deleting = false;
+        _errorMessage = 'i18n.authDeleteAccountError';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.profileDeleteAccountConfirmTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.profileDeleteAccountConfirmBody),
+          const SizedBox(height: 16),
+          TextField(
+            key: const Key('delete-account-password'),
+            controller: _password,
+            autofocus: true,
+            enabled: !_deleting,
+            obscureText: _obscure,
+            autofillHints: const [AutofillHints.password],
+            textInputAction: TextInputAction.done,
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) => _delete(),
+            decoration: InputDecoration(
+              labelText: l10n.loginPassword,
+              border: const OutlineInputBorder(),
+              suffixIcon: IconButton(
+                tooltip: _obscure
+                    ? l10n.loginShowPassword
+                    : l10n.loginHidePassword,
+                onPressed: () => setState(() => _obscure = !_obscure),
+                icon: Icon(
+                  _obscure
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
+              ),
+            ),
+          ),
+          if (_errorMessage case final message?) ...[
+            const SizedBox(height: 8),
+            Text(
+              localizeMessage(l10n, message),
+              style: const TextStyle(color: CaliuColors.red),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _deleting ? null : () => Navigator.pop(context),
+          child: Text(l10n.profileCancel),
+        ),
+        FilledButton(
+          key: const Key('delete-account-confirm'),
+          style: FilledButton.styleFrom(
+            backgroundColor: CaliuColors.red,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: _deleting || _password.text.isEmpty ? null : _delete,
+          child: Text(
+            _deleting
+                ? l10n.profileDeletingAccount
+                : l10n.profileDeleteAccountConfirm,
+          ),
+        ),
+      ],
+    );
+  }
+}
 
 class _EditUsernameDialog extends StatefulWidget {
   const _EditUsernameDialog({
