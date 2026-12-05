@@ -2497,6 +2497,23 @@
   "@checkInConfirmed": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
   },
+  "achievementUnlockedTitle": "{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}",
+  "@achievementUnlockedTitle": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementUnlockedView": "Veure assoliments",
+  "@achievementUnlockedView": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250)."
+  },
+  "achievementUnlockedClose": "Tancar",
+  "@achievementUnlockedClose": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250)."
+  },
   "checkInAlreadyConfirmed": "La teva assistència ja estava confirmada.",
   "@checkInAlreadyConfirmed": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
