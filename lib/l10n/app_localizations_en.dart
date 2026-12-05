@@ -585,6 +585,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapComarcaLabel => 'County';
 
   @override
+  String get mapLocalityHint => 'County or municipality';
+
+  @override
   String get mapMunicipalityLabel => 'Municipality';
 
   @override
@@ -598,8 +601,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load counties and municipalities.';
 
   @override
-  String get mapNoEventsForPlace =>
-      'No events with a location were found in this area.';
+  String get mapNoEventsForPlace => 'There are no events in this locality.';
+
+  @override
+  String get mapNoCoordinatesForPlace =>
+      'Events in this locality have no coordinates to display on the map.';
 
   @override
   String get mapEventsLoadError => 'Could not load events.';
