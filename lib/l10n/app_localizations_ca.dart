@@ -2066,6 +2066,23 @@ class AppLocalizationsCa extends AppLocalizations {
   String get checkInConfirmed => 'Assistència confirmada!';
 
   @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has aconseguit $count medalles!',
+      one: 'Has aconseguit una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Veure assoliments';
+
+  @override
+  String get achievementUnlockedClose => 'Tancar';
+
+  @override
   String get checkInAlreadyConfirmed =>
       'La teva assistència ja estava confirmada.';
 
