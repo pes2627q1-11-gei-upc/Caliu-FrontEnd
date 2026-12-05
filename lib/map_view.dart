@@ -40,6 +40,9 @@ final LatLngBounds _cataloniaBounds = LatLngBounds(
   northeast: const LatLng(42.86, 3.33),
 );
 
+/// Banner del mode sense ubicació triat per l'usuari a Perfil (#301).
+const String _bannerDisabledByUser = 'i18n.mapBannerDisabledByUser';
+
 enum _LocationMode {
   /// Centrat a la posició de l'usuari.
   user,
@@ -180,6 +183,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     if (!_showingEventLocation) {
       WidgetsBinding.instance.removeObserver(this);
       _radius.removeListener(_radiusChanged);
+      _location.preference.removeListener(_locationPreferenceChanged);
       if (widget.radius == null) _radius.dispose();
     }
     super.dispose();
@@ -201,7 +205,30 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _radius = widget.radius ?? SearchRadius();
     _radius.addListener(_radiusChanged);
+    _location.preference.addListener(_locationPreferenceChanged);
     unawaited(_bootstrap());
+  }
+
+  /// #301: l'usuari activa o desactiva la ubicació a Perfil.
+  void _locationPreferenceChanged() {
+    if (!mounted || _locating) return;
+    unawaited(_applyLocationPreference());
+  }
+
+  Future<void> _applyLocationPreference() async {
+    await _resolveAndApplyFocus(
+      requestIfNeeded: true,
+      forceRequestEvenIfAsked: false,
+    );
+    if (!mounted) return;
+    _loadedBounds = null;
+    _loadedZoom = null;
+    _confirmedEmptyBounds = null;
+    if (_hasPlaceFilter) {
+      await _loadForPlaceFilter(notifyIfEmpty: false);
+    } else {
+      await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
+    }
   }
 
   /// En tornar de Configuració: si encara érem sense ubicació, recomprova el permís.
@@ -343,6 +370,15 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     required bool forceRequestEvenIfAsked,
   }) async {
     try {
+      if (!await _location.isLocationAllowed()) {
+        return (
+          focus: _cataloniaCenter,
+          mode: _LocationMode.noLocation,
+          banner: _bannerDisabledByUser,
+          deniedForever: false,
+        );
+      }
+
       final serviceEnabled = await _location.isServiceEnabled();
       if (!serviceEnabled) {
         return (
@@ -1220,7 +1256,9 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                         ),
                         style: const TextStyle(fontSize: 13),
                       ),
-                      trailing: _permissionDeniedForever
+                      trailing: _locationBanner == _bannerDisabledByUser
+                          ? null
+                          : _permissionDeniedForever
                           ? TextButton(
                               key: const ValueKey('map-location-settings'),
                               onPressed: () => _location.openAppSettings(),

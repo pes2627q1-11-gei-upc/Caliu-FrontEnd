@@ -100,6 +100,36 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// Títol de la secció de preferències de notificació del perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Notificacions'**
+  String get notificationSettingsTitle;
+
+  /// Interruptor de notificacions d'esdeveniments propers
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments propers'**
+  String get notificationSettingsNearbyEvents;
+
+  /// Interruptor de notificacions de missatges del xat
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatges del xat'**
+  String get notificationSettingsChatMessages;
+
+  /// Error en carregar les preferències de notificació
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar les preferències de notificació. Torna-ho a provar.'**
+  String get notificationSettingsLoadError;
+
+  /// Error en desar una notificació després de revertir el canvi optimista
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.'**
+  String get notificationSettingsSaveError;
+
   /// Títol de l'aplicació
   ///
   /// In ca, this message translates to:
@@ -147,6 +177,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No s’ha pogut desar l’idioma. Torna-ho a provar.'**
   String get languageSaveError;
+
+  /// Títol de l'interruptor d'ubicació al perfil (#301)
+  ///
+  /// In ca, this message translates to:
+  /// **'Usar la meva ubicació'**
+  String get locationPrefTitle;
+
+  /// Subtítol quan l'ús de la ubicació està activat
+  ///
+  /// In ca, this message translates to:
+  /// **'El mapa es centra on ets.'**
+  String get locationPrefOnSubtitle;
+
+  /// Subtítol quan l'ús de la ubicació està desactivat
+  ///
+  /// In ca, this message translates to:
+  /// **'Desactivada: el mapa funciona sense ubicació.'**
+  String get locationPrefOffSubtitle;
+
+  /// Avís que el permís d'ubicació el gestiona el sistema operatiu
+  ///
+  /// In ca, this message translates to:
+  /// **'Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.'**
+  String get locationPrefOsNote;
+
+  /// Botó per obrir la configuració del sistema des del perfil
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir configuració del sistema'**
+  String get locationPrefOpenSettings;
+
+  /// Error en desar l'interruptor d'ubicació
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.'**
+  String get locationSaveError;
+
+  /// Banner del mapa quan l'usuari ha desactivat la ubicació a l'app
+  ///
+  /// In ca, this message translates to:
+  /// **'Has desactivat la ubicació. Pots tornar-la a activar al Perfil.'**
+  String get mapBannerDisabledByUser;
 
   /// Text de la interfície: profileSessionReadError.
   ///
@@ -357,6 +429,60 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Tancant sessió…'**
   String get profileSigningOut;
+
+  /// Botó per eliminar el compte (H.U #33).
+  ///
+  /// In ca, this message translates to:
+  /// **'Elimina el compte'**
+  String get profileDeleteAccount;
+
+  /// Text del botó mentre s’elimina el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Eliminant el compte…'**
+  String get profileDeletingAccount;
+
+  /// Títol de la primera confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols eliminar el compte?'**
+  String get profileDeleteAccountTitle;
+
+  /// Text de la primera confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.'**
+  String get profileDeleteAccountBody;
+
+  /// Botó per passar a la segona confirmació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Continua'**
+  String get profileDeleteAccountContinue;
+
+  /// Títol de la segona confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'N’estàs segur?'**
+  String get profileDeleteAccountConfirmTitle;
+
+  /// Text de la segona confirmació per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.'**
+  String get profileDeleteAccountConfirmBody;
+
+  /// Botó final per eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Elimina definitivament'**
+  String get profileDeleteAccountConfirm;
+
+  /// Avís després d’eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'S’ha eliminat el compte'**
+  String get profileAccountDeleted;
 
   /// Text de la interfície: profileAccessAccount.
   ///
@@ -2464,6 +2590,18 @@ abstract class AppLocalizations {
   /// **'No s’ha pogut tancar la sessió.'**
   String get authLogoutError;
 
+  /// Error en eliminar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut eliminar el compte. Torna-ho a provar.'**
+  String get authDeleteAccountError;
+
+  /// Error en eliminar el compte amb una contrasenya incorrecta (403).
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no és correcta.'**
+  String get authDeleteAccountWrongPassword;
+
   /// Text de la interfície: eventsLocationsFormatError.
   ///
   /// In ca, this message translates to:
@@ -3213,6 +3351,138 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'.'**
   String get registerTermsSuffix;
+
+  /// Calendari d’interaccions: calendarTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Calendari'**
+  String get calendarTitle;
+
+  /// Calendari d’interaccions: calendarLogin.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per veure el teu calendari'**
+  String get calendarLogin;
+
+  /// Calendari d’interaccions: calendarLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut carregar el calendari. Torna-ho a provar.'**
+  String get calendarLoadError;
+
+  /// Calendari d’interaccions: calendarEmptyMonth.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».'**
+  String get calendarEmptyMonth;
+
+  /// Calendari d’interaccions: calendarEmptyDay.
+  ///
+  /// In ca, this message translates to:
+  /// **'No tens esdeveniments per a aquest dia.'**
+  String get calendarEmptyDay;
+
+  /// Calendari d’interaccions: calendarEventSource.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits i «Hi aniré»'**
+  String get calendarEventSource;
+
+  /// Calendari d’interaccions: calendarEventCount.
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}'**
+  String calendarEventCount(int count);
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Fer check-in'**
+  String get checkInButton;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Verificant assistència…'**
+  String get checkInLoading;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistència confirmada!'**
+  String get checkInConfirmed;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'La teva assistència ja estava confirmada.'**
+  String get checkInAlreadyConfirmed;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.'**
+  String get checkInTooFar;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.'**
+  String get checkInOutsideTimeWindow;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.'**
+  String get checkInLowAccuracy;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.'**
+  String get checkInNoLocation;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Les dades del check-in no són vàlides. Torna-ho a provar.'**
+  String get checkInInvalidRequest;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per confirmar la teva assistència.'**
+  String get checkInSessionRequired;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.'**
+  String get checkInNotFound;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.'**
+  String get checkInNetworkError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.'**
+  String get checkInResponseError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut confirmar l’assistència. Torna-ho a provar.'**
+  String get checkInError;
+
+  /// Check-in de l’esdeveniment (#246 / #247).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.'**
+  String get checkInLocationRequired;
 }
 
 class _AppLocalizationsDelegate

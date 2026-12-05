@@ -5,7 +5,6 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/locale_controller.dart';
 import 'package:caliu/main.dart';
@@ -17,6 +16,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/locale_preferences_stub.dart';
+import 'support/favorites_mocks.dart';
 
 class _MemorySession implements AuthSessionStore {
   _MemorySession([this.token]);
@@ -100,6 +100,10 @@ Future<_ProfileFixture> _pumpProfile(
   await tester.pumpAndSettle();
   return fixture;
 }
+
+final _accountScrollable = find
+    .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+    .first;
 
 Finder _option(String label) => find.descendant(
   of: find.byType(BottomSheet),
@@ -300,6 +304,11 @@ void main() {
     expect(find.text('Account'), findsOneWidget);
     expect(find.text('Access your account'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Server status'),
+      200,
+      scrollable: _accountScrollable,
+    );
     expect(find.text('Server status'), findsOneWidget);
   });
   testWidgets('Perfil i navegació es mostren en castellà', (tester) async {
@@ -310,6 +319,11 @@ void main() {
     expect(find.text('Cuenta'), findsOneWidget);
     expect(find.text('Accede a tu cuenta'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Estado del servidor'),
+      200,
+      scrollable: _accountScrollable,
+    );
     expect(find.text('Estado del servidor'), findsOneWidget);
   });
 }

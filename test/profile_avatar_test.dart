@@ -8,7 +8,6 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/profile_screen.dart';
 import 'package:caliu/square_crop_screen.dart';
@@ -18,6 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker/image_picker.dart';
+
+import 'support/favorites_mocks.dart';
 
 /// PNG vàlid d'1x1 píxel.
 final _png = base64Decode(

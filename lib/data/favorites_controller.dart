@@ -75,7 +75,7 @@ class FavoritesController extends ChangeNotifier {
     }
   }
 
-  /// Oblida els preferits locals (en tancar o caducar la sessió).
+  /// Oblida els preferits carregats en memòria (en tancar o caducar la sessió).
   void clear() {
     ++_generation;
     _loading = false;

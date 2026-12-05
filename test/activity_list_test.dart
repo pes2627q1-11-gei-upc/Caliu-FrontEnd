@@ -6,7 +6,6 @@ import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/favorites_list.dart';
 import 'package:caliu/profile_screen.dart';
@@ -14,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 final _now = DateTime(2026, 11, 19, 12);
 
@@ -323,6 +324,16 @@ void main() {
 
     // Compte (per defecte): el perfil i l'estat del servidor.
     expect(find.text('Nuria_42'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Estat del servidor'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Estat del servidor'), findsOneWidget);
 
     await tester.tap(find.text('Guardats'));

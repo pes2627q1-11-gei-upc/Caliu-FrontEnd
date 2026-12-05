@@ -10,6 +10,23 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notificacions';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Esdeveniments propers';
+
+  @override
+  String get notificationSettingsChatMessages => 'Missatges del xat';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'No s’han pogut carregar les preferències de notificació. Torna-ho a provar.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override
@@ -33,6 +50,31 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get languageSaveError =>
       'No s’ha pogut desar l’idioma. Torna-ho a provar.';
+
+  @override
+  String get locationPrefTitle => 'Usar la meva ubicació';
+
+  @override
+  String get locationPrefOnSubtitle => 'El mapa es centra on ets.';
+
+  @override
+  String get locationPrefOffSubtitle =>
+      'Desactivada: el mapa funciona sense ubicació.';
+
+  @override
+  String get locationPrefOsNote =>
+      'Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.';
+
+  @override
+  String get locationPrefOpenSettings => 'Obrir configuració del sistema';
+
+  @override
+  String get locationSaveError =>
+      'No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.';
+
+  @override
+  String get mapBannerDisabledByUser =>
+      'Has desactivat la ubicació. Pots tornar-la a activar al Perfil.';
 
   @override
   String get profileSessionReadError =>
@@ -149,6 +191,35 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get profileSigningOut => 'Tancant sessió…';
+
+  @override
+  String get profileDeleteAccount => 'Elimina el compte';
+
+  @override
+  String get profileDeletingAccount => 'Eliminant el compte…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Vols eliminar el compte?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continua';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'N’estàs segur?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Elimina definitivament';
+
+  @override
+  String get profileAccountDeleted => 'S’ha eliminat el compte';
 
   @override
   String get profileAccessAccount => 'Accedeix al teu compte';
@@ -1486,6 +1557,13 @@ class AppLocalizationsCa extends AppLocalizations {
   String get authLogoutError => 'No s’ha pogut tancar la sessió.';
 
   @override
+  String get authDeleteAccountError =>
+      'No s’ha pogut eliminar el compte. Torna-ho a provar.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'La contrasenya no és correcta.';
+
+  @override
   String get eventsLocationsFormatError =>
       'Resposta inesperada del catàleg de localitats';
 
@@ -1945,4 +2023,93 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get registerTermsSuffix => '.';
+
+  @override
+  String get calendarTitle => 'Calendari';
+
+  @override
+  String get calendarLogin => 'Inicia sessió per veure el teu calendari';
+
+  @override
+  String get calendarLoadError =>
+      'No s’ha pogut carregar el calendari. Torna-ho a provar.';
+
+  @override
+  String get calendarEmptyMonth =>
+      'Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».';
+
+  @override
+  String get calendarEmptyDay => 'No tens esdeveniments per a aquest dia.';
+
+  @override
+  String get calendarEventSource => 'Preferits i «Hi aniré»';
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esdeveniments',
+      one: '1 esdeveniment',
+      zero: 'Cap esdeveniment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checkInButton => 'Fer check-in';
+
+  @override
+  String get checkInLoading => 'Verificant assistència…';
+
+  @override
+  String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'La teva assistència ja estava confirmada.';
+
+  @override
+  String get checkInTooFar =>
+      'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.';
+
+  @override
+  String get checkInNoLocation =>
+      'Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'Les dades del check-in no són vàlides. Torna-ho a provar.';
+
+  @override
+  String get checkInSessionRequired =>
+      'Inicia sessió per confirmar la teva assistència.';
+
+  @override
+  String get checkInNotFound =>
+      'No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.';
+
+  @override
+  String get checkInNetworkError =>
+      'No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInResponseError =>
+      'No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.';
+
+  @override
+  String get checkInError =>
+      'No s’ha pogut confirmar l’assistència. Torna-ho a provar.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.';
 }

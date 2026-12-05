@@ -64,7 +64,11 @@ class _MainScreenState extends State<MainScreen> {
     MapView(isActive: _selectedIndex == 2, radius: _radius),
     // Issue #360: en tornar-hi revisa la sessió (iniciada potser des del Xat
     // o de «Per a tu»).
-    ProfileScreen(isActive: _selectedIndex == 3),
+    // Tasca #309: després d'eliminar el compte, torna a Inici.
+    ProfileScreen(
+      isActive: _selectedIndex == 3,
+      onAccountDeleted: () => setState(() => _selectedIndex = 0),
+    ),
     // H.U #11: assistent. `isActive` fa que revisi la sessió en tornar-hi.
     ChatScreen(isActive: _selectedIndex == 4),
   ];

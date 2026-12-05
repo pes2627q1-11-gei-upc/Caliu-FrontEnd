@@ -10,6 +10,23 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notifications';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Nearby events';
+
+  @override
+  String get notificationSettingsChatMessages => 'Chat messages';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'Notification preferences could not be loaded. Please try again.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'The notification preference could not be saved. The change has been undone. Please try again.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override
@@ -33,6 +50,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languageSaveError =>
       'Could not save the language. Please try again.';
+
+  @override
+  String get locationPrefTitle => 'Use my location';
+
+  @override
+  String get locationPrefOnSubtitle => 'The map centers on where you are.';
+
+  @override
+  String get locationPrefOffSubtitle => 'Off: the map works without location.';
+
+  @override
+  String get locationPrefOsNote =>
+      'Caliu cannot remove the system permission. To revoke it completely, do it in your device settings.';
+
+  @override
+  String get locationPrefOpenSettings => 'Open system settings';
+
+  @override
+  String get locationSaveError =>
+      'Could not save the location preference. Please try again.';
+
+  @override
+  String get mapBannerDisabledByUser =>
+      'You turned location off. You can turn it back on in Profile.';
 
   @override
   String get profileSessionReadError =>
@@ -148,6 +189,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSigningOut => 'Signing out…';
+
+  @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get profileDeletingAccount => 'Deleting account…';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Your profile, favourites, plans and all your history will be deleted. This cannot be undone.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continue';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => 'Are you sure?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'This is the last confirmation. Enter your password to delete your account. Once deleted, you won’t be able to recover your account or your data.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get profileAccountDeleted => 'Your account has been deleted';
 
   @override
   String get profileAccessAccount => 'Access your account';
@@ -1466,6 +1536,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authLogoutError => 'Could not sign out.';
 
   @override
+  String get authDeleteAccountError =>
+      'Could not delete the account. Please try again.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'The password is incorrect.';
+
+  @override
   String get eventsLocationsFormatError =>
       'Unexpected location catalogue response';
 
@@ -1908,4 +1985,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerTermsSuffix => '.';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarLogin => 'Sign in to see your calendar';
+
+  @override
+  String get calendarLoadError =>
+      'Could not load the calendar. Please try again.';
+
+  @override
+  String get calendarEmptyMonth =>
+      'You have no favorite events or plans marked as going this month.';
+
+  @override
+  String get calendarEmptyDay => 'You have no events for this day.';
+
+  @override
+  String get calendarEventSource => 'Favorites and going';
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+      zero: 'No events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checkInButton => 'Check in';
+
+  @override
+  String get checkInLoading => 'Verifying attendance…';
+
+  @override
+  String get checkInConfirmed => 'Attendance confirmed!';
+
+  @override
+  String get checkInAlreadyConfirmed =>
+      'Your attendance was already confirmed.';
+
+  @override
+  String get checkInTooFar =>
+      'You are too far away. Move within 200 m of the event and try again.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'Check-in is only available during the event, with a 30-minute margin before and after.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'Your location is not accurate enough. Find a place with a better GPS signal and try again.';
+
+  @override
+  String get checkInNoLocation =>
+      'This event has no location, so check-in is unavailable.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'The check-in data is invalid. Please try again.';
+
+  @override
+  String get checkInSessionRequired => 'Sign in to confirm your attendance.';
+
+  @override
+  String get checkInNotFound =>
+      'The event was not found. Open its details again.';
+
+  @override
+  String get checkInNetworkError =>
+      'Could not connect to confirm attendance. Please try again.';
+
+  @override
+  String get checkInResponseError =>
+      'Could not read the check-in response. Please try again.';
+
+  @override
+  String get checkInError => 'Could not confirm attendance. Please try again.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Check-in requires your device location. Allow location access in your device settings and try again. It will only be sent to the server when you confirm attendance.';
 }
