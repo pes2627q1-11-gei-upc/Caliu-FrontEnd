@@ -27,6 +27,7 @@ void main() {
     ]);
 
     expect(catalog.suggest('o'), isEmpty);
+    expect(catalog.suggest('-o'), isEmpty);
     expect(catalog.suggest('OL'), [isA<LocalityOption>()]);
     expect(catalog.suggest('olot').single.name, 'Olot');
     expect(
@@ -49,6 +50,40 @@ void main() {
     );
     expect(localityNamesMatch('Vall de Boí, la', 'la Vall de Boí'), isTrue);
     expect(localityNamesMatch('Olot', 'Girona'), isFalse);
+  });
+
+  test('els guions equivalen a espais sense necessitat d\'àlies', () {
+    for (final (catalogName, apiName) in [
+      ('Mont-ras', 'Mont Ras'),
+      ('Vila-seca', 'Vila Seca'),
+      ('Figaró-Montmany', 'Figaro Montmany'),
+    ]) {
+      expect(foldLocality(catalogName), foldLocality(apiName));
+      expect(localityNamesMatch(catalogName, apiName), isTrue);
+    }
+  });
+
+  test('els noms anteriors consulten la parella exacta del backend', () async {
+    final catalog = await LocalityCatalog.load();
+    for (final (code, apiName) in [
+      ('170486', "Castell Platja d'Aro"),
+      ('431362', 'Sant Carles de la Rapita'),
+      ('170280', 'Brunyola'),
+      ('171181', 'Palamos'),
+      ('171100', 'Mont Ras'),
+      ('431711', 'Vila Seca'),
+      ('081347', 'Figaro Montmany'),
+    ]) {
+      final municipality = catalog.municipalities.singleWhere(
+        (row) => row.code == code,
+      );
+      final query = resolvePlaceQuery(
+        LocalityOption.municipality(municipality),
+        [EventLocation(comarca: municipality.comarca, municipality: apiName)],
+      );
+      expect(query.municipality, apiName);
+      expect(query.comarca, municipality.comarca);
+    }
   });
 
   test('la consulta usa el nom dels esdeveniments si casa', () {

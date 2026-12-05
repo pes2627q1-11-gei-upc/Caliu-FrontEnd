@@ -124,6 +124,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   String? _localitiesError;
   LocalityOption? _selectedLocality;
   bool _placeHasNoEvents = false;
+  bool _placeHasNoCoordinates = false;
 
   CameraPosition? _lastCamera;
   LatLngBounds? _loadedBounds;
@@ -351,6 +352,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
           _filterMunicipality = '';
           _selectedLocality = null;
           _placeHasNoEvents = false;
+          _placeHasNoCoordinates = false;
         }
       });
       if (_showManualPlaceSearch) {
@@ -614,6 +616,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       _filterComarca = query.comarca;
       _filterMunicipality = query.municipality ?? '';
       _placeHasNoEvents = false;
+      _placeHasNoCoordinates = false;
       _loadedBounds = null;
       _loadedZoom = null;
       _confirmedEmptyBounds = null;
@@ -629,6 +632,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       _filterComarca = '';
       _filterMunicipality = '';
       _placeHasNoEvents = false;
+      _placeHasNoCoordinates = false;
       _focus = _cataloniaCenter;
       _loadedBounds = null;
       _loadedZoom = null;
@@ -706,7 +710,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         );
         _selected = selectionAfterReload(_selected, _eventsById);
         _eventsRequestInFlight = false;
-        _placeHasNoEvents = withLocation.isEmpty;
+        _placeHasNoEvents = page.items.isEmpty;
+        _placeHasNoCoordinates = page.items.isNotEmpty && withLocation.isEmpty;
       });
     } on EventsApiException catch (e) {
       if (!mounted || generation != _loadGeneration) return;
@@ -1185,11 +1190,13 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                   ),
                 ),
               ),
-            if (_placeHasNoEvents)
+            if (_placeHasNoEvents || _placeHasNoCoordinates)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
-                  AppLocalizations.of(context).mapNoEventsForPlace,
+                  _placeHasNoCoordinates
+                      ? AppLocalizations.of(context).mapNoCoordinatesForPlace
+                      : AppLocalizations.of(context).mapNoEventsForPlace,
                   key: const ValueKey('map-locality-empty'),
                   style: const TextStyle(
                     fontSize: 12,
@@ -1238,8 +1245,16 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) =>
-                            SearchScreen(radius: _radius, api: _eventsApi),
+                        builder: (_) => SearchScreen(
+                          radius: _radius,
+                          api: _eventsApi,
+                          initialLocation: _hasPlaceFilter
+                              ? EventLocation(
+                                  comarca: _filterComarca,
+                                  municipality: _filterMunicipality,
+                                )
+                              : null,
+                        ),
                       ),
                     );
                   },

@@ -70,7 +70,7 @@ class LocalityCatalog {
   /// Suggeriments a partir de 2 lletres, sense accents ni majúscules.
   List<LocalityOption> suggest(String raw, {int limit = 8}) {
     final query = foldLocality(raw);
-    if (query.length < 2) return const [];
+    if (RegExp(r'[a-z]').allMatches(query).length < 2) return const [];
     final hits = <LocalityOption>[
       for (final comarca in comarques)
         if (_nameMatches(comarca.name, query)) LocalityOption.comarca(comarca),
@@ -169,14 +169,14 @@ class LocalityOption {
   String get label => isComarca ? name : '$name · $comarca';
 }
 
-/// Nom plegat: minúscules, sense accents, apòstrofs unificats.
+/// Nom plegat: minúscules, sense accents, apòstrofs unificats i guions com espais.
 String foldLocality(String value) {
   final buffer = StringBuffer();
   for (final rune in value.trim().toLowerCase().runes) {
     final char = String.fromCharCode(rune);
     buffer.write(_folded[char] ?? char);
   }
-  return buffer.toString().replaceAll(RegExp(r'\s+'), ' ');
+  return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 
 /// Article al davant: «Hospitalet de Llobregat, l'» → «l'hospitalet de llobregat».
@@ -250,6 +250,9 @@ const Map<String, String> _folded = {
   '‘': "'",
   '´': "'",
   '`': "'",
+  '-': ' ',
+  '‐': ' ',
+  '‑': ' ',
 };
 
 final RegExp _trailingArticle = RegExp(r", (l'|el|la|els|les)$");
@@ -260,8 +263,17 @@ String _localityKey(String value) {
   if (leading != null) {
     name = name.substring(leading.end).trim();
   }
-  return name;
+  return _localityAliases[name] ?? name;
 }
+
+/// Denominacions anteriors que encara retorna el catàleg d'esdeveniments.
+/// Els guions, accents i articles ja es resolen amb la normalització.
+const _localityAliases = {
+  "castell platja d'aro": "castell d'aro, platja d'aro i s'agaro",
+  'sant carles de la rapita': 'rapita',
+  'brunyola': 'brunyola i sant marti sapresa',
+  'palamos': 'palamos i sant joan',
+};
 
 List<ComarcaBounds> _comarquesOf(List<Municipality> municipalities) {
   final grouped = <String, List<Municipality>>{};

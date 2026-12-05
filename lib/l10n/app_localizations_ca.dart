@@ -609,7 +609,11 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get mapNoEventsForPlace =>
-      'Cap esdeveniment amb ubicació per a aquesta localitat.';
+      'No hi ha esdeveniments en aquesta localitat.';
+
+  @override
+  String get mapNoCoordinatesForPlace =>
+      'Els esdeveniments d\'aquesta localitat no tenen coordenades per mostrar-los al mapa.';
 
   @override
   String get mapEventsLoadError =>
