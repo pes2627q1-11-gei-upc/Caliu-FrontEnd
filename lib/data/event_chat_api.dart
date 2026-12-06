@@ -263,11 +263,7 @@ class HttpEventChatApi implements EventChatApi {
     return token;
   }
 
-  Future<http.Response> _send(
-    String method,
-    Uri uri, {
-    Object? body,
-  }) async {
+  Future<http.Response> _send(String method, Uri uri, {Object? body}) async {
     final token = await _token();
     final request = http.Request(method, uri)
       ..headers['Authorization'] = 'Bearer $token'
@@ -427,14 +423,18 @@ class MockEventChatApi implements EventChatApi {
   /// Sala amb missatges d'exemple de dues persones més.
   factory MockEventChatApi.demo({AuthSessionStore? session}) {
     final now = DateTime.now();
-    EventChatMessage message(int minutesAgo, String id, String name, String t) =>
-        EventChatMessage(
-          id: id,
-          eventId: '*',
-          sender: EventChatSender(id: 'user-$name', username: name),
-          text: t,
-          createdAt: now.subtract(Duration(minutes: minutesAgo)),
-        );
+    EventChatMessage message(
+      int minutesAgo,
+      String id,
+      String name,
+      String t,
+    ) => EventChatMessage(
+      id: id,
+      eventId: '*',
+      sender: EventChatSender(id: 'user-$name', username: name),
+      text: t,
+      createdAt: now.subtract(Duration(minutes: minutesAgo)),
+    );
     return MockEventChatApi(
       session: session,
       memberCount: 3,
