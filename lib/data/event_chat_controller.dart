@@ -37,14 +37,12 @@ class EventChatPending {
 class EventChatController extends ChangeNotifier {
   EventChatController({
     required this.eventId,
-    required EventChatApi api,
+    required this._api,
     this.room,
-    EventChatSocket? socket,
+    this._socket,
     DateTime Function()? clock,
     Duration Function(int attempt)? reconnectDelay,
-  }) : _api = api,
-       _socket = socket,
-       _clock = clock ?? DateTime.now,
+  }) : _clock = clock ?? DateTime.now,
        _reconnectDelay = reconnectDelay ?? defaultReconnectDelay;
 
   /// Espera abans de cada reintent de connexió: 1 s, 2 s, 4 s… fins a 30 s.
