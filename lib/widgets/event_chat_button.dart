@@ -13,12 +13,11 @@ import 'login_prompt.dart';
 const eventChatLoginNotice = 'i18n.eventChatSessionRequired';
 
 /// Com s'obre la sala un cop comprovat l'accés.
-typedef OpenEventChat =
-    Future<void> Function(
-      BuildContext context,
-      Event event,
-      EventChatRoom room,
-    );
+typedef OpenEventChat = Future<void> Function(
+  BuildContext context,
+  Event event,
+  EventChatRoom room,
+);
 
 /// Botó «Xat» de la fitxa (H.U #63, tasca #254).
 ///
