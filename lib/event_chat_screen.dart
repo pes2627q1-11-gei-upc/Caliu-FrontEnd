@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'data/event_chat_api.dart';
 import 'data/event_chat_controller.dart';
+import 'data/event_chat_socket.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/event_chat/event_chat_message_tile.dart';
 
@@ -19,6 +20,7 @@ class EventChatScreen extends StatefulWidget {
     this.room,
     this.api,
     this.controller,
+    this.socket,
     this.now,
   });
 
@@ -36,6 +38,10 @@ class EventChatScreen extends StatefulWidget {
   /// Per als tests; si es passa, la pantalla no el descarta.
   final EventChatController? controller;
 
+  /// Temps real (tasca #264). Per defecte, se'n crea un si l'API és la de
+  /// l'app i no és el mode demo; amb una API injectada (tests), cap.
+  final EventChatSocket? socket;
+
   /// Per als tests (separadors «Avui» / «Ahir»).
   final DateTime? now;
 
@@ -50,12 +56,22 @@ class _EventChatScreenState extends State<EventChatScreen> {
         eventId: widget.eventId,
         api: widget.api ?? createEventChatApi(),
         room: widget.room,
+        socket:
+            widget.socket ??
+            (widget.api == null && !eventChatDemoMode
+                ? EventChatSocket()
+                : null),
       );
 
   @override
   void initState() {
     super.initState();
-    _chat.load();
+    _start();
+  }
+
+  Future<void> _start() async {
+    await _chat.load();
+    if (_chat.error == null) await _chat.startRealtime();
   }
 
   @override
@@ -93,7 +109,7 @@ class _EventChatScreenState extends State<EventChatScreen> {
       }
       final error = _chat.error;
       if (error != null) {
-        return EventChatErrorState(message: error.message, onRetry: _chat.load);
+        return EventChatErrorState(message: error.message, onRetry: _start);
       }
       return const EventChatEmptyState();
     }
