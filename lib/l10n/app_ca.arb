@@ -2592,5 +2592,26 @@
   "eventChatError": "Hi ha hagut un error al xat. Torna-ho a provar.",
   "@eventChatError": {
     "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatTitle": "Xat de l’esdeveniment",
+  "@eventChatTitle": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatMembers": "Participants: {count}",
+  "@eventChatMembers": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventChatEmptyTitle": "Encara no hi ha missatges",
+  "@eventChatEmptyTitle": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatEmptyBody": "Saluda i coordina’t amb la resta d’assistents abans de l’acte.",
+  "@eventChatEmptyBody": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
   }
 }
