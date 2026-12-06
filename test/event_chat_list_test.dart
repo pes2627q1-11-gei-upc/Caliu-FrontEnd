@@ -82,10 +82,7 @@ void main() {
   testWidgets('agrupa els missatges seguits d’una mateixa persona', (
     tester,
   ) async {
-    await _pump(
-      tester,
-      MockEventChatApi(seed: {'e1': chatHistory(3)}),
-    );
+    await _pump(tester, MockEventChatApi(seed: {'e1': chatHistory(3)}));
 
     // Nom al primer, foto a l'últim.
     expect(find.byKey(const ValueKey('event-chat-author-m0')), findsOneWidget);

@@ -28,7 +28,9 @@ void main() {
   });
 
   test('pagina cap enrere sense perdre l’ordre cronològic', () async {
-    final api = MockEventChatApi(seed: {'e1': chatHistory(eventChatPageSize + 5)});
+    final api = MockEventChatApi(
+      seed: {'e1': chatHistory(eventChatPageSize + 5)},
+    );
     final chat = EventChatController(eventId: 'e1', api: api);
     addTearDown(chat.dispose);
 
