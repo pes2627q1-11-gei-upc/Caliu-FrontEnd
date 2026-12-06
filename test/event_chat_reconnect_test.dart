@@ -167,9 +167,6 @@ void main() {
       find.byKey(const ValueKey('event-chat-reconnecting')),
       findsOneWidget,
     );
-    expect(
-      find.text('S’ha perdut la connexió. Reconnectant…'),
-      findsOneWidget,
-    );
+    expect(find.text('S’ha perdut la connexió. Reconnectant…'), findsOneWidget);
   });
 }
