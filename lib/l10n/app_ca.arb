@@ -2605,5 +2605,29 @@
   "eventChatEmptyBody": "Saluda i coordina’t amb la resta d’assistents abans de l’acte.",
   "@eventChatEmptyBody": {
     "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatButton": "Xat",
+  "@eventChatButton": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatLoginTitle": "Vols entrar al xat?",
+  "@eventChatLoginTitle": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatLoginBody": "Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.",
+  "@eventChatLoginBody": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatMembersOnlyTitle": "Xat només per a assistents",
+  "@eventChatMembersOnlyTitle": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatMembersOnlyBody": "Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.",
+  "@eventChatMembersOnlyBody": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatOk": "D’acord",
+  "@eventChatOk": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
   }
 }

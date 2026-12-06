@@ -2162,4 +2162,24 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get eventChatEmptyBody =>
       'Saluda i coordina’t amb la resta d’assistents abans de l’acte.';
+
+  @override
+  String get eventChatButton => 'Xat';
+
+  @override
+  String get eventChatLoginTitle => 'Vols entrar al xat?';
+
+  @override
+  String get eventChatLoginBody =>
+      'Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.';
+
+  @override
+  String get eventChatMembersOnlyTitle => 'Xat només per a assistents';
+
+  @override
+  String get eventChatMembersOnlyBody =>
+      'Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.';
+
+  @override
+  String get eventChatOk => 'D’acord';
 }

@@ -576,5 +576,11 @@
   "eventChatTitle": "Event chat",
   "eventChatMembers": "Participants: {count}",
   "eventChatEmptyTitle": "No messages yet",
-  "eventChatEmptyBody": "Say hi and coordinate with other attendees before the event."
+  "eventChatEmptyBody": "Say hi and coordinate with other attendees before the event.",
+  "eventChatButton": "Chat",
+  "eventChatLoginTitle": "Join the chat?",
+  "eventChatLoginBody": "Sign in to talk with other people going to the event.",
+  "eventChatMembersOnlyTitle": "Chat for attendees only",
+  "eventChatMembersOnlyBody": "Mark “I'm going” to join the chat and coordinate with other attendees.",
+  "eventChatOk": "OK"
 }
