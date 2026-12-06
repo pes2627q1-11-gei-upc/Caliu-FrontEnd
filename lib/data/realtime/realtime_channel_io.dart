@@ -5,9 +5,8 @@ import 'realtime_channel.dart';
 
 /// Connexió amb el `WebSocket` de `dart:io` (Android, iOS i escriptori).
 Future<RealtimeChannel> connectRealtimeChannel(Uri uri) async {
-  final socket = await WebSocket.connect(
-    uri.toString(),
-  ).timeout(const Duration(seconds: 15));
+  final socket = await WebSocket.connect(uri.toString())
+      .timeout(const Duration(seconds: 15));
   return _IoRealtimeChannel(socket);
 }
 

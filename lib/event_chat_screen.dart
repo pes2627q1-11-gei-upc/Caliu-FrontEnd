@@ -177,9 +177,7 @@ class EventChatMessageList extends StatelessWidget {
           }
           // La fila de dalt de tot només es construeix quan s'hi acosta:
           // llavors es demanen els missatges anteriors.
-          WidgetsBinding.instance.addPostFrameCallback(
-            (_) => chat.loadOlder(),
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) => chat.loadOlder());
           return const Padding(
             key: ValueKey('event-chat-loading-older'),
             padding: EdgeInsets.all(12),
