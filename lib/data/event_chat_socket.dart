@@ -24,6 +24,19 @@ class EventChatSocketMessage extends EventChatSocketEvent {
   final EventChatMessage message;
 }
 
+/// L'autor ha esborrat un missatge (#267): es mostra com a retirat.
+class EventChatSocketDeleted extends EventChatSocketEvent {
+  const EventChatSocketDeleted({
+    required this.eventId,
+    required this.messageId,
+    required this.deletedAt,
+  });
+
+  final String eventId;
+  final String messageId;
+  final DateTime deletedAt;
+}
+
 /// La connexió s'ha tancat (o no s'ha pogut obrir).
 class EventChatSocketDisconnected extends EventChatSocketEvent {
   const EventChatSocketDisconnected({this.code});
@@ -41,7 +54,8 @@ class EventChatSocketDisconnected extends EventChatSocketEvent {
 /// Protocol: en obrir, el client envia `{"type":"auth","token":...}` (val
 /// igual per a Android i web, on el navegador no deixa posar capçaleres) i
 /// el servidor respon `{"type":"auth_ok"}`. Després difon
-/// `{"type":"message","message":<EventMessage>}` als membres de cada sala.
+/// `{"type":"message","message":<EventMessage>}` i
+/// `{"type":"message_deleted",...}` als membres de cada sala.
 class EventChatSocket {
   EventChatSocket({
     AuthSessionStore? session,
@@ -138,6 +152,20 @@ class EventChatSocket {
       case 'message':
         final message = EventChatMessage.fromJson(decoded['message']);
         if (message != null) _emit(EventChatSocketMessage(message));
+      case 'message_deleted':
+        final eventId = decoded['eventId'];
+        final messageId = decoded['messageId'];
+        final deletedAt = decoded['deletedAt'];
+        final at = deletedAt is String ? DateTime.tryParse(deletedAt) : null;
+        if (eventId is String && messageId is String && at != null) {
+          _emit(
+            EventChatSocketDeleted(
+              eventId: eventId,
+              messageId: messageId,
+              deletedAt: at.toLocal(),
+            ),
+          );
+        }
     }
   }
 

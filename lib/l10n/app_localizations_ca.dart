@@ -2230,4 +2230,7 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get eventChatSessionExpired =>
       'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.';
+
+  @override
+  String get eventChatMessageRemoved => 'Missatge retirat per l’autor';
 }

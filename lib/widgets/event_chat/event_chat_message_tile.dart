@@ -53,31 +53,33 @@ class EventChatMessageTile extends StatelessWidget {
     final authorName = username ?? strings.eventChatDeletedUser;
 
     final failed = sendState == EventChatSendState.failed;
-    final bubble = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: isMine ? CaliuColors.maroon : Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(18),
-          topRight: const Radius.circular(18),
-          bottomLeft: Radius.circular(isMine ? 18 : 4),
-          bottomRight: Radius.circular(isMine ? 4 : 18),
-        ),
-        border: failed
-            ? Border.all(color: CaliuColors.red, width: 1.5)
-            : isMine
-            ? null
-            : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
-      ),
-      child: Text(
-        message.text ?? '',
-        style: TextStyle(
-          color: isMine ? Colors.white : CaliuColors.maroonDeep,
-          fontSize: 15,
-          height: 1.35,
-        ),
-      ),
-    );
+    final bubble = message.isDeleted
+        ? _RemovedBubble(messageId: message.id, isMine: isMine)
+        : Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: isMine ? CaliuColors.maroon : Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: const Radius.circular(18),
+                topRight: const Radius.circular(18),
+                bottomLeft: Radius.circular(isMine ? 18 : 4),
+                bottomRight: Radius.circular(isMine ? 4 : 18),
+              ),
+              border: failed
+                  ? Border.all(color: CaliuColors.red, width: 1.5)
+                  : isMine
+                  ? null
+                  : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
+            ),
+            child: Text(
+              message.text ?? '',
+              style: TextStyle(
+                color: isMine ? Colors.white : CaliuColors.maroonDeep,
+                fontSize: 15,
+                height: 1.35,
+              ),
+            ),
+          );
 
     final content = Column(
       crossAxisAlignment: isMine
@@ -169,6 +171,49 @@ class EventChatMessageTile extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: maxWidth),
               child: content,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bombolla d'un missatge esborrat (tasca #269).
+class _RemovedBubble extends StatelessWidget {
+  const _RemovedBubble({required this.messageId, required this.isMine});
+
+  final String messageId;
+  final bool isMine;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: ValueKey('event-chat-removed-$messageId'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.only(
+          topLeft: const Radius.circular(18),
+          topRight: const Radius.circular(18),
+          bottomLeft: Radius.circular(isMine ? 18 : 4),
+          bottomRight: Radius.circular(isMine ? 4 : 18),
+        ),
+        border: Border.all(color: CaliuColors.textMuted.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.block, size: 16, color: CaliuColors.textMuted),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              AppLocalizations.of(context).eventChatMessageRemoved,
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 14,
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ),
         ],

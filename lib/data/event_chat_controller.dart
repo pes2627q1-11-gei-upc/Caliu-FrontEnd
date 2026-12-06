@@ -270,6 +270,12 @@ class EventChatController extends ChangeNotifier {
         if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
+      case EventChatSocketDeleted(
+        eventId: final deletedEventId,
+        :final messageId,
+        :final deletedAt,
+      ):
+        if (deletedEventId == eventId) markDeleted(messageId, deletedAt);
       case EventChatSocketDisconnected(:final isAuthFailure):
         _realtimeConnected = false;
         if (isAuthFailure) {
@@ -316,6 +322,14 @@ class EventChatController extends ChangeNotifier {
       if (index >= 0) _pending.removeAt(index);
     }
     merge([message]);
+  }
+
+  /// Marca un missatge com a esborrat per l'autor (#267, tasca #269): es
+  /// conserva al seu lloc però sense el text.
+  void markDeleted(String messageId, DateTime at) {
+    final message = _byId[messageId];
+    if (message == null || message.isDeleted) return;
+    merge([message.markDeleted(at)]);
   }
 
   /// Missatge per id, si s'ha carregat.

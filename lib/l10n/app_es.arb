@@ -596,5 +596,6 @@
   "eventChatNotSent": "No enviado · Reintentar",
   "eventChatCharacterCount": "{current}/{maximum}",
   "eventChatReconnecting": "Se ha perdido la conexión. Reconectando…",
-  "eventChatSessionExpired": "La sesión ha caducado. Vuelve a iniciar sesión para seguir chateando."
+  "eventChatSessionExpired": "La sesión ha caducado. Vuelve a iniciar sesión para seguir chateando.",
+  "eventChatMessageRemoved": "Mensaje retirado por el autor"
 }

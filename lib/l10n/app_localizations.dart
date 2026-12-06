@@ -3681,6 +3681,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.'**
   String get eventChatSessionExpired;
+
+  /// Xat de l’esdeveniment: missatge esborrat (#269).
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatge retirat per l’autor'**
+  String get eventChatMessageRemoved;
 }
 
 class _AppLocalizationsDelegate

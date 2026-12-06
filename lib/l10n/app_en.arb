@@ -596,5 +596,6 @@
   "eventChatNotSent": "Not sent · Try again",
   "eventChatCharacterCount": "{current}/{maximum}",
   "eventChatReconnecting": "Connection lost. Reconnecting…",
-  "eventChatSessionExpired": "Your session has expired. Sign in again to keep chatting."
+  "eventChatSessionExpired": "Your session has expired. Sign in again to keep chatting.",
+  "eventChatMessageRemoved": "Message removed by the author"
 }

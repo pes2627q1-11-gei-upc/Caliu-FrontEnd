@@ -2187,4 +2187,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eventChatSessionExpired =>
       'Your session has expired. Sign in again to keep chatting.';
+
+  @override
+  String get eventChatMessageRemoved => 'Message removed by the author';
 }
