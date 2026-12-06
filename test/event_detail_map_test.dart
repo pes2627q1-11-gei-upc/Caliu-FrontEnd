@@ -54,6 +54,8 @@ void main() {
     });
     await _showEvent(tester, hasLocation: true);
 
+    await tester.ensureVisible(find.text('Veure al mapa'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Veure al mapa'));
     await tester.pumpAndSettle();
 
@@ -79,6 +81,8 @@ void main() {
     tester,
   ) async {
     await _showEvent(tester, hasLocation: true);
+    await tester.ensureVisible(find.text('Veure al mapa'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Veure al mapa'));
     await tester.pumpAndSettle();
     expect(find.byType(EventPreviewCard), findsOneWidget);
