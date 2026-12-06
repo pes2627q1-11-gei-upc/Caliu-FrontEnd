@@ -266,13 +266,15 @@ String _localityKey(String value) {
   return _localityAliases[name] ?? name;
 }
 
-/// Denominacions anteriors que encara retorna el catàleg d'esdeveniments.
+/// Denominacions que encara retorna el catàleg d'esdeveniments.
 /// Els guions, accents i articles ja es resolen amb la normalització.
+/// Comarques: `daily_agenda_sync.js` escriu «Val d'Aran»; el dataset diu «Aran».
 const _localityAliases = {
   "castell platja d'aro": "castell d'aro, platja d'aro i s'agaro",
   'sant carles de la rapita': 'rapita',
   'brunyola': 'brunyola i sant marti sapresa',
   'palamos': 'palamos i sant joan',
+  "val d'aran": 'aran',
 };
 
 List<ComarcaBounds> _comarquesOf(List<Municipality> municipalities) {

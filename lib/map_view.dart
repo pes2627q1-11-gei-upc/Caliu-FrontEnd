@@ -1172,6 +1172,12 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                       },
                     ),
                   ),
+                  onChanged: (text) {
+                    final selected = _selectedLocality;
+                    if (selected != null && text != selected.label) {
+                      unawaited(_clearPlaceFilter());
+                    }
+                  },
                   onSubmitted: (_) => onSubmitted(),
                 );
               },

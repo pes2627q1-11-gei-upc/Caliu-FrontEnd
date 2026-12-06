@@ -333,4 +333,40 @@ void main() {
       );
     },
   );
+
+  testWidgets('editar el text sense la X treu el filtre de localitat', (
+    tester,
+  ) async {
+    final requests = <Uri>[];
+    await _openMap(tester, _api(requests, withEvent: true));
+    await _pick(tester, 'olot', 'Olot · Garrotxa');
+    expect(
+      requests.any(
+        (uri) =>
+            uri.path.endsWith('/events') &&
+            uri.queryParameters['municipality'] == 'Olot',
+      ),
+      isTrue,
+    );
+
+    await tester.enterText(
+      find.byKey(const ValueKey('map-locality-field')),
+      'Olot · Garrotxa i més',
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    requests.clear();
+    await tester.tap(find.byTooltip(AppLocalizationsCa().mapSearch));
+    await tester.pumpAndSettle();
+    final query = requests
+        .singleWhere((uri) => uri.path.endsWith('/events'))
+        .queryParameters;
+    expect(query, isNot(contains('comarca')));
+    expect(query, isNot(contains('municipality')));
+    expect(
+      tester.widget<SearchScreen>(find.byType(SearchScreen)).initialLocation,
+      isNull,
+    );
+  });
 }

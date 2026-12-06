@@ -123,6 +123,97 @@ void main() {
     expect(pratQuery.municipality, 'el Prat de Llobregat');
   });
 
+  /// Noms de comarca que escriu `daily_agenda_sync.js` (mapa COMARQUES) a l'API.
+  const apiComarcaNames = [
+    'Alt Camp',
+    'Alt Empordà',
+    'Alt Penedès',
+    'Alt Urgell',
+    'Alta Ribagorça',
+    'Anoia',
+    'Bages',
+    'Baix Camp',
+    'Baix Ebre',
+    'Baix Empordà',
+    'Baix Llobregat',
+    'Baix Penedès',
+    'Barcelonès',
+    'Berguedà',
+    'Cerdanya',
+    'Conca de Barberà',
+    'Garraf',
+    'Garrigues',
+    'Garrotxa',
+    'Gironès',
+    'Lluçanès',
+    'Maresme',
+    'Moianès',
+    'Montsià',
+    'Noguera',
+    'Osona',
+    'Pallars Jussà',
+    'Pallars Sobirà',
+    "Pla d'Urgell",
+    "Pla de l'Estany",
+    'Priorat',
+    "Ribera d'Ebre",
+    'Ripollès',
+    'Segarra',
+    'Segrià',
+    'Selva',
+    'Solsonès',
+    'Tarragonès',
+    'Terra Alta',
+    'Urgell',
+    "Val d'Aran",
+    'Vallès Occidental',
+    'Vallès Oriental',
+  ];
+
+  test('les 43 comarques casen amb els noms de l\'API', () async {
+    final catalog = await LocalityCatalog.load();
+    expect(catalog.comarques, hasLength(43));
+    expect(apiComarcaNames, hasLength(43));
+
+    final rows = [
+      for (final name in apiComarcaNames)
+        EventLocation(comarca: name, municipality: 'Prova'),
+    ];
+    for (final bounds in catalog.comarques) {
+      final query = resolvePlaceQuery(LocalityOption.comarca(bounds), rows);
+      expect(
+        apiComarcaNames,
+        contains(query.comarca),
+        reason: '${bounds.name} ha de resoldre a un nom de l\'API',
+      );
+    }
+
+    final aran = catalog.comarques.singleWhere((row) => row.name == 'Aran');
+    expect(
+      resolvePlaceQuery(LocalityOption.comarca(aran), rows).comarca,
+      "Val d'Aran",
+    );
+  });
+
+  test(
+    'municipi del Lluçanès usa la comarca de l\'API si encara diu Osona',
+    () async {
+      final catalog = await LocalityCatalog.load();
+      final prats = catalog.municipalities.singleWhere(
+        (row) => row.name == 'Prats de Lluçanès',
+      );
+      expect(prats.comarca, 'Lluçanès');
+      final query = resolvePlaceQuery(
+        LocalityOption.municipality(prats),
+        const [
+          EventLocation(comarca: 'Osona', municipality: 'Prats de Lluçanès'),
+        ],
+      );
+      expect(query.municipality, 'Prats de Lluçanès');
+      expect(query.comarca, 'Osona');
+    },
+  );
+
   test('el requadre d\'una comarca tanca els seus municipis', () {
     final catalog = LocalityCatalog([
       const Municipality(
