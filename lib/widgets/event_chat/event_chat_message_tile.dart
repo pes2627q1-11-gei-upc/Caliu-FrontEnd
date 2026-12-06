@@ -69,7 +69,9 @@ class EventChatMessageTile extends StatelessWidget {
                   ? Border.all(color: CaliuColors.red, width: 1.5)
                   : isMine
                   ? null
-                  : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
+                  : Border.all(
+                      color: CaliuColors.maroon.withValues(alpha: 0.1),
+                    ),
             ),
             child: Text(
               message.text ?? '',
