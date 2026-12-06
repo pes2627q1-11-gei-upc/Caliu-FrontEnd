@@ -94,10 +94,7 @@ void main() {
 
     test('sense sessió no es connecta', () async {
       final connector = FakeRealtimeConnector();
-      final socket = _socket(
-        connector,
-        session: FakeRealtimeSession(null),
-      );
+      final socket = _socket(connector, session: FakeRealtimeSession(null));
       addTearDown(socket.close);
       final events = <EventChatSocketEvent>[];
       socket.events.listen(events.add);
