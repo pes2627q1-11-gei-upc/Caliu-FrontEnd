@@ -1,0 +1,6649 @@
+{
+  "source": {
+    "dataset": "9aju-tpwc",
+    "name": "Municipis Catalunya Geo",
+    "publisher": "Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica. IDESCAT i ICGC",
+    "url": "https://analisi.transparenciacatalunya.cat/d/9aju-tpwc",
+    "downloadUrl": "https://analisi.transparenciacatalunya.cat/api/views/9aju-tpwc/rows.csv?accessType=DOWNLOAD",
+    "license": "Llicència oberta d'ús d'informació – Catalunya",
+    "licenseUrl": "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+    "downloadedAt": "2026-12-04",
+    "rowsUpdatedAt": "2026-09-29",
+    "excluded": [
+      "999998 No consta",
+      "999999 Altres/Diversos"
+    ],
+    "note": "Punt central oficial de cada municipi (Latitud/Longitud). El requadre d'una comarca es calcula a l'app amb els punts dels seus municipis. No és el centroide del polígon ICGC. Els esdeveniments no porten codi INE; la cerca casa el nom normalitzat (accents, majúscules i article davant o darrere)."
+  },
+  "municipalities": [
+    {
+      "code": "430017",
+      "name": "Aiguamúrcia",
+      "comarca": "Alt Camp",
+      "lat": 41.346551,
+      "lng": 1.363104
+    },
+    {
+      "code": "430056",
+      "name": "Alcover",
+      "comarca": "Alt Camp",
+      "lat": 41.262632,
+      "lng": 1.170206
+    },
+    {
+      "code": "430108",
+      "name": "Alió",
+      "comarca": "Alt Camp",
+      "lat": 41.295126,
+      "lng": 1.306398
+    },
+    {
+      "code": "430347",
+      "name": "Bràfim",
+      "comarca": "Alt Camp",
+      "lat": 41.268738,
+      "lng": 1.341137
+    },
+    {
+      "code": "430363",
+      "name": "Cabra del Camp",
+      "comarca": "Alt Camp",
+      "lat": 41.395279,
+      "lng": 1.276657
+    },
+    {
+      "code": "430593",
+      "name": "Figuerola del Camp",
+      "comarca": "Alt Camp",
+      "lat": 41.371915,
+      "lng": 1.265317
+    },
+    {
+      "code": "430666",
+      "name": "Garidells, els",
+      "comarca": "Alt Camp",
+      "lat": 41.207265,
+      "lng": 1.247606
+    },
+    {
+      "code": "430803",
+      "name": "Masó, la",
+      "comarca": "Alt Camp",
+      "lat": 41.234806,
+      "lng": 1.222709
+    },
+    {
+      "code": "430831",
+      "name": "Milà, el",
+      "comarca": "Alt Camp",
+      "lat": 41.248227,
+      "lng": 1.206825
+    },
+    {
+      "code": "430918",
+      "name": "Mont-ral",
+      "comarca": "Alt Camp",
+      "lat": 41.28691,
+      "lng": 1.096975
+    },
+    {
+      "code": "430897",
+      "name": "Montferri",
+      "comarca": "Alt Camp",
+      "lat": 41.265298,
+      "lng": 1.365732
+    },
+    {
+      "code": "430982",
+      "name": "Nulles",
+      "comarca": "Alt Camp",
+      "lat": 41.249492,
+      "lng": 1.295179
+    },
+    {
+      "code": "431080",
+      "name": "Pla de Santa Maria, el",
+      "comarca": "Alt Camp",
+      "lat": 41.365356,
+      "lng": 1.288826
+    },
+    {
+      "code": "431135",
+      "name": "Pont d'Armentera, el",
+      "comarca": "Alt Camp",
+      "lat": 41.383749,
+      "lng": 1.362939
+    },
+    {
+      "code": "431191",
+      "name": "Puigpelat",
+      "comarca": "Alt Camp",
+      "lat": 41.278723,
+      "lng": 1.297637
+    },
+    {
+      "code": "431205",
+      "name": "Querol",
+      "comarca": "Alt Camp",
+      "lat": 41.423311,
+      "lng": 1.397737
+    },
+    {
+      "code": "431248",
+      "name": "Riba, la",
+      "comarca": "Alt Camp",
+      "lat": 41.318337,
+      "lng": 1.177776
+    },
+    {
+      "code": "431325",
+      "name": "Rodonyà",
+      "comarca": "Alt Camp",
+      "lat": 41.280037,
+      "lng": 1.399037
+    },
+    {
+      "code": "431346",
+      "name": "Rourell, el",
+      "comarca": "Alt Camp",
+      "lat": 41.224874,
+      "lng": 1.217774
+    },
+    {
+      "code": "431606",
+      "name": "Vallmoll",
+      "comarca": "Alt Camp",
+      "lat": 41.242653,
+      "lng": 1.248902
+    },
+    {
+      "code": "431613",
+      "name": "Valls",
+      "comarca": "Alt Camp",
+      "lat": 41.284305,
+      "lng": 1.247624
+    },
+    {
+      "code": "431704",
+      "name": "Vila-rodona",
+      "comarca": "Alt Camp",
+      "lat": 41.310904,
+      "lng": 1.358322
+    },
+    {
+      "code": "431652",
+      "name": "Vilabella",
+      "comarca": "Alt Camp",
+      "lat": 41.246753,
+      "lng": 1.329909
+    },
+    {
+      "code": "170010",
+      "name": "Agullana",
+      "comarca": "Alt Empordà",
+      "lat": 42.394098,
+      "lng": 2.846386
+    },
+    {
+      "code": "170031",
+      "name": "Albanyà",
+      "comarca": "Alt Empordà",
+      "lat": 42.304747,
+      "lng": 2.720108
+    },
+    {
+      "code": "170118",
+      "name": "Armentera, l'",
+      "comarca": "Alt Empordà",
+      "lat": 42.170867,
+      "lng": 3.072518
+    },
+    {
+      "code": "170123",
+      "name": "Avinyonet de Puigventós",
+      "comarca": "Alt Empordà",
+      "lat": 42.249368,
+      "lng": 2.91525
+    },
+    {
+      "code": "172348",
+      "name": "Biure",
+      "comarca": "Alt Empordà",
+      "lat": 42.33809,
+      "lng": 2.895078
+    },
+    {
+      "code": "170293",
+      "name": "Boadella i les Escaules",
+      "comarca": "Alt Empordà",
+      "lat": 42.331087,
+      "lng": 2.857547
+    },
+    {
+      "code": "170268",
+      "name": "Borrassà",
+      "comarca": "Alt Empordà",
+      "lat": 42.223059,
+      "lng": 2.926167
+    },
+    {
+      "code": "170160",
+      "name": "Bàscara",
+      "comarca": "Alt Empordà",
+      "lat": 42.159562,
+      "lng": 2.910176
+    },
+    {
+      "code": "170314",
+      "name": "Cabanelles",
+      "comarca": "Alt Empordà",
+      "lat": 42.230371,
+      "lng": 2.819515
+    },
+    {
+      "code": "170307",
+      "name": "Cabanes",
+      "comarca": "Alt Empordà",
+      "lat": 42.307208,
+      "lng": 2.97806
+    },
+    {
+      "code": "170329",
+      "name": "Cadaqués",
+      "comarca": "Alt Empordà",
+      "lat": 42.288252,
+      "lng": 3.275849
+    },
+    {
+      "code": "170412",
+      "name": "Cantallops",
+      "comarca": "Alt Empordà",
+      "lat": 42.422682,
+      "lng": 2.925958
+    },
+    {
+      "code": "170427",
+      "name": "Capmany",
+      "comarca": "Alt Empordà",
+      "lat": 42.372625,
+      "lng": 2.920941
+    },
+    {
+      "code": "170470",
+      "name": "Castelló d'Empúries",
+      "comarca": "Alt Empordà",
+      "lat": 42.258577,
+      "lng": 3.074792
+    },
+    {
+      "code": "170519",
+      "name": "Cistella",
+      "comarca": "Alt Empordà",
+      "lat": 42.268464,
+      "lng": 2.848205
+    },
+    {
+      "code": "170545",
+      "name": "Colera",
+      "comarca": "Alt Empordà",
+      "lat": 42.40388,
+      "lng": 3.150655
+    },
+    {
+      "code": "170600",
+      "name": "Darnius",
+      "comarca": "Alt Empordà",
+      "lat": 42.368213,
+      "lng": 2.832142
+    },
+    {
+      "code": "170622",
+      "name": "Escala, l'",
+      "comarca": "Alt Empordà",
+      "lat": 42.125059,
+      "lng": 3.133768
+    },
+    {
+      "code": "170643",
+      "name": "Espolla",
+      "comarca": "Alt Empordà",
+      "lat": 42.391273,
+      "lng": 3.00069
+    },
+    {
+      "code": "170059",
+      "name": "Far d'Empordà, el",
+      "comarca": "Alt Empordà",
+      "lat": 42.251947,
+      "lng": 2.996372
+    },
+    {
+      "code": "170669",
+      "name": "Figueres",
+      "comarca": "Alt Empordà",
+      "lat": 42.26721,
+      "lng": 2.960887
+    },
+    {
+      "code": "170741",
+      "name": "Fortià",
+      "comarca": "Alt Empordà",
+      "lat": 42.242434,
+      "lng": 3.040427
+    },
+    {
+      "code": "170773",
+      "name": "Garriguella",
+      "comarca": "Alt Empordà",
+      "lat": 42.344513,
+      "lng": 3.064692
+    },
+    {
+      "code": "170754",
+      "name": "Garrigàs",
+      "comarca": "Alt Empordà",
+      "lat": 42.193496,
+      "lng": 2.954142
+    },
+    {
+      "code": "170865",
+      "name": "Jonquera, la",
+      "comarca": "Alt Empordà",
+      "lat": 42.416904,
+      "lng": 2.873157
+    },
+    {
+      "code": "170887",
+      "name": "Lladó",
+      "comarca": "Alt Empordà",
+      "lat": 42.247699,
+      "lng": 2.813405
+    },
+    {
+      "code": "170926",
+      "name": "Llançà",
+      "comarca": "Alt Empordà",
+      "lat": 42.362011,
+      "lng": 3.150763
+    },
+    {
+      "code": "170932",
+      "name": "Llers",
+      "comarca": "Alt Empordà",
+      "lat": 42.296306,
+      "lng": 2.911609
+    },
+    {
+      "code": "171002",
+      "name": "Masarac i Vilarnadal",
+      "comarca": "Alt Empordà",
+      "lat": 42.350968,
+      "lng": 2.97246
+    },
+    {
+      "code": "171024",
+      "name": "Maçanet de Cabrenys",
+      "comarca": "Alt Empordà",
+      "lat": 42.386057,
+      "lng": 2.750388
+    },
+    {
+      "code": "171061",
+      "name": "Mollet de Peralada",
+      "comarca": "Alt Empordà",
+      "lat": 42.358588,
+      "lng": 3.000572
+    },
+    {
+      "code": "171117",
+      "name": "Navata",
+      "comarca": "Alt Empordà",
+      "lat": 42.223746,
+      "lng": 2.860539
+    },
+    {
+      "code": "171156",
+      "name": "Ordis",
+      "comarca": "Alt Empordà",
+      "lat": 42.218773,
+      "lng": 2.90672
+    },
+    {
+      "code": "171194",
+      "name": "Palau de Santa Eulàlia",
+      "comarca": "Alt Empordà",
+      "lat": 42.173542,
+      "lng": 2.964363
+    },
+    {
+      "code": "171208",
+      "name": "Palau-saverdera",
+      "comarca": "Alt Empordà",
+      "lat": 42.307356,
+      "lng": 3.148121
+    },
+    {
+      "code": "171289",
+      "name": "Pau",
+      "comarca": "Alt Empordà",
+      "lat": 42.316237,
+      "lng": 3.116882
+    },
+    {
+      "code": "171292",
+      "name": "Pedret i Marzà",
+      "comarca": "Alt Empordà",
+      "lat": 42.310206,
+      "lng": 3.068687
+    },
+    {
+      "code": "171328",
+      "name": "Peralada",
+      "comarca": "Alt Empordà",
+      "lat": 42.307926,
+      "lng": 3.00799
+    },
+    {
+      "code": "171352",
+      "name": "Pont de Molins",
+      "comarca": "Alt Empordà",
+      "lat": 42.314643,
+      "lng": 2.925539
+    },
+    {
+      "code": "171365",
+      "name": "Pontós",
+      "comarca": "Alt Empordà",
+      "lat": 42.186732,
+      "lng": 2.916807
+    },
+    {
+      "code": "171404",
+      "name": "Port de la Selva, el",
+      "comarca": "Alt Empordà",
+      "lat": 42.338598,
+      "lng": 3.204538
+    },
+    {
+      "code": "171387",
+      "name": "Portbou",
+      "comarca": "Alt Empordà",
+      "lat": 42.42638,
+      "lng": 3.16247
+    },
+    {
+      "code": "171432",
+      "name": "Rabós",
+      "comarca": "Alt Empordà",
+      "lat": 42.379336,
+      "lng": 3.027718
+    },
+    {
+      "code": "171518",
+      "name": "Riumors",
+      "comarca": "Alt Empordà",
+      "lat": 42.22683,
+      "lng": 3.043027
+    },
+    {
+      "code": "171523",
+      "name": "Roses",
+      "comarca": "Alt Empordà",
+      "lat": 42.263408,
+      "lng": 3.174927
+    },
+    {
+      "code": "171582",
+      "name": "Sant Climent Sescebes",
+      "comarca": "Alt Empordà",
+      "lat": 42.368981,
+      "lng": 2.980043
+    },
+    {
+      "code": "171714",
+      "name": "Sant Llorenç de la Muga",
+      "comarca": "Alt Empordà",
+      "lat": 42.320671,
+      "lng": 2.790098
+    },
+    {
+      "code": "171753",
+      "name": "Sant Miquel de Fluvià",
+      "comarca": "Alt Empordà",
+      "lat": 42.17216,
+      "lng": 2.991884
+    },
+    {
+      "code": "171766",
+      "name": "Sant Mori",
+      "comarca": "Alt Empordà",
+      "lat": 42.152922,
+      "lng": 2.991477
+    },
+    {
+      "code": "171788",
+      "name": "Sant Pere Pescador",
+      "comarca": "Alt Empordà",
+      "lat": 42.18812,
+      "lng": 3.083283
+    },
+    {
+      "code": "171827",
+      "name": "Santa Llogaia d'Àlguema",
+      "comarca": "Alt Empordà",
+      "lat": 42.234005,
+      "lng": 2.953126
+    },
+    {
+      "code": "171870",
+      "name": "Saus, Camallera i Llampaies",
+      "comarca": "Alt Empordà",
+      "lat": 42.123264,
+      "lng": 2.963731
+    },
+    {
+      "code": "171886",
+      "name": "Selva de Mar, la",
+      "comarca": "Alt Empordà",
+      "lat": 42.324475,
+      "lng": 3.186986
+    },
+    {
+      "code": "170524",
+      "name": "Siurana",
+      "comarca": "Alt Empordà",
+      "lat": 42.209347,
+      "lng": 2.994496
+    },
+    {
+      "code": "171962",
+      "name": "Terrades",
+      "comarca": "Alt Empordà",
+      "lat": 42.310106,
+      "lng": 2.839006
+    },
+    {
+      "code": "171984",
+      "name": "Torroella de Fluvià",
+      "comarca": "Alt Empordà",
+      "lat": 42.175269,
+      "lng": 3.040534
+    },
+    {
+      "code": "170144",
+      "name": "Vajol, la",
+      "comarca": "Alt Empordà",
+      "lat": 42.403781,
+      "lng": 2.800343
+    },
+    {
+      "code": "172109",
+      "name": "Ventalló",
+      "comarca": "Alt Empordà",
+      "lat": 42.149371,
+      "lng": 3.026901
+    },
+    {
+      "code": "172305",
+      "name": "Vila-sacra",
+      "comarca": "Alt Empordà",
+      "lat": 42.265455,
+      "lng": 3.018439
+    },
+    {
+      "code": "172142",
+      "name": "Vilabertran",
+      "comarca": "Alt Empordà",
+      "lat": 42.283562,
+      "lng": 2.979694
+    },
+    {
+      "code": "172174",
+      "name": "Viladamat",
+      "comarca": "Alt Empordà",
+      "lat": 42.132751,
+      "lng": 3.073817
+    },
+    {
+      "code": "172214",
+      "name": "Vilafant",
+      "comarca": "Alt Empordà",
+      "lat": 42.246633,
+      "lng": 2.937795
+    },
+    {
+      "code": "172235",
+      "name": "Vilajuïga",
+      "comarca": "Alt Empordà",
+      "lat": 42.327453,
+      "lng": 3.094145
+    },
+    {
+      "code": "172253",
+      "name": "Vilamacolum",
+      "comarca": "Alt Empordà",
+      "lat": 42.19658,
+      "lng": 3.056959
+    },
+    {
+      "code": "172266",
+      "name": "Vilamalla",
+      "comarca": "Alt Empordà",
+      "lat": 42.217192,
+      "lng": 2.970719
+    },
+    {
+      "code": "172272",
+      "name": "Vilamaniscle",
+      "comarca": "Alt Empordà",
+      "lat": 42.375492,
+      "lng": 3.067799
+    },
+    {
+      "code": "172288",
+      "name": "Vilanant",
+      "comarca": "Alt Empordà",
+      "lat": 42.255002,
+      "lng": 2.889154
+    },
+    {
+      "code": "172229",
+      "name": "Vilaür",
+      "comarca": "Alt Empordà",
+      "lat": 42.143538,
+      "lng": 2.953885
+    },
+    {
+      "code": "080137",
+      "name": "Avinyonet del Penedès",
+      "comarca": "Alt Penedès",
+      "lat": 41.360977,
+      "lng": 1.779377
+    },
+    {
+      "code": "080272",
+      "name": "Cabanyes, les",
+      "comarca": "Alt Penedès",
+      "lat": 41.371736,
+      "lng": 1.689614
+    },
+    {
+      "code": "080581",
+      "name": "Castellet i la Gornal",
+      "comarca": "Alt Penedès",
+      "lat": 41.2534,
+      "lng": 1.590704
+    },
+    {
+      "code": "080654",
+      "name": "Castellví de la Marca",
+      "comarca": "Alt Penedès",
+      "lat": 41.326432,
+      "lng": 1.61821
+    },
+    {
+      "code": "080850",
+      "name": "Font-rubí",
+      "comarca": "Alt Penedès",
+      "lat": 41.41394,
+      "lng": 1.651028
+    },
+    {
+      "code": "080919",
+      "name": "Gelida",
+      "comarca": "Alt Penedès",
+      "lat": 41.440929,
+      "lng": 1.863168
+    },
+    {
+      "code": "080945",
+      "name": "Granada, la",
+      "comarca": "Alt Penedès",
+      "lat": 41.376882,
+      "lng": 1.719479
+    },
+    {
+      "code": "081228",
+      "name": "Mediona",
+      "comarca": "Alt Penedès",
+      "lat": 41.476789,
+      "lng": 1.611341
+    },
+    {
+      "code": "081461",
+      "name": "Olesa de Bonesvalls",
+      "comarca": "Alt Penedès",
+      "lat": 41.351705,
+      "lng": 1.850759
+    },
+    {
+      "code": "081458",
+      "name": "Olèrdola",
+      "comarca": "Alt Penedès",
+      "lat": 41.321018,
+      "lng": 1.721134
+    },
+    {
+      "code": "081542",
+      "name": "Pacs del Penedès",
+      "comarca": "Alt Penedès",
+      "lat": 41.361515,
+      "lng": 1.66901
+    },
+    {
+      "code": "081640",
+      "name": "Pla del Penedès, el",
+      "comarca": "Alt Penedès",
+      "lat": 41.418366,
+      "lng": 1.710276
+    },
+    {
+      "code": "081688",
+      "name": "Pontons",
+      "comarca": "Alt Penedès",
+      "lat": 41.415736,
+      "lng": 1.516619
+    },
+    {
+      "code": "081748",
+      "name": "Puigdàlber",
+      "comarca": "Alt Penedès",
+      "lat": 41.40428,
+      "lng": 1.7011
+    },
+    {
+      "code": "082068",
+      "name": "Sant Cugat Sesgarrigues",
+      "comarca": "Alt Penedès",
+      "lat": 41.362615,
+      "lng": 1.752362
+    },
+    {
+      "code": "082227",
+      "name": "Sant Llorenç d'Hortons",
+      "comarca": "Alt Penedès",
+      "lat": 41.467859,
+      "lng": 1.824413
+    },
+    {
+      "code": "082270",
+      "name": "Sant Martí Sarroca",
+      "comarca": "Alt Penedès",
+      "lat": 41.385315,
+      "lng": 1.610944
+    },
+    {
+      "code": "082325",
+      "name": "Sant Pere de Riudebitlles",
+      "comarca": "Alt Penedès",
+      "lat": 41.453194,
+      "lng": 1.701327
+    },
+    {
+      "code": "082362",
+      "name": "Sant Quintí de Mediona",
+      "comarca": "Alt Penedès",
+      "lat": 41.46235,
+      "lng": 1.663147
+    },
+    {
+      "code": "082401",
+      "name": "Sant Sadurní d'Anoia",
+      "comarca": "Alt Penedès",
+      "lat": 41.424212,
+      "lng": 1.787301
+    },
+    {
+      "code": "082495",
+      "name": "Santa Fe del Penedès",
+      "comarca": "Alt Penedès",
+      "lat": 41.38445,
+      "lng": 1.721266
+    },
+    {
+      "code": "082515",
+      "name": "Santa Margarida i els Monjos",
+      "comarca": "Alt Penedès",
+      "lat": 41.321375,
+      "lng": 1.663059
+    },
+    {
+      "code": "082732",
+      "name": "Subirats",
+      "comarca": "Alt Penedès",
+      "lat": 41.382414,
+      "lng": 1.794653
+    },
+    {
+      "code": "082877",
+      "name": "Torrelavit",
+      "comarca": "Alt Penedès",
+      "lat": 41.446345,
+      "lng": 1.729906
+    },
+    {
+      "code": "082883",
+      "name": "Torrelles de Foix",
+      "comarca": "Alt Penedès",
+      "lat": 41.388472,
+      "lng": 1.56894
+    },
+    {
+      "code": "083054",
+      "name": "Vilafranca del Penedès",
+      "comarca": "Alt Penedès",
+      "lat": 41.346498,
+      "lng": 1.697223
+    },
+    {
+      "code": "083041",
+      "name": "Vilobí del Penedès",
+      "comarca": "Alt Penedès",
+      "lat": 41.390245,
+      "lng": 1.663623
+    },
+    {
+      "code": "250058",
+      "name": "Alàs i Cerc",
+      "comarca": "Alt Urgell",
+      "lat": 42.35163,
+      "lng": 1.508173
+    },
+    {
+      "code": "250328",
+      "name": "Arsèguel",
+      "comarca": "Alt Urgell",
+      "lat": 42.350101,
+      "lng": 1.582877
+    },
+    {
+      "code": "250447",
+      "name": "Bassella",
+      "comarca": "Alt Urgell",
+      "lat": 42.005907,
+      "lng": 1.294294
+    },
+    {
+      "code": "250616",
+      "name": "Cabó",
+      "comarca": "Alt Urgell",
+      "lat": 42.238865,
+      "lng": 1.246937
+    },
+    {
+      "code": "250714",
+      "name": "Cava",
+      "comarca": "Alt Urgell",
+      "lat": 42.325353,
+      "lng": 1.584403
+    },
+    {
+      "code": "250772",
+      "name": "Coll de Nargó",
+      "comarca": "Alt Urgell",
+      "lat": 42.17352,
+      "lng": 1.315646
+    },
+    {
+      "code": "250886",
+      "name": "Estamariu",
+      "comarca": "Alt Urgell",
+      "lat": 42.373434,
+      "lng": 1.522839
+    },
+    {
+      "code": "259084",
+      "name": "Fígols i Alinyà",
+      "comarca": "Alt Urgell",
+      "lat": 42.202729,
+      "lng": 1.340241
+    },
+    {
+      "code": "259101",
+      "name": "Josa i Tuixén",
+      "comarca": "Alt Urgell",
+      "lat": 42.231226,
+      "lng": 1.566513
+    },
+    {
+      "code": "251403",
+      "name": "Montferrer i Castellbò",
+      "comarca": "Alt Urgell",
+      "lat": 42.341271,
+      "lng": 1.428017
+    },
+    {
+      "code": "251497",
+      "name": "Oliana",
+      "comarca": "Alt Urgell",
+      "lat": 42.066158,
+      "lng": 1.311948
+    },
+    {
+      "code": "251556",
+      "name": "Organyà",
+      "comarca": "Alt Urgell",
+      "lat": 42.210717,
+      "lng": 1.327366
+    },
+    {
+      "code": "251654",
+      "name": "Peramola",
+      "comarca": "Alt Urgell",
+      "lat": 42.057137,
+      "lng": 1.267448
+    },
+    {
+      "code": "250306",
+      "name": "Pont de Bar, el",
+      "comarca": "Alt Urgell",
+      "lat": 42.372213,
+      "lng": 1.605153
+    },
+    {
+      "code": "251850",
+      "name": "Ribera d'Urgellet",
+      "comarca": "Alt Urgell",
+      "lat": 42.312688,
+      "lng": 1.382781
+    },
+    {
+      "code": "252038",
+      "name": "Seu d'Urgell, la",
+      "comarca": "Alt Urgell",
+      "lat": 42.358098,
+      "lng": 1.462431
+    },
+    {
+      "code": "259062",
+      "name": "Valls d'Aguilar, les",
+      "comarca": "Alt Urgell",
+      "lat": 42.29396,
+      "lng": 1.341833
+    },
+    {
+      "code": "252398",
+      "name": "Valls de Valira, les",
+      "comarca": "Alt Urgell",
+      "lat": 42.379083,
+      "lng": 1.456738
+    },
+    {
+      "code": "259097",
+      "name": "Vansa i Fórnols, la",
+      "comarca": "Alt Urgell",
+      "lat": 42.233563,
+      "lng": 1.480452
+    },
+    {
+      "code": "251734",
+      "name": "Pont de Suert, el",
+      "comarca": "Alta Ribagorça",
+      "lat": 42.407732,
+      "lng": 0.74082
+    },
+    {
+      "code": "250432",
+      "name": "Vall de Boí, la",
+      "comarca": "Alta Ribagorça",
+      "lat": 42.504587,
+      "lng": 0.800461
+    },
+    {
+      "code": "252458",
+      "name": "Vilaller",
+      "comarca": "Alta Ribagorça",
+      "lat": 42.476393,
+      "lng": 0.717206
+    },
+    {
+      "code": "080082",
+      "name": "Argençola",
+      "comarca": "Anoia",
+      "lat": 41.597532,
+      "lng": 1.444155
+    },
+    {
+      "code": "080214",
+      "name": "Bellprat",
+      "comarca": "Anoia",
+      "lat": 41.517247,
+      "lng": 1.434455
+    },
+    {
+      "code": "080253",
+      "name": "Bruc, el",
+      "comarca": "Anoia",
+      "lat": 41.580734,
+      "lng": 1.780059
+    },
+    {
+      "code": "080288",
+      "name": "Cabrera d'Anoia",
+      "comarca": "Anoia",
+      "lat": 41.477666,
+      "lng": 1.703544
+    },
+    {
+      "code": "080312",
+      "name": "Calaf",
+      "comarca": "Anoia",
+      "lat": 41.734066,
+      "lng": 1.511279
+    },
+    {
+      "code": "080364",
+      "name": "Calonge de Segarra",
+      "comarca": "Anoia",
+      "lat": 41.740492,
+      "lng": 1.493839
+    },
+    {
+      "code": "080446",
+      "name": "Capellades",
+      "comarca": "Anoia",
+      "lat": 41.530912,
+      "lng": 1.685814
+    },
+    {
+      "code": "080484",
+      "name": "Carme",
+      "comarca": "Anoia",
+      "lat": 41.530898,
+      "lng": 1.623045
+    },
+    {
+      "code": "080608",
+      "name": "Castellfollit de Riubregós",
+      "comarca": "Anoia",
+      "lat": 41.776074,
+      "lng": 1.437575
+    },
+    {
+      "code": "080636",
+      "name": "Castellolí",
+      "comarca": "Anoia",
+      "lat": 41.598316,
+      "lng": 1.700318
+    },
+    {
+      "code": "080713",
+      "name": "Copons",
+      "comarca": "Anoia",
+      "lat": 41.636393,
+      "lng": 1.518223
+    },
+    {
+      "code": "081629",
+      "name": "Hostalets de Pierola, els",
+      "comarca": "Anoia",
+      "lat": 41.533798,
+      "lng": 1.770752
+    },
+    {
+      "code": "081022",
+      "name": "Igualada",
+      "comarca": "Anoia",
+      "lat": 41.578716,
+      "lng": 1.617581
+    },
+    {
+      "code": "081038",
+      "name": "Jorba",
+      "comarca": "Anoia",
+      "lat": 41.601802,
+      "lng": 1.548645
+    },
+    {
+      "code": "081043",
+      "name": "Llacuna, la",
+      "comarca": "Anoia",
+      "lat": 41.47248,
+      "lng": 1.532021
+    },
+    {
+      "code": "081192",
+      "name": "Masquefa",
+      "comarca": "Anoia",
+      "lat": 41.501894,
+      "lng": 1.811853
+    },
+    {
+      "code": "081332",
+      "name": "Montmaneu",
+      "comarca": "Anoia",
+      "lat": 41.626136,
+      "lng": 1.41442
+    },
+    {
+      "code": "081521",
+      "name": "Orpí",
+      "comarca": "Anoia",
+      "lat": 41.529004,
+      "lng": 1.606929
+    },
+    {
+      "code": "081614",
+      "name": "Piera",
+      "comarca": "Anoia",
+      "lat": 41.518136,
+      "lng": 1.743364
+    },
+    {
+      "code": "081653",
+      "name": "Pobla de Claramunt, la",
+      "comarca": "Anoia",
+      "lat": 41.555022,
+      "lng": 1.675296
+    },
+    {
+      "code": "081705",
+      "name": "Prats de Rei, els",
+      "comarca": "Anoia",
+      "lat": 41.705538,
+      "lng": 1.542082
+    },
+    {
+      "code": "081764",
+      "name": "Pujalt",
+      "comarca": "Anoia",
+      "lat": 41.717335,
+      "lng": 1.422601
+    },
+    {
+      "code": "081859",
+      "name": "Rubió",
+      "comarca": "Anoia",
+      "lat": 41.644644,
+      "lng": 1.570184
+    },
+    {
+      "code": "082286",
+      "name": "Sant Martí Sesgueioles",
+      "comarca": "Anoia",
+      "lat": 41.702012,
+      "lng": 1.488163
+    },
+    {
+      "code": "082264",
+      "name": "Sant Martí de Tous",
+      "comarca": "Anoia",
+      "lat": 41.5606,
+      "lng": 1.523005
+    },
+    {
+      "code": "081897",
+      "name": "Sant Pere Sallavinera",
+      "comarca": "Anoia",
+      "lat": 41.736524,
+      "lng": 1.572465
+    },
+    {
+      "code": "082508",
+      "name": "Santa Margarida de Montbui",
+      "comarca": "Anoia",
+      "lat": 41.573828,
+      "lng": 1.608066
+    },
+    {
+      "code": "082573",
+      "name": "Santa Maria de Miralles",
+      "comarca": "Anoia",
+      "lat": 41.518035,
+      "lng": 1.525444
+    },
+    {
+      "code": "082861",
+      "name": "Torre de Claramunt, la",
+      "comarca": "Anoia",
+      "lat": 41.533576,
+      "lng": 1.65821
+    },
+    {
+      "code": "082922",
+      "name": "Vallbona d'Anoia",
+      "comarca": "Anoia",
+      "lat": 41.519985,
+      "lng": 1.709449
+    },
+    {
+      "code": "082975",
+      "name": "Veciana",
+      "comarca": "Anoia",
+      "lat": 41.655977,
+      "lng": 1.488663
+    },
+    {
+      "code": "083020",
+      "name": "Vilanova del Camí",
+      "comarca": "Anoia",
+      "lat": 41.572259,
+      "lng": 1.634199
+    },
+    {
+      "code": "081430",
+      "name": "Òdena",
+      "comarca": "Anoia",
+      "lat": 41.606742,
+      "lng": 1.641589
+    },
+    {
+      "code": "250313",
+      "name": "Arres",
+      "comarca": "Aran",
+      "lat": 42.75498,
+      "lng": 0.711148
+    },
+    {
+      "code": "250450",
+      "name": "Bausen",
+      "comarca": "Aran",
+      "lat": 42.834776,
+      "lng": 0.716292
+    },
+    {
+      "code": "250595",
+      "name": "Bossòst",
+      "comarca": "Aran",
+      "lat": 42.783542,
+      "lng": 0.691706
+    },
+    {
+      "code": "250576",
+      "name": "Bòrdes, Es",
+      "comarca": "Aran",
+      "lat": 42.738039,
+      "lng": 0.719237
+    },
+    {
+      "code": "250637",
+      "name": "Canejan",
+      "comarca": "Aran",
+      "lat": 42.838368,
+      "lng": 0.73849
+    },
+    {
+      "code": "251214",
+      "name": "Les",
+      "comarca": "Aran",
+      "lat": 42.810153,
+      "lng": 0.709879
+    },
+    {
+      "code": "250254",
+      "name": "Naut Aran",
+      "comarca": "Aran",
+      "lat": 42.707192,
+      "lng": 0.902445
+    },
+    {
+      "code": "252430",
+      "name": "Vielha e Mijaran",
+      "comarca": "Aran",
+      "lat": 42.701913,
+      "lng": 0.795126
+    },
+    {
+      "code": "252477",
+      "name": "Vilamòs",
+      "comarca": "Aran",
+      "lat": 42.747632,
+      "lng": 0.72652
+    },
+    {
+      "code": "080023",
+      "name": "Aguilar de Segarra",
+      "comarca": "Bages",
+      "lat": 41.738929,
+      "lng": 1.630963
+    },
+    {
+      "code": "080109",
+      "name": "Artés",
+      "comarca": "Bages",
+      "lat": 41.798137,
+      "lng": 1.954869
+    },
+    {
+      "code": "080121",
+      "name": "Avinyó",
+      "comarca": "Bages",
+      "lat": 41.863381,
+      "lng": 1.970761
+    },
+    {
+      "code": "080180",
+      "name": "Balsareny",
+      "comarca": "Bages",
+      "lat": 41.863213,
+      "lng": 1.87682
+    },
+    {
+      "code": "080386",
+      "name": "Callús",
+      "comarca": "Bages",
+      "lat": 41.781241,
+      "lng": 1.783872
+    },
+    {
+      "code": "080478",
+      "name": "Cardona",
+      "comarca": "Bages",
+      "lat": 41.91311,
+      "lng": 1.680328
+    },
+    {
+      "code": "080538",
+      "name": "Castellbell i el Vilar",
+      "comarca": "Bages",
+      "lat": 41.629392,
+      "lng": 1.860478
+    },
+    {
+      "code": "080594",
+      "name": "Castellfollit del Boix",
+      "comarca": "Bages",
+      "lat": 41.667189,
+      "lng": 1.683366
+    },
+    {
+      "code": "080615",
+      "name": "Castellgalí",
+      "comarca": "Bages",
+      "lat": 41.675209,
+      "lng": 1.838589
+    },
+    {
+      "code": "080620",
+      "name": "Castellnou de Bages",
+      "comarca": "Bages",
+      "lat": 41.83413,
+      "lng": 1.836911
+    },
+    {
+      "code": "080847",
+      "name": "Fonollosa",
+      "comarca": "Bages",
+      "lat": 41.762934,
+      "lng": 1.668696
+    },
+    {
+      "code": "080902",
+      "name": "Gaià",
+      "comarca": "Bages",
+      "lat": 41.916529,
+      "lng": 1.925435
+    },
+    {
+      "code": "081136",
+      "name": "Manresa",
+      "comarca": "Bages",
+      "lat": 41.723055,
+      "lng": 1.826929
+    },
+    {
+      "code": "082423",
+      "name": "Marganell",
+      "comarca": "Bages",
+      "lat": 41.640291,
+      "lng": 1.793046
+    },
+    {
+      "code": "081271",
+      "name": "Monistrol de Montserrat",
+      "comarca": "Bages",
+      "lat": 41.609791,
+      "lng": 1.84276
+    },
+    {
+      "code": "081398",
+      "name": "Mura",
+      "comarca": "Bages",
+      "lat": 41.699541,
+      "lng": 1.976188
+    },
+    {
+      "code": "081402",
+      "name": "Navarcles",
+      "comarca": "Bages",
+      "lat": 41.751627,
+      "lng": 1.90376
+    },
+    {
+      "code": "081419",
+      "name": "Navàs",
+      "comarca": "Bages",
+      "lat": 41.899841,
+      "lng": 1.879337
+    },
+    {
+      "code": "081825",
+      "name": "Pont de Vilomara i Rocafort, el",
+      "comarca": "Bages",
+      "lat": 41.700066,
+      "lng": 1.870624
+    },
+    {
+      "code": "081786",
+      "name": "Rajadell",
+      "comarca": "Bages",
+      "lat": 41.727696,
+      "lng": 1.706227
+    },
+    {
+      "code": "081918",
+      "name": "Sallent",
+      "comarca": "Bages",
+      "lat": 41.824063,
+      "lng": 1.894675
+    },
+    {
+      "code": "082129",
+      "name": "Sant Feliu Sasserra",
+      "comarca": "Bages",
+      "lat": 41.944812,
+      "lng": 2.022487
+    },
+    {
+      "code": "082135",
+      "name": "Sant Fruitós de Bages",
+      "comarca": "Bages",
+      "lat": 41.750675,
+      "lng": 1.873274
+    },
+    {
+      "code": "082188",
+      "name": "Sant Joan de Vilatorrada",
+      "comarca": "Bages",
+      "lat": 41.745507,
+      "lng": 1.804848
+    },
+    {
+      "code": "082299",
+      "name": "Sant Mateu de Bages",
+      "comarca": "Bages",
+      "lat": 41.796757,
+      "lng": 1.732631
+    },
+    {
+      "code": "080983",
+      "name": "Sant Salvador de Guardiola",
+      "comarca": "Bages",
+      "lat": 41.679232,
+      "lng": 1.766296
+    },
+    {
+      "code": "082628",
+      "name": "Sant Vicenç de Castellet",
+      "comarca": "Bages",
+      "lat": 41.665552,
+      "lng": 1.863616
+    },
+    {
+      "code": "081923",
+      "name": "Santpedor",
+      "comarca": "Bages",
+      "lat": 41.783273,
+      "lng": 1.839178
+    },
+    {
+      "code": "082747",
+      "name": "Súria",
+      "comarca": "Bages",
+      "lat": 41.831467,
+      "lng": 1.753565
+    },
+    {
+      "code": "082779",
+      "name": "Talamanca",
+      "comarca": "Bages",
+      "lat": 41.738099,
+      "lng": 1.97714
+    },
+    {
+      "code": "430038",
+      "name": "Albiol, l'",
+      "comarca": "Baix Camp",
+      "lat": 41.2521,
+      "lng": 1.08963
+    },
+    {
+      "code": "430075",
+      "name": "Aleixar, l'",
+      "comarca": "Baix Camp",
+      "lat": 41.20164,
+      "lng": 1.046141
+    },
+    {
+      "code": "430094",
+      "name": "Alforja",
+      "comarca": "Baix Camp",
+      "lat": 41.210455,
+      "lng": 0.975275
+    },
+    {
+      "code": "430115",
+      "name": "Almoster",
+      "comarca": "Baix Camp",
+      "lat": 41.198093,
+      "lng": 1.113359
+    },
+    {
+      "code": "430154",
+      "name": "Arbolí",
+      "comarca": "Baix Camp",
+      "lat": 41.241959,
+      "lng": 0.948647
+    },
+    {
+      "code": "430173",
+      "name": "Argentera, l'",
+      "comarca": "Baix Camp",
+      "lat": 41.137219,
+      "lng": 0.909321
+    },
+    {
+      "code": "430311",
+      "name": "Borges del Camp, les",
+      "comarca": "Baix Camp",
+      "lat": 41.17203,
+      "lng": 1.019587
+    },
+    {
+      "code": "430332",
+      "name": "Botarell",
+      "comarca": "Baix Camp",
+      "lat": 41.136188,
+      "lng": 0.988702
+    },
+    {
+      "code": "430385",
+      "name": "Cambrils",
+      "comarca": "Baix Camp",
+      "lat": 41.071034,
+      "lng": 1.057802
+    },
+    {
+      "code": "430398",
+      "name": "Capafonts",
+      "comarca": "Baix Camp",
+      "lat": 41.295574,
+      "lng": 1.027284
+    },
+    {
+      "code": "430424",
+      "name": "Castellvell del Camp",
+      "comarca": "Baix Camp",
+      "lat": 41.180553,
+      "lng": 1.096907
+    },
+    {
+      "code": "430458",
+      "name": "Colldejou",
+      "comarca": "Baix Camp",
+      "lat": 41.100058,
+      "lng": 0.888308
+    },
+    {
+      "code": "430537",
+      "name": "Duesaigües",
+      "comarca": "Baix Camp",
+      "lat": 41.146053,
+      "lng": 0.930692
+    },
+    {
+      "code": "430574",
+      "name": "Febró, la",
+      "comarca": "Baix Camp",
+      "lat": 41.277221,
+      "lng": 1.003934
+    },
+    {
+      "code": "430810",
+      "name": "Maspujols",
+      "comarca": "Baix Camp",
+      "lat": 41.181946,
+      "lng": 1.045839
+    },
+    {
+      "code": "430923",
+      "name": "Mont-roig del Camp",
+      "comarca": "Baix Camp",
+      "lat": 41.087305,
+      "lng": 0.958121
+    },
+    {
+      "code": "430884",
+      "name": "Montbrió del Camp",
+      "comarca": "Baix Camp",
+      "lat": 41.120681,
+      "lng": 1.003793
+    },
+    {
+      "code": "431166",
+      "name": "Prades",
+      "comarca": "Baix Camp",
+      "lat": 41.309794,
+      "lng": 0.988191
+    },
+    {
+      "code": "431188",
+      "name": "Pratdip",
+      "comarca": "Baix Camp",
+      "lat": 41.051179,
+      "lng": 0.871295
+    },
+    {
+      "code": "431233",
+      "name": "Reus",
+      "comarca": "Baix Camp",
+      "lat": 41.155016,
+      "lng": 1.108492
+    },
+    {
+      "code": "431270",
+      "name": "Riudecanyes",
+      "comarca": "Baix Camp",
+      "lat": 41.13002,
+      "lng": 0.960954
+    },
+    {
+      "code": "431286",
+      "name": "Riudecols",
+      "comarca": "Baix Camp",
+      "lat": 41.168862,
+      "lng": 0.976254
+    },
+    {
+      "code": "431299",
+      "name": "Riudoms",
+      "comarca": "Baix Camp",
+      "lat": 41.137683,
+      "lng": 1.050871
+    },
+    {
+      "code": "431457",
+      "name": "Selva del Camp, la",
+      "comarca": "Baix Camp",
+      "lat": 41.215154,
+      "lng": 1.136882
+    },
+    {
+      "code": "431628",
+      "name": "Vandellòs i l'Hospitalet de l'Infant",
+      "comarca": "Baix Camp",
+      "lat": 41.019924,
+      "lng": 0.831528
+    },
+    {
+      "code": "431671",
+      "name": "Vilanova d'Escornalbou",
+      "comarca": "Baix Camp",
+      "lat": 41.112967,
+      "lng": 0.936623
+    },
+    {
+      "code": "431690",
+      "name": "Vilaplana",
+      "comarca": "Baix Camp",
+      "lat": 41.228666,
+      "lng": 1.033104
+    },
+    {
+      "code": "431785",
+      "name": "Vinyols i els Arcs",
+      "comarca": "Baix Camp",
+      "lat": 41.113624,
+      "lng": 1.039135
+    },
+    {
+      "code": "439044",
+      "name": "Aldea, l'",
+      "comarca": "Baix Ebre",
+      "lat": 40.745894,
+      "lng": 0.620294
+    },
+    {
+      "code": "430069",
+      "name": "Aldover",
+      "comarca": "Baix Ebre",
+      "lat": 40.879792,
+      "lng": 0.500004
+    },
+    {
+      "code": "430081",
+      "name": "Alfara de Carles",
+      "comarca": "Baix Ebre",
+      "lat": 40.873758,
+      "lng": 0.400259
+    },
+    {
+      "code": "430136",
+      "name": "Ametlla de Mar, l'",
+      "comarca": "Baix Ebre",
+      "lat": 40.885248,
+      "lng": 0.803502
+    },
+    {
+      "code": "439060",
+      "name": "Ampolla, l'",
+      "comarca": "Baix Ebre",
+      "lat": 40.814207,
+      "lng": 0.714341
+    },
+    {
+      "code": "430252",
+      "name": "Benifallet",
+      "comarca": "Baix Ebre",
+      "lat": 40.974308,
+      "lng": 0.517981
+    },
+    {
+      "code": "439039",
+      "name": "Camarles",
+      "comarca": "Baix Ebre",
+      "lat": 40.771914,
+      "lng": 0.671407
+    },
+    {
+      "code": "439018",
+      "name": "Deltebre",
+      "comarca": "Baix Ebre",
+      "lat": 40.719605,
+      "lng": 0.722778
+    },
+    {
+      "code": "431021",
+      "name": "Paüls",
+      "comarca": "Baix Ebre",
+      "lat": 40.922379,
+      "lng": 0.400164
+    },
+    {
+      "code": "431042",
+      "name": "Perelló, el",
+      "comarca": "Baix Ebre",
+      "lat": 40.874961,
+      "lng": 0.712003
+    },
+    {
+      "code": "431331",
+      "name": "Roquetes",
+      "comarca": "Baix Ebre",
+      "lat": 40.818382,
+      "lng": 0.503011
+    },
+    {
+      "code": "431495",
+      "name": "Tivenys",
+      "comarca": "Baix Ebre",
+      "lat": 40.90753,
+      "lng": 0.512315
+    },
+    {
+      "code": "431554",
+      "name": "Tortosa",
+      "comarca": "Baix Ebre",
+      "lat": 40.810905,
+      "lng": 0.520956
+    },
+    {
+      "code": "430521",
+      "name": "Xerta",
+      "comarca": "Baix Ebre",
+      "lat": 40.906817,
+      "lng": 0.490652
+    },
+    {
+      "code": "170046",
+      "name": "Albons",
+      "comarca": "Baix Empordà",
+      "lat": 42.104246,
+      "lng": 3.085201
+    },
+    {
+      "code": "170139",
+      "name": "Begur",
+      "comarca": "Baix Empordà",
+      "lat": 41.954457,
+      "lng": 3.207323
+    },
+    {
+      "code": "170182",
+      "name": "Bellcaire d'Empordà",
+      "comarca": "Baix Empordà",
+      "lat": 42.081011,
+      "lng": 3.094515
+    },
+    {
+      "code": "170221",
+      "name": "Bisbal d'Empordà, la",
+      "comarca": "Baix Empordà",
+      "lat": 41.959301,
+      "lng": 3.03815
+    },
+    {
+      "code": "170340",
+      "name": "Calonge i Sant Antoni",
+      "comarca": "Baix Empordà",
+      "lat": 41.861072,
+      "lng": 3.075838
+    },
+    {
+      "code": "170486",
+      "name": "Castell d'Aro, Platja d'Aro i s'Agaró",
+      "comarca": "Baix Empordà",
+      "lat": 41.817448,
+      "lng": 3.067081
+    },
+    {
+      "code": "170558",
+      "name": "Colomers",
+      "comarca": "Baix Empordà",
+      "lat": 42.084382,
+      "lng": 2.987082
+    },
+    {
+      "code": "170577",
+      "name": "Corçà",
+      "comarca": "Baix Empordà",
+      "lat": 41.989821,
+      "lng": 3.017294
+    },
+    {
+      "code": "179011",
+      "name": "Cruïlles, Monells i Sant Sadurní de l'Heura",
+      "comarca": "Baix Empordà",
+      "lat": 41.956416,
+      "lng": 2.990944
+    },
+    {
+      "code": "170681",
+      "name": "Foixà",
+      "comarca": "Baix Empordà",
+      "lat": 42.038864,
+      "lng": 2.998025
+    },
+    {
+      "code": "170708",
+      "name": "Fontanilles",
+      "comarca": "Baix Empordà",
+      "lat": 42.009937,
+      "lng": 3.108406
+    },
+    {
+      "code": "179026",
+      "name": "Forallac",
+      "comarca": "Baix Empordà",
+      "lat": 41.959745,
+      "lng": 3.055092
+    },
+    {
+      "code": "170767",
+      "name": "Garrigoles",
+      "comarca": "Baix Empordà",
+      "lat": 42.107219,
+      "lng": 3.030487
+    },
+    {
+      "code": "170813",
+      "name": "Gualta",
+      "comarca": "Baix Empordà",
+      "lat": 42.028495,
+      "lng": 3.103666
+    },
+    {
+      "code": "170852",
+      "name": "Jafre",
+      "comarca": "Baix Empordà",
+      "lat": 42.071966,
+      "lng": 3.01076
+    },
+    {
+      "code": "171100",
+      "name": "Mont-ras",
+      "comarca": "Baix Empordà",
+      "lat": 41.907724,
+      "lng": 3.144717
+    },
+    {
+      "code": "171175",
+      "name": "Palafrugell",
+      "comarca": "Baix Empordà",
+      "lat": 41.914955,
+      "lng": 3.164066
+    },
+    {
+      "code": "171181",
+      "name": "Palamós i Sant Joan",
+      "comarca": "Baix Empordà",
+      "lat": 41.846661,
+      "lng": 3.129581
+    },
+    {
+      "code": "171215",
+      "name": "Palau-sator",
+      "comarca": "Baix Empordà",
+      "lat": 41.989328,
+      "lng": 3.11118
+    },
+    {
+      "code": "171241",
+      "name": "Pals",
+      "comarca": "Baix Empordà",
+      "lat": 41.971077,
+      "lng": 3.145079
+    },
+    {
+      "code": "171267",
+      "name": "Parlavà",
+      "comarca": "Baix Empordà",
+      "lat": 42.023844,
+      "lng": 3.031776
+    },
+    {
+      "code": "171306",
+      "name": "Pera, la",
+      "comarca": "Baix Empordà",
+      "lat": 42.020496,
+      "lng": 2.97359
+    },
+    {
+      "code": "171447",
+      "name": "Regencós",
+      "comarca": "Baix Empordà",
+      "lat": 41.952855,
+      "lng": 3.17188
+    },
+    {
+      "code": "171539",
+      "name": "Rupià",
+      "comarca": "Baix Empordà",
+      "lat": 42.020436,
+      "lng": 3.010648
+    },
+    {
+      "code": "171609",
+      "name": "Sant Feliu de Guíxols",
+      "comarca": "Baix Empordà",
+      "lat": 41.780448,
+      "lng": 3.028399
+    },
+    {
+      "code": "171812",
+      "name": "Santa Cristina d'Aro",
+      "comarca": "Baix Empordà",
+      "lat": 41.812073,
+      "lng": 2.996898
+    },
+    {
+      "code": "171910",
+      "name": "Serra de Daró",
+      "comarca": "Baix Empordà",
+      "lat": 42.027618,
+      "lng": 3.072559
+    },
+    {
+      "code": "171959",
+      "name": "Tallada d'Empordà, la",
+      "comarca": "Baix Empordà",
+      "lat": 42.079641,
+      "lng": 3.054786
+    },
+    {
+      "code": "171978",
+      "name": "Torrent",
+      "comarca": "Baix Empordà",
+      "lat": 41.951914,
+      "lng": 3.127564
+    },
+    {
+      "code": "171997",
+      "name": "Torroella de Montgrí",
+      "comarca": "Baix Empordà",
+      "lat": 42.041015,
+      "lng": 3.126377
+    },
+    {
+      "code": "172057",
+      "name": "Ullastret",
+      "comarca": "Baix Empordà",
+      "lat": 42.000763,
+      "lng": 3.068398
+    },
+    {
+      "code": "172044",
+      "name": "Ullà",
+      "comarca": "Baix Empordà",
+      "lat": 42.050814,
+      "lng": 3.107742
+    },
+    {
+      "code": "172039",
+      "name": "Ultramort",
+      "comarca": "Baix Empordà",
+      "lat": 42.036643,
+      "lng": 3.034512
+    },
+    {
+      "code": "172095",
+      "name": "Vall-llobrega",
+      "comarca": "Baix Empordà",
+      "lat": 41.880535,
+      "lng": 3.126951
+    },
+    {
+      "code": "172116",
+      "name": "Verges",
+      "comarca": "Baix Empordà",
+      "lat": 42.060434,
+      "lng": 3.046672
+    },
+    {
+      "code": "172327",
+      "name": "Vilopriu",
+      "comarca": "Baix Empordà",
+      "lat": 42.104206,
+      "lng": 2.992291
+    },
+    {
+      "code": "080018",
+      "name": "Abrera",
+      "comarca": "Baix Llobregat",
+      "lat": 41.516258,
+      "lng": 1.902238
+    },
+    {
+      "code": "080207",
+      "name": "Begues",
+      "comarca": "Baix Llobregat",
+      "lat": 41.330174,
+      "lng": 1.924678
+    },
+    {
+      "code": "080569",
+      "name": "Castelldefels",
+      "comarca": "Baix Llobregat",
+      "lat": 41.280269,
+      "lng": 1.976233
+    },
+    {
+      "code": "080667",
+      "name": "Castellví de Rosanes",
+      "comarca": "Baix Llobregat",
+      "lat": 41.450055,
+      "lng": 1.899511
+    },
+    {
+      "code": "080689",
+      "name": "Cervelló",
+      "comarca": "Baix Llobregat",
+      "lat": 41.396114,
+      "lng": 1.958951
+    },
+    {
+      "code": "080692",
+      "name": "Collbató",
+      "comarca": "Baix Llobregat",
+      "lat": 41.567296,
+      "lng": 1.829521
+    },
+    {
+      "code": "080728",
+      "name": "Corbera de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.416102,
+      "lng": 1.927701
+    },
+    {
+      "code": "080734",
+      "name": "Cornellà de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.355171,
+      "lng": 2.07016
+    },
+    {
+      "code": "080765",
+      "name": "Esparreguera",
+      "comarca": "Baix Llobregat",
+      "lat": 41.538966,
+      "lng": 1.870709
+    },
+    {
+      "code": "080771",
+      "name": "Esplugues de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.377698,
+      "lng": 2.087992
+    },
+    {
+      "code": "080898",
+      "name": "Gavà",
+      "comarca": "Baix Llobregat",
+      "lat": 41.306119,
+      "lng": 2.004774
+    },
+    {
+      "code": "081141",
+      "name": "Martorell",
+      "comarca": "Baix Llobregat",
+      "lat": 41.474336,
+      "lng": 1.93073
+    },
+    {
+      "code": "081234",
+      "name": "Molins de Rei",
+      "comarca": "Baix Llobregat",
+      "lat": 41.413594,
+      "lng": 2.015962
+    },
+    {
+      "code": "081477",
+      "name": "Olesa de Montserrat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.543506,
+      "lng": 1.893901
+    },
+    {
+      "code": "081574",
+      "name": "Pallejà",
+      "comarca": "Baix Llobregat",
+      "lat": 41.42258,
+      "lng": 1.996775
+    },
+    {
+      "code": "089058",
+      "name": "Palma de Cervelló, la",
+      "comarca": "Baix Llobregat",
+      "lat": 41.411203,
+      "lng": 1.971238
+    },
+    {
+      "code": "081580",
+      "name": "Papiol, el",
+      "comarca": "Baix Llobregat",
+      "lat": 41.438024,
+      "lng": 2.010961
+    },
+    {
+      "code": "081691",
+      "name": "Prat de Llobregat, el",
+      "comarca": "Baix Llobregat",
+      "lat": 41.330736,
+      "lng": 2.093045
+    },
+    {
+      "code": "081960",
+      "name": "Sant Andreu de la Barca",
+      "comarca": "Baix Llobregat",
+      "lat": 41.45,
+      "lng": 1.971404
+    },
+    {
+      "code": "082009",
+      "name": "Sant Boi de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.347524,
+      "lng": 2.042704
+    },
+    {
+      "code": "082042",
+      "name": "Sant Climent de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.337071,
+      "lng": 1.99642
+    },
+    {
+      "code": "082080",
+      "name": "Sant Esteve Sesrovires",
+      "comarca": "Baix Llobregat",
+      "lat": 41.493245,
+      "lng": 1.874366
+    },
+    {
+      "code": "082114",
+      "name": "Sant Feliu de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.381953,
+      "lng": 2.04623
+    },
+    {
+      "code": "082172",
+      "name": "Sant Joan Despí",
+      "comarca": "Baix Llobregat",
+      "lat": 41.367822,
+      "lng": 2.054955
+    },
+    {
+      "code": "082212",
+      "name": "Sant Just Desvern",
+      "comarca": "Baix Llobregat",
+      "lat": 41.385728,
+      "lng": 2.075561
+    },
+    {
+      "code": "082634",
+      "name": "Sant Vicenç dels Horts",
+      "comarca": "Baix Llobregat",
+      "lat": 41.393337,
+      "lng": 2.009713
+    },
+    {
+      "code": "082444",
+      "name": "Santa Coloma de Cervelló",
+      "comarca": "Baix Llobregat",
+      "lat": 41.368973,
+      "lng": 2.01618
+    },
+    {
+      "code": "082896",
+      "name": "Torrelles de Llobregat",
+      "comarca": "Baix Llobregat",
+      "lat": 41.359048,
+      "lng": 1.981109
+    },
+    {
+      "code": "082956",
+      "name": "Vallirana",
+      "comarca": "Baix Llobregat",
+      "lat": 41.388056,
+      "lng": 1.931881
+    },
+    {
+      "code": "083015",
+      "name": "Viladecans",
+      "comarca": "Baix Llobregat",
+      "lat": 41.315897,
+      "lng": 2.019652
+    },
+    {
+      "code": "430022",
+      "name": "Albinyana",
+      "comarca": "Baix Penedès",
+      "lat": 41.245633,
+      "lng": 1.486185
+    },
+    {
+      "code": "430167",
+      "name": "Arboç, l'",
+      "comarca": "Baix Penedès",
+      "lat": 41.267503,
+      "lng": 1.603604
+    },
+    {
+      "code": "430206",
+      "name": "Banyeres del Penedès",
+      "comarca": "Baix Penedès",
+      "lat": 41.279366,
+      "lng": 1.5808
+    },
+    {
+      "code": "430249",
+      "name": "Bellvei",
+      "comarca": "Baix Penedès",
+      "lat": 41.241343,
+      "lng": 1.576456
+    },
+    {
+      "code": "430287",
+      "name": "Bisbal del Penedès, la",
+      "comarca": "Baix Penedès",
+      "lat": 41.280476,
+      "lng": 1.487744
+    },
+    {
+      "code": "430304",
+      "name": "Bonastre",
+      "comarca": "Baix Penedès",
+      "lat": 41.220614,
+      "lng": 1.439914
+    },
+    {
+      "code": "430379",
+      "name": "Calafell",
+      "comarca": "Baix Penedès",
+      "lat": 41.200955,
+      "lng": 1.568713
+    },
+    {
+      "code": "430516",
+      "name": "Cunit",
+      "comarca": "Baix Penedès",
+      "lat": 41.198093,
+      "lng": 1.634837
+    },
+    {
+      "code": "430748",
+      "name": "Llorenç del Penedès",
+      "comarca": "Baix Penedès",
+      "lat": 41.282935,
+      "lng": 1.552917
+    },
+    {
+      "code": "430799",
+      "name": "Masllorenç",
+      "comarca": "Baix Penedès",
+      "lat": 41.269625,
+      "lng": 1.415352
+    },
+    {
+      "code": "430901",
+      "name": "Montmell, el",
+      "comarca": "Baix Penedès",
+      "lat": 41.315564,
+      "lng": 1.453797
+    },
+    {
+      "code": "431378",
+      "name": "Sant Jaume dels Domenys",
+      "comarca": "Baix Penedès",
+      "lat": 41.299633,
+      "lng": 1.559265
+    },
+    {
+      "code": "431401",
+      "name": "Santa Oliva",
+      "comarca": "Baix Penedès",
+      "lat": 41.253481,
+      "lng": 1.549442
+    },
+    {
+      "code": "431634",
+      "name": "Vendrell, el",
+      "comarca": "Baix Penedès",
+      "lat": 41.220122,
+      "lng": 1.535096
+    },
+    {
+      "code": "080155",
+      "name": "Badalona",
+      "comarca": "Barcelonès",
+      "lat": 41.450026,
+      "lng": 2.247792
+    },
+    {
+      "code": "080193",
+      "name": "Barcelona",
+      "comarca": "Barcelonès",
+      "lat": 41.382405,
+      "lng": 2.177241
+    },
+    {
+      "code": "081017",
+      "name": "Hospitalet de Llobregat, l'",
+      "comarca": "Barcelonès",
+      "lat": 41.35946,
+      "lng": 2.099712
+    },
+    {
+      "code": "081944",
+      "name": "Sant Adrià de Besòs",
+      "comarca": "Barcelonès",
+      "lat": 41.430067,
+      "lng": 2.217787
+    },
+    {
+      "code": "082457",
+      "name": "Santa Coloma de Gramenet",
+      "comarca": "Barcelonès",
+      "lat": 41.452149,
+      "lng": 2.207934
+    },
+    {
+      "code": "080116",
+      "name": "Avià",
+      "comarca": "Berguedà",
+      "lat": 42.077286,
+      "lng": 1.825157
+    },
+    {
+      "code": "080168",
+      "name": "Bagà",
+      "comarca": "Berguedà",
+      "lat": 42.252853,
+      "lng": 1.862601
+    },
+    {
+      "code": "080229",
+      "name": "Berga",
+      "comarca": "Berguedà",
+      "lat": 42.103762,
+      "lng": 1.845845
+    },
+    {
+      "code": "080240",
+      "name": "Borredà",
+      "comarca": "Berguedà",
+      "lat": 42.135636,
+      "lng": 1.993986
+    },
+    {
+      "code": "080459",
+      "name": "Capolat",
+      "comarca": "Berguedà",
+      "lat": 42.077237,
+      "lng": 1.753178
+    },
+    {
+      "code": "080497",
+      "name": "Casserres",
+      "comarca": "Berguedà",
+      "lat": 42.01436,
+      "lng": 1.841287
+    },
+    {
+      "code": "080575",
+      "name": "Castell de l'Areny",
+      "comarca": "Berguedà",
+      "lat": 42.173216,
+      "lng": 1.945197
+    },
+    {
+      "code": "080522",
+      "name": "Castellar de n'Hug",
+      "comarca": "Berguedà",
+      "lat": 42.282875,
+      "lng": 2.017208
+    },
+    {
+      "code": "080500",
+      "name": "Castellar del Riu",
+      "comarca": "Berguedà",
+      "lat": 42.131049,
+      "lng": 1.708727
+    },
+    {
+      "code": "082687",
+      "name": "Cercs",
+      "comarca": "Berguedà",
+      "lat": 42.14605,
+      "lng": 1.861924
+    },
+    {
+      "code": "080787",
+      "name": "Espunyola, l'",
+      "comarca": "Berguedà",
+      "lat": 42.053556,
+      "lng": 1.767745
+    },
+    {
+      "code": "080804",
+      "name": "Fígols",
+      "comarca": "Berguedà",
+      "lat": 42.181006,
+      "lng": 1.836762
+    },
+    {
+      "code": "080924",
+      "name": "Gironella",
+      "comarca": "Berguedà",
+      "lat": 42.033838,
+      "lng": 1.882846
+    },
+    {
+      "code": "080930",
+      "name": "Gisclareny",
+      "comarca": "Berguedà",
+      "lat": 42.250037,
+      "lng": 1.786465
+    },
+    {
+      "code": "080996",
+      "name": "Guardiola de Berguedà",
+      "comarca": "Berguedà",
+      "lat": 42.233221,
+      "lng": 1.878811
+    },
+    {
+      "code": "251001",
+      "name": "Gósol",
+      "comarca": "Berguedà",
+      "lat": 42.237038,
+      "lng": 1.660625
+    },
+    {
+      "code": "081304",
+      "name": "Montclar",
+      "comarca": "Berguedà",
+      "lat": 42.018209,
+      "lng": 1.765072
+    },
+    {
+      "code": "081326",
+      "name": "Montmajor",
+      "comarca": "Berguedà",
+      "lat": 42.017416,
+      "lng": 1.734843
+    },
+    {
+      "code": "081424",
+      "name": "Nou de Berguedà, la",
+      "comarca": "Berguedà",
+      "lat": 42.165884,
+      "lng": 1.885103
+    },
+    {
+      "code": "081445",
+      "name": "Olvan",
+      "comarca": "Berguedà",
+      "lat": 42.056998,
+      "lng": 1.906974
+    },
+    {
+      "code": "081666",
+      "name": "Pobla de Lillet, la",
+      "comarca": "Berguedà",
+      "lat": 42.24338,
+      "lng": 1.974683
+    },
+    {
+      "code": "081751",
+      "name": "Puig-reig",
+      "comarca": "Berguedà",
+      "lat": 41.974133,
+      "lng": 1.878989
+    },
+    {
+      "code": "081770",
+      "name": "Quar, la",
+      "comarca": "Berguedà",
+      "lat": 42.080888,
+      "lng": 1.961488
+    },
+    {
+      "code": "081884",
+      "name": "Sagàs",
+      "comarca": "Berguedà",
+      "lat": 42.050834,
+      "lng": 1.961603
+    },
+    {
+      "code": "081901",
+      "name": "Saldes",
+      "comarca": "Berguedà",
+      "lat": 42.22932,
+      "lng": 1.736147
+    },
+    {
+      "code": "082166",
+      "name": "Sant Jaume de Frontanyà",
+      "comarca": "Berguedà",
+      "lat": 42.186416,
+      "lng": 2.025487
+    },
+    {
+      "code": "089030",
+      "name": "Sant Julià de Cerdanyola",
+      "comarca": "Berguedà",
+      "lat": 42.223843,
+      "lng": 1.892918
+    },
+    {
+      "code": "082554",
+      "name": "Santa Maria de Merlès",
+      "comarca": "Berguedà",
+      "lat": 42.000963,
+      "lng": 1.978377
+    },
+    {
+      "code": "082938",
+      "name": "Vallcebre",
+      "comarca": "Berguedà",
+      "lat": 42.203333,
+      "lng": 1.818586
+    },
+    {
+      "code": "082994",
+      "name": "Vilada",
+      "comarca": "Berguedà",
+      "lat": 42.136867,
+      "lng": 1.931743
+    },
+    {
+      "code": "083089",
+      "name": "Viver i Serrateix",
+      "comarca": "Berguedà",
+      "lat": 41.946729,
+      "lng": 1.778623
+    },
+    {
+      "code": "170062",
+      "name": "Alp",
+      "comarca": "Cerdanya",
+      "lat": 42.373498,
+      "lng": 1.887513
+    },
+    {
+      "code": "250518",
+      "name": "Bellver de Cerdanya",
+      "comarca": "Cerdanya",
+      "lat": 42.37073,
+      "lng": 1.774387
+    },
+    {
+      "code": "170242",
+      "name": "Bolvir",
+      "comarca": "Cerdanya",
+      "lat": 42.41848,
+      "lng": 1.879864
+    },
+    {
+      "code": "170617",
+      "name": "Das",
+      "comarca": "Cerdanya",
+      "lat": 42.36162,
+      "lng": 1.870114
+    },
+    {
+      "code": "170694",
+      "name": "Fontanals de Cerdanya",
+      "comarca": "Cerdanya",
+      "lat": 42.384997,
+      "lng": 1.89947
+    },
+    {
+      "code": "170789",
+      "name": "Ger",
+      "comarca": "Cerdanya",
+      "lat": 42.410629,
+      "lng": 1.845525
+    },
+    {
+      "code": "170828",
+      "name": "Guils de Cerdanya",
+      "comarca": "Cerdanya",
+      "lat": 42.448382,
+      "lng": 1.87921
+    },
+    {
+      "code": "170849",
+      "name": "Isòvol",
+      "comarca": "Cerdanya",
+      "lat": 42.39771,
+      "lng": 1.837272
+    },
+    {
+      "code": "251272",
+      "name": "Lles de Cerdanya",
+      "comarca": "Cerdanya",
+      "lat": 42.390292,
+      "lng": 1.687062
+    },
+    {
+      "code": "170947",
+      "name": "Llívia",
+      "comarca": "Cerdanya",
+      "lat": 42.465079,
+      "lng": 1.9818
+    },
+    {
+      "code": "170998",
+      "name": "Meranges",
+      "comarca": "Cerdanya",
+      "lat": 42.445774,
+      "lng": 1.786916
+    },
+    {
+      "code": "251399",
+      "name": "Montellà i Martinet",
+      "comarca": "Cerdanya",
+      "lat": 42.36012,
+      "lng": 1.695252
+    },
+    {
+      "code": "251752",
+      "name": "Prats i Sansor",
+      "comarca": "Cerdanya",
+      "lat": 42.364929,
+      "lng": 1.836956
+    },
+    {
+      "code": "251790",
+      "name": "Prullans",
+      "comarca": "Cerdanya",
+      "lat": 42.379135,
+      "lng": 1.736185
+    },
+    {
+      "code": "171411",
+      "name": "Puigcerdà",
+      "comarca": "Cerdanya",
+      "lat": 42.43263,
+      "lng": 1.926948
+    },
+    {
+      "code": "259139",
+      "name": "Riu de Cerdanya",
+      "comarca": "Cerdanya",
+      "lat": 42.345555,
+      "lng": 1.826272
+    },
+    {
+      "code": "172060",
+      "name": "Urús",
+      "comarca": "Cerdanya",
+      "lat": 42.350634,
+      "lng": 1.852099
+    },
+    {
+      "code": "430213",
+      "name": "Barberà de la Conca",
+      "comarca": "Conca de Barberà",
+      "lat": 41.410819,
+      "lng": 1.227449
+    },
+    {
+      "code": "430290",
+      "name": "Blancafort",
+      "comarca": "Conca de Barberà",
+      "lat": 41.437937,
+      "lng": 1.159224
+    },
+    {
+      "code": "430461",
+      "name": "Conesa",
+      "comarca": "Conca de Barberà",
+      "lat": 41.518605,
+      "lng": 1.291294
+    },
+    {
+      "code": "430542",
+      "name": "Espluga de Francolí, l'",
+      "comarca": "Conca de Barberà",
+      "lat": 41.396371,
+      "lng": 1.10449
+    },
+    {
+      "code": "430614",
+      "name": "Forès",
+      "comarca": "Conca de Barberà",
+      "lat": 41.493365,
+      "lng": 1.235491
+    },
+    {
+      "code": "430733",
+      "name": "Llorac",
+      "comarca": "Conca de Barberà",
+      "lat": 41.556507,
+      "lng": 1.307156
+    },
+    {
+      "code": "430862",
+      "name": "Montblanc",
+      "comarca": "Conca de Barberà",
+      "lat": 41.376777,
+      "lng": 1.161387
+    },
+    {
+      "code": "431016",
+      "name": "Passanant i Belltall",
+      "comarca": "Conca de Barberà",
+      "lat": 41.531864,
+      "lng": 1.196922
+    },
+    {
+      "code": "431055",
+      "name": "Piles, les",
+      "comarca": "Conca de Barberà",
+      "lat": 41.503834,
+      "lng": 1.342395
+    },
+    {
+      "code": "431074",
+      "name": "Pira",
+      "comarca": "Conca de Barberà",
+      "lat": 41.42393,
+      "lng": 1.202295
+    },
+    {
+      "code": "431418",
+      "name": "Pontils",
+      "comarca": "Conca de Barberà",
+      "lat": 41.477525,
+      "lng": 1.387396
+    },
+    {
+      "code": "431303",
+      "name": "Rocafort de Queralt",
+      "comarca": "Conca de Barberà",
+      "lat": 41.47754,
+      "lng": 1.280961
+    },
+    {
+      "code": "431397",
+      "name": "Santa Coloma de Queralt",
+      "comarca": "Conca de Barberà",
+      "lat": 41.532383,
+      "lng": 1.383302
+    },
+    {
+      "code": "431423",
+      "name": "Sarral",
+      "comarca": "Conca de Barberà",
+      "lat": 41.444102,
+      "lng": 1.248772
+    },
+    {
+      "code": "431439",
+      "name": "Savallà del Comtat",
+      "comarca": "Conca de Barberà",
+      "lat": 41.543128,
+      "lng": 1.299624
+    },
+    {
+      "code": "431460",
+      "name": "Senan",
+      "comarca": "Conca de Barberà",
+      "lat": 41.46993,
+      "lng": 1.088272
+    },
+    {
+      "code": "431476",
+      "name": "Solivella",
+      "comarca": "Conca de Barberà",
+      "lat": 41.455904,
+      "lng": 1.177765
+    },
+    {
+      "code": "431589",
+      "name": "Vallclara",
+      "comarca": "Conca de Barberà",
+      "lat": 41.377205,
+      "lng": 0.98207
+    },
+    {
+      "code": "431592",
+      "name": "Vallfogona de Riucorb",
+      "comarca": "Conca de Barberà",
+      "lat": 41.563097,
+      "lng": 1.236229
+    },
+    {
+      "code": "431687",
+      "name": "Vilanova de Prades",
+      "comarca": "Conca de Barberà",
+      "lat": 41.348084,
+      "lng": 0.956408
+    },
+    {
+      "code": "431726",
+      "name": "Vilaverd",
+      "comarca": "Conca de Barberà",
+      "lat": 41.33687,
+      "lng": 1.177353
+    },
+    {
+      "code": "431763",
+      "name": "Vimbodí i Poblet",
+      "comarca": "Conca de Barberà",
+      "lat": 41.400326,
+      "lng": 1.051107
+    },
+    {
+      "code": "080431",
+      "name": "Canyelles",
+      "comarca": "Garraf",
+      "lat": 41.285756,
+      "lng": 1.722358
+    },
+    {
+      "code": "080749",
+      "name": "Cubelles",
+      "comarca": "Garraf",
+      "lat": 41.208251,
+      "lng": 1.672526
+    },
+    {
+      "code": "081483",
+      "name": "Olivella",
+      "comarca": "Garraf",
+      "lat": 41.310312,
+      "lng": 1.812242
+    },
+    {
+      "code": "082310",
+      "name": "Sant Pere de Ribes",
+      "comarca": "Garraf",
+      "lat": 41.262303,
+      "lng": 1.772115
+    },
+    {
+      "code": "082704",
+      "name": "Sitges",
+      "comarca": "Garraf",
+      "lat": 41.235085,
+      "lng": 1.811838
+    },
+    {
+      "code": "083073",
+      "name": "Vilanova i la Geltrú",
+      "comarca": "Garraf",
+      "lat": 41.224111,
+      "lng": 1.72618
+    },
+    {
+      "code": "250061",
+      "name": "Albagés, l'",
+      "comarca": "Garrigues",
+      "lat": 41.448796,
+      "lng": 0.739237
+    },
+    {
+      "code": "250096",
+      "name": "Albi, l'",
+      "comarca": "Garrigues",
+      "lat": 41.423287,
+      "lng": 0.936041
+    },
+    {
+      "code": "250292",
+      "name": "Arbeca",
+      "comarca": "Garrigues",
+      "lat": 41.542238,
+      "lng": 0.924966
+    },
+    {
+      "code": "251706",
+      "name": "Bellaguarda",
+      "comarca": "Garrigues",
+      "lat": 41.336781,
+      "lng": 0.7383
+    },
+    {
+      "code": "250582",
+      "name": "Borges Blanques, les",
+      "comarca": "Garrigues",
+      "lat": 41.520629,
+      "lng": 0.869163
+    },
+    {
+      "code": "250560",
+      "name": "Bovera",
+      "comarca": "Garrigues",
+      "lat": 41.326542,
+      "lng": 0.638921
+    },
+    {
+      "code": "250674",
+      "name": "Castelldans",
+      "comarca": "Garrigues",
+      "lat": 41.496613,
+      "lng": 0.765325
+    },
+    {
+      "code": "250735",
+      "name": "Cervià de les Garrigues",
+      "comarca": "Garrigues",
+      "lat": 41.424628,
+      "lng": 0.859218
+    },
+    {
+      "code": "250766",
+      "name": "Cogul, el",
+      "comarca": "Garrigues",
+      "lat": 41.466722,
+      "lng": 0.689521
+    },
+    {
+      "code": "250812",
+      "name": "Espluga Calba, l'",
+      "comarca": "Garrigues",
+      "lat": 41.494915,
+      "lng": 1.004776
+    },
+    {
+      "code": "250925",
+      "name": "Floresta, la",
+      "comarca": "Garrigues",
+      "lat": 41.509848,
+      "lng": 0.919842
+    },
+    {
+      "code": "250978",
+      "name": "Fulleda",
+      "comarca": "Garrigues",
+      "lat": 41.463053,
+      "lng": 1.024312
+    },
+    {
+      "code": "251018",
+      "name": "Granadella, la",
+      "comarca": "Garrigues",
+      "lat": 41.355228,
+      "lng": 0.665378
+    },
+    {
+      "code": "251057",
+      "name": "Granyena de les Garrigues",
+      "comarca": "Garrigues",
+      "lat": 41.432562,
+      "lng": 0.650071
+    },
+    {
+      "code": "251180",
+      "name": "Juncosa",
+      "comarca": "Garrigues",
+      "lat": 41.371436,
+      "lng": 0.775457
+    },
+    {
+      "code": "251193",
+      "name": "Juneda",
+      "comarca": "Garrigues",
+      "lat": 41.548708,
+      "lng": 0.825199
+    },
+    {
+      "code": "251538",
+      "name": "Omellons, els",
+      "comarca": "Garrigues",
+      "lat": 41.501124,
+      "lng": 0.959907
+    },
+    {
+      "code": "251692",
+      "name": "Pobla de Cérvoles, la",
+      "comarca": "Garrigues",
+      "lat": 41.368049,
+      "lng": 0.915289
+    },
+    {
+      "code": "251804",
+      "name": "Puiggròs",
+      "comarca": "Garrigues",
+      "lat": 41.551719,
+      "lng": 0.889456
+    },
+    {
+      "code": "252069",
+      "name": "Soleràs, el",
+      "comarca": "Garrigues",
+      "lat": 41.414094,
+      "lng": 0.681629
+    },
+    {
+      "code": "252189",
+      "name": "Tarrés",
+      "comarca": "Garrigues",
+      "lat": 41.422901,
+      "lng": 1.020145
+    },
+    {
+      "code": "252249",
+      "name": "Torms, els",
+      "comarca": "Garrigues",
+      "lat": 41.394428,
+      "lng": 0.719021
+    },
+    {
+      "code": "252537",
+      "name": "Vilosell, el",
+      "comarca": "Garrigues",
+      "lat": 41.383296,
+      "lng": 0.946603
+    },
+    {
+      "code": "252555",
+      "name": "Vinaixa",
+      "comarca": "Garrigues",
+      "lat": 41.428422,
+      "lng": 0.975099
+    },
+    {
+      "code": "170101",
+      "name": "Argelaguer",
+      "comarca": "Garrotxa",
+      "lat": 42.213401,
+      "lng": 2.641698
+    },
+    {
+      "code": "170195",
+      "name": "Besalú",
+      "comarca": "Garrotxa",
+      "lat": 42.198886,
+      "lng": 2.699327
+    },
+    {
+      "code": "170216",
+      "name": "Beuda",
+      "comarca": "Garrotxa",
+      "lat": 42.237127,
+      "lng": 2.709811
+    },
+    {
+      "code": "170464",
+      "name": "Castellfollit de la Roca",
+      "comarca": "Garrotxa",
+      "lat": 42.219499,
+      "lng": 2.549651
+    },
+    {
+      "code": "170985",
+      "name": "Maià de Montcal",
+      "comarca": "Garrotxa",
+      "lat": 42.222111,
+      "lng": 2.742741
+    },
+    {
+      "code": "171058",
+      "name": "Mieres",
+      "comarca": "Garrotxa",
+      "lat": 42.12416,
+      "lng": 2.63989
+    },
+    {
+      "code": "171096",
+      "name": "Montagut i Oix",
+      "comarca": "Garrotxa",
+      "lat": 42.231464,
+      "lng": 2.596166
+    },
+    {
+      "code": "171143",
+      "name": "Olot",
+      "comarca": "Garrotxa",
+      "lat": 42.183183,
+      "lng": 2.484355
+    },
+    {
+      "code": "171334",
+      "name": "Planes d'Hostoles, les",
+      "comarca": "Garrotxa",
+      "lat": 42.055936,
+      "lng": 2.536909
+    },
+    {
+      "code": "171390",
+      "name": "Preses, les",
+      "comarca": "Garrotxa",
+      "lat": 42.142157,
+      "lng": 2.460804
+    },
+    {
+      "code": "171498",
+      "name": "Riudaura",
+      "comarca": "Garrotxa",
+      "lat": 42.188457,
+      "lng": 2.407573
+    },
+    {
+      "code": "171544",
+      "name": "Sales de Llierca",
+      "comarca": "Garrotxa",
+      "lat": 42.236069,
+      "lng": 2.650127
+    },
+    {
+      "code": "171833",
+      "name": "Sant Aniol de Finestres",
+      "comarca": "Garrotxa",
+      "lat": 42.06286,
+      "lng": 2.614431
+    },
+    {
+      "code": "171616",
+      "name": "Sant Feliu de Pallerols",
+      "comarca": "Garrotxa",
+      "lat": 42.075439,
+      "lng": 2.507476
+    },
+    {
+      "code": "171621",
+      "name": "Sant Ferriol",
+      "comarca": "Garrotxa",
+      "lat": 42.194538,
+      "lng": 2.714342
+    },
+    {
+      "code": "171655",
+      "name": "Sant Jaume de Llierca",
+      "comarca": "Garrotxa",
+      "lat": 42.211704,
+      "lng": 2.607487
+    },
+    {
+      "code": "171851",
+      "name": "Sant Joan les Fonts",
+      "comarca": "Garrotxa",
+      "lat": 42.21265,
+      "lng": 2.511051
+    },
+    {
+      "code": "171848",
+      "name": "Santa Pau",
+      "comarca": "Garrotxa",
+      "lat": 42.144868,
+      "lng": 2.569689
+    },
+    {
+      "code": "172001",
+      "name": "Tortellà",
+      "comarca": "Garrotxa",
+      "lat": 42.232817,
+      "lng": 2.629676
+    },
+    {
+      "code": "172076",
+      "name": "Vall d'en Bas, la",
+      "comarca": "Garrotxa",
+      "lat": 42.117698,
+      "lng": 2.459161
+    },
+    {
+      "code": "172082",
+      "name": "Vall de Bianya, la",
+      "comarca": "Garrotxa",
+      "lat": 42.211067,
+      "lng": 2.455531
+    },
+    {
+      "code": "170025",
+      "name": "Aiguaviva",
+      "comarca": "Gironès",
+      "lat": 41.938086,
+      "lng": 2.762375
+    },
+    {
+      "code": "170209",
+      "name": "Bescanó",
+      "comarca": "Gironès",
+      "lat": 41.965403,
+      "lng": 2.743365
+    },
+    {
+      "code": "170255",
+      "name": "Bordils",
+      "comarca": "Gironès",
+      "lat": 42.044045,
+      "lng": 2.911498
+    },
+    {
+      "code": "170388",
+      "name": "Campllong",
+      "comarca": "Gironès",
+      "lat": 41.892714,
+      "lng": 2.83123
+    },
+    {
+      "code": "170405",
+      "name": "Canet d'Adri",
+      "comarca": "Gironès",
+      "lat": 42.033349,
+      "lng": 2.737062
+    },
+    {
+      "code": "170448",
+      "name": "Cassà de la Selva",
+      "comarca": "Gironès",
+      "lat": 41.884851,
+      "lng": 2.874291
+    },
+    {
+      "code": "170499",
+      "name": "Celrà",
+      "comarca": "Gironès",
+      "lat": 42.026555,
+      "lng": 2.874392
+    },
+    {
+      "code": "170502",
+      "name": "Cervià de Ter",
+      "comarca": "Gironès",
+      "lat": 42.067236,
+      "lng": 2.910632
+    },
+    {
+      "code": "170675",
+      "name": "Flaçà",
+      "comarca": "Gironès",
+      "lat": 42.047097,
+      "lng": 2.958137
+    },
+    {
+      "code": "170736",
+      "name": "Fornells de la Selva",
+      "comarca": "Gironès",
+      "lat": 41.934627,
+      "lng": 2.810457
+    },
+    {
+      "code": "170792",
+      "name": "Girona",
+      "comarca": "Gironès",
+      "lat": 41.983155,
+      "lng": 2.824866
+    },
+    {
+      "code": "170871",
+      "name": "Juià",
+      "comarca": "Gironès",
+      "lat": 42.017949,
+      "lng": 2.907343
+    },
+    {
+      "code": "170890",
+      "name": "Llagostera",
+      "comarca": "Gironès",
+      "lat": 41.82881,
+      "lng": 2.891817
+    },
+    {
+      "code": "170904",
+      "name": "Llambilles",
+      "comarca": "Gironès",
+      "lat": 41.921052,
+      "lng": 2.859279
+    },
+    {
+      "code": "170979",
+      "name": "Madremanya",
+      "comarca": "Gironès",
+      "lat": 41.990256,
+      "lng": 2.957521
+    },
+    {
+      "code": "171426",
+      "name": "Quart",
+      "comarca": "Gironès",
+      "lat": 41.939769,
+      "lng": 2.839937
+    },
+    {
+      "code": "171557",
+      "name": "Salt",
+      "comarca": "Gironès",
+      "lat": 41.975054,
+      "lng": 2.792056
+    },
+    {
+      "code": "171576",
+      "name": "Sant Andreu Salou",
+      "comarca": "Gironès",
+      "lat": 41.873359,
+      "lng": 2.82552
+    },
+    {
+      "code": "171637",
+      "name": "Sant Gregori",
+      "comarca": "Gironès",
+      "lat": 41.990326,
+      "lng": 2.759594
+    },
+    {
+      "code": "171680",
+      "name": "Sant Joan de Mollet",
+      "comarca": "Gironès",
+      "lat": 42.045812,
+      "lng": 2.942816
+    },
+    {
+      "code": "171668",
+      "name": "Sant Jordi Desvalls",
+      "comarca": "Gironès",
+      "lat": 42.072089,
+      "lng": 2.953539
+    },
+    {
+      "code": "171693",
+      "name": "Sant Julià de Ramis",
+      "comarca": "Gironès",
+      "lat": 42.034654,
+      "lng": 2.839386
+    },
+    {
+      "code": "171735",
+      "name": "Sant Martí Vell",
+      "comarca": "Gironès",
+      "lat": 42.019813,
+      "lng": 2.931304
+    },
+    {
+      "code": "171729",
+      "name": "Sant Martí de Llémena",
+      "comarca": "Gironès",
+      "lat": 42.036154,
+      "lng": 2.647611
+    },
+    {
+      "code": "171864",
+      "name": "Sarrià de Ter",
+      "comarca": "Gironès",
+      "lat": 42.017093,
+      "lng": 2.82522
+    },
+    {
+      "code": "172155",
+      "name": "Vilablareix",
+      "comarca": "Gironès",
+      "lat": 41.952774,
+      "lng": 2.794042
+    },
+    {
+      "code": "172168",
+      "name": "Viladasens",
+      "comarca": "Gironès",
+      "lat": 42.095332,
+      "lng": 2.9297
+    },
+    {
+      "code": "080044",
+      "name": "Alpens",
+      "comarca": "Lluçanès",
+      "lat": 42.119261,
+      "lng": 2.101142
+    },
+    {
+      "code": "081094",
+      "name": "Lluçà",
+      "comarca": "Lluçanès",
+      "lat": 42.068082,
+      "lng": 2.073264
+    },
+    {
+      "code": "081496",
+      "name": "Olost",
+      "comarca": "Lluçanès",
+      "lat": 41.985807,
+      "lng": 2.095728
+    },
+    {
+      "code": "081516",
+      "name": "Oristà",
+      "comarca": "Lluçanès",
+      "lat": 41.932366,
+      "lng": 2.060358
+    },
+    {
+      "code": "081607",
+      "name": "Perafita",
+      "comarca": "Lluçanès",
+      "lat": 42.042267,
+      "lng": 2.106999
+    },
+    {
+      "code": "081712",
+      "name": "Prats de Lluçanès",
+      "comarca": "Lluçanès",
+      "lat": 42.008647,
+      "lng": 2.028591
+    },
+    {
+      "code": "082251",
+      "name": "Sant Martí d'Albars",
+      "comarca": "Lluçanès",
+      "lat": 42.027966,
+      "lng": 2.074149
+    },
+    {
+      "code": "082711",
+      "name": "Sobremunt",
+      "comarca": "Lluçanès",
+      "lat": 42.036133,
+      "lng": 2.16684
+    },
+    {
+      "code": "080039",
+      "name": "Alella",
+      "comarca": "Maresme",
+      "lat": 41.49384,
+      "lng": 2.295145
+    },
+    {
+      "code": "080060",
+      "name": "Arenys de Mar",
+      "comarca": "Maresme",
+      "lat": 41.579534,
+      "lng": 2.551624
+    },
+    {
+      "code": "080076",
+      "name": "Arenys de Munt",
+      "comarca": "Maresme",
+      "lat": 41.61095,
+      "lng": 2.539165
+    },
+    {
+      "code": "080095",
+      "name": "Argentona",
+      "comarca": "Maresme",
+      "lat": 41.555644,
+      "lng": 2.400516
+    },
+    {
+      "code": "080291",
+      "name": "Cabrera de Mar",
+      "comarca": "Maresme",
+      "lat": 41.52601,
+      "lng": 2.393309
+    },
+    {
+      "code": "080305",
+      "name": "Cabrils",
+      "comarca": "Maresme",
+      "lat": 41.526224,
+      "lng": 2.367716
+    },
+    {
+      "code": "080327",
+      "name": "Caldes d'Estrac",
+      "comarca": "Maresme",
+      "lat": 41.572542,
+      "lng": 2.527516
+    },
+    {
+      "code": "080351",
+      "name": "Calella",
+      "comarca": "Maresme",
+      "lat": 41.613271,
+      "lng": 2.657218
+    },
+    {
+      "code": "080403",
+      "name": "Canet de Mar",
+      "comarca": "Maresme",
+      "lat": 41.588485,
+      "lng": 2.582425
+    },
+    {
+      "code": "080752",
+      "name": "Dosrius",
+      "comarca": "Maresme",
+      "lat": 41.594675,
+      "lng": 2.405854
+    },
+    {
+      "code": "081108",
+      "name": "Malgrat de Mar",
+      "comarca": "Maresme",
+      "lat": 41.645501,
+      "lng": 2.740743
+    },
+    {
+      "code": "081189",
+      "name": "Masnou, el",
+      "comarca": "Maresme",
+      "lat": 41.479162,
+      "lng": 2.319018
+    },
+    {
+      "code": "081213",
+      "name": "Mataró",
+      "comarca": "Maresme",
+      "lat": 41.53981,
+      "lng": 2.444897
+    },
+    {
+      "code": "081265",
+      "name": "Montgat",
+      "comarca": "Maresme",
+      "lat": 41.466945,
+      "lng": 2.278682
+    },
+    {
+      "code": "081555",
+      "name": "Palafolls",
+      "comarca": "Maresme",
+      "lat": 41.667246,
+      "lng": 2.749413
+    },
+    {
+      "code": "081635",
+      "name": "Pineda de Mar",
+      "comarca": "Maresme",
+      "lat": 41.627522,
+      "lng": 2.68953
+    },
+    {
+      "code": "082303",
+      "name": "Premià de Dalt",
+      "comarca": "Maresme",
+      "lat": 41.507311,
+      "lng": 2.342461
+    },
+    {
+      "code": "081727",
+      "name": "Premià de Mar",
+      "comarca": "Maresme",
+      "lat": 41.489809,
+      "lng": 2.356786
+    },
+    {
+      "code": "081976",
+      "name": "Sant Andreu de Llavaneres",
+      "comarca": "Maresme",
+      "lat": 41.574459,
+      "lng": 2.483347
+    },
+    {
+      "code": "082037",
+      "name": "Sant Cebrià de Vallalta",
+      "comarca": "Maresme",
+      "lat": 41.619471,
+      "lng": 2.59941
+    },
+    {
+      "code": "081939",
+      "name": "Sant Iscle de Vallalta",
+      "comarca": "Maresme",
+      "lat": 41.623866,
+      "lng": 2.5693
+    },
+    {
+      "code": "082359",
+      "name": "Sant Pol de Mar",
+      "comarca": "Maresme",
+      "lat": 41.600223,
+      "lng": 2.62116
+    },
+    {
+      "code": "082649",
+      "name": "Sant Vicenç de Montalt",
+      "comarca": "Maresme",
+      "lat": 41.57902,
+      "lng": 2.508766
+    },
+    {
+      "code": "082613",
+      "name": "Santa Susanna",
+      "comarca": "Maresme",
+      "lat": 41.635504,
+      "lng": 2.707069
+    },
+    {
+      "code": "082819",
+      "name": "Teià",
+      "comarca": "Maresme",
+      "lat": 41.499674,
+      "lng": 2.319824
+    },
+    {
+      "code": "082824",
+      "name": "Tiana",
+      "comarca": "Maresme",
+      "lat": 41.481728,
+      "lng": 2.269019
+    },
+    {
+      "code": "082845",
+      "name": "Tordera",
+      "comarca": "Maresme",
+      "lat": 41.699025,
+      "lng": 2.718763
+    },
+    {
+      "code": "082140",
+      "name": "Vilassar de Dalt",
+      "comarca": "Maresme",
+      "lat": 41.516991,
+      "lng": 2.359477
+    },
+    {
+      "code": "082191",
+      "name": "Vilassar de Mar",
+      "comarca": "Maresme",
+      "lat": 41.502389,
+      "lng": 2.392487
+    },
+    {
+      "code": "081537",
+      "name": "Òrrius",
+      "comarca": "Maresme",
+      "lat": 41.555085,
+      "lng": 2.35494
+    },
+    {
+      "code": "080348",
+      "name": "Calders",
+      "comarca": "Moianès",
+      "lat": 41.789276,
+      "lng": 1.991323
+    },
+    {
+      "code": "080556",
+      "name": "Castellcir",
+      "comarca": "Moianès",
+      "lat": 41.760737,
+      "lng": 2.1489
+    },
+    {
+      "code": "080641",
+      "name": "Castellterçol",
+      "comarca": "Moianès",
+      "lat": 41.751562,
+      "lng": 2.120503
+    },
+    {
+      "code": "080706",
+      "name": "Collsuspina",
+      "comarca": "Moianès",
+      "lat": 41.825798,
+      "lng": 2.175314
+    },
+    {
+      "code": "080790",
+      "name": "Estany, l'",
+      "comarca": "Moianès",
+      "lat": 41.868607,
+      "lng": 2.112455
+    },
+    {
+      "code": "080958",
+      "name": "Granera",
+      "comarca": "Moianès",
+      "lat": 41.725417,
+      "lng": 2.057173
+    },
+    {
+      "code": "081385",
+      "name": "Moià",
+      "comarca": "Moianès",
+      "lat": 41.812869,
+      "lng": 2.096923
+    },
+    {
+      "code": "081287",
+      "name": "Monistrol de Calders",
+      "comarca": "Moianès",
+      "lat": 41.760323,
+      "lng": 2.014632
+    },
+    {
+      "code": "082397",
+      "name": "Sant Quirze Safaja",
+      "comarca": "Moianès",
+      "lat": 41.727307,
+      "lng": 2.15308
+    },
+    {
+      "code": "082589",
+      "name": "Santa Maria d'Oló",
+      "comarca": "Moianès",
+      "lat": 41.872176,
+      "lng": 2.035572
+    },
+    {
+      "code": "430043",
+      "name": "Alcanar",
+      "comarca": "Montsià",
+      "lat": 40.542864,
+      "lng": 0.481967
+    },
+    {
+      "code": "430141",
+      "name": "Amposta",
+      "comarca": "Montsià",
+      "lat": 40.713452,
+      "lng": 0.581007
+    },
+    {
+      "code": "430629",
+      "name": "Freginals",
+      "comarca": "Montsià",
+      "lat": 40.671896,
+      "lng": 0.519923
+    },
+    {
+      "code": "430635",
+      "name": "Galera, la",
+      "comarca": "Montsià",
+      "lat": 40.681556,
+      "lng": 0.463731
+    },
+    {
+      "code": "430688",
+      "name": "Godall",
+      "comarca": "Montsià",
+      "lat": 40.655582,
+      "lng": 0.46861
+    },
+    {
+      "code": "430770",
+      "name": "Mas de Barberans",
+      "comarca": "Montsià",
+      "lat": 40.735667,
+      "lng": 0.373878
+    },
+    {
+      "code": "430786",
+      "name": "Masdenverge",
+      "comarca": "Montsià",
+      "lat": 40.715441,
+      "lng": 0.531709
+    },
+    {
+      "code": "431362",
+      "name": "Ràpita, la",
+      "comarca": "Montsià",
+      "lat": 40.62027,
+      "lng": 0.592537
+    },
+    {
+      "code": "439023",
+      "name": "Sant Jaume d'Enveja",
+      "comarca": "Montsià",
+      "lat": 40.70504,
+      "lng": 0.717018
+    },
+    {
+      "code": "431384",
+      "name": "Santa Bàrbara",
+      "comarca": "Montsià",
+      "lat": 40.714344,
+      "lng": 0.492828
+    },
+    {
+      "code": "430445",
+      "name": "Sénia, la",
+      "comarca": "Montsià",
+      "lat": 40.633328,
+      "lng": 0.285252
+    },
+    {
+      "code": "431567",
+      "name": "Ulldecona",
+      "comarca": "Montsià",
+      "lat": 40.598043,
+      "lng": 0.448798
+    },
+    {
+      "code": "250083",
+      "name": "Albesa",
+      "comarca": "Noguera",
+      "lat": 41.750716,
+      "lng": 0.659486
+    },
+    {
+      "code": "250156",
+      "name": "Algerri",
+      "comarca": "Noguera",
+      "lat": 41.815807,
+      "lng": 0.63849
+    },
+    {
+      "code": "250220",
+      "name": "Alòs de Balaguer",
+      "comarca": "Noguera",
+      "lat": 41.912589,
+      "lng": 0.960531
+    },
+    {
+      "code": "250349",
+      "name": "Artesa de Segre",
+      "comarca": "Noguera",
+      "lat": 41.895438,
+      "lng": 1.045474
+    },
+    {
+      "code": "250371",
+      "name": "Avellanes i Santa Linya, les",
+      "comarca": "Noguera",
+      "lat": 41.90811,
+      "lng": 0.7643
+    },
+    {
+      "code": "250404",
+      "name": "Balaguer",
+      "comarca": "Noguera",
+      "lat": 41.789719,
+      "lng": 0.804589
+    },
+    {
+      "code": "250426",
+      "name": "Baronia de Rialb, la",
+      "comarca": "Noguera",
+      "lat": 41.932177,
+      "lng": 1.196186
+    },
+    {
+      "code": "250479",
+      "name": "Bellcaire d'Urgell",
+      "comarca": "Noguera",
+      "lat": 41.759239,
+      "lng": 0.905574
+    },
+    {
+      "code": "250498",
+      "name": "Bellmunt d'Urgell",
+      "comarca": "Noguera",
+      "lat": 41.773871,
+      "lng": 0.952239
+    },
+    {
+      "code": "250609",
+      "name": "Cabanabona",
+      "comarca": "Noguera",
+      "lat": 41.851584,
+      "lng": 1.21731
+    },
+    {
+      "code": "250621",
+      "name": "Camarasa",
+      "comarca": "Noguera",
+      "lat": 41.875256,
+      "lng": 0.877764
+    },
+    {
+      "code": "250693",
+      "name": "Castelló de Farfanya",
+      "comarca": "Noguera",
+      "lat": 41.820267,
+      "lng": 0.727347
+    },
+    {
+      "code": "250791",
+      "name": "Cubells",
+      "comarca": "Noguera",
+      "lat": 41.852746,
+      "lng": 0.957133
+    },
+    {
+      "code": "250946",
+      "name": "Foradada",
+      "comarca": "Noguera",
+      "lat": 41.877157,
+      "lng": 1.012814
+    },
+    {
+      "code": "251121",
+      "name": "Ivars de Noguera",
+      "comarca": "Noguera",
+      "lat": 41.850337,
+      "lng": 0.585849
+    },
+    {
+      "code": "251348",
+      "name": "Menàrguens",
+      "comarca": "Noguera",
+      "lat": 41.729139,
+      "lng": 0.74389
+    },
+    {
+      "code": "251386",
+      "name": "Montgai",
+      "comarca": "Noguera",
+      "lat": 41.799908,
+      "lng": 0.961369
+    },
+    {
+      "code": "251500",
+      "name": "Oliola",
+      "comarca": "Noguera",
+      "lat": 41.875964,
+      "lng": 1.174257
+    },
+    {
+      "code": "251569",
+      "name": "Os de Balaguer",
+      "comarca": "Noguera",
+      "lat": 41.870726,
+      "lng": 0.71845
+    },
+    {
+      "code": "251641",
+      "name": "Penelles",
+      "comarca": "Noguera",
+      "lat": 41.757972,
+      "lng": 0.965598
+    },
+    {
+      "code": "251728",
+      "name": "Ponts",
+      "comarca": "Noguera",
+      "lat": 41.915334,
+      "lng": 1.186369
+    },
+    {
+      "code": "251771",
+      "name": "Preixens",
+      "comarca": "Noguera",
+      "lat": 41.79405,
+      "lng": 1.050887
+    },
+    {
+      "code": "250352",
+      "name": "Sentiu de Sió, la",
+      "comarca": "Noguera",
+      "lat": 41.805317,
+      "lng": 0.877707
+    },
+    {
+      "code": "252228",
+      "name": "Tiurana",
+      "comarca": "Noguera",
+      "lat": 41.975019,
+      "lng": 1.256158
+    },
+    {
+      "code": "252311",
+      "name": "Torrelameu",
+      "comarca": "Noguera",
+      "lat": 41.704062,
+      "lng": 0.70298
+    },
+    {
+      "code": "252206",
+      "name": "Térmens",
+      "comarca": "Noguera",
+      "lat": 41.717606,
+      "lng": 0.760492
+    },
+    {
+      "code": "252402",
+      "name": "Vallfogona de Balaguer",
+      "comarca": "Noguera",
+      "lat": 41.752008,
+      "lng": 0.816351
+    },
+    {
+      "code": "252509",
+      "name": "Vilanova de Meià",
+      "comarca": "Noguera",
+      "lat": 41.99558,
+      "lng": 1.02347
+    },
+    {
+      "code": "252496",
+      "name": "Vilanova de l'Aguda",
+      "comarca": "Noguera",
+      "lat": 41.910865,
+      "lng": 1.252463
+    },
+    {
+      "code": "250024",
+      "name": "Àger",
+      "comarca": "Noguera",
+      "lat": 41.999215,
+      "lng": 0.763538
+    },
+    {
+      "code": "080142",
+      "name": "Aiguafreda",
+      "comarca": "Osona",
+      "lat": 41.768885,
+      "lng": 2.249397
+    },
+    {
+      "code": "080174",
+      "name": "Balenyà",
+      "comarca": "Osona",
+      "lat": 41.815372,
+      "lng": 2.235189
+    },
+    {
+      "code": "080266",
+      "name": "Brull, el",
+      "comarca": "Osona",
+      "lat": 41.816741,
+      "lng": 2.305489
+    },
+    {
+      "code": "080370",
+      "name": "Calldetenes",
+      "comarca": "Osona",
+      "lat": 41.924124,
+      "lng": 2.28427
+    },
+    {
+      "code": "080673",
+      "name": "Centelles",
+      "comarca": "Osona",
+      "lat": 41.797698,
+      "lng": 2.2191
+    },
+    {
+      "code": "170638",
+      "name": "Espinelves",
+      "comarca": "Osona",
+      "lat": 41.868866,
+      "lng": 2.417881
+    },
+    {
+      "code": "082541",
+      "name": "Esquirol, l'",
+      "comarca": "Osona",
+      "lat": 42.035508,
+      "lng": 2.368244
+    },
+    {
+      "code": "080832",
+      "name": "Folgueroles",
+      "comarca": "Osona",
+      "lat": 41.938627,
+      "lng": 2.318463
+    },
+    {
+      "code": "081000",
+      "name": "Gurb",
+      "comarca": "Osona",
+      "lat": 41.940489,
+      "lng": 2.243276
+    },
+    {
+      "code": "081115",
+      "name": "Malla",
+      "comarca": "Osona",
+      "lat": 41.886588,
+      "lng": 2.234414
+    },
+    {
+      "code": "081120",
+      "name": "Manlleu",
+      "comarca": "Osona",
+      "lat": 41.999939,
+      "lng": 2.283578
+    },
+    {
+      "code": "081167",
+      "name": "Masies de Roda, les",
+      "comarca": "Osona",
+      "lat": 41.989567,
+      "lng": 2.307719
+    },
+    {
+      "code": "081173",
+      "name": "Masies de Voltregà, les",
+      "comarca": "Osona",
+      "lat": 42.022394,
+      "lng": 2.234878
+    },
+    {
+      "code": "081311",
+      "name": "Montesquiu",
+      "comarca": "Osona",
+      "lat": 42.109894,
+      "lng": 2.209866
+    },
+    {
+      "code": "081290",
+      "name": "Muntanyola",
+      "comarca": "Osona",
+      "lat": 41.87841,
+      "lng": 2.177585
+    },
+    {
+      "code": "081509",
+      "name": "Orís",
+      "comarca": "Osona",
+      "lat": 42.058224,
+      "lng": 2.239283
+    },
+    {
+      "code": "081831",
+      "name": "Roda de Ter",
+      "comarca": "Osona",
+      "lat": 41.980806,
+      "lng": 2.309492
+    },
+    {
+      "code": "089019",
+      "name": "Rupit i Pruit",
+      "comarca": "Osona",
+      "lat": 42.02331,
+      "lng": 2.464658
+    },
+    {
+      "code": "081957",
+      "name": "Sant Agustí de Lluçanès",
+      "comarca": "Osona",
+      "lat": 42.085605,
+      "lng": 2.126789
+    },
+    {
+      "code": "081995",
+      "name": "Sant Bartomeu del Grau",
+      "comarca": "Osona",
+      "lat": 41.980285,
+      "lng": 2.177152
+    },
+    {
+      "code": "082016",
+      "name": "Sant Boi de Lluçanès",
+      "comarca": "Osona",
+      "lat": 42.058771,
+      "lng": 2.151785
+    },
+    {
+      "code": "082153",
+      "name": "Sant Hipòlit de Voltregà",
+      "comarca": "Osona",
+      "lat": 42.015546,
+      "lng": 2.236199
+    },
+    {
+      "code": "082205",
+      "name": "Sant Julià de Vilatorta",
+      "comarca": "Osona",
+      "lat": 41.922296,
+      "lng": 2.324498
+    },
+    {
+      "code": "082248",
+      "name": "Sant Martí de Centelles",
+      "comarca": "Osona",
+      "lat": 41.763891,
+      "lng": 2.250971
+    },
+    {
+      "code": "082331",
+      "name": "Sant Pere de Torelló",
+      "comarca": "Osona",
+      "lat": 42.075495,
+      "lng": 2.296101
+    },
+    {
+      "code": "082378",
+      "name": "Sant Quirze de Besora",
+      "comarca": "Osona",
+      "lat": 42.100285,
+      "lng": 2.222225
+    },
+    {
+      "code": "082418",
+      "name": "Sant Sadurní d'Osormort",
+      "comarca": "Osona",
+      "lat": 41.901857,
+      "lng": 2.381389
+    },
+    {
+      "code": "082652",
+      "name": "Sant Vicenç de Torelló",
+      "comarca": "Osona",
+      "lat": 42.062601,
+      "lng": 2.274015
+    },
+    {
+      "code": "082439",
+      "name": "Santa Cecília de Voltregà",
+      "comarca": "Osona",
+      "lat": 41.992822,
+      "lng": 2.222301
+    },
+    {
+      "code": "082460",
+      "name": "Santa Eugènia de Berga",
+      "comarca": "Osona",
+      "lat": 41.900359,
+      "lng": 2.283148
+    },
+    {
+      "code": "082476",
+      "name": "Santa Eulàlia de Riuprimer",
+      "comarca": "Osona",
+      "lat": 41.91089,
+      "lng": 2.188606
+    },
+    {
+      "code": "082536",
+      "name": "Santa Maria de Besora",
+      "comarca": "Osona",
+      "lat": 42.127721,
+      "lng": 2.257677
+    },
+    {
+      "code": "082690",
+      "name": "Seva",
+      "comarca": "Osona",
+      "lat": 41.838635,
+      "lng": 2.280296
+    },
+    {
+      "code": "082726",
+      "name": "Sora",
+      "comarca": "Osona",
+      "lat": 42.110493,
+      "lng": 2.159795
+    },
+    {
+      "code": "082785",
+      "name": "Taradell",
+      "comarca": "Osona",
+      "lat": 41.873811,
+      "lng": 2.286814
+    },
+    {
+      "code": "082802",
+      "name": "Tavertet",
+      "comarca": "Osona",
+      "lat": 41.996795,
+      "lng": 2.418463
+    },
+    {
+      "code": "082750",
+      "name": "Tavèrnoles",
+      "comarca": "Osona",
+      "lat": 41.952148,
+      "lng": 2.326512
+    },
+    {
+      "code": "082830",
+      "name": "Tona",
+      "comarca": "Osona",
+      "lat": 41.850022,
+      "lng": 2.229176
+    },
+    {
+      "code": "082858",
+      "name": "Torelló",
+      "comarca": "Osona",
+      "lat": 42.047132,
+      "lng": 2.260585
+    },
+    {
+      "code": "082981",
+      "name": "Vic",
+      "comarca": "Osona",
+      "lat": 41.929968,
+      "lng": 2.254264
+    },
+    {
+      "code": "172121",
+      "name": "Vidrà",
+      "comarca": "Osona",
+      "lat": 42.122732,
+      "lng": 2.309781
+    },
+    {
+      "code": "172207",
+      "name": "Viladrau",
+      "comarca": "Osona",
+      "lat": 41.847691,
+      "lng": 2.389945
+    },
+    {
+      "code": "083036",
+      "name": "Vilanova de Sau",
+      "comarca": "Osona",
+      "lat": 41.947116,
+      "lng": 2.384825
+    },
+    {
+      "code": "250019",
+      "name": "Abella de la Conca",
+      "comarca": "Pallars Jussà",
+      "lat": 42.161287,
+      "lng": 1.091706
+    },
+    {
+      "code": "259046",
+      "name": "Castell de Mur",
+      "comarca": "Pallars Jussà",
+      "lat": 42.091658,
+      "lng": 0.87643
+    },
+    {
+      "code": "251615",
+      "name": "Conca de Dalt",
+      "comarca": "Pallars Jussà",
+      "lat": 42.244785,
+      "lng": 0.971427
+    },
+    {
+      "code": "250984",
+      "name": "Gavet de la Conca",
+      "comarca": "Pallars Jussà",
+      "lat": 42.123188,
+      "lng": 0.920462
+    },
+    {
+      "code": "251155",
+      "name": "Isona i Conca Dellà",
+      "comarca": "Pallars Jussà",
+      "lat": 42.116969,
+      "lng": 1.043876
+    },
+    {
+      "code": "251288",
+      "name": "Llimiana",
+      "comarca": "Pallars Jussà",
+      "lat": 42.075144,
+      "lng": 0.916202
+    },
+    {
+      "code": "251713",
+      "name": "Pobla de Segur, la",
+      "comarca": "Pallars Jussà",
+      "lat": 42.249956,
+      "lng": 0.969082
+    },
+    {
+      "code": "251902",
+      "name": "Salàs de Pallars",
+      "comarca": "Pallars Jussà",
+      "lat": 42.212545,
+      "lng": 0.931465
+    },
+    {
+      "code": "251961",
+      "name": "Sant Esteve de la Sarga",
+      "comarca": "Pallars Jussà",
+      "lat": 42.079586,
+      "lng": 0.763894
+    },
+    {
+      "code": "252017",
+      "name": "Sarroca de Bellera",
+      "comarca": "Pallars Jussà",
+      "lat": 42.359768,
+      "lng": 0.881108
+    },
+    {
+      "code": "252022",
+      "name": "Senterada",
+      "comarca": "Pallars Jussà",
+      "lat": 42.324674,
+      "lng": 0.936535
+    },
+    {
+      "code": "252154",
+      "name": "Talarn",
+      "comarca": "Pallars Jussà",
+      "lat": 42.185855,
+      "lng": 0.899943
+    },
+    {
+      "code": "252271",
+      "name": "Torre de Cabdella, la",
+      "comarca": "Pallars Jussà",
+      "lat": 42.421931,
+      "lng": 0.98233
+    },
+    {
+      "code": "252347",
+      "name": "Tremp",
+      "comarca": "Pallars Jussà",
+      "lat": 42.166918,
+      "lng": 0.895897
+    },
+    {
+      "code": "250175",
+      "name": "Alins",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.548708,
+      "lng": 1.318665
+    },
+    {
+      "code": "250241",
+      "name": "Alt Àneu",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.633974,
+      "lng": 1.108575
+    },
+    {
+      "code": "250390",
+      "name": "Baix Pallars",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.323609,
+      "lng": 1.064357
+    },
+    {
+      "code": "250827",
+      "name": "Espot",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.575409,
+      "lng": 1.089974
+    },
+    {
+      "code": "250864",
+      "name": "Esterri d'Àneu",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.628298,
+      "lng": 1.123235
+    },
+    {
+      "code": "250870",
+      "name": "Esterri de Cardós",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.592215,
+      "lng": 1.262041
+    },
+    {
+      "code": "250899",
+      "name": "Farrera",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.505,
+      "lng": 1.271153
+    },
+    {
+      "code": "259031",
+      "name": "Guingueta d'Àneu, la",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.594297,
+      "lng": 1.131988
+    },
+    {
+      "code": "251235",
+      "name": "Lladorre",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.621614,
+      "lng": 1.249168
+    },
+    {
+      "code": "251266",
+      "name": "Llavorsí",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.49746,
+      "lng": 1.20887
+    },
+    {
+      "code": "251832",
+      "name": "Rialp",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.443985,
+      "lng": 1.135993
+    },
+    {
+      "code": "252081",
+      "name": "Soriguera",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.379618,
+      "lng": 1.161365
+    },
+    {
+      "code": "252094",
+      "name": "Sort",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.412826,
+      "lng": 1.131249
+    },
+    {
+      "code": "252213",
+      "name": "Tírvia",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.515151,
+      "lng": 1.242875
+    },
+    {
+      "code": "259010",
+      "name": "Vall de Cardós",
+      "comarca": "Pallars Sobirà",
+      "lat": 42.563615,
+      "lng": 1.227641
+    },
+    {
+      "code": "250411",
+      "name": "Barbens",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.679219,
+      "lng": 1.018366
+    },
+    {
+      "code": "250485",
+      "name": "Bell-lloc d'Urgell",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.630022,
+      "lng": 0.779505
+    },
+    {
+      "code": "250523",
+      "name": "Bellvís",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.672204,
+      "lng": 0.817527
+    },
+    {
+      "code": "250680",
+      "name": "Castellnou de Seana",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.64822,
+      "lng": 0.971242
+    },
+    {
+      "code": "250931",
+      "name": "Fondarella",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.634642,
+      "lng": 0.873515
+    },
+    {
+      "code": "250997",
+      "name": "Golmés",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.632608,
+      "lng": 0.93311
+    },
+    {
+      "code": "251137",
+      "name": "Ivars d'Urgell",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.681957,
+      "lng": 0.986741
+    },
+    {
+      "code": "251229",
+      "name": "Linyola",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.710413,
+      "lng": 0.904374
+    },
+    {
+      "code": "251351",
+      "name": "Miralcamp",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.604594,
+      "lng": 0.880202
+    },
+    {
+      "code": "251370",
+      "name": "Mollerussa",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.629811,
+      "lng": 0.89403
+    },
+    {
+      "code": "251581",
+      "name": "Palau d'Anglesola, el",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.651646,
+      "lng": 0.880824
+    },
+    {
+      "code": "251689",
+      "name": "Poal, el",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.67838,
+      "lng": 0.856864
+    },
+    {
+      "code": "252056",
+      "name": "Sidamon",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.628609,
+      "lng": 0.832212
+    },
+    {
+      "code": "252304",
+      "name": "Torregrossa",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.580115,
+      "lng": 0.831905
+    },
+    {
+      "code": "252521",
+      "name": "Vila-sana",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.663554,
+      "lng": 0.927471
+    },
+    {
+      "code": "252483",
+      "name": "Vilanova de Bellpuig",
+      "comarca": "Pla d'Urgell",
+      "lat": 41.614793,
+      "lng": 0.961223
+    },
+    {
+      "code": "170157",
+      "name": "Banyoles",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.116399,
+      "lng": 2.763797
+    },
+    {
+      "code": "170353",
+      "name": "Camós",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.093823,
+      "lng": 2.768048
+    },
+    {
+      "code": "170561",
+      "name": "Cornellà del Terri",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.089145,
+      "lng": 2.815658
+    },
+    {
+      "code": "170583",
+      "name": "Crespià",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.187781,
+      "lng": 2.79791
+    },
+    {
+      "code": "170656",
+      "name": "Esponellà",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.177358,
+      "lng": 2.797006
+    },
+    {
+      "code": "170715",
+      "name": "Fontcoberta",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.14287,
+      "lng": 2.789518
+    },
+    {
+      "code": "171236",
+      "name": "Palol de Revardit",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.069351,
+      "lng": 2.795806
+    },
+    {
+      "code": "171371",
+      "name": "Porqueres",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.104307,
+      "lng": 2.77806
+    },
+    {
+      "code": "171740",
+      "name": "Sant Miquel de Campmajor",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.125793,
+      "lng": 2.684407
+    },
+    {
+      "code": "171903",
+      "name": "Serinyà",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.169656,
+      "lng": 2.745543
+    },
+    {
+      "code": "172180",
+      "name": "Vilademuls",
+      "comarca": "Pla de l'Estany",
+      "lat": 42.138512,
+      "lng": 2.887964
+    },
+    {
+      "code": "430234",
+      "name": "Bellmunt del Priorat",
+      "comarca": "Priorat",
+      "lat": 41.163988,
+      "lng": 0.765313
+    },
+    {
+      "code": "430271",
+      "name": "Bisbal de Montsant, la",
+      "comarca": "Priorat",
+      "lat": 41.280226,
+      "lng": 0.723326
+    },
+    {
+      "code": "430350",
+      "name": "Cabacés",
+      "comarca": "Priorat",
+      "lat": 41.247385,
+      "lng": 0.733665
+    },
+    {
+      "code": "430402",
+      "name": "Capçanes",
+      "comarca": "Priorat",
+      "lat": 41.100147,
+      "lng": 0.781303
+    },
+    {
+      "code": "430496",
+      "name": "Cornudella de Montsant",
+      "comarca": "Priorat",
+      "lat": 41.265041,
+      "lng": 0.90495
+    },
+    {
+      "code": "430555",
+      "name": "Falset",
+      "comarca": "Priorat",
+      "lat": 41.146185,
+      "lng": 0.820119
+    },
+    {
+      "code": "430580",
+      "name": "Figuera, la",
+      "comarca": "Priorat",
+      "lat": 41.216519,
+      "lng": 0.732036
+    },
+    {
+      "code": "430691",
+      "name": "Gratallops",
+      "comarca": "Priorat",
+      "lat": 41.193638,
+      "lng": 0.777457
+    },
+    {
+      "code": "430705",
+      "name": "Guiamets, els",
+      "comarca": "Priorat",
+      "lat": 41.101849,
+      "lng": 0.752965
+    },
+    {
+      "code": "430727",
+      "name": "Lloar, el",
+      "comarca": "Priorat",
+      "lat": 41.185878,
+      "lng": 0.750962
+    },
+    {
+      "code": "430751",
+      "name": "Margalef",
+      "comarca": "Priorat",
+      "lat": 41.28449,
+      "lng": 0.754173
+    },
+    {
+      "code": "430764",
+      "name": "Marçà",
+      "comarca": "Priorat",
+      "lat": 41.126789,
+      "lng": 0.803145
+    },
+    {
+      "code": "430825",
+      "name": "Masroig, el",
+      "comarca": "Priorat",
+      "lat": 41.126668,
+      "lng": 0.731302
+    },
+    {
+      "code": "430859",
+      "name": "Molar, el",
+      "comarca": "Priorat",
+      "lat": 41.163751,
+      "lng": 0.706156
+    },
+    {
+      "code": "430960",
+      "name": "Morera de Montsant, la",
+      "comarca": "Priorat",
+      "lat": 41.265228,
+      "lng": 0.841975
+    },
+    {
+      "code": "431129",
+      "name": "Poboleda",
+      "comarca": "Priorat",
+      "lat": 41.232703,
+      "lng": 0.845276
+    },
+    {
+      "code": "431140",
+      "name": "Porrera",
+      "comarca": "Priorat",
+      "lat": 41.188257,
+      "lng": 0.85613
+    },
+    {
+      "code": "431153",
+      "name": "Pradell de la Teixeta",
+      "comarca": "Priorat",
+      "lat": 41.156193,
+      "lng": 0.875647
+    },
+    {
+      "code": "431515",
+      "name": "Torre de Fontaubella, la",
+      "comarca": "Priorat",
+      "lat": 41.124421,
+      "lng": 0.864236
+    },
+    {
+      "code": "431541",
+      "name": "Torroja del Priorat",
+      "comarca": "Priorat",
+      "lat": 41.213555,
+      "lng": 0.81021
+    },
+    {
+      "code": "431573",
+      "name": "Ulldemolins",
+      "comarca": "Priorat",
+      "lat": 41.322384,
+      "lng": 0.876332
+    },
+    {
+      "code": "431732",
+      "name": "Vilella Alta, la",
+      "comarca": "Priorat",
+      "lat": 41.224643,
+      "lng": 0.781334
+    },
+    {
+      "code": "431747",
+      "name": "Vilella Baixa, la",
+      "comarca": "Priorat",
+      "lat": 41.220559,
+      "lng": 0.761862
+    },
+    {
+      "code": "430192",
+      "name": "Ascó",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.180901,
+      "lng": 0.567111
+    },
+    {
+      "code": "430265",
+      "name": "Benissanet",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.056672,
+      "lng": 0.635145
+    },
+    {
+      "code": "430607",
+      "name": "Flix",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.231282,
+      "lng": 0.549946
+    },
+    {
+      "code": "430653",
+      "name": "Garcia",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.136677,
+      "lng": 0.648706
+    },
+    {
+      "code": "430672",
+      "name": "Ginestar",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.041815,
+      "lng": 0.633664
+    },
+    {
+      "code": "430846",
+      "name": "Miravet",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.038139,
+      "lng": 0.597513
+    },
+    {
+      "code": "430939",
+      "name": "Móra d'Ebre",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.093143,
+      "lng": 0.641767
+    },
+    {
+      "code": "430944",
+      "name": "Móra la Nova",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.100142,
+      "lng": 0.650841
+    },
+    {
+      "code": "430995",
+      "name": "Palma d'Ebre, la",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.282508,
+      "lng": 0.665883
+    },
+    {
+      "code": "431212",
+      "name": "Rasquera",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.001366,
+      "lng": 0.597134
+    },
+    {
+      "code": "431251",
+      "name": "Riba-roja d'Ebre",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.250925,
+      "lng": 0.487658
+    },
+    {
+      "code": "431508",
+      "name": "Tivissa",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.042607,
+      "lng": 0.732608
+    },
+    {
+      "code": "431520",
+      "name": "Torre de l'Espanyol, la",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.191385,
+      "lng": 0.624789
+    },
+    {
+      "code": "431779",
+      "name": "Vinebre",
+      "comarca": "Ribera d'Ebre",
+      "lat": 41.184234,
+      "lng": 0.590647
+    },
+    {
+      "code": "170366",
+      "name": "Campdevànol",
+      "comarca": "Ripollès",
+      "lat": 42.223409,
+      "lng": 2.168005
+    },
+    {
+      "code": "170372",
+      "name": "Campelles",
+      "comarca": "Ripollès",
+      "lat": 42.294794,
+      "lng": 2.141072
+    },
+    {
+      "code": "170391",
+      "name": "Camprodon",
+      "comarca": "Ripollès",
+      "lat": 42.311526,
+      "lng": 2.365045
+    },
+    {
+      "code": "170806",
+      "name": "Gombrèn",
+      "comarca": "Ripollès",
+      "lat": 42.247855,
+      "lng": 2.090943
+    },
+    {
+      "code": "170911",
+      "name": "Llanars",
+      "comarca": "Ripollès",
+      "lat": 42.320954,
+      "lng": 2.344137
+    },
+    {
+      "code": "170963",
+      "name": "Llosses, les",
+      "comarca": "Ripollès",
+      "lat": 42.150948,
+      "lng": 2.11995
+    },
+    {
+      "code": "171077",
+      "name": "Molló",
+      "comarca": "Ripollès",
+      "lat": 42.346805,
+      "lng": 2.404209
+    },
+    {
+      "code": "171122",
+      "name": "Ogassa",
+      "comarca": "Ripollès",
+      "lat": 42.265841,
+      "lng": 2.277413
+    },
+    {
+      "code": "171254",
+      "name": "Pardines",
+      "comarca": "Ripollès",
+      "lat": 42.312375,
+      "lng": 2.214124
+    },
+    {
+      "code": "171349",
+      "name": "Planoles",
+      "comarca": "Ripollès",
+      "lat": 42.316347,
+      "lng": 2.10361
+    },
+    {
+      "code": "170433",
+      "name": "Queralbs",
+      "comarca": "Ripollès",
+      "lat": 42.348494,
+      "lng": 2.162694
+    },
+    {
+      "code": "171450",
+      "name": "Ribes de Freser",
+      "comarca": "Ripollès",
+      "lat": 42.306312,
+      "lng": 2.167927
+    },
+    {
+      "code": "171479",
+      "name": "Ripoll",
+      "comarca": "Ripollès",
+      "lat": 42.201048,
+      "lng": 2.190753
+    },
+    {
+      "code": "171674",
+      "name": "Sant Joan de les Abadesses",
+      "comarca": "Ripollès",
+      "lat": 42.232808,
+      "lng": 2.284831
+    },
+    {
+      "code": "171772",
+      "name": "Sant Pau de Segúries",
+      "comarca": "Ripollès",
+      "lat": 42.26186,
+      "lng": 2.365664
+    },
+    {
+      "code": "171925",
+      "name": "Setcases",
+      "comarca": "Ripollès",
+      "lat": 42.374964,
+      "lng": 2.301368
+    },
+    {
+      "code": "172018",
+      "name": "Toses",
+      "comarca": "Ripollès",
+      "lat": 42.321745,
+      "lng": 2.016964
+    },
+    {
+      "code": "171707",
+      "name": "Vallfogona de Ripollès",
+      "comarca": "Ripollès",
+      "lat": 42.197289,
+      "lng": 2.30415
+    },
+    {
+      "code": "172240",
+      "name": "Vilallonga de Ter",
+      "comarca": "Ripollès",
+      "lat": 42.33167,
+      "lng": 2.312432
+    },
+    {
+      "code": "250729",
+      "name": "Cervera",
+      "comarca": "Segarra",
+      "lat": 41.665808,
+      "lng": 1.271257
+    },
+    {
+      "code": "250851",
+      "name": "Estaràs",
+      "comarca": "Segarra",
+      "lat": 41.691961,
+      "lng": 1.378412
+    },
+    {
+      "code": "251039",
+      "name": "Granyanella",
+      "comarca": "Segarra",
+      "lat": 41.666442,
+      "lng": 1.228114
+    },
+    {
+      "code": "251044",
+      "name": "Granyena de Segarra",
+      "comarca": "Segarra",
+      "lat": 41.623579,
+      "lng": 1.246309
+    },
+    {
+      "code": "251109",
+      "name": "Guissona",
+      "comarca": "Segarra",
+      "lat": 41.784648,
+      "lng": 1.288303
+    },
+    {
+      "code": "251142",
+      "name": "Ivorra",
+      "comarca": "Segarra",
+      "lat": 41.771462,
+      "lng": 1.395661
+    },
+    {
+      "code": "251327",
+      "name": "Massoteres",
+      "comarca": "Segarra",
+      "lat": 41.797265,
+      "lng": 1.310766
+    },
+    {
+      "code": "251410",
+      "name": "Montoliu de Segarra",
+      "comarca": "Segarra",
+      "lat": 41.590269,
+      "lng": 1.269958
+    },
+    {
+      "code": "251431",
+      "name": "Montornès de Segarra",
+      "comarca": "Segarra",
+      "lat": 41.601066,
+      "lng": 1.230696
+    },
+    {
+      "code": "251522",
+      "name": "Oluges, les",
+      "comarca": "Segarra",
+      "lat": 41.69677,
+      "lng": 1.320031
+    },
+    {
+      "code": "259118",
+      "name": "Plans de Sió, els",
+      "comarca": "Segarra",
+      "lat": 41.761371,
+      "lng": 1.197033
+    },
+    {
+      "code": "259059",
+      "name": "Ribera d'Ondara",
+      "comarca": "Segarra",
+      "lat": 41.627717,
+      "lng": 1.341908
+    },
+    {
+      "code": "251919",
+      "name": "Sanaüja",
+      "comarca": "Segarra",
+      "lat": 41.87578,
+      "lng": 1.309506
+    },
+    {
+      "code": "251924",
+      "name": "Sant Guim de Freixenet",
+      "comarca": "Segarra",
+      "lat": 41.655777,
+      "lng": 1.418867
+    },
+    {
+      "code": "251977",
+      "name": "Sant Guim de la Plana",
+      "comarca": "Segarra",
+      "lat": 41.763017,
+      "lng": 1.324596
+    },
+    {
+      "code": "251945",
+      "name": "Sant Ramon",
+      "comarca": "Segarra",
+      "lat": 41.72461,
+      "lng": 1.358976
+    },
+    {
+      "code": "252167",
+      "name": "Talavera",
+      "comarca": "Segarra",
+      "lat": 41.58184,
+      "lng": 1.338416
+    },
+    {
+      "code": "252192",
+      "name": "Tarroja de Segarra",
+      "comarca": "Segarra",
+      "lat": 41.730486,
+      "lng": 1.276542
+    },
+    {
+      "code": "259078",
+      "name": "Torrefeta i Florejacs",
+      "comarca": "Segarra",
+      "lat": 41.754433,
+      "lng": 1.27487
+    },
+    {
+      "code": "250387",
+      "name": "Aitona",
+      "comarca": "Segrià",
+      "lat": 41.49461,
+      "lng": 0.458983
+    },
+    {
+      "code": "250045",
+      "name": "Alamús, els",
+      "comarca": "Segrià",
+      "lat": 41.615707,
+      "lng": 0.738551
+    },
+    {
+      "code": "250077",
+      "name": "Albatàrrec",
+      "comarca": "Segrià",
+      "lat": 41.573079,
+      "lng": 0.605376
+    },
+    {
+      "code": "250100",
+      "name": "Alcanó",
+      "comarca": "Segrià",
+      "lat": 41.480449,
+      "lng": 0.617145
+    },
+    {
+      "code": "250117",
+      "name": "Alcarràs",
+      "comarca": "Segrià",
+      "lat": 41.562874,
+      "lng": 0.524318
+    },
+    {
+      "code": "250122",
+      "name": "Alcoletge",
+      "comarca": "Segrià",
+      "lat": 41.64701,
+      "lng": 0.694256
+    },
+    {
+      "code": "250138",
+      "name": "Alfarràs",
+      "comarca": "Segrià",
+      "lat": 41.829993,
+      "lng": 0.569657
+    },
+    {
+      "code": "250143",
+      "name": "Alfés",
+      "comarca": "Segrià",
+      "lat": 41.521418,
+      "lng": 0.619339
+    },
+    {
+      "code": "250169",
+      "name": "Alguaire",
+      "comarca": "Segrià",
+      "lat": 41.736184,
+      "lng": 0.583741
+    },
+    {
+      "code": "250194",
+      "name": "Almacelles",
+      "comarca": "Segrià",
+      "lat": 41.731582,
+      "lng": 0.436732
+    },
+    {
+      "code": "250208",
+      "name": "Almatret",
+      "comarca": "Segrià",
+      "lat": 41.305566,
+      "lng": 0.423582
+    },
+    {
+      "code": "250215",
+      "name": "Almenar",
+      "comarca": "Segrià",
+      "lat": 41.798066,
+      "lng": 0.567376
+    },
+    {
+      "code": "250236",
+      "name": "Alpicat",
+      "comarca": "Segrià",
+      "lat": 41.666361,
+      "lng": 0.555079
+    },
+    {
+      "code": "250334",
+      "name": "Artesa de Lleida",
+      "comarca": "Segrià",
+      "lat": 41.551743,
+      "lng": 0.703395
+    },
+    {
+      "code": "250365",
+      "name": "Aspa",
+      "comarca": "Segrià",
+      "lat": 41.495647,
+      "lng": 0.672321
+    },
+    {
+      "code": "250539",
+      "name": "Benavent de Segrià",
+      "comarca": "Segrià",
+      "lat": 41.694452,
+      "lng": 0.634522
+    },
+    {
+      "code": "250788",
+      "name": "Corbins",
+      "comarca": "Segrià",
+      "lat": 41.690651,
+      "lng": 0.69291
+    },
+    {
+      "code": "259123",
+      "name": "Gimenells i el Pla de la Font",
+      "comarca": "Segrià",
+      "lat": 41.652279,
+      "lng": 0.389851
+    },
+    {
+      "code": "251023",
+      "name": "Granja d'Escarp, la",
+      "comarca": "Segrià",
+      "lat": 41.418378,
+      "lng": 0.352158
+    },
+    {
+      "code": "251253",
+      "name": "Llardecans",
+      "comarca": "Segrià",
+      "lat": 41.374095,
+      "lng": 0.550502
+    },
+    {
+      "code": "251207",
+      "name": "Lleida",
+      "comarca": "Segrià",
+      "lat": 41.614731,
+      "lng": 0.626843
+    },
+    {
+      "code": "251333",
+      "name": "Maials",
+      "comarca": "Segrià",
+      "lat": 41.364882,
+      "lng": 0.504199
+    },
+    {
+      "code": "251312",
+      "name": "Massalcoreig",
+      "comarca": "Segrià",
+      "lat": 41.459164,
+      "lng": 0.359348
+    },
+    {
+      "code": "251425",
+      "name": "Montoliu de Lleida",
+      "comarca": "Segrià",
+      "lat": 41.560151,
+      "lng": 0.588369
+    },
+    {
+      "code": "251749",
+      "name": "Portella, la",
+      "comarca": "Segrià",
+      "lat": 41.739636,
+      "lng": 0.639176
+    },
+    {
+      "code": "251826",
+      "name": "Puigverd de Lleida",
+      "comarca": "Segrià",
+      "lat": 41.543704,
+      "lng": 0.733536
+    },
+    {
+      "code": "251898",
+      "name": "Rosselló",
+      "comarca": "Segrià",
+      "lat": 41.695795,
+      "lng": 0.596024
+    },
+    {
+      "code": "252000",
+      "name": "Sarroca de Lleida",
+      "comarca": "Segrià",
+      "lat": 41.459129,
+      "lng": 0.561684
+    },
+    {
+      "code": "252043",
+      "name": "Seròs",
+      "comarca": "Segrià",
+      "lat": 41.463867,
+      "lng": 0.411038
+    },
+    {
+      "code": "252108",
+      "name": "Soses",
+      "comarca": "Segrià",
+      "lat": 41.532996,
+      "lng": 0.487312
+    },
+    {
+      "code": "252115",
+      "name": "Sudanell",
+      "comarca": "Segrià",
+      "lat": 41.557691,
+      "lng": 0.567125
+    },
+    {
+      "code": "252120",
+      "name": "Sunyer",
+      "comarca": "Segrià",
+      "lat": 41.522825,
+      "lng": 0.59255
+    },
+    {
+      "code": "252332",
+      "name": "Torre-serona",
+      "comarca": "Segrià",
+      "lat": 41.672968,
+      "lng": 0.631037
+    },
+    {
+      "code": "252265",
+      "name": "Torrebesses",
+      "comarca": "Segrià",
+      "lat": 41.426261,
+      "lng": 0.594027
+    },
+    {
+      "code": "252287",
+      "name": "Torrefarrera",
+      "comarca": "Segrià",
+      "lat": 41.673084,
+      "lng": 0.607078
+    },
+    {
+      "code": "252326",
+      "name": "Torres de Segre",
+      "comarca": "Segrià",
+      "lat": 41.53517,
+      "lng": 0.512601
+    },
+    {
+      "code": "252516",
+      "name": "Vilanova de Segrià",
+      "comarca": "Segrià",
+      "lat": 41.712529,
+      "lng": 0.618738
+    },
+    {
+      "code": "252542",
+      "name": "Vilanova de la Barca",
+      "comarca": "Segrià",
+      "lat": 41.691061,
+      "lng": 0.728767
+    },
+    {
+      "code": "170078",
+      "name": "Amer",
+      "comarca": "Selva",
+      "lat": 42.009134,
+      "lng": 2.603222
+    },
+    {
+      "code": "170084",
+      "name": "Anglès",
+      "comarca": "Selva",
+      "lat": 41.95682,
+      "lng": 2.637779
+    },
+    {
+      "code": "170097",
+      "name": "Arbúcies",
+      "comarca": "Selva",
+      "lat": 41.816004,
+      "lng": 2.513755
+    },
+    {
+      "code": "170237",
+      "name": "Blanes",
+      "comarca": "Selva",
+      "lat": 41.674035,
+      "lng": 2.791606
+    },
+    {
+      "code": "170274",
+      "name": "Breda",
+      "comarca": "Selva",
+      "lat": 41.748486,
+      "lng": 2.558967
+    },
+    {
+      "code": "170280",
+      "name": "Brunyola i Sant Martí Sapresa",
+      "comarca": "Selva",
+      "lat": 41.904693,
+      "lng": 2.68432
+    },
+    {
+      "code": "170335",
+      "name": "Caldes de Malavella",
+      "comarca": "Selva",
+      "lat": 41.838976,
+      "lng": 2.809764
+    },
+    {
+      "code": "171899",
+      "name": "Cellera de Ter, la",
+      "comarca": "Selva",
+      "lat": 41.96747,
+      "lng": 2.622235
+    },
+    {
+      "code": "080826",
+      "name": "Fogars de la Selva",
+      "comarca": "Selva",
+      "lat": 41.735099,
+      "lng": 2.671433
+    },
+    {
+      "code": "170834",
+      "name": "Hostalric",
+      "comarca": "Selva",
+      "lat": 41.745809,
+      "lng": 2.641347
+    },
+    {
+      "code": "170950",
+      "name": "Lloret de Mar",
+      "comarca": "Selva",
+      "lat": 41.698616,
+      "lng": 2.847603
+    },
+    {
+      "code": "171019",
+      "name": "Massanes",
+      "comarca": "Selva",
+      "lat": 41.766458,
+      "lng": 2.651939
+    },
+    {
+      "code": "171030",
+      "name": "Maçanet de la Selva",
+      "comarca": "Selva",
+      "lat": 41.776371,
+      "lng": 2.731326
+    },
+    {
+      "code": "171169",
+      "name": "Osor",
+      "comarca": "Selva",
+      "lat": 41.945603,
+      "lng": 2.556211
+    },
+    {
+      "code": "171463",
+      "name": "Riells i Viabrea",
+      "comarca": "Selva",
+      "lat": 41.725287,
+      "lng": 2.557623
+    },
+    {
+      "code": "171485",
+      "name": "Riudarenes",
+      "comarca": "Selva",
+      "lat": 41.821938,
+      "lng": 2.716505
+    },
+    {
+      "code": "171501",
+      "name": "Riudellots de la Selva",
+      "comarca": "Selva",
+      "lat": 41.893192,
+      "lng": 2.803238
+    },
+    {
+      "code": "171595",
+      "name": "Sant Feliu de Buixalleu",
+      "comarca": "Selva",
+      "lat": 41.735441,
+      "lng": 2.607088
+    },
+    {
+      "code": "171642",
+      "name": "Sant Hilari Sacalm",
+      "comarca": "Selva",
+      "lat": 41.878844,
+      "lng": 2.508315
+    },
+    {
+      "code": "179032",
+      "name": "Sant Julià del Llor i Bonmatí",
+      "comarca": "Selva",
+      "lat": 41.968193,
+      "lng": 2.669926
+    },
+    {
+      "code": "171805",
+      "name": "Santa Coloma de Farners",
+      "comarca": "Selva",
+      "lat": 41.861496,
+      "lng": 2.662775
+    },
+    {
+      "code": "171931",
+      "name": "Sils",
+      "comarca": "Selva",
+      "lat": 41.808583,
+      "lng": 2.744338
+    },
+    {
+      "code": "171946",
+      "name": "Susqueda",
+      "comarca": "Selva",
+      "lat": 42.01414,
+      "lng": 2.546874
+    },
+    {
+      "code": "172023",
+      "name": "Tossa de Mar",
+      "comarca": "Selva",
+      "lat": 41.717798,
+      "lng": 2.930837
+    },
+    {
+      "code": "172137",
+      "name": "Vidreres",
+      "comarca": "Selva",
+      "lat": 41.789671,
+      "lng": 2.780329
+    },
+    {
+      "code": "172333",
+      "name": "Vilobí d'Onyar",
+      "comarca": "Selva",
+      "lat": 41.888377,
+      "lng": 2.742918
+    },
+    {
+      "code": "250557",
+      "name": "Biosca",
+      "comarca": "Solsonès",
+      "lat": 41.841632,
+      "lng": 1.358078
+    },
+    {
+      "code": "250642",
+      "name": "Castellar de la Ribera",
+      "comarca": "Solsonès",
+      "lat": 42.022653,
+      "lng": 1.415558
+    },
+    {
+      "code": "250753",
+      "name": "Clariana de Cardener",
+      "comarca": "Solsonès",
+      "lat": 41.933915,
+      "lng": 1.624774
+    },
+    {
+      "code": "251636",
+      "name": "Coma i la Pedra, la",
+      "comarca": "Solsonès",
+      "lat": 42.17592,
+      "lng": 1.589798
+    },
+    {
+      "code": "251116",
+      "name": "Guixers",
+      "comarca": "Solsonès",
+      "lat": 42.132434,
+      "lng": 1.666343
+    },
+    {
+      "code": "251240",
+      "name": "Lladurs",
+      "comarca": "Solsonès",
+      "lat": 42.044669,
+      "lng": 1.507629
+    },
+    {
+      "code": "251291",
+      "name": "Llobera",
+      "comarca": "Solsonès",
+      "lat": 41.922416,
+      "lng": 1.463218
+    },
+    {
+      "code": "251364",
+      "name": "Molsosa, la",
+      "comarca": "Solsonès",
+      "lat": 41.783278,
+      "lng": 1.541023
+    },
+    {
+      "code": "251462",
+      "name": "Navès",
+      "comarca": "Solsonès",
+      "lat": 41.992269,
+      "lng": 1.636755
+    },
+    {
+      "code": "251484",
+      "name": "Odèn",
+      "comarca": "Solsonès",
+      "lat": 42.133623,
+      "lng": 1.387099
+    },
+    {
+      "code": "251517",
+      "name": "Olius",
+      "comarca": "Solsonès",
+      "lat": 41.977346,
+      "lng": 1.556914
+    },
+    {
+      "code": "251667",
+      "name": "Pinell de Solsonès",
+      "comarca": "Solsonès",
+      "lat": 41.950156,
+      "lng": 1.418757
+    },
+    {
+      "code": "251673",
+      "name": "Pinós",
+      "comarca": "Solsonès",
+      "lat": 41.82737,
+      "lng": 1.541995
+    },
+    {
+      "code": "251863",
+      "name": "Riner",
+      "comarca": "Solsonès",
+      "lat": 41.914638,
+      "lng": 1.524576
+    },
+    {
+      "code": "251930",
+      "name": "Sant Llorenç de Morunys",
+      "comarca": "Solsonès",
+      "lat": 42.137246,
+      "lng": 1.590911
+    },
+    {
+      "code": "252075",
+      "name": "Solsona",
+      "comarca": "Solsonès",
+      "lat": 41.994662,
+      "lng": 1.517179
+    },
+    {
+      "code": "252234",
+      "name": "Torà",
+      "comarca": "Solsonès",
+      "lat": 41.812992,
+      "lng": 1.402812
+    },
+    {
+      "code": "430120",
+      "name": "Altafulla",
+      "comarca": "Tarragonès",
+      "lat": 41.142273,
+      "lng": 1.376897
+    },
+    {
+      "code": "439076",
+      "name": "Canonja, la",
+      "comarca": "Tarragonès",
+      "lat": 41.122909,
+      "lng": 1.178966
+    },
+    {
+      "code": "430430",
+      "name": "Catllar, el",
+      "comarca": "Tarragonès",
+      "lat": 41.175478,
+      "lng": 1.326138
+    },
+    {
+      "code": "430477",
+      "name": "Constantí",
+      "comarca": "Tarragonès",
+      "lat": 41.153087,
+      "lng": 1.213727
+    },
+    {
+      "code": "430509",
+      "name": "Creixell",
+      "comarca": "Tarragonès",
+      "lat": 41.167739,
+      "lng": 1.440627
+    },
+    {
+      "code": "430957",
+      "name": "Morell, el",
+      "comarca": "Tarragonès",
+      "lat": 41.192108,
+      "lng": 1.208727
+    },
+    {
+      "code": "430976",
+      "name": "Nou de Gaià, la",
+      "comarca": "Tarragonès",
+      "lat": 41.182834,
+      "lng": 1.373803
+    },
+    {
+      "code": "431009",
+      "name": "Pallaresos, els",
+      "comarca": "Tarragonès",
+      "lat": 41.17536,
+      "lng": 1.271857
+    },
+    {
+      "code": "431037",
+      "name": "Perafort",
+      "comarca": "Tarragonès",
+      "lat": 41.190721,
+      "lng": 1.2555
+    },
+    {
+      "code": "431093",
+      "name": "Pobla de Mafumet, la",
+      "comarca": "Tarragonès",
+      "lat": 41.187589,
+      "lng": 1.209285
+    },
+    {
+      "code": "431114",
+      "name": "Pobla de Montornès, la",
+      "comarca": "Tarragonès",
+      "lat": 41.178823,
+      "lng": 1.414486
+    },
+    {
+      "code": "431227",
+      "name": "Renau",
+      "comarca": "Tarragonès",
+      "lat": 41.225338,
+      "lng": 1.311238
+    },
+    {
+      "code": "431264",
+      "name": "Riera de Gaià, la",
+      "comarca": "Tarragonès",
+      "lat": 41.16484,
+      "lng": 1.361393
+    },
+    {
+      "code": "431310",
+      "name": "Roda de Berà",
+      "comarca": "Tarragonès",
+      "lat": 41.186002,
+      "lng": 1.456926
+    },
+    {
+      "code": "431359",
+      "name": "Salomó",
+      "comarca": "Tarragonès",
+      "lat": 41.229011,
+      "lng": 1.374789
+    },
+    {
+      "code": "439057",
+      "name": "Salou",
+      "comarca": "Tarragonès",
+      "lat": 41.081177,
+      "lng": 1.133566
+    },
+    {
+      "code": "431444",
+      "name": "Secuita, la",
+      "comarca": "Tarragonès",
+      "lat": 41.203241,
+      "lng": 1.279348
+    },
+    {
+      "code": "431482",
+      "name": "Tarragona",
+      "comarca": "Tarragonès",
+      "lat": 41.117434,
+      "lng": 1.254358
+    },
+    {
+      "code": "431536",
+      "name": "Torredembarra",
+      "comarca": "Tarragonès",
+      "lat": 41.146066,
+      "lng": 1.396064
+    },
+    {
+      "code": "431649",
+      "name": "Vespella de Gaià",
+      "comarca": "Tarragonès",
+      "lat": 41.195539,
+      "lng": 1.362829
+    },
+    {
+      "code": "431711",
+      "name": "Vila-seca",
+      "comarca": "Tarragonès",
+      "lat": 41.110949,
+      "lng": 1.144806
+    },
+    {
+      "code": "431665",
+      "name": "Vilallonga del Camp",
+      "comarca": "Tarragonès",
+      "lat": 41.21137,
+      "lng": 1.205917
+    },
+    {
+      "code": "430189",
+      "name": "Arnes",
+      "comarca": "Terra Alta",
+      "lat": 40.910153,
+      "lng": 0.26052
+    },
+    {
+      "code": "430228",
+      "name": "Batea",
+      "comarca": "Terra Alta",
+      "lat": 41.094904,
+      "lng": 0.310764
+    },
+    {
+      "code": "430326",
+      "name": "Bot",
+      "comarca": "Terra Alta",
+      "lat": 41.008965,
+      "lng": 0.384843
+    },
+    {
+      "code": "430419",
+      "name": "Caseres",
+      "comarca": "Terra Alta",
+      "lat": 41.038569,
+      "lng": 0.250572
+    },
+    {
+      "code": "430483",
+      "name": "Corbera d'Ebre",
+      "comarca": "Terra Alta",
+      "lat": 41.077729,
+      "lng": 0.478154
+    },
+    {
+      "code": "430568",
+      "name": "Fatarella, la",
+      "comarca": "Terra Alta",
+      "lat": 41.16234,
+      "lng": 0.47315
+    },
+    {
+      "code": "430640",
+      "name": "Gandesa",
+      "comarca": "Terra Alta",
+      "lat": 41.052083,
+      "lng": 0.439107
+    },
+    {
+      "code": "430712",
+      "name": "Horta de Sant Joan",
+      "comarca": "Terra Alta",
+      "lat": 40.953831,
+      "lng": 0.31686
+    },
+    {
+      "code": "431068",
+      "name": "Pinell de Brai, el",
+      "comarca": "Terra Alta",
+      "lat": 41.017805,
+      "lng": 0.515689
+    },
+    {
+      "code": "431107",
+      "name": "Pobla de Massaluca, la",
+      "comarca": "Terra Alta",
+      "lat": 41.181187,
+      "lng": 0.35386
+    },
+    {
+      "code": "431172",
+      "name": "Prat de Comte",
+      "comarca": "Terra Alta",
+      "lat": 40.983568,
+      "lng": 0.405237
+    },
+    {
+      "code": "431750",
+      "name": "Vilalba dels Arcs",
+      "comarca": "Terra Alta",
+      "lat": 41.121123,
+      "lng": 0.410194
+    },
+    {
+      "code": "250030",
+      "name": "Agramunt",
+      "comarca": "Urgell",
+      "lat": 41.78697,
+      "lng": 1.098635
+    },
+    {
+      "code": "250273",
+      "name": "Anglesola",
+      "comarca": "Urgell",
+      "lat": 41.658997,
+      "lng": 1.081419
+    },
+    {
+      "code": "250463",
+      "name": "Belianes",
+      "comarca": "Urgell",
+      "lat": 41.561591,
+      "lng": 1.017398
+    },
+    {
+      "code": "250501",
+      "name": "Bellpuig",
+      "comarca": "Urgell",
+      "lat": 41.625655,
+      "lng": 1.01211
+    },
+    {
+      "code": "250707",
+      "name": "Castellserà",
+      "comarca": "Urgell",
+      "lat": 41.746844,
+      "lng": 0.986964
+    },
+    {
+      "code": "250740",
+      "name": "Ciutadilla",
+      "comarca": "Urgell",
+      "lat": 41.561607,
+      "lng": 1.138813
+    },
+    {
+      "code": "250962",
+      "name": "Fuliola, la",
+      "comarca": "Urgell",
+      "lat": 41.71456,
+      "lng": 1.019023
+    },
+    {
+      "code": "251095",
+      "name": "Guimerà",
+      "comarca": "Urgell",
+      "lat": 41.564205,
+      "lng": 1.18363
+    },
+    {
+      "code": "251305",
+      "name": "Maldà",
+      "comarca": "Urgell",
+      "lat": 41.551102,
+      "lng": 1.040177
+    },
+    {
+      "code": "251459",
+      "name": "Nalec",
+      "comarca": "Urgell",
+      "lat": 41.559826,
+      "lng": 1.115202
+    },
+    {
+      "code": "251543",
+      "name": "Omells de na Gaia, els",
+      "comarca": "Urgell",
+      "lat": 41.50068,
+      "lng": 1.075105
+    },
+    {
+      "code": "251575",
+      "name": "Ossó de Sió",
+      "comarca": "Urgell",
+      "lat": 41.754636,
+      "lng": 1.159429
+    },
+    {
+      "code": "251765",
+      "name": "Preixana",
+      "comarca": "Urgell",
+      "lat": 41.606902,
+      "lng": 1.038602
+    },
+    {
+      "code": "251811",
+      "name": "Puigverd d'Agramunt",
+      "comarca": "Urgell",
+      "lat": 41.777806,
+      "lng": 1.121642
+    },
+    {
+      "code": "259025",
+      "name": "Sant Martí de Riucorb",
+      "comarca": "Urgell",
+      "lat": 41.560099,
+      "lng": 1.053126
+    },
+    {
+      "code": "252252",
+      "name": "Tornabous",
+      "comarca": "Urgell",
+      "lat": 41.701532,
+      "lng": 1.052854
+    },
+    {
+      "code": "252173",
+      "name": "Tàrrega",
+      "comarca": "Urgell",
+      "lat": 41.646284,
+      "lng": 1.139054
+    },
+    {
+      "code": "252385",
+      "name": "Vallbona de les Monges",
+      "comarca": "Urgell",
+      "lat": 41.525049,
+      "lng": 1.088921
+    },
+    {
+      "code": "252424",
+      "name": "Verdú",
+      "comarca": "Urgell",
+      "lat": 41.610585,
+      "lng": 1.14286
+    },
+    {
+      "code": "252445",
+      "name": "Vilagrassa",
+      "comarca": "Urgell",
+      "lat": 41.648243,
+      "lng": 1.106432
+    },
+    {
+      "code": "089045",
+      "name": "Badia del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.50903,
+      "lng": 2.113905
+    },
+    {
+      "code": "082520",
+      "name": "Barberà del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.515796,
+      "lng": 2.124669
+    },
+    {
+      "code": "080517",
+      "name": "Castellar del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.618557,
+      "lng": 2.087635
+    },
+    {
+      "code": "080543",
+      "name": "Castellbisbal",
+      "comarca": "Vallès Occidental",
+      "lat": 41.474875,
+      "lng": 1.981227
+    },
+    {
+      "code": "082665",
+      "name": "Cerdanyola del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.491023,
+      "lng": 2.140715
+    },
+    {
+      "code": "080879",
+      "name": "Gallifa",
+      "comarca": "Vallès Occidental",
+      "lat": 41.693115,
+      "lng": 2.115699
+    },
+    {
+      "code": "081206",
+      "name": "Matadepera",
+      "comarca": "Vallès Occidental",
+      "lat": 41.596642,
+      "lng": 2.026747
+    },
+    {
+      "code": "081252",
+      "name": "Montcada i Reixac",
+      "comarca": "Vallès Occidental",
+      "lat": 41.485796,
+      "lng": 2.18777
+    },
+    {
+      "code": "081568",
+      "name": "Palau-solità i Plegamans",
+      "comarca": "Vallès Occidental",
+      "lat": 41.587543,
+      "lng": 2.178421
+    },
+    {
+      "code": "081672",
+      "name": "Polinyà",
+      "comarca": "Vallès Occidental",
+      "lat": 41.557609,
+      "lng": 2.156245
+    },
+    {
+      "code": "081799",
+      "name": "Rellinars",
+      "comarca": "Vallès Occidental",
+      "lat": 41.637431,
+      "lng": 1.910775
+    },
+    {
+      "code": "081803",
+      "name": "Ripollet",
+      "comarca": "Vallès Occidental",
+      "lat": 41.496502,
+      "lng": 2.153492
+    },
+    {
+      "code": "081846",
+      "name": "Rubí",
+      "comarca": "Vallès Occidental",
+      "lat": 41.493485,
+      "lng": 2.031335
+    },
+    {
+      "code": "081878",
+      "name": "Sabadell",
+      "comarca": "Vallès Occidental",
+      "lat": 41.546378,
+      "lng": 2.108552
+    },
+    {
+      "code": "082055",
+      "name": "Sant Cugat del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.469853,
+      "lng": 2.082392
+    },
+    {
+      "code": "082233",
+      "name": "Sant Llorenç Savall",
+      "comarca": "Vallès Occidental",
+      "lat": 41.679383,
+      "lng": 2.059727
+    },
+    {
+      "code": "082384",
+      "name": "Sant Quirze del Vallès",
+      "comarca": "Vallès Occidental",
+      "lat": 41.53284,
+      "lng": 2.080999
+    },
+    {
+      "code": "082606",
+      "name": "Santa Perpètua de Mogoda",
+      "comarca": "Vallès Occidental",
+      "lat": 41.534576,
+      "lng": 2.183445
+    },
+    {
+      "code": "082671",
+      "name": "Sentmenat",
+      "comarca": "Vallès Occidental",
+      "lat": 41.609259,
+      "lng": 2.136193
+    },
+    {
+      "code": "082798",
+      "name": "Terrassa",
+      "comarca": "Vallès Occidental",
+      "lat": 41.562959,
+      "lng": 2.010295
+    },
+    {
+      "code": "082900",
+      "name": "Ullastrell",
+      "comarca": "Vallès Occidental",
+      "lat": 41.526904,
+      "lng": 1.956888
+    },
+    {
+      "code": "082917",
+      "name": "Vacarisses",
+      "comarca": "Vallès Occidental",
+      "lat": 41.605937,
+      "lng": 1.918781
+    },
+    {
+      "code": "083008",
+      "name": "Viladecavalls",
+      "comarca": "Vallès Occidental",
+      "lat": 41.55533,
+      "lng": 1.954375
+    },
+    {
+      "code": "080057",
+      "name": "Ametlla del Vallès, l'",
+      "comarca": "Vallès Oriental",
+      "lat": 41.669392,
+      "lng": 2.261521
+    },
+    {
+      "code": "080235",
+      "name": "Bigues i Riells del Fai",
+      "comarca": "Vallès Oriental",
+      "lat": 41.679322,
+      "lng": 2.208272
+    },
+    {
+      "code": "080333",
+      "name": "Caldes de Montbui",
+      "comarca": "Vallès Oriental",
+      "lat": 41.634591,
+      "lng": 2.16224
+    },
+    {
+      "code": "080399",
+      "name": "Campins",
+      "comarca": "Vallès Oriental",
+      "lat": 41.724529,
+      "lng": 2.463909
+    },
+    {
+      "code": "080410",
+      "name": "Canovelles",
+      "comarca": "Vallès Oriental",
+      "lat": 41.621757,
+      "lng": 2.27697
+    },
+    {
+      "code": "080462",
+      "name": "Cardedeu",
+      "comarca": "Vallès Oriental",
+      "lat": 41.638292,
+      "lng": 2.355347
+    },
+    {
+      "code": "080425",
+      "name": "Cànoves i Samalús",
+      "comarca": "Vallès Oriental",
+      "lat": 41.693919,
+      "lng": 2.352944
+    },
+    {
+      "code": "081347",
+      "name": "Figaró-Montmany",
+      "comarca": "Vallès Oriental",
+      "lat": 41.721699,
+      "lng": 2.273366
+    },
+    {
+      "code": "080811",
+      "name": "Fogars de Montclús",
+      "comarca": "Vallès Oriental",
+      "lat": 41.727637,
+      "lng": 2.443167
+    },
+    {
+      "code": "080863",
+      "name": "Franqueses del Vallès, les",
+      "comarca": "Vallès Oriental",
+      "lat": 41.636307,
+      "lng": 2.297161
+    },
+    {
+      "code": "080885",
+      "name": "Garriga, la",
+      "comarca": "Vallès Oriental",
+      "lat": 41.685308,
+      "lng": 2.285839
+    },
+    {
+      "code": "080961",
+      "name": "Granollers",
+      "comarca": "Vallès Oriental",
+      "lat": 41.608087,
+      "lng": 2.286822
+    },
+    {
+      "code": "080977",
+      "name": "Gualba",
+      "comarca": "Vallès Oriental",
+      "lat": 41.732046,
+      "lng": 2.50192
+    },
+    {
+      "code": "081056",
+      "name": "Llagosta, la",
+      "comarca": "Vallès Oriental",
+      "lat": 41.51312,
+      "lng": 2.193613
+    },
+    {
+      "code": "081069",
+      "name": "Llinars del Vallès",
+      "comarca": "Vallès Oriental",
+      "lat": 41.639152,
+      "lng": 2.40462
+    },
+    {
+      "code": "081075",
+      "name": "Lliçà d'Amunt",
+      "comarca": "Vallès Oriental",
+      "lat": 41.608467,
+      "lng": 2.239433
+    },
+    {
+      "code": "081081",
+      "name": "Lliçà de Vall",
+      "comarca": "Vallès Oriental",
+      "lat": 41.586308,
+      "lng": 2.239085
+    },
+    {
+      "code": "081154",
+      "name": "Martorelles",
+      "comarca": "Vallès Oriental",
+      "lat": 41.525704,
+      "lng": 2.242767
+    },
+    {
+      "code": "081249",
+      "name": "Mollet del Vallès",
+      "comarca": "Vallès Oriental",
+      "lat": 41.535412,
+      "lng": 2.210311
+    },
+    {
+      "code": "081350",
+      "name": "Montmeló",
+      "comarca": "Vallès Oriental",
+      "lat": 41.551517,
+      "lng": 2.247899
+    },
+    {
+      "code": "081363",
+      "name": "Montornès del Vallès",
+      "comarca": "Vallès Oriental",
+      "lat": 41.545261,
+      "lng": 2.267314
+    },
+    {
+      "code": "081379",
+      "name": "Montseny",
+      "comarca": "Vallès Oriental",
+      "lat": 41.759154,
+      "lng": 2.395355
+    },
+    {
+      "code": "081593",
+      "name": "Parets del Vallès",
+      "comarca": "Vallès Oriental",
+      "lat": 41.573166,
+      "lng": 2.233577
+    },
+    {
+      "code": "081810",
+      "name": "Roca del Vallès, la",
+      "comarca": "Vallès Oriental",
+      "lat": 41.587569,
+      "lng": 2.325764
+    },
+    {
+      "code": "081982",
+      "name": "Sant Antoni de Vilamajor",
+      "comarca": "Vallès Oriental",
+      "lat": 41.67357,
+      "lng": 2.400661
+    },
+    {
+      "code": "082021",
+      "name": "Sant Celoni",
+      "comarca": "Vallès Oriental",
+      "lat": 41.689963,
+      "lng": 2.492519
+    },
+    {
+      "code": "082074",
+      "name": "Sant Esteve de Palautordera",
+      "comarca": "Vallès Oriental",
+      "lat": 41.70354,
+      "lng": 2.435178
+    },
+    {
+      "code": "082107",
+      "name": "Sant Feliu de Codines",
+      "comarca": "Vallès Oriental",
+      "lat": 41.688918,
+      "lng": 2.164547
+    },
+    {
+      "code": "082093",
+      "name": "Sant Fost de Campsentelles",
+      "comarca": "Vallès Oriental",
+      "lat": 41.518757,
+      "lng": 2.232937
+    },
+    {
+      "code": "082346",
+      "name": "Sant Pere de Vilamajor",
+      "comarca": "Vallès Oriental",
+      "lat": 41.685019,
+      "lng": 2.39063
+    },
+    {
+      "code": "082482",
+      "name": "Santa Eulàlia de Ronçana",
+      "comarca": "Vallès Oriental",
+      "lat": 41.652346,
+      "lng": 2.229205
+    },
+    {
+      "code": "082567",
+      "name": "Santa Maria de Martorelles",
+      "comarca": "Vallès Oriental",
+      "lat": 41.519576,
+      "lng": 2.253349
+    },
+    {
+      "code": "082592",
+      "name": "Santa Maria de Palautordera",
+      "comarca": "Vallès Oriental",
+      "lat": 41.692987,
+      "lng": 2.446096
+    },
+    {
+      "code": "082763",
+      "name": "Tagamanent",
+      "comarca": "Vallès Oriental",
+      "lat": 41.738444,
+      "lng": 2.267717
+    },
+    {
+      "code": "082943",
+      "name": "Vallgorguina",
+      "comarca": "Vallès Oriental",
+      "lat": 41.64726,
+      "lng": 2.511523
+    },
+    {
+      "code": "082969",
+      "name": "Vallromanes",
+      "comarca": "Vallès Oriental",
+      "lat": 41.531843,
+      "lng": 2.298354
+    },
+    {
+      "code": "083067",
+      "name": "Vilalba Sasserra",
+      "comarca": "Vallès Oriental",
+      "lat": 41.652859,
+      "lng": 2.441121
+    },
+    {
+      "code": "089024",
+      "name": "Vilanova del Vallès",
+      "comarca": "Vallès Oriental",
+      "lat": 41.554057,
+      "lng": 2.288999
+    }
+  ]
+}
