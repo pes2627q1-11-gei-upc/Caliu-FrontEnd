@@ -37,13 +37,11 @@ class EventChatPending {
 class EventChatController extends ChangeNotifier {
   EventChatController({
     required this.eventId,
-    required EventChatApi api,
+    required this._api,
     this.room,
-    EventChatSocket? socket,
+    this._socket,
     DateTime Function()? clock,
-  }) : _api = api,
-       _socket = socket,
-       _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final String eventId;
   final EventChatApi _api;
