@@ -87,8 +87,14 @@ void main() {
 
     test('rebutja els missatges mal formats', () {
       expect(EventChatMessage.fromJson('no'), isNull);
-      expect(EventChatMessage.fromJson({...messageJson(), 'sender': 3}), isNull);
-      expect(EventChatMessage.fromJson({...messageJson(), 'text': null}), isNull);
+      expect(
+        EventChatMessage.fromJson({...messageJson(), 'sender': 3}),
+        isNull,
+      );
+      expect(
+        EventChatMessage.fromJson({...messageJson(), 'text': null}),
+        isNull,
+      );
       expect(
         EventChatMessage.fromJson({...messageJson(), 'createdAt': 'ahir'}),
         isNull,
