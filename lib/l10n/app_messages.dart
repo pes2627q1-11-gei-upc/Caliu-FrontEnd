@@ -199,6 +199,15 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.passwordResetNetworkError' => strings.passwordResetNetworkError,
       'i18n.eventUntitled' => strings.eventUntitled,
       'i18n.languageSaveError' => strings.languageSaveError,
+      'i18n.eventChatSessionRequired' => strings.eventChatSessionRequired,
+      'i18n.eventChatNotMember' => strings.eventChatNotMember,
+      'i18n.eventChatNotFound' => strings.eventChatNotFound,
+      'i18n.eventChatInvalidText' => strings.eventChatInvalidText,
+      'i18n.eventChatRateLimited' => strings.eventChatRateLimited,
+      'i18n.eventChatNotOwner' => strings.eventChatNotOwner,
+      'i18n.eventChatNetworkError' => strings.eventChatNetworkError,
+      'i18n.eventChatResponseError' => strings.eventChatResponseError,
+      'i18n.eventChatError' => strings.eventChatError,
       _ => message,
     };
   } on TypeError {

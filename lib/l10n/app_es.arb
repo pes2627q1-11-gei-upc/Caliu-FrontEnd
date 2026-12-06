@@ -563,5 +563,14 @@
   "checkInNetworkError": "No se ha podido conectar para confirmar la asistencia. Inténtalo de nuevo.",
   "checkInResponseError": "No se ha podido interpretar la respuesta del check-in. Inténtalo de nuevo.",
   "checkInError": "No se ha podido confirmar la asistencia. Inténtalo de nuevo.",
-  "checkInLocationRequired": "Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia."
+  "checkInLocationRequired": "Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.",
+  "eventChatSessionRequired": "Inicia sesión para entrar en el chat del evento.",
+  "eventChatNotMember": "Solo quien ha marcado «Iré» o ha hecho check-in puede entrar en el chat.",
+  "eventChatNotFound": "Este evento o mensaje ya no existe.",
+  "eventChatInvalidText": "El mensaje debe tener entre 1 y 1.000 caracteres.",
+  "eventChatRateLimited": "Has enviado demasiados mensajes seguidos. Espera un momento y vuelve a intentarlo.",
+  "eventChatNotOwner": "Solo puedes borrar tus mensajes.",
+  "eventChatNetworkError": "No se ha podido conectar con el chat. Comprueba la conexión y vuelve a intentarlo.",
+  "eventChatResponseError": "No se ha podido leer la respuesta del chat. Vuelve a intentarlo.",
+  "eventChatError": "Ha habido un error en el chat. Vuelve a intentarlo."
 }

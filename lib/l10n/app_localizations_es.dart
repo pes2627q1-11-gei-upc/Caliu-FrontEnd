@@ -2102,4 +2102,38 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get checkInLocationRequired =>
       'Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.';
+
+  @override
+  String get eventChatSessionRequired =>
+      'Inicia sesión para entrar en el chat del evento.';
+
+  @override
+  String get eventChatNotMember =>
+      'Solo quien ha marcado «Iré» o ha hecho check-in puede entrar en el chat.';
+
+  @override
+  String get eventChatNotFound => 'Este evento o mensaje ya no existe.';
+
+  @override
+  String get eventChatInvalidText =>
+      'El mensaje debe tener entre 1 y 1.000 caracteres.';
+
+  @override
+  String get eventChatRateLimited =>
+      'Has enviado demasiados mensajes seguidos. Espera un momento y vuelve a intentarlo.';
+
+  @override
+  String get eventChatNotOwner => 'Solo puedes borrar tus mensajes.';
+
+  @override
+  String get eventChatNetworkError =>
+      'No se ha podido conectar con el chat. Comprueba la conexión y vuelve a intentarlo.';
+
+  @override
+  String get eventChatResponseError =>
+      'No se ha podido leer la respuesta del chat. Vuelve a intentarlo.';
+
+  @override
+  String get eventChatError =>
+      'Ha habido un error en el chat. Vuelve a intentarlo.';
 }

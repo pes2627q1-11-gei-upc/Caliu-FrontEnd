@@ -2548,5 +2548,41 @@
   "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.",
   "@checkInLocationRequired": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "eventChatSessionRequired": "Inicia sessió per entrar al xat de l’esdeveniment.",
+  "@eventChatSessionRequired": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotMember": "Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.",
+  "@eventChatNotMember": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotFound": "Aquest esdeveniment o missatge ja no existeix.",
+  "@eventChatNotFound": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatInvalidText": "El missatge ha de tenir entre 1 i 1.000 caràcters.",
+  "@eventChatInvalidText": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatRateLimited": "Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.",
+  "@eventChatRateLimited": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotOwner": "Només pots esborrar els teus missatges.",
+  "@eventChatNotOwner": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNetworkError": "No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.",
+  "@eventChatNetworkError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatResponseError": "No s’ha pogut llegir la resposta del xat. Torna-ho a provar.",
+  "@eventChatResponseError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatError": "Hi ha hagut un error al xat. Torna-ho a provar.",
+  "@eventChatError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
   }
 }
