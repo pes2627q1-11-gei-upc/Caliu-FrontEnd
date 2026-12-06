@@ -9,9 +9,9 @@ import 'event_chat_api.dart';
 class EventChatController extends ChangeNotifier {
   EventChatController({
     required this.eventId,
-    required EventChatApi api,
+    required this._api,
     this.room,
-  }) : _api = api;
+  });
 
   final String eventId;
   final EventChatApi _api;
