@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/localized_test_app.dart';
 
 class _Session implements AuthSessionStore {
-  _Session([this.token]);
+  _Session();
 
   String? token;
 

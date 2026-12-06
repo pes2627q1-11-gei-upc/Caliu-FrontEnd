@@ -233,8 +233,7 @@ void main() {
       for (final MapEntry(key: status, value: (code, failure))
           in cases.entries) {
         final api = _api(
-          (_) async =>
-              _json({'error': 'x', if (code != null) 'code': code}, status),
+          (_) async => _json({'error': 'x', 'code': ?code}, status),
         );
         await expectLater(
           api.sendMessage('e1', 'Hola'),

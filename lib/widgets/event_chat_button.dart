@@ -53,39 +53,39 @@ class _EventChatButtonState extends State<EventChatButton> {
   late final EventChatApi _api = widget.api ?? createEventChatApi();
   bool _busy = false;
 
-  Future<void> _onPressed() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      await _enter(allowLogin: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+  Future<void> _onPressed() => _enter(allowLogin: true);
 
   Future<void> _enter({required bool allowLogin}) async {
+    if (_busy) return;
     final strings = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final EventChatRoom room;
+    setState(() => _busy = true);
+    EventChatRoom? room;
+    EventChatException? failure;
     try {
       room = await _api.fetchRoom(widget.event.id);
     } on EventChatException catch (e) {
-      if (!mounted) return;
-      if (e.isUnauthorized && allowLogin) {
-        if (await _login() && mounted) await _enter(allowLogin: false);
-      } else if (e.failure == EventChatFailure.notMember) {
-        await _showMembersOnly();
-      } else {
-        _showError(messenger, strings, e.message);
-      }
-      return;
+      failure = e;
     } catch (_) {
-      _showError(messenger, strings, 'i18n.eventChatError');
-      return;
+      failure = const EventChatException(EventChatFailure.unknown);
     }
     if (!mounted) return;
-    final open = widget.openChat ?? _openChatScreen;
-    await open(context, widget.event, room);
+    // L'indicador només surt mentre es comprova l'accés: si es quedés obert
+    // amb el diàleg o el login, l'animació no s'aturaria mai.
+    setState(() => _busy = false);
+    if (room != null) {
+      final open = widget.openChat ?? _openChatScreen;
+      await open(context, widget.event, room);
+      return;
+    }
+    if (failure == null) return;
+    if (failure.isUnauthorized && allowLogin) {
+      if (await _login() && mounted) await _enter(allowLogin: false);
+    } else if (failure.failure == EventChatFailure.notMember) {
+      await _showMembersOnly();
+    } else {
+      _showError(messenger, strings, failure.message);
+    }
   }
 
   Future<bool> _login() {
