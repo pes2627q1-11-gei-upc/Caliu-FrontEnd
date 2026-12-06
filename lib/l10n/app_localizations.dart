@@ -3573,6 +3573,42 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Saluda i coordina’t amb la resta d’assistents abans de l’acte.'**
   String get eventChatEmptyBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat'**
+  String get eventChatButton;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols entrar al xat?'**
+  String get eventChatLoginTitle;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.'**
+  String get eventChatLoginBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat només per a assistents'**
+  String get eventChatMembersOnlyTitle;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.'**
+  String get eventChatMembersOnlyBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'D’acord'**
+  String get eventChatOk;
 }
 
 class _AppLocalizationsDelegate
