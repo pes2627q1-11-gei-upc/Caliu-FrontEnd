@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../data/event_chat_api.dart';
+import '../../data/event_chat_controller.dart';
 import '../../theme/caliu_colors.dart';
 import '../user_avatar.dart';
+
+/// Estat d'enviament d'un missatge propi (tasca #260).
+enum EventChatSendState { sent, sending, failed }
 
 /// Mida de la foto de perfil al costat dels missatges dels altres.
 const eventChatAvatarRadius = 16.0;
@@ -21,6 +25,8 @@ class EventChatMessageTile extends StatelessWidget {
     required this.isMine,
     this.showAuthor = true,
     this.showAvatar = true,
+    this.sendState = EventChatSendState.sent,
+    this.onRetry,
   });
 
   final EventChatMessage message;
@@ -34,6 +40,11 @@ class EventChatMessageTile extends StatelessWidget {
   /// Mostrar la foto de l'autor (últim missatge del grup).
   final bool showAvatar;
 
+  /// Els missatges propis pendents es veuen atenuats i, si fallen, amb
+  /// l'opció de tornar-los a enviar.
+  final EventChatSendState sendState;
+  final VoidCallback? onRetry;
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
@@ -41,6 +52,7 @@ class EventChatMessageTile extends StatelessWidget {
     final username = message.sender.username;
     final authorName = username ?? strings.eventChatDeletedUser;
 
+    final failed = sendState == EventChatSendState.failed;
     final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
@@ -51,7 +63,9 @@ class EventChatMessageTile extends StatelessWidget {
           bottomLeft: Radius.circular(isMine ? 18 : 4),
           bottomRight: Radius.circular(isMine ? 4 : 18),
         ),
-        border: isMine
+        border: failed
+            ? Border.all(color: CaliuColors.red, width: 1.5)
+            : isMine
             ? null
             : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
       ),
@@ -84,16 +98,45 @@ class EventChatMessageTile extends StatelessWidget {
               ),
             ),
           ),
-        bubble,
-        Padding(
-          padding: const EdgeInsets.only(top: 3, left: 4, right: 4),
-          child: Text(
-            time,
-            key: ValueKey('event-chat-time-${message.id}'),
-            semanticsLabel: strings.eventChatSentAt(time),
-            style: const TextStyle(fontSize: 11, color: CaliuColors.textMuted),
-          ),
+        Opacity(
+          opacity: sendState == EventChatSendState.sending ? 0.6 : 1,
+          child: bubble,
         ),
+        switch (sendState) {
+          EventChatSendState.sent => Padding(
+            padding: const EdgeInsets.only(top: 3, left: 4, right: 4),
+            child: Text(
+              time,
+              key: ValueKey('event-chat-time-${message.id}'),
+              semanticsLabel: strings.eventChatSentAt(time),
+              style: const TextStyle(
+                fontSize: 11,
+                color: CaliuColors.textMuted,
+              ),
+            ),
+          ),
+          EventChatSendState.sending => Padding(
+            padding: const EdgeInsets.only(top: 3, left: 4, right: 4),
+            child: Text(
+              strings.eventChatSending,
+              key: ValueKey('event-chat-sending-${message.id}'),
+              style: const TextStyle(
+                fontSize: 11,
+                color: CaliuColors.textMuted,
+              ),
+            ),
+          ),
+          EventChatSendState.failed => TextButton.icon(
+            key: ValueKey('event-chat-retry-${message.id}'),
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh, size: 16),
+            label: Text(strings.eventChatNotSent),
+            style: TextButton.styleFrom(
+              foregroundColor: CaliuColors.red,
+              visualDensity: VisualDensity.compact,
+            ),
+          ),
+        },
       ],
     );
 
@@ -193,29 +236,53 @@ class EventChatMessageRow extends EventChatRow {
     this.message, {
     required this.showAuthor,
     required this.showAvatar,
+    this.pending,
   });
 
   final EventChatMessage message;
   final bool showAuthor;
   final bool showAvatar;
+
+  /// Si és un missatge propi encara no confirmat (tasca #260).
+  final EventChatPending? pending;
 }
 
 /// Els missatges d'una mateixa persona separats menys d'això s'agrupen.
 const _groupGap = Duration(minutes: 5);
 
 /// Files de la llista en ordre cronològic, amb separadors de dia i
-/// agrupació dels missatges seguits d'una mateixa persona.
-List<EventChatRow> buildEventChatRows(List<EventChatMessage> messages) {
+/// agrupació dels missatges seguits d'una mateixa persona. Els pendents
+/// d'enviar ([pending]) van al final, com a missatges de [myId].
+List<EventChatRow> buildEventChatRows(
+  List<EventChatMessage> messages, {
+  List<EventChatPending> pending = const [],
+  String? myId,
+}) {
+  final pendingById = <String, EventChatPending>{
+    for (final p in pending) p.localId: p,
+  };
+  final all = [
+    ...messages,
+    for (final p in pending)
+      EventChatMessage(
+        id: p.localId,
+        eventId: messages.isEmpty ? '' : messages.first.eventId,
+        sender: EventChatSender(id: myId ?? ''),
+        text: p.text,
+        createdAt: p.createdAt,
+      ),
+  ];
+
   bool sameGroup(EventChatMessage a, EventChatMessage b) =>
       a.sender.id == b.sender.id &&
       DateUtils.isSameDay(a.createdAt, b.createdAt) &&
       b.createdAt.difference(a.createdAt).abs() < _groupGap;
 
   final rows = <EventChatRow>[];
-  for (var i = 0; i < messages.length; i++) {
-    final message = messages[i];
-    final previous = i > 0 ? messages[i - 1] : null;
-    final next = i + 1 < messages.length ? messages[i + 1] : null;
+  for (var i = 0; i < all.length; i++) {
+    final message = all[i];
+    final previous = i > 0 ? all[i - 1] : null;
+    final next = i + 1 < all.length ? all[i + 1] : null;
     if (previous == null ||
         !DateUtils.isSameDay(previous.createdAt, message.createdAt)) {
       rows.add(EventChatDayRow(message.createdAt));
@@ -225,6 +292,7 @@ List<EventChatRow> buildEventChatRows(List<EventChatMessage> messages) {
         message,
         showAuthor: previous == null || !sameGroup(previous, message),
         showAvatar: next == null || !sameGroup(message, next),
+        pending: pendingById[message.id],
       ),
     );
   }

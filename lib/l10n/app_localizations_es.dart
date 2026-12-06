@@ -2188,4 +2188,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String eventChatSentAt(String time) {
     return 'Enviado a las $time';
   }
+
+  @override
+  String get eventChatInputHint => 'Escribe un mensaje…';
+
+  @override
+  String get eventChatSend => 'Enviar';
+
+  @override
+  String get eventChatSending => 'Enviando…';
+
+  @override
+  String get eventChatNotSent => 'No enviado · Reintentar';
+
+  @override
+  String eventChatCharacterCount(int current, int maximum) {
+    return '$current/$maximum';
+  }
 }

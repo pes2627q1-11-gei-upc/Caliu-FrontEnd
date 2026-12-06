@@ -2654,5 +2654,33 @@
         "type": "String"
       }
     }
+  },
+  "eventChatInputHint": "Escriu un missatge…",
+  "@eventChatInputHint": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatSend": "Enviar",
+  "@eventChatSend": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatSending": "Enviant…",
+  "@eventChatSending": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatNotSent": "No enviat · Tornar a provar",
+  "@eventChatNotSent": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatCharacterCount": "{current}/{maximum}",
+  "@eventChatCharacterCount": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
   }
 }

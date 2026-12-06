@@ -587,5 +587,10 @@
   "eventChatToday": "Hoy",
   "eventChatYesterday": "Ayer",
   "eventChatRetry": "Volver a intentar",
-  "eventChatSentAt": "Enviado a las {time}"
+  "eventChatSentAt": "Enviado a las {time}",
+  "eventChatInputHint": "Escribe un mensaje…",
+  "eventChatSend": "Enviar",
+  "eventChatSending": "Enviando…",
+  "eventChatNotSent": "No enviado · Reintentar",
+  "eventChatCharacterCount": "{current}/{maximum}"
 }

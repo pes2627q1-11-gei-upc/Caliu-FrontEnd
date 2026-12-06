@@ -3627,6 +3627,36 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Enviat a les {time}'**
   String eventChatSentAt(String time);
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu un missatge…'**
+  String get eventChatInputHint;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviar'**
+  String get eventChatSend;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviant…'**
+  String get eventChatSending;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'No enviat · Tornar a provar'**
+  String get eventChatNotSent;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'{current}/{maximum}'**
+  String eventChatCharacterCount(int current, int maximum);
 }
 
 class _AppLocalizationsDelegate
