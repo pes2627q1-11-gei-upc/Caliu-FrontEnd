@@ -3597,6 +3597,36 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'D’acord'**
   String get eventChatOk;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuari eliminat'**
+  String get eventChatDeletedUser;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Avui'**
+  String get eventChatToday;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ahir'**
+  String get eventChatYesterday;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get eventChatRetry;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviat a les {time}'**
+  String eventChatSentAt(String time);
 }
 
 class _AppLocalizationsDelegate

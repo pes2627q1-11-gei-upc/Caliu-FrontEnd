@@ -2140,4 +2140,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventChatOk => 'OK';
+
+  @override
+  String get eventChatDeletedUser => 'Deleted user';
+
+  @override
+  String get eventChatToday => 'Today';
+
+  @override
+  String get eventChatYesterday => 'Yesterday';
+
+  @override
+  String get eventChatRetry => 'Try again';
+
+  @override
+  String eventChatSentAt(String time) {
+    return 'Sent at $time';
+  }
 }

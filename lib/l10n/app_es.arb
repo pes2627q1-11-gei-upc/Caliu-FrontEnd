@@ -582,5 +582,10 @@
   "eventChatLoginBody": "Inicia sesión para hablar con el resto de asistentes del evento.",
   "eventChatMembersOnlyTitle": "Chat solo para asistentes",
   "eventChatMembersOnlyBody": "Marca «Iré» para entrar en el chat y coordinarte con el resto de asistentes.",
-  "eventChatOk": "De acuerdo"
+  "eventChatOk": "De acuerdo",
+  "eventChatDeletedUser": "Usuario eliminado",
+  "eventChatToday": "Hoy",
+  "eventChatYesterday": "Ayer",
+  "eventChatRetry": "Volver a intentar",
+  "eventChatSentAt": "Enviado a las {time}"
 }
