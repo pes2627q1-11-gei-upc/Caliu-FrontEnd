@@ -412,11 +412,11 @@ class MockEventChatApi implements EventChatApi {
     this.userId = 'me',
     this.username = 'jo',
     this.avatarUrl,
-    Set<String>? memberOf,
+    Set<String>? this._memberOf,
     Map<String, List<EventChatMessage>> seed = const {},
     this.memberCount = 1,
     this.latency = Duration.zero,
-  }) : _memberOf = memberOf {
+  }) {
     seed.forEach((eventId, messages) => _rooms[eventId] = [...messages]);
   }
 
