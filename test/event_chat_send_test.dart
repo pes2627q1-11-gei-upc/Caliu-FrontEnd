@@ -159,9 +159,8 @@ void main() {
         findsOneWidget,
       );
 
-      ScaffoldMessenger.of(
-        tester.element(find.byType(Scaffold)),
-      ).hideCurrentSnackBar();
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold)))
+          .hideCurrentSnackBar();
       await tester.pumpAndSettle();
       api.failWith = null;
       await tester.tap(find.text('No enviat · Tornar a provar'));
