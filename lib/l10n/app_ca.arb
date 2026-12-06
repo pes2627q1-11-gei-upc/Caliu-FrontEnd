@@ -2702,5 +2702,29 @@
   "eventChatMessageRemoved": "Missatge retirat per l’autor",
   "@eventChatMessageRemoved": {
     "description": "Xat de l’esdeveniment: missatge esborrat (#269)."
+  },
+  "eventChatDeleteAction": "Esborrar el missatge",
+  "@eventChatDeleteAction": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteTitle": "Vols esborrar el missatge?",
+  "@eventChatDeleteTitle": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteBody": "Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.",
+  "@eventChatDeleteBody": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteConfirm": "Esborrar",
+  "@eventChatDeleteConfirm": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatCancel": "Cancel·lar",
+  "@eventChatCancel": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatMessageOptions": "opcions del missatge",
+  "@eventChatMessageOptions": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
   }
 }

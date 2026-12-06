@@ -332,6 +332,36 @@ class EventChatController extends ChangeNotifier {
     merge([message.markDeleted(at)]);
   }
 
+  /// Es pot esborrar: és propi, ja s'ha enviat i no està esborrat.
+  bool canDelete(EventChatMessage message) =>
+      isMine(message) &&
+      !message.isDeleted &&
+      _byId.containsKey(message.id) &&
+      !_deleting.contains(message.id);
+
+  final Set<String> _deleting = {};
+
+  /// Esborra un missatge propi (H.U #65, tasca #268). Si va bé, queda com a
+  /// «Missatge retirat per l'autor»; si no, es retorna l'error.
+  Future<EventChatException?> delete(String messageId) async {
+    final message = _byId[messageId];
+    if (message == null || !canDelete(message) || _disposed) return null;
+    _deleting.add(messageId);
+    _notify();
+    try {
+      await _api.deleteMessage(eventId, messageId);
+      if (!_disposed) markDeleted(messageId, _clock());
+      return null;
+    } on EventChatException catch (e) {
+      return e;
+    } catch (_) {
+      return const EventChatException(EventChatFailure.unknown);
+    } finally {
+      _deleting.remove(messageId);
+      _notify();
+    }
+  }
+
   /// Missatge per id, si s'ha carregat.
   EventChatMessage? messageById(String id) => _byId[id];
 

@@ -2190,4 +2190,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventChatMessageRemoved => 'Message removed by the author';
+
+  @override
+  String get eventChatDeleteAction => 'Delete message';
+
+  @override
+  String get eventChatDeleteTitle => 'Delete this message?';
+
+  @override
+  String get eventChatDeleteBody =>
+      'Everyone will see “Message removed by the author” instead. This can\'t be undone.';
+
+  @override
+  String get eventChatDeleteConfirm => 'Delete';
+
+  @override
+  String get eventChatCancel => 'Cancel';
+
+  @override
+  String get eventChatMessageOptions => 'message options';
 }

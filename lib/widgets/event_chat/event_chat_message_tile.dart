@@ -27,6 +27,7 @@ class EventChatMessageTile extends StatelessWidget {
     this.showAvatar = true,
     this.sendState = EventChatSendState.sent,
     this.onRetry,
+    this.onLongPress,
   });
 
   final EventChatMessage message;
@@ -44,6 +45,9 @@ class EventChatMessageTile extends StatelessWidget {
   /// l'opció de tornar-los a enviar.
   final EventChatSendState sendState;
   final VoidCallback? onRetry;
+
+  /// Opcions del missatge (esborrar-lo, tasca #268). Només per als propis.
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +108,16 @@ class EventChatMessageTile extends StatelessWidget {
           ),
         Opacity(
           opacity: sendState == EventChatSendState.sending ? 0.6 : 1,
-          child: bubble,
+          child: onLongPress == null
+              ? bubble
+              : Semantics(
+                  onLongPressHint: strings.eventChatMessageOptions,
+                  child: GestureDetector(
+                    key: ValueKey('event-chat-bubble-${message.id}'),
+                    onLongPress: onLongPress,
+                    child: bubble,
+                  ),
+                ),
         ),
         switch (sendState) {
           EventChatSendState.sent => Padding(

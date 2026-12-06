@@ -2222,4 +2222,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventChatMessageRemoved => 'Mensaje retirado por el autor';
+
+  @override
+  String get eventChatDeleteAction => 'Borrar el mensaje';
+
+  @override
+  String get eventChatDeleteTitle => '¿Quieres borrar el mensaje?';
+
+  @override
+  String get eventChatDeleteBody =>
+      'Todo el mundo verá «Mensaje retirado por el autor» en su lugar. No se puede deshacer.';
+
+  @override
+  String get eventChatDeleteConfirm => 'Borrar';
+
+  @override
+  String get eventChatCancel => 'Cancelar';
+
+  @override
+  String get eventChatMessageOptions => 'opciones del mensaje';
 }

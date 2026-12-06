@@ -218,10 +218,62 @@ class EventChatMessageList extends StatelessWidget {
               onRetry: pending == null
                   ? null
                   : () => _retry(context, pending.localId),
+              onLongPress: pending == null && chat.canDelete(message)
+                  ? () => _confirmDelete(context, message)
+                  : null,
             ),
         };
       },
     );
+  }
+
+  /// Opció d'esborrar un missatge propi, amb confirmació (tasca #268).
+  Future<void> _confirmDelete(
+    BuildContext context,
+    EventChatMessage message,
+  ) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
+    final wantsDelete = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: ListTile(
+          key: const ValueKey('event-chat-delete-option'),
+          leading: const Icon(Icons.delete_outline, color: CaliuColors.red),
+          title: Text(
+            strings.eventChatDeleteAction,
+            style: const TextStyle(color: CaliuColors.red),
+          ),
+          onTap: () => Navigator.of(sheetContext).pop(true),
+        ),
+      ),
+    );
+    if (wantsDelete != true || !context.mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: const ValueKey('event-chat-delete-dialog'),
+        icon: const Icon(Icons.delete_outline, color: CaliuColors.red),
+        title: Text(strings.eventChatDeleteTitle),
+        content: Text(strings.eventChatDeleteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(strings.eventChatCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('event-chat-delete-confirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
+            child: Text(strings.eventChatDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final error = await chat.delete(message.id);
+    if (error != null) showEventChatError(messenger, strings, error.message);
   }
 
   Future<void> _retry(BuildContext context, String localId) async {
