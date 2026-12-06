@@ -592,5 +592,7 @@
   "eventChatSend": "Send",
   "eventChatSending": "Sending…",
   "eventChatNotSent": "Not sent · Try again",
-  "eventChatCharacterCount": "{current}/{maximum}"
+  "eventChatCharacterCount": "{current}/{maximum}",
+  "eventChatReconnecting": "Connection lost. Reconnecting…",
+  "eventChatSessionExpired": "Your session has expired. Sign in again to keep chatting."
 }

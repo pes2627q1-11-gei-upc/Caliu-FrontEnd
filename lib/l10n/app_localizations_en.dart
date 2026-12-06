@@ -2174,4 +2174,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventChatCharacterCount(int current, int maximum) {
     return '$current/$maximum';
   }
+
+  @override
+  String get eventChatReconnecting => 'Connection lost. Reconnecting…';
+
+  @override
+  String get eventChatSessionExpired =>
+      'Your session has expired. Sign in again to keep chatting.';
 }

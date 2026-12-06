@@ -2682,5 +2682,13 @@
         "type": "int"
       }
     }
+  },
+  "eventChatReconnecting": "S’ha perdut la connexió. Reconnectant…",
+  "@eventChatReconnecting": {
+    "description": "Xat de l’esdeveniment: reconnexió (#265)."
+  },
+  "eventChatSessionExpired": "La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.",
+  "@eventChatSessionExpired": {
+    "description": "Xat de l’esdeveniment: reconnexió (#265)."
   }
 }

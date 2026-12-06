@@ -49,7 +49,8 @@ class EventChatScreen extends StatefulWidget {
   State<EventChatScreen> createState() => _EventChatScreenState();
 }
 
-class _EventChatScreenState extends State<EventChatScreen> {
+class _EventChatScreenState extends State<EventChatScreen>
+    with WidgetsBindingObserver {
   late final EventChatController _chat =
       widget.controller ??
       EventChatController(
@@ -66,7 +67,15 @@ class _EventChatScreenState extends State<EventChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // En tornar a l'app (p. ex. després de bloquejar el mòbil) la connexió
+    // pot haver caigut: es reconnecta i es recarrega l'historial.
+    if (state == AppLifecycleState.resumed && _chat.isLoaded) _chat.resume();
   }
 
   Future<void> _start() async {
@@ -76,6 +85,7 @@ class _EventChatScreenState extends State<EventChatScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     if (widget.controller == null) _chat.dispose();
     super.dispose();
   }
@@ -92,6 +102,19 @@ class _EventChatScreenState extends State<EventChatScreen> {
         ),
         body: Column(
           children: [
+            if (_chat.sessionExpired)
+              EventChatBanner(
+                key: const ValueKey('event-chat-session-expired'),
+                icon: Icons.lock_clock_outlined,
+                message: AppLocalizations.of(context).eventChatSessionExpired,
+              )
+            else if (_chat.isReconnecting)
+              EventChatBanner(
+                key: const ValueKey('event-chat-reconnecting'),
+                icon: Icons.wifi_off,
+                message: AppLocalizations.of(context).eventChatReconnecting,
+                busy: true,
+              ),
             Expanded(child: _body()),
             EventChatInputBar(chat: _chat),
           ],
@@ -356,6 +379,56 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Avís sobre l'estat de la connexió en temps real (tasca #265).
+class EventChatBanner extends StatelessWidget {
+  const EventChatBanner({
+    super.key,
+    required this.icon,
+    required this.message,
+    this.busy = false,
+  });
+
+  final IconData icon;
+  final String message;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: CaliuColors.amber.withValues(alpha: 0.25),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (busy)
+            const LinearProgressIndicator(
+              minHeight: 2,
+              color: CaliuColors.red,
+              backgroundColor: Colors.transparent,
+            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                Icon(icon, size: 18, color: CaliuColors.maroon),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: CaliuColors.maroonDeep,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

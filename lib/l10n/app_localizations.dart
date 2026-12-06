@@ -3657,6 +3657,18 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{current}/{maximum}'**
   String eventChatCharacterCount(int current, int maximum);
+
+  /// Xat de l’esdeveniment: reconnexió (#265).
+  ///
+  /// In ca, this message translates to:
+  /// **'S’ha perdut la connexió. Reconnectant…'**
+  String get eventChatReconnecting;
+
+  /// Xat de l’esdeveniment: reconnexió (#265).
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.'**
+  String get eventChatSessionExpired;
 }
 
 class _AppLocalizationsDelegate
