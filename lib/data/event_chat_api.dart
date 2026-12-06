@@ -204,10 +204,14 @@ abstract interface class EventChatApi {
 }
 
 /// Instància de l'app: la del backend, o la simulada amb `EVENT_CHAT_DEMO`.
+/// En mode demo és sempre la mateixa, perquè els missatges es mantinguin en
+/// sortir i tornar a entrar a la sala.
 EventChatApi createEventChatApi({AuthSessionStore? session}) =>
     eventChatDemoMode
-    ? MockEventChatApi.demo(session: session ?? AuthSession())
+    ? _demoApi ??= MockEventChatApi.demo(session: session ?? AuthSession())
     : HttpEventChatApi(session: session);
+
+MockEventChatApi? _demoApi;
 
 /// Id de l'usuari (`sub`) d'un JWT, sense validar-ne la signatura: només
 /// serveix per pintar quins missatges són propis.
@@ -420,9 +424,11 @@ class MockEventChatApi implements EventChatApi {
     seed.forEach((eventId, messages) => _rooms[eventId] = [...messages]);
   }
 
-  /// Sala amb missatges d'exemple de dues persones més.
+  /// Sala amb missatges d'exemple de dues persones més: l'Anna té foto de
+  /// perfil i en Pau no (es veu la inicial). No cal haver marcat «Hi aniré».
   factory MockEventChatApi.demo({AuthSessionStore? session}) {
     final now = DateTime.now();
+    const avatars = {'anna': 'https://i.pravatar.cc/150?img=47'};
     EventChatMessage message(
       int minutesAgo,
       String id,
@@ -431,7 +437,11 @@ class MockEventChatApi implements EventChatApi {
     ) => EventChatMessage(
       id: id,
       eventId: '*',
-      sender: EventChatSender(id: 'user-$name', username: name),
+      sender: EventChatSender(
+        id: 'user-$name',
+        username: name,
+        avatarUrl: avatars[name],
+      ),
       text: t,
       createdAt: now.subtract(Duration(minutes: minutesAgo)),
     );
