@@ -10,11 +10,12 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const LocalizedTestApp(
+      LocalizedTestApp(
         home: EventChatScreen(
           eventId: 'e1',
           eventTitle: 'Concert de jazz',
-          room: EventChatRoom(id: 'r1', eventId: 'e1', memberCount: 12),
+          room: const EventChatRoom(id: 'r1', eventId: 'e1', memberCount: 12),
+          api: MockEventChatApi(),
         ),
       ),
     );
@@ -28,9 +29,13 @@ void main() {
 
   testWidgets('sense sala mostra el nom genèric del xat', (tester) async {
     await tester.pumpWidget(
-      const LocalizedTestApp(
-        locale: Locale('en'),
-        home: EventChatScreen(eventId: 'e1', eventTitle: 'Jazz'),
+      LocalizedTestApp(
+        locale: const Locale('en'),
+        home: EventChatScreen(
+          eventId: 'e1',
+          eventTitle: 'Jazz',
+          api: MockEventChatApi(),
+        ),
       ),
     );
     await tester.pumpAndSettle();

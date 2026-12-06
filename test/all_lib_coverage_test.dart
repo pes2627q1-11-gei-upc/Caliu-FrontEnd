@@ -88,12 +88,16 @@ import 'package:caliu/widgets/user_avatar.dart';
 import 'package:caliu/data/event_chat_api.dart';
 import 'package:caliu/event_chat_screen.dart';
 import 'package:caliu/widgets/event_chat_button.dart';
+import 'package:caliu/data/event_chat_controller.dart';
+import 'package:caliu/widgets/event_chat/event_chat_message_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
     // Referències mínimes perquè l'analitzador no elimini els imports.
     expect(apiBaseUrl, isA<String>());
+    expect(EventChatMessageTile, isNotNull);
+    expect(EventChatController, isNotNull);
     expect(EventChatButton, isNotNull);
     expect(EventChatScreen, isNotNull);
     expect(HttpEventChatApi, isNotNull);
