@@ -2078,4 +2078,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get checkInLocationRequired =>
       'Check-in requires your device location. Allow location access in your device settings and try again. It will only be sent to the server when you confirm attendance.';
+
+  @override
+  String get eventChatSessionRequired => 'Sign in to join the event chat.';
+
+  @override
+  String get eventChatNotMember =>
+      'Only people who marked “I\'m going” or checked in can join the chat.';
+
+  @override
+  String get eventChatNotFound => 'This event or message no longer exists.';
+
+  @override
+  String get eventChatInvalidText =>
+      'Messages must be between 1 and 1,000 characters long.';
+
+  @override
+  String get eventChatRateLimited =>
+      'You\'ve sent too many messages in a row. Wait a moment and try again.';
+
+  @override
+  String get eventChatNotOwner => 'You can only delete your own messages.';
+
+  @override
+  String get eventChatNetworkError =>
+      'Couldn\'t connect to the chat. Check your connection and try again.';
+
+  @override
+  String get eventChatResponseError =>
+      'Couldn\'t read the chat response. Please try again.';
+
+  @override
+  String get eventChatError =>
+      'Something went wrong in the chat. Please try again.';
 }

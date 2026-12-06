@@ -3495,6 +3495,60 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.'**
   String get checkInLocationRequired;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per entrar al xat de l’esdeveniment.'**
+  String get eventChatSessionRequired;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.'**
+  String get eventChatNotMember;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment o missatge ja no existeix.'**
+  String get eventChatNotFound;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'El missatge ha de tenir entre 1 i 1.000 caràcters.'**
+  String get eventChatInvalidText;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.'**
+  String get eventChatRateLimited;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Només pots esborrar els teus missatges.'**
+  String get eventChatNotOwner;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.'**
+  String get eventChatNetworkError;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut llegir la resposta del xat. Torna-ho a provar.'**
+  String get eventChatResponseError;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi ha hagut un error al xat. Torna-ho a provar.'**
+  String get eventChatError;
 }
 
 class _AppLocalizationsDelegate
