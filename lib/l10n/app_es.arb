@@ -572,5 +572,9 @@
   "eventChatNotOwner": "Solo puedes borrar tus mensajes.",
   "eventChatNetworkError": "No se ha podido conectar con el chat. Comprueba la conexión y vuelve a intentarlo.",
   "eventChatResponseError": "No se ha podido leer la respuesta del chat. Vuelve a intentarlo.",
-  "eventChatError": "Ha habido un error en el chat. Vuelve a intentarlo."
+  "eventChatError": "Ha habido un error en el chat. Vuelve a intentarlo.",
+  "eventChatTitle": "Chat del evento",
+  "eventChatMembers": "Participantes: {count}",
+  "eventChatEmptyTitle": "Todavía no hay mensajes",
+  "eventChatEmptyBody": "Saluda y coordínate con el resto de asistentes antes del acto."
 }

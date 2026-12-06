@@ -3537,6 +3537,30 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Hi ha hagut un error al xat. Torna-ho a provar.'**
   String get eventChatError;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat de l’esdeveniment'**
+  String get eventChatTitle;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Participants: {count}'**
+  String eventChatMembers(int count);
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no hi ha missatges'**
+  String get eventChatEmptyTitle;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Saluda i coordina’t amb la resta d’assistents abans de l’acte.'**
+  String get eventChatEmptyBody;
 }
 
 class _AppLocalizationsDelegate
