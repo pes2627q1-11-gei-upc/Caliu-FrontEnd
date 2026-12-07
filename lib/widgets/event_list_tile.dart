@@ -33,6 +33,8 @@ class EventListTile extends StatelessWidget {
     this.trailing,
     this.finished = false,
     this.muted,
+    this.onLongPress,
+    this.selected = false,
   });
 
   final Event event;
@@ -49,6 +51,12 @@ class EventListTile extends StatelessWidget {
   /// defecte, igual que [finished]. L'historial el desactiva perquè hi surten
   /// només esdeveniments passats i no cal destacar-ne cap.
   final bool? muted;
+
+  /// Pressió llarga: als preferits, entra al mode de selecció (#345).
+  final VoidCallback? onLongPress;
+
+  /// Marca la targeta com a seleccionada (vora i fons destacats).
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -77,9 +85,18 @@ class EventListTile extends StatelessWidget {
     }
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: dim ? CaliuColors.beigeCard : Colors.white,
+        color: selected
+            ? CaliuColors.red.withValues(alpha: 0.06)
+            : dim
+            ? CaliuColors.beigeCard
+            : Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: CaliuColors.maroon.withValues(alpha: 0.14)),
+        border: Border.all(
+          color: selected
+              ? CaliuColors.red
+              : CaliuColors.maroon.withValues(alpha: 0.14),
+          width: selected ? 2 : 1,
+        ),
         boxShadow: [
           if (!dim)
             BoxShadow(
@@ -95,6 +112,7 @@ class EventListTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(

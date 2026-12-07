@@ -2759,4 +2759,94 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get googleSignInCancelled =>
       'Has cancel·lat l\'accés amb Google. Pots tornar-ho a provar quan vulguis.';
+
+  @override
+  String get favoritesSelect => 'Selecciona';
+
+  @override
+  String favoritesSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seleccionats',
+      one: '1 seleccionat',
+      zero: 'Cap seleccionat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoritesSelectAll => 'Selecciona-ho tot';
+
+  @override
+  String get favoritesCancelSelection => 'Cancel·la la selecció';
+
+  @override
+  String get favoritesShareSelected => 'Comparteix';
+
+  @override
+  String favoritesSelectionLimit(int max) {
+    return 'Pots compartir fins a $max esdeveniments en un enllaç.';
+  }
+
+  @override
+  String get shareLinkCreating => 'Creant l’enllaç…';
+
+  @override
+  String shareLinkText(int count, String url) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mira aquests $count esdeveniments a Caliu: $url',
+      one: 'Mira aquest esdeveniment a Caliu: $url',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareLinkDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count esdeveniments ja no existeixen i no s’han inclòs a l’enllaç.',
+      one: '1 esdeveniment ja no existeix i no s’ha inclòs a l’enllaç.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareLinkLoginTitle => 'Comparteix els teus plans';
+
+  @override
+  String get shareLinkLoginBody =>
+      'Inicia sessió per crear un enllaç amb els esdeveniments que triïs.';
+
+  @override
+  String get shareLinkSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió per compartir.';
+
+  @override
+  String get shareLinkInvalidEvents =>
+      'No s’ha pogut crear l’enllaç amb aquesta selecció. Revisa-la i torna-ho a provar.';
+
+  @override
+  String get shareLinkEventsNotFound =>
+      'Els esdeveniments triats ja no existeixen.';
+
+  @override
+  String get shareLinkRateLimited =>
+      'Has creat massa enllaços en poc temps. Espera un minut i torna-ho a provar.';
+
+  @override
+  String get shareLinkUnavailable =>
+      'Ara mateix no es pot crear l’enllaç. Torna-ho a provar.';
+
+  @override
+  String get shareLinkNetworkError =>
+      'No s’ha pogut connectar per crear l’enllaç. Revisa la connexió i torna-ho a provar.';
+
+  @override
+  String get shareLinkError =>
+      'No s’ha pogut crear l’enllaç. Torna-ho a provar.';
 }
