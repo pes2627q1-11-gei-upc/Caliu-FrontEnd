@@ -9,6 +9,7 @@ import 'data/event_marker_icons.dart';
 import 'data/event_query.dart';
 import 'data/events_api.dart';
 import 'data/locality_catalog.dart';
+import 'data/locale_controller.dart';
 import 'data/map_event_markers.dart';
 import 'data/map_location.dart';
 import 'data/search_radius.dart';
@@ -59,14 +60,18 @@ class MapView extends StatefulWidget {
     this.radius,
     this.eventsApi,
     this.locationService,
+    this.localeController,
   }) : focusedEvent = null;
 
-  const MapView.forEvent({super.key, required Event event})
-    : focusedEvent = event,
-      isActive = true,
-      radius = null,
-      eventsApi = null,
-      locationService = null;
+  const MapView.forEvent({
+    super.key,
+    required Event event,
+    this.localeController,
+  }) : focusedEvent = event,
+       isActive = true,
+       radius = null,
+       eventsApi = null,
+       locationService = null;
 
   final Event? focusedEvent;
 
@@ -80,12 +85,17 @@ class MapView extends StatefulWidget {
   /// Injectable per als tests de permisos (#299 / #300).
   final MapLocationService? locationService;
 
+  /// Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
+
   @override
   State<MapView> createState() => _MapViewState();
 }
 
 class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   late final EventsApi _eventsApi = widget.eventsApi ?? EventsApi();
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
   late final MapLocationService _location =
       widget.locationService ?? MapLocationService();
   late final SearchRadius _radius;
@@ -189,6 +199,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     _cameraIdleTimer?.cancel();
     if (!_showingEventLocation) {
       WidgetsBinding.instance.removeObserver(this);
+      _locales.removeListener(_localeChanged);
       _radius.removeListener(_radiusChanged);
       _location.preference.removeListener(_locationPreferenceChanged);
       if (widget.radius == null) _radius.dispose();
@@ -213,7 +224,13 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     _radius = widget.radius ?? SearchRadius();
     _radius.addListener(_radiusChanged);
     _location.preference.addListener(_locationPreferenceChanged);
+    _locales.addListener(_localeChanged);
     unawaited(_bootstrap());
+  }
+
+  void _localeChanged() {
+    if (!mounted || _showingEventLocation) return;
+    unawaited(_reloadKeepingPlace());
   }
 
   /// #301: l'usuari activa o desactiva la ubicació a Perfil.

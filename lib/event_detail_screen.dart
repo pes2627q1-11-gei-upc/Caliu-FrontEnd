@@ -12,6 +12,7 @@ import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
 import 'data/going_controller.dart';
+import 'data/locale_controller.dart';
 import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
@@ -25,6 +26,8 @@ class EventDetailScreen extends StatefulWidget {
     super.key,
     required this.eventId,
     this.initialEvent,
+    this.api,
+    this.localeController,
     this.favorites,
     this.alerts,
     this.going,
@@ -34,6 +37,12 @@ class EventDetailScreen extends StatefulWidget {
 
   final String eventId;
   final Event? initialEvent;
+
+  /// Per als tests; per defecte, [EventsApi] amb l'idioma de l'app.
+  final EventsApi? api;
+
+  /// Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
 
   /// Per defecte, [FavoritesController.shared].
   final FavoritesController? favorites;
@@ -55,7 +64,9 @@ class EventDetailScreen extends StatefulWidget {
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
-  final EventsApi _api = EventsApi();
+  late final EventsApi _api = widget.api ?? EventsApi();
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
 
   late Event? _event = widget.initialEvent;
   bool _loading = true;
@@ -65,6 +76,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
     _load();
   }
 
