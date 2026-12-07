@@ -21,6 +21,9 @@ plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "9.3.2" apply false
     id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+    // Firebase (notificacions push, #272). S'aplica a app/build.gradle.kts
+    // només si hi ha google-services.json.
+    id("com.google.gms.google-services") version "4.5.0" apply false
 }
 
 include(":app")
