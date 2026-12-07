@@ -101,6 +101,10 @@ Future<_ProfileFixture> _pumpProfile(
   return fixture;
 }
 
+final _accountScrollable = find
+    .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+    .first;
+
 Finder _option(String label) => find.descendant(
   of: find.byType(BottomSheet),
   matching: find.widgetWithText(ListTile, label),
@@ -108,7 +112,8 @@ Finder _option(String label) => find.descendant(
 
 Future<void> _openPicker(WidgetTester tester) async {
   final entry = find.byKey(const Key('open-language'));
-  await tester.ensureVisible(entry);
+  // La llista del perfil és lazy: l'entrada pot no estar construïda encara.
+  await tester.scrollUntilVisible(entry, 200, scrollable: _accountScrollable);
   await tester.tap(entry);
   await tester.pumpAndSettle();
 }
@@ -123,6 +128,19 @@ void _expectEntry(WidgetTester tester, String title, String subtitle) {
   final entry = tester.widget<ListTile>(find.byKey(const Key('open-language')));
   expect((entry.title! as Text).data, title);
   expect((entry.subtitle! as Text).data, subtitle);
+}
+
+Future<void> _expectOnAccountList(WidgetTester tester, String text) async {
+  final finder = find.text(text);
+  await tester.scrollUntilVisible(
+    finder,
+    120,
+    scrollable: find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  expect(finder, findsOneWidget);
 }
 
 void _expectSelected(WidgetTester tester, String label) {
@@ -300,7 +318,7 @@ void main() {
     expect(find.text('Account'), findsOneWidget);
     expect(find.text('Access your account'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
-    expect(find.text('Server status'), findsOneWidget);
+    await _expectOnAccountList(tester, 'Server status');
   });
   testWidgets('Perfil i navegació es mostren en castellà', (tester) async {
     final locales = await _controller();
@@ -310,6 +328,6 @@ void main() {
     expect(find.text('Cuenta'), findsOneWidget);
     expect(find.text('Accede a tu cuenta'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsOneWidget);
-    expect(find.text('Estado del servidor'), findsOneWidget);
+    await _expectOnAccountList(tester, 'Estado del servidor');
   });
 }
