@@ -493,6 +493,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventFree => 'Gratis';
 
   @override
+  String get eventFinished => 'Finalizado';
+
+  @override
+  String get eventFinishedNotice => 'Este evento ya ha terminado.';
+
+  @override
   String get eventLoadError => 'Error al cargar el evento';
 
   @override

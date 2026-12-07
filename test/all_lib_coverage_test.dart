@@ -60,6 +60,7 @@ import 'package:caliu/widgets/event_list_tile.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/favorite_button.dart';
 import 'package:caliu/widgets/favorites_login_prompt.dart';
+import 'package:caliu/widgets/finished_badge.dart';
 import 'package:caliu/widgets/going_button.dart';
 import 'package:caliu/widgets/login_prompt.dart';
 import 'package:caliu/data/going_api.dart';
@@ -150,6 +151,9 @@ void main() {
     expect(HttpActivityApi, isNotNull);
     expect(CenteredMessage, isNotNull);
     expect(EventListTile, isNotNull);
+    expect(FinishedBadge, isNotNull);
+    expect(finishedGreyscale, isNotNull);
+    expect(upcomingFirst, isA<Function>());
     expect(EventDetailScreen, isNotNull);
     expect(LoginScreen, isNotNull);
     expect(MyApp, isNotNull);

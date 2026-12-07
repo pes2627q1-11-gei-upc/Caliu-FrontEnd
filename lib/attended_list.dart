@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'activity_list.dart';
 import 'data/attended_api.dart';
 import 'data/event.dart';
+import 'data/event_when.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -160,6 +161,10 @@ class _AttendedListState extends State<AttendedList> {
                 key: ValueKey(event.id),
                 event: event,
                 subtitle: _subtitle(event, now),
+                // L'historial només té esdeveniments passats: l'etiqueta
+                // (#288) ho deixa clar sense apagar-los tots.
+                finished: eventHasEnded(event, now),
+                muted: false,
                 onTap: () => _openDetail(event),
               ),
             ),

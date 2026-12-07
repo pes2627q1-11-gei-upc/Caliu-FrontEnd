@@ -492,6 +492,12 @@ class AppLocalizationsCa extends AppLocalizations {
   String get eventFree => 'Gratuït';
 
   @override
+  String get eventFinished => 'Finalitzat';
+
+  @override
+  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
+
+  @override
   String get eventLoadError => 'Error carregant l\'esdeveniment';
 
   @override

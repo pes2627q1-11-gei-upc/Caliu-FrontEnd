@@ -21,6 +21,14 @@ const _eventJson = {
   'url': 'https://agenda.cultura.gencat.cat/activitat?id=concert&lang=ca',
 };
 
+/// Mateix esdeveniment però futur: la fitxa d'un esdeveniment acabat ja no
+/// ofereix afegir-lo al calendari (tasca #288).
+final _upcomingJson = <String, Object?>{
+  ..._eventJson,
+  'startDate': '2030-11-30T18:30:00+01:00',
+  'endDate': '2030-11-30T20:00:00+01:00',
+};
+
 Future<void> _openEvent(WidgetTester tester, Map<String, Object?> json) async {
   await http.runWithClient(
     () async {
@@ -308,7 +316,7 @@ void main() {
       launch = call;
       return true;
     });
-    final json = {..._eventJson, 'endDate': null};
+    final json = {..._upcomingJson, 'endDate': null};
     await _openEvent(tester, json);
 
     await tester.tap(find.text('Afegir al calendari'));
@@ -363,7 +371,7 @@ void main() {
   testWidgets('la fitxa d’un esdeveniment curt també mostra el botó', (
     tester,
   ) async {
-    await _openEvent(tester, _eventJson);
+    await _openEvent(tester, _upcomingJson);
 
     expect(find.text('Afegir al calendari'), findsOneWidget);
   });

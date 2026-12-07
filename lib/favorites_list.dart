@@ -213,13 +213,17 @@ class _FavoritesListState extends State<FavoritesList> {
       );
     }
 
+    // Els finalitzats (#288) van al final, apagats i amb l'etiqueta.
+    final now = widget.now ?? DateTime.now();
+    final ordered = upcomingFirst(favorites, now);
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-      itemCount: favorites.length,
+      itemCount: ordered.length,
       separatorBuilder: (context, index) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
-        final event = favorites[index];
+        final event = ordered[index];
+        final finished = eventHasEnded(event, now);
         return Dismissible(
           key: ValueKey(event.id),
           direction: _favorites.isPending(event.id)
@@ -230,11 +234,13 @@ class _FavoritesListState extends State<FavoritesList> {
           child: EventListTile(
             event: event,
             subtitle: _subtitle(event),
+            finished: finished,
             onTap: () => _openDetail(event),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (widget.alerts case final alerts?)
+                // Un esdeveniment acabat ja no envia alertes: sense campana.
+                if (widget.alerts case final alerts? when !finished)
                   AlertsToggleButton(
                     event: event,
                     alerts: alerts,

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../data/event.dart';
 import '../theme/caliu_colors.dart';
 import 'caliu_chip.dart';
+import 'finished_badge.dart';
 
 /// Subtítol de la targeta a les llistes de cerca i recomanacions: municipi,
 /// distància (si n'hi ha) i primera categoria.
@@ -30,6 +31,8 @@ class EventListTile extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
     this.trailing,
+    this.finished = false,
+    this.muted,
   });
 
   final Event event;
@@ -39,20 +42,51 @@ class EventListTile extends StatelessWidget {
   /// Widget a la dreta (p. ex. el cor de preferits).
   final Widget? trailing;
 
+  /// Mostra l'etiqueta «Finalitzat» (tasca #288).
+  final bool finished;
+
+  /// Apaga la targeta (miniatura en grisos, fons i títol atenuats). Per
+  /// defecte, igual que [finished]. L'historial el desactiva perquè hi surten
+  /// només esdeveniments passats i no cal destacar-ne cap.
+  final bool? muted;
+
   @override
   Widget build(BuildContext context) {
     final labels = <String>{...event.categories, ...event.tags}.take(3);
+    final dim = muted ?? finished;
+    Widget thumbnail = ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: SizedBox(
+        width: 64,
+        height: 64,
+        child: event.imageUrl != null
+            ? Image.network(
+                event.imageUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const _ThumbPlaceholder(),
+              )
+            : const _ThumbPlaceholder(),
+      ),
+    );
+    if (dim) {
+      thumbnail = Opacity(
+        opacity: 0.7,
+        child: ColorFiltered(colorFilter: finishedGreyscale, child: thumbnail),
+      );
+    }
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: dim ? CaliuColors.beigeCard : Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: CaliuColors.maroon.withValues(alpha: 0.14)),
         boxShadow: [
-          BoxShadow(
-            color: CaliuColors.maroonDeep.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
+          if (!dim)
+            BoxShadow(
+              color: CaliuColors.maroonDeep.withValues(alpha: 0.08),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
         ],
       ),
       child: Material(
@@ -65,21 +99,7 @@ class EventListTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: SizedBox(
-                    width: 64,
-                    height: 64,
-                    child: event.imageUrl != null
-                        ? Image.network(
-                            event.imageUrl!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                const _ThumbPlaceholder(),
-                          )
-                        : const _ThumbPlaceholder(),
-                  ),
-                ),
+                thumbnail,
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -92,10 +112,12 @@ class EventListTile extends StatelessWidget {
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
-                          color: CaliuColors.maroonDeep,
+                          color: dim
+                              ? CaliuColors.textMuted
+                              : CaliuColors.maroonDeep,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -108,15 +130,17 @@ class EventListTile extends StatelessWidget {
                           fontSize: 13,
                         ),
                       ),
-                      if (labels.isNotEmpty)
+                      if (finished || labels.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: Wrap(
                             spacing: 6,
                             runSpacing: 6,
-                            children: labels
-                                .map((label) => CaliuChip(label: label))
-                                .toList(),
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              if (finished) const FinishedBadge(),
+                              ...labels.map((label) => CaliuChip(label: label)),
+                            ],
                           ),
                         ),
                     ],
