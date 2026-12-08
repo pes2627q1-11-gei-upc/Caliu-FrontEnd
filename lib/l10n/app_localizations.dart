@@ -1156,6 +1156,12 @@ abstract class AppLocalizations {
   /// **'Comarca'**
   String get mapComarcaLabel;
 
+  /// Text de la interfície: mapLocalityHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comarca o municipi'**
+  String get mapLocalityHint;
+
   /// Text de la interfície: mapMunicipalityLabel.
   ///
   /// In ca, this message translates to:
@@ -1183,8 +1189,14 @@ abstract class AppLocalizations {
   /// Text de la interfície: mapNoEventsForPlace.
   ///
   /// In ca, this message translates to:
-  /// **'Cap esdeveniment amb ubicació per a aquesta localitat.'**
+  /// **'No hi ha esdeveniments en aquesta localitat.'**
   String get mapNoEventsForPlace;
+
+  /// Estat buit del mapa quan hi ha esdeveniments però cap té coordenades.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els esdeveniments d\'aquesta localitat no tenen coordenades per mostrar-los al mapa.'**
+  String get mapNoCoordinatesForPlace;
 
   /// Text de la interfície: mapEventsLoadError.
   ///

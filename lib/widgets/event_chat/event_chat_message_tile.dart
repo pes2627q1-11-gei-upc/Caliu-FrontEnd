@@ -189,14 +189,18 @@ class EventChatDaySeparator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    // Es comparen dates de calendari i no hores: amb el canvi d'horari
+    // d'estiu, d'avui a ahir hi ha 23 o 25 hores i `inDays` s'equivoca.
     final today = DateUtils.dateOnly(now ?? DateTime.now());
-    final date = DateUtils.dateOnly(day);
-    final difference = today.difference(date).inDays;
-    final label = switch (difference) {
-      0 => strings.eventChatToday,
-      1 => strings.eventChatYesterday,
-      _ => DateFormat.yMMMMd(strings.localeName).format(date),
-    };
+    final yesterday = DateUtils.addDaysToDate(today, -1);
+    final String label;
+    if (DateUtils.isSameDay(day, today)) {
+      label = strings.eventChatToday;
+    } else if (DateUtils.isSameDay(day, yesterday)) {
+      label = strings.eventChatYesterday;
+    } else {
+      label = DateFormat.yMMMMd(strings.localeName).format(day);
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Center(
