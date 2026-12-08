@@ -29,6 +29,9 @@ class FakeRealtimeChannel implements RealtimeChannel {
   /// El servidor envia un JSON.
   void serverSends(Map<String, Object?> json) => _server.add(jsonEncode(json));
 
+  /// El servidor envia un text tal qual (p. ex., un missatge mal format).
+  void serverSendsRaw(String data) => _server.add(data);
+
   /// El servidor tanca la connexió amb [code].
   Future<void> serverCloses([int? code]) async {
     _closeCode = code;

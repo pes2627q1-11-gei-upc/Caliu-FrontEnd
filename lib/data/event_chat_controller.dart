@@ -239,6 +239,10 @@ class EventChatController extends ChangeNotifier {
         _realtimeConnected = true;
         _currentUserId ??= userId;
         _notify();
+        // Entre el GET de l'historial i l'auth_ok pot haver arribat algun
+        // missatge que no és a cap dels dos: es torna a demanar l'historial
+        // i es fusiona per id (sense duplicats).
+        if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
       case EventChatSocketDisconnected():
