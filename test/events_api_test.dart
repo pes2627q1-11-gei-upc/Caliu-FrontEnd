@@ -1,10 +1,12 @@
 import 'support/localized_message.dart';
 
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_query.dart';
 import 'package:caliu/data/events_api.dart';
+import 'package:caliu/l10n/resolve_app_locale.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -262,6 +264,77 @@ void main() {
       expect(seen.queryParameters['lng'], '2.17');
       expect(seen.queryParameters['radiusKm'], '8.0');
       expect(seen.queryParameters['limit'], '25');
+    });
+  });
+
+  group('EventsApi lang (#378)', () {
+    test('fetchEvents i fetchById envien lang=ca|es|en', () async {
+      for (final code in ['ca', 'es', 'en']) {
+        late Uri listUri;
+        late Uri detailUri;
+        final client = MockClient((request) async {
+          if (request.url.path == '/events') {
+            listUri = request.url;
+            return http.Response(_pageBody(), 200);
+          }
+          detailUri = request.url;
+          return http.Response(jsonEncode(_eventJson(id: 'evt-1')), 200);
+        });
+        final api = EventsApi(
+          client: client,
+          baseUrl: _baseUrl,
+          languageCode: () => code,
+        );
+
+        await api.fetchEvents(const EventQuery());
+        await api.fetchById('evt-1');
+
+        expect(listUri.queryParameters['lang'], code);
+        expect(detailUri.queryParameters['lang'], code);
+        expect(listUri.queryParameters['lang'], isNot(contains('-')));
+        expect(detailUri.queryParameters['lang'], isNot(contains('-')));
+      }
+    });
+
+    test('mode sistema: resol com resolveAppLocale, mai es-ES', () async {
+      late Uri seen;
+      final client = MockClient((request) async {
+        seen = request.url;
+        return http.Response(_pageBody(), 200);
+      });
+      final expected = resolveAppLocale(
+        PlatformDispatcher.instance.locale,
+        eventsApiLocales,
+      ).languageCode;
+      final api = EventsApi(
+        client: client,
+        baseUrl: _baseUrl,
+        languageCode: defaultEventsLanguageCode,
+      );
+
+      await api.fetchEvents(const EventQuery());
+
+      expect(seen.queryParameters['lang'], expected);
+      expect(['ca', 'es', 'en'], contains(seen.queryParameters['lang']));
+      expect(seen.queryParameters['lang'], isNot('es-ES'));
+    });
+
+    test('normalitza un codi amb regió a ca|es|en', () async {
+      late Uri seen;
+      final client = MockClient((request) async {
+        seen = request.url;
+        return http.Response(jsonEncode(_eventJson()), 200);
+      });
+      final api = EventsApi(
+        client: client,
+        baseUrl: _baseUrl,
+        languageCode: () => 'es-ES',
+      );
+
+      await api.fetchById('evt-1');
+
+      expect(seen.queryParameters['lang'], 'es');
+      expect(seen.queryParameters['lang'], isNot('es-ES'));
     });
   });
 }

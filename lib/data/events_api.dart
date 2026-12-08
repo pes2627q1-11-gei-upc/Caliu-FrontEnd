@@ -1,12 +1,34 @@
 import 'package:caliu/l10n/message_code.dart';
+import 'package:caliu/l10n/resolve_app_locale.dart';
 
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 
+import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import 'event.dart';
 import 'event_query.dart';
+import 'locale_controller.dart';
+
+/// Idiomes que accepta `?lang=` a GET /events i GET /events/{id}.
+const List<Locale> eventsApiLocales = <Locale>[
+  Locale('ca'),
+  Locale('es'),
+  Locale('en'),
+];
+
+/// Codi curt `ca|es|en` a partir del locale de l'app (o del dispositiu).
+///
+/// Mateix criteri que [MaterialApp.localeResolutionCallback] a `main.dart`.
+String defaultEventsLanguageCode() {
+  final forced = LocaleController.shared.locale;
+  return resolveAppLocale(
+    forced ?? PlatformDispatcher.instance.locale,
+    eventsApiLocales,
+  ).languageCode;
+}
 
 class EventsApiException implements Exception {
   EventsApiException(this.message);
@@ -53,14 +75,25 @@ class EventLocation {
 }
 
 class EventsApi {
-  EventsApi({http.Client? client, String? baseUrl})
-    : _client = client ?? http.Client(),
-      _baseUrl = baseUrl ?? apiBaseUrl;
+  EventsApi({
+    http.Client? client,
+    String? baseUrl,
+    String Function()? languageCode,
+  }) : _client = client ?? http.Client(),
+       _baseUrl = baseUrl ?? apiBaseUrl,
+       _languageCode = languageCode ?? defaultEventsLanguageCode;
 
   final http.Client _client;
   final String _baseUrl;
+  final String Function() _languageCode;
 
   String get baseUrl => _baseUrl;
+
+  /// Sempre un codi curt `ca`, `es` o `en` (mai `es-ES`).
+  String get languageCode {
+    final raw = _languageCode().split(RegExp('[-_]')).first;
+    return resolveAppLocale(Locale(raw), eventsApiLocales).languageCode;
+  }
 
   Future<List<EventLocation>> fetchLocations() async {
     final decoded = await _getJson(Uri.parse('$_baseUrl/events/locations'));
@@ -115,8 +148,9 @@ class EventsApi {
   }
 
   Future<EventPageResult> fetchEvents(EventQuery query) async {
-    final uri = Uri.parse('$_baseUrl/events')
-        .replace(queryParameters: query.toQueryParameters());
+    final params = Map<String, String>.from(query.toQueryParameters());
+    params['lang'] = languageCode;
+    final uri = Uri.parse('$_baseUrl/events').replace(queryParameters: params);
 
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
@@ -160,7 +194,8 @@ class EventsApi {
   }
 
   Future<Event> fetchById(String id) async {
-    final uri = Uri.parse('$_baseUrl/events/$id');
+    final uri = Uri.parse('$_baseUrl/events/$id')
+        .replace(queryParameters: {'lang': languageCode});
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
       throw EventsApiException(
