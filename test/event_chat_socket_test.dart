@@ -9,7 +9,8 @@ import 'support/realtime_fakes.dart';
 
 class _BrokenSession implements AuthSessionStore {
   @override
-  Future<String?> readToken() async => throw Exception('Keystore no disponible');
+  Future<String?> readToken() async =>
+      throw Exception('Keystore no disponible');
 
   @override
   Future<void> saveToken(String token) async {}

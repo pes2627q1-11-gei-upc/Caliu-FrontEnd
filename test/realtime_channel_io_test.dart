@@ -43,29 +43,29 @@ void main() {
 
   tearDown(() => server.stop());
 
-  test('envia i rep text, ignora el binari i dona el codi de tancament', () async {
-    final channel = await connectRealtimeChannel(
-      Uri.parse('ws://127.0.0.1:${server.port}/ws'),
-    );
-    final received = <String>[];
-    final pong = Completer<void>();
-    final done = Completer<void>();
-    channel.messages.listen(
-      (data) {
+  test(
+    'envia i rep text, ignora el binari i dona el codi de tancament',
+    () async {
+      final channel = await connectRealtimeChannel(
+        Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+      );
+      final received = <String>[];
+      final pong = Completer<void>();
+      final done = Completer<void>();
+      channel.messages.listen((data) {
         received.add(data);
         if (data == 'pong' && !pong.isCompleted) pong.complete();
-      },
-      onDone: done.complete,
-    );
+      }, onDone: done.complete);
 
-    channel.send('ping');
-    await pong.future.timeout(const Duration(seconds: 5));
-    expect(received, ['pong']);
+      channel.send('ping');
+      await pong.future.timeout(const Duration(seconds: 5));
+      expect(received, ['pong']);
 
-    channel.send('tanca');
-    await done.future.timeout(const Duration(seconds: 5));
-    expect(channel.closeCode, 4003);
-  });
+      channel.send('tanca');
+      await done.future.timeout(const Duration(seconds: 5));
+      expect(channel.closeCode, 4003);
+    },
+  );
 
   test('close tanca la connexió', () async {
     final channel = await connectRealtimeChannel(
