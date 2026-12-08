@@ -41,7 +41,13 @@ class EventChatController extends ChangeNotifier {
     this.room,
     this._socket,
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+    Duration Function(int attempt)? reconnectDelay,
+  }) : _clock = clock ?? DateTime.now,
+       _reconnectDelay = reconnectDelay ?? defaultReconnectDelay;
+
+  /// Espera abans de cada reintent de connexió: 1 s, 2 s, 4 s… fins a 30 s.
+  static Duration defaultReconnectDelay(int attempt) =>
+      Duration(seconds: attempt >= 5 ? 30 : 1 << attempt);
 
   final String eventId;
   final EventChatApi _api;
@@ -51,6 +57,13 @@ class EventChatController extends ChangeNotifier {
   final EventChatSocket? _socket;
   StreamSubscription<EventChatSocketEvent>? _socketEvents;
   bool _realtimeConnected = false;
+
+  /// Reconnexió (tasca #265).
+  final Duration Function(int attempt) _reconnectDelay;
+  Timer? _reconnectTimer;
+  int _reconnectAttempt = 0;
+  bool _everConnected = false;
+  bool _sessionExpired = false;
 
   /// Sala de `GET /events/{id}/chat` (participants).
   EventChatRoom? room;
@@ -92,6 +105,16 @@ class EventChatController extends ChangeNotifier {
 
   /// El WebSocket està connectat i autenticat.
   bool get isRealtimeConnected => _realtimeConnected;
+
+  /// S'havia connectat i s'ha perdut la connexió: s'està reconnectant.
+  bool get isReconnecting =>
+      _socket != null &&
+      _everConnected &&
+      !_realtimeConnected &&
+      !_sessionExpired;
+
+  /// El servidor ha rebutjat la sessió (token caducat o invàlid).
+  bool get sessionExpired => _sessionExpired;
 
   /// Error de l'última càrrega de l'historial (null si ha anat bé).
   EventChatException? get error => _error;
@@ -237,18 +260,48 @@ class EventChatController extends ChangeNotifier {
     switch (event) {
       case EventChatSocketConnected(:final userId):
         _realtimeConnected = true;
+        _everConnected = true;
+        _reconnectAttempt = 0;
         _currentUserId ??= userId;
         _notify();
-        // Entre el GET de l'historial i l'auth_ok pot haver arribat algun
-        // missatge que no és a cap dels dos: es torna a demanar l'historial
-        // i es fusiona per id (sense duplicats).
+        // Tant en la primera connexió com en reconnectar-se, es torna a
+        // demanar l'historial i es fusiona per id: així no es perd cap
+        // missatge enviat mentre no hi havia connexió (#264 i #265).
         if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
-      case EventChatSocketDisconnected():
+      case EventChatSocketDisconnected(:final isAuthFailure):
         _realtimeConnected = false;
+        if (isAuthFailure) {
+          _sessionExpired = true;
+          _reconnectTimer?.cancel();
+        } else {
+          _scheduleReconnect();
+        }
         _notify();
     }
+  }
+
+  void _scheduleReconnect() {
+    final socket = _socket;
+    if (_disposed || _sessionExpired || socket == null) return;
+    _reconnectTimer?.cancel();
+    final delay = _reconnectDelay(_reconnectAttempt++);
+    _reconnectTimer = Timer(delay, () {
+      if (!_disposed) socket.connect();
+    });
+  }
+
+  /// L'app torna a primer pla (o l'usuari torna a la sala): si no hi ha
+  /// connexió, es reconnecta ara mateix i recarrega els últims missatges.
+  Future<void> resume() async {
+    final socket = _socket;
+    if (_disposed || socket == null || _sessionExpired) return;
+    if (socket.isConnected || socket.isActive) return;
+    _reconnectTimer?.cancel();
+    _reconnectAttempt = 0;
+    await load();
+    await socket.connect();
   }
 
   /// Missatge nou rebut pel WebSocket.
@@ -275,6 +328,7 @@ class EventChatController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _reconnectTimer?.cancel();
     _socketEvents?.cancel();
     _socket?.close();
     super.dispose();

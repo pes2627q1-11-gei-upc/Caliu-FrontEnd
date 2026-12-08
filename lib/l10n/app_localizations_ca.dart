@@ -2223,4 +2223,11 @@ class AppLocalizationsCa extends AppLocalizations {
   String eventChatCharacterCount(int current, int maximum) {
     return '$current/$maximum';
   }
+
+  @override
+  String get eventChatReconnecting => 'S’ha perdut la connexió. Reconnectant…';
+
+  @override
+  String get eventChatSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.';
 }
