@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_chat_api.dart';
 import 'data/event_sharing.dart';
 import 'data/event_when.dart';
 import 'data/events_api.dart';
@@ -17,6 +18,7 @@ import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
 import 'widgets/check_in_button.dart';
+import 'widgets/event_chat_button.dart';
 import 'widgets/favorite_button.dart';
 import 'widgets/going_button.dart';
 
@@ -28,6 +30,7 @@ class EventDetailScreen extends StatefulWidget {
     this.favorites,
     this.alerts,
     this.going,
+    this.chatApi,
     this.showAlerts = favoriteAlertsAvailable,
     this.shareEvent = shareEventText,
   });
@@ -43,6 +46,9 @@ class EventDetailScreen extends StatefulWidget {
 
   /// «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
   final GoingController? going;
+
+  /// Xat de l'esdeveniment (H.U #63). Per defecte, [createEventChatApi].
+  final EventChatApi? chatApi;
 
   /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
   /// ja funcionen ([favoriteAlertsAvailable]).
@@ -379,6 +385,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           const SizedBox(height: 14),
                           GoingButton(event: event, controller: widget.going),
                           CheckInButton(eventId: event.id),
+                          EventChatButton(event: event, api: widget.chatApi),
                           const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(

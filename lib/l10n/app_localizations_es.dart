@@ -2157,4 +2157,24 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get eventChatEmptyBody =>
       'Saluda y coordínate con el resto de asistentes antes del acto.';
+
+  @override
+  String get eventChatButton => 'Chat';
+
+  @override
+  String get eventChatLoginTitle => '¿Quieres entrar en el chat?';
+
+  @override
+  String get eventChatLoginBody =>
+      'Inicia sesión para hablar con el resto de asistentes del evento.';
+
+  @override
+  String get eventChatMembersOnlyTitle => 'Chat solo para asistentes';
+
+  @override
+  String get eventChatMembersOnlyBody =>
+      'Marca «Iré» para entrar en el chat y coordinarte con el resto de asistentes.';
+
+  @override
+  String get eventChatOk => 'De acuerdo';
 }

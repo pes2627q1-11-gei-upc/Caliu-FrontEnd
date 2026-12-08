@@ -578,5 +578,11 @@
   "eventChatTitle": "Chat del evento",
   "eventChatMembers": "Participantes: {count}",
   "eventChatEmptyTitle": "Todavía no hay mensajes",
-  "eventChatEmptyBody": "Saluda y coordínate con el resto de asistentes antes del acto."
+  "eventChatEmptyBody": "Saluda y coordínate con el resto de asistentes antes del acto.",
+  "eventChatButton": "Chat",
+  "eventChatLoginTitle": "¿Quieres entrar en el chat?",
+  "eventChatLoginBody": "Inicia sesión para hablar con el resto de asistentes del evento.",
+  "eventChatMembersOnlyTitle": "Chat solo para asistentes",
+  "eventChatMembersOnlyBody": "Marca «Iré» para entrar en el chat y coordinarte con el resto de asistentes.",
+  "eventChatOk": "De acuerdo"
 }
