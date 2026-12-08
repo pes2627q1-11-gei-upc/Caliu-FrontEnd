@@ -742,6 +742,10 @@
   "@mapComarcaLabel": {
     "description": "Text de la interfície: mapComarcaLabel."
   },
+  "mapLocalityHint": "Comarca o municipi",
+  "@mapLocalityHint": {
+    "description": "Text de la interfície: mapLocalityHint."
+  },
   "mapMunicipalityLabel": "Municipi",
   "@mapMunicipalityLabel": {
     "description": "Text de la interfície: mapMunicipalityLabel."
@@ -758,7 +762,11 @@
   "@mapLocationsLoadError": {
     "description": "Text de la interfície: mapLocationsLoadError."
   },
-  "mapNoEventsForPlace": "Cap esdeveniment amb ubicació per a aquesta localitat.",
+  "mapNoEventsForPlace": "No hi ha esdeveniments en aquesta localitat.",
+  "mapNoCoordinatesForPlace": "Els esdeveniments d'aquesta localitat no tenen coordenades per mostrar-los al mapa.",
+  "@mapNoCoordinatesForPlace": {
+    "description": "Estat buit del mapa quan hi ha esdeveniments però cap té coordenades."
+  },
   "@mapNoEventsForPlace": {
     "description": "Text de la interfície: mapNoEventsForPlace."
   },
