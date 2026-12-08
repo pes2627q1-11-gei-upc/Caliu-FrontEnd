@@ -10,6 +10,23 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get notificationSettingsTitle => 'Notificaciones';
+
+  @override
+  String get notificationSettingsNearbyEvents => 'Eventos cercanos';
+
+  @override
+  String get notificationSettingsChatMessages => 'Mensajes del chat';
+
+  @override
+  String get notificationSettingsLoadError =>
+      'No se han podido cargar las preferencias de notificación. Vuelve a intentarlo.';
+
+  @override
+  String get notificationSettingsSaveError =>
+      'No se ha podido guardar la preferencia de notificación. Se ha deshecho el cambio. Vuelve a intentarlo.';
+
+  @override
   String get appTitle => 'Caliu';
 
   @override
@@ -33,6 +50,31 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get languageSaveError =>
       'No se ha podido guardar el idioma. Inténtalo de nuevo.';
+
+  @override
+  String get locationPrefTitle => 'Usar mi ubicación';
+
+  @override
+  String get locationPrefOnSubtitle => 'El mapa se centra donde estás.';
+
+  @override
+  String get locationPrefOffSubtitle =>
+      'Desactivada: el mapa funciona sin ubicación.';
+
+  @override
+  String get locationPrefOsNote =>
+      'Caliu no puede retirar el permiso del sistema. Si quieres revocarlo del todo, hazlo en los ajustes del dispositivo.';
+
+  @override
+  String get locationPrefOpenSettings => 'Abrir ajustes del sistema';
+
+  @override
+  String get locationSaveError =>
+      'No se ha podido guardar la preferencia de ubicación. Inténtalo de nuevo.';
+
+  @override
+  String get mapBannerDisabledByUser =>
+      'Has desactivado la ubicación. Puedes volver a activarla en Perfil.';
 
   @override
   String get profileSessionReadError =>
@@ -150,6 +192,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileSigningOut => 'Cerrando sesión…';
+
+  @override
+  String get profileDeleteAccount => 'Eliminar la cuenta';
+
+  @override
+  String get profileDeletingAccount => 'Eliminando la cuenta…';
+
+  @override
+  String get profileDeleteAccountTitle => '¿Quieres eliminar la cuenta?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Se borrarán tu perfil, tus favoritos, tus planes y todo tu historial. Esta acción no se puede deshacer.';
+
+  @override
+  String get profileDeleteAccountContinue => 'Continuar';
+
+  @override
+  String get profileDeleteAccountConfirmTitle => '¿Estás seguro?';
+
+  @override
+  String get profileDeleteAccountConfirmBody =>
+      'Es la última confirmación. Escribe tu contraseña para eliminar la cuenta. Una vez eliminada, no podrás recuperar la cuenta ni los datos.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Eliminar definitivamente';
+
+  @override
+  String get profileAccountDeleted => 'Se ha eliminado la cuenta';
 
   @override
   String get profileAccessAccount => 'Accede a tu cuenta';
@@ -522,6 +593,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mapComarcaLabel => 'Comarca';
 
   @override
+  String get mapLocalityHint => 'Comarca o municipio';
+
+  @override
   String get mapMunicipalityLabel => 'Municipio';
 
   @override
@@ -535,8 +609,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se han podido cargar las comarcas y los municipios.';
 
   @override
-  String get mapNoEventsForPlace =>
-      'No hay eventos con ubicación en esta localidad.';
+  String get mapNoEventsForPlace => 'No hay eventos en esta localidad.';
+
+  @override
+  String get mapNoCoordinatesForPlace =>
+      'Los eventos de esta localidad no tienen coordenadas para mostrarlos en el mapa.';
 
   @override
   String get mapEventsLoadError => 'No se han podido cargar los eventos.';
@@ -874,6 +951,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get achievementsRetry => 'Volver a intentar';
+
+  @override
+  String get achievementsRefresh => 'Actualizar';
 
   @override
   String get achievementsEmpty => 'Todavía no hay logros disponibles';
@@ -1479,6 +1559,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authLogoutError => 'No se ha podido cerrar la sesión.';
 
   @override
+  String get authDeleteAccountError =>
+      'No se ha podido eliminar la cuenta. Vuelve a intentarlo.';
+
+  @override
+  String get authDeleteAccountWrongPassword => 'La contraseña no es correcta.';
+
+  @override
   String get eventsLocationsFormatError =>
       'Respuesta inesperada del catálogo de localidades';
 
@@ -1943,4 +2030,92 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerTermsSuffix => '.';
+
+  @override
+  String get calendarTitle => 'Calendario';
+
+  @override
+  String get calendarLogin => 'Inicia sesión para ver tu calendario';
+
+  @override
+  String get calendarLoadError =>
+      'No se ha podido cargar el calendario. Inténtalo de nuevo.';
+
+  @override
+  String get calendarEmptyMonth =>
+      'Este mes no tienes eventos favoritos ni planes «Iré».';
+
+  @override
+  String get calendarEmptyDay => 'No tienes eventos para este día.';
+
+  @override
+  String get calendarEventSource => 'Favoritos e «Iré»';
+
+  @override
+  String calendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos',
+      one: '1 evento',
+      zero: 'Ningún evento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get checkInButton => 'Hacer check-in';
+
+  @override
+  String get checkInLoading => 'Verificando asistencia…';
+
+  @override
+  String get checkInConfirmed => '¡Asistencia confirmada!';
+
+  @override
+  String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
+
+  @override
+  String get checkInTooFar =>
+      'Estás demasiado lejos. Acércate a menos de 200 m del evento e inténtalo de nuevo.';
+
+  @override
+  String get checkInOutsideTimeWindow =>
+      'El check-in solo está disponible durante el evento, con 30 minutos de margen antes y después.';
+
+  @override
+  String get checkInLowAccuracy =>
+      'La ubicación no es suficientemente precisa. Busca un lugar con mejor señal GPS e inténtalo de nuevo.';
+
+  @override
+  String get checkInNoLocation =>
+      'Este evento no tiene ubicación y no se puede hacer check-in.';
+
+  @override
+  String get checkInInvalidRequest =>
+      'Los datos del check-in no son válidos. Inténtalo de nuevo.';
+
+  @override
+  String get checkInSessionRequired =>
+      'Inicia sesión para confirmar tu asistencia.';
+
+  @override
+  String get checkInNotFound =>
+      'No se ha encontrado el evento. Vuelve a abrir su ficha.';
+
+  @override
+  String get checkInNetworkError =>
+      'No se ha podido conectar para confirmar la asistencia. Inténtalo de nuevo.';
+
+  @override
+  String get checkInResponseError =>
+      'No se ha podido interpretar la respuesta del check-in. Inténtalo de nuevo.';
+
+  @override
+  String get checkInError =>
+      'No se ha podido confirmar la asistencia. Inténtalo de nuevo.';
+
+  @override
+  String get checkInLocationRequired =>
+      'Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.';
 }

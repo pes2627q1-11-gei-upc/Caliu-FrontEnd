@@ -22,10 +22,14 @@ class SearchScreen extends StatefulWidget {
     this.api,
     this.favorites,
     this.homeHeader,
+    this.initialLocation,
   });
 
   final SearchRadius? radius;
   final EventsApi? api;
+
+  /// Localitat triada al mapa. Sense valor, conserva la cerca habitual.
+  final EventLocation? initialLocation;
 
   /// Per defecte, [FavoritesController.shared].
   final FavoritesController? favorites;
@@ -78,6 +82,8 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
+    _comarcaController.text = widget.initialLocation?.comarca ?? '';
+    _municipalityController.text = widget.initialLocation?.municipality ?? '';
     _draftRadius = (_radius.radiusKm ?? _initialRadiusKm)
         .clamp(_selectorMinKm, _selectorMaxKm)
         .roundToDouble();

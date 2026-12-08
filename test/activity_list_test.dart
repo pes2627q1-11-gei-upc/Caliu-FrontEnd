@@ -324,6 +324,16 @@ void main() {
 
     // Compte (per defecte): el perfil i l'estat del servidor.
     expect(find.text('Nuria_42'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Estat del servidor'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Estat del servidor'), findsOneWidget);
 
     await tester.tap(find.text('Guardats'));

@@ -1,5 +1,25 @@
 {
   "@@locale": "ca",
+  "notificationSettingsTitle": "Notificacions",
+  "@notificationSettingsTitle": {
+    "description": "Títol de la secció de preferències de notificació del perfil"
+  },
+  "notificationSettingsNearbyEvents": "Esdeveniments propers",
+  "@notificationSettingsNearbyEvents": {
+    "description": "Interruptor de notificacions d'esdeveniments propers"
+  },
+  "notificationSettingsChatMessages": "Missatges del xat",
+  "@notificationSettingsChatMessages": {
+    "description": "Interruptor de notificacions de missatges del xat"
+  },
+  "notificationSettingsLoadError": "No s’han pogut carregar les preferències de notificació. Torna-ho a provar.",
+  "@notificationSettingsLoadError": {
+    "description": "Error en carregar les preferències de notificació"
+  },
+  "notificationSettingsSaveError": "No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.",
+  "@notificationSettingsSaveError": {
+    "description": "Error en desar una notificació després de revertir el canvi optimista"
+  },
   "appTitle": "Caliu",
   "@appTitle": {
     "description": "Títol de l'aplicació"
@@ -31,6 +51,34 @@
   "languageSaveError": "No s’ha pogut desar l’idioma. Torna-ho a provar.",
   "@languageSaveError": {
     "description": "Error en desar la tria del selector d’idioma"
+  },
+  "locationPrefTitle": "Usar la meva ubicació",
+  "@locationPrefTitle": {
+    "description": "Títol de l'interruptor d'ubicació al perfil (#301)"
+  },
+  "locationPrefOnSubtitle": "El mapa es centra on ets.",
+  "@locationPrefOnSubtitle": {
+    "description": "Subtítol quan l'ús de la ubicació està activat"
+  },
+  "locationPrefOffSubtitle": "Desactivada: el mapa funciona sense ubicació.",
+  "@locationPrefOffSubtitle": {
+    "description": "Subtítol quan l'ús de la ubicació està desactivat"
+  },
+  "locationPrefOsNote": "Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.",
+  "@locationPrefOsNote": {
+    "description": "Avís que el permís d'ubicació el gestiona el sistema operatiu"
+  },
+  "locationPrefOpenSettings": "Obrir configuració del sistema",
+  "@locationPrefOpenSettings": {
+    "description": "Botó per obrir la configuració del sistema des del perfil"
+  },
+  "locationSaveError": "No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.",
+  "@locationSaveError": {
+    "description": "Error en desar l'interruptor d'ubicació"
+  },
+  "mapBannerDisabledByUser": "Has desactivat la ubicació. Pots tornar-la a activar al Perfil.",
+  "@mapBannerDisabledByUser": {
+    "description": "Banner del mapa quan l'usuari ha desactivat la ubicació a l'app"
   },
   "profileSessionReadError": "No s’ha pogut llegir la sessió desada al dispositiu.",
   "@profileSessionReadError": {
@@ -181,6 +229,42 @@
   "profileSigningOut": "Tancant sessió…",
   "@profileSigningOut": {
     "description": "Text de la interfície: profileSigningOut."
+  },
+  "profileDeleteAccount": "Elimina el compte",
+  "@profileDeleteAccount": {
+    "description": "Botó per eliminar el compte (H.U #33)."
+  },
+  "profileDeletingAccount": "Eliminant el compte…",
+  "@profileDeletingAccount": {
+    "description": "Text del botó mentre s’elimina el compte."
+  },
+  "profileDeleteAccountTitle": "Vols eliminar el compte?",
+  "@profileDeleteAccountTitle": {
+    "description": "Títol de la primera confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountBody": "S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.",
+  "@profileDeleteAccountBody": {
+    "description": "Text de la primera confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountContinue": "Continua",
+  "@profileDeleteAccountContinue": {
+    "description": "Botó per passar a la segona confirmació."
+  },
+  "profileDeleteAccountConfirmTitle": "N’estàs segur?",
+  "@profileDeleteAccountConfirmTitle": {
+    "description": "Títol de la segona confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountConfirmBody": "És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.",
+  "@profileDeleteAccountConfirmBody": {
+    "description": "Text de la segona confirmació per eliminar el compte."
+  },
+  "profileDeleteAccountConfirm": "Elimina definitivament",
+  "@profileDeleteAccountConfirm": {
+    "description": "Botó final per eliminar el compte."
+  },
+  "profileAccountDeleted": "S’ha eliminat el compte",
+  "@profileAccountDeleted": {
+    "description": "Avís després d’eliminar el compte."
   },
   "profileAccessAccount": "Accedeix al teu compte",
   "@profileAccessAccount": {
@@ -658,6 +742,10 @@
   "@mapComarcaLabel": {
     "description": "Text de la interfície: mapComarcaLabel."
   },
+  "mapLocalityHint": "Comarca o municipi",
+  "@mapLocalityHint": {
+    "description": "Text de la interfície: mapLocalityHint."
+  },
   "mapMunicipalityLabel": "Municipi",
   "@mapMunicipalityLabel": {
     "description": "Text de la interfície: mapMunicipalityLabel."
@@ -674,7 +762,11 @@
   "@mapLocationsLoadError": {
     "description": "Text de la interfície: mapLocationsLoadError."
   },
-  "mapNoEventsForPlace": "Cap esdeveniment amb ubicació per a aquesta localitat.",
+  "mapNoEventsForPlace": "No hi ha esdeveniments en aquesta localitat.",
+  "mapNoCoordinatesForPlace": "Els esdeveniments d'aquesta localitat no tenen coordenades per mostrar-los al mapa.",
+  "@mapNoCoordinatesForPlace": {
+    "description": "Estat buit del mapa quan hi ha esdeveniments però cap té coordenades."
+  },
   "@mapNoEventsForPlace": {
     "description": "Text de la interfície: mapNoEventsForPlace."
   },
@@ -1085,6 +1177,10 @@
   "achievementsRetry": "Tornar a provar",
   "@achievementsRetry": {
     "description": "Text de la interfície: achievementsRetry."
+  },
+  "achievementsRefresh": "Actualitza",
+  "@achievementsRefresh": {
+    "description": "Botó per tornar a carregar el progrés dels assoliments (tasca #251)."
   },
   "achievementsEmpty": "Encara no hi ha assoliments disponibles",
   "@achievementsEmpty": {
@@ -1807,6 +1903,14 @@
   "@authLogoutError": {
     "description": "Text de la interfície: authLogoutError."
   },
+  "authDeleteAccountError": "No s’ha pogut eliminar el compte. Torna-ho a provar.",
+  "@authDeleteAccountError": {
+    "description": "Error en eliminar el compte."
+  },
+  "authDeleteAccountWrongPassword": "La contrasenya no és correcta.",
+  "@authDeleteAccountWrongPassword": {
+    "description": "Error en eliminar el compte amb una contrasenya incorrecta (403)."
+  },
   "eventsLocationsFormatError": "Resposta inesperada del catàleg de localitats",
   "@eventsLocationsFormatError": {
     "description": "Text de la interfície: eventsLocationsFormatError."
@@ -2371,5 +2475,98 @@
   "registerTermsSuffix": ".",
   "@registerTermsSuffix": {
     "description": "Text de la interfície: registerTermsSuffix."
+  },
+  "calendarTitle": "Calendari",
+  "calendarLogin": "Inicia sessió per veure el teu calendari",
+  "calendarLoadError": "No s’ha pogut carregar el calendari. Torna-ho a provar.",
+  "calendarEmptyMonth": "Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».",
+  "calendarEmptyDay": "No tens esdeveniments per a aquest dia.",
+  "calendarEventSource": "Preferits i «Hi aniré»",
+  "calendarEventCount": "{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}",
+  "@calendarTitle": {
+    "description": "Calendari d’interaccions: calendarTitle."
+  },
+  "@calendarLogin": {
+    "description": "Calendari d’interaccions: calendarLogin."
+  },
+  "@calendarLoadError": {
+    "description": "Calendari d’interaccions: calendarLoadError."
+  },
+  "@calendarEmptyMonth": {
+    "description": "Calendari d’interaccions: calendarEmptyMonth."
+  },
+  "@calendarEmptyDay": {
+    "description": "Calendari d’interaccions: calendarEmptyDay."
+  },
+  "@calendarEventSource": {
+    "description": "Calendari d’interaccions: calendarEventSource."
+  },
+  "@calendarEventCount": {
+    "description": "Calendari d’interaccions: calendarEventCount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInButton": "Fer check-in",
+  "@checkInButton": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInLoading": "Verificant assistència…",
+  "@checkInLoading": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInConfirmed": "Assistència confirmada!",
+  "@checkInConfirmed": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInAlreadyConfirmed": "La teva assistència ja estava confirmada.",
+  "@checkInAlreadyConfirmed": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInTooFar": "Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.",
+  "@checkInTooFar": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInOutsideTimeWindow": "El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.",
+  "@checkInOutsideTimeWindow": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInLowAccuracy": "La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.",
+  "@checkInLowAccuracy": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInNoLocation": "Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.",
+  "@checkInNoLocation": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInInvalidRequest": "Les dades del check-in no són vàlides. Torna-ho a provar.",
+  "@checkInInvalidRequest": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInSessionRequired": "Inicia sessió per confirmar la teva assistència.",
+  "@checkInSessionRequired": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInNotFound": "No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.",
+  "@checkInNotFound": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInNetworkError": "No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.",
+  "@checkInNetworkError": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInResponseError": "No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.",
+  "@checkInResponseError": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInError": "No s’ha pogut confirmar l’assistència. Torna-ho a provar.",
+  "@checkInError": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.",
+  "@checkInLocationRequired": {
+    "description": "Check-in de l’esdeveniment (#246 / #247)."
   }
 }

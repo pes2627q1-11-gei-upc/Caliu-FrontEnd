@@ -130,6 +130,11 @@ class AuthApi {
         ),
         'PATCH' => _client.patch(uri, headers: headers, body: jsonEncode(body)),
         'PUT' => _client.put(uri, headers: headers, body: jsonEncode(body)),
+        'DELETE' => _client.delete(
+          uri,
+          headers: headers,
+          body: body == null ? null : jsonEncode(body),
+        ),
         _ => throw StateError('Mètode HTTP no admès'),
       };
       return await request.timeout(const Duration(seconds: 15));
@@ -329,5 +334,27 @@ class AuthApi {
     if (response.statusCode != 204 && response.statusCode != 401) {
       _requireSuccess(response, 204, 'i18n.authLogoutError');
     }
+  }
+
+  /// Elimina el compte i totes les seves dades (`DELETE /users/me`, H.U #33,
+  /// tasca #306 del backend). El backend demana tornar a confirmar la
+  /// identitat amb la contrasenya (`{ "password" }`): si no és correcta,
+  /// respon 403. Un 401 vol dir que la sessió ja no és vàlida i el compte no
+  /// s'ha tocat.
+  Future<void> deleteAccount(String token, {required String password}) async {
+    final response = await _send(
+      'DELETE',
+      '/users/me',
+      token: token,
+      body: {'password': password},
+    );
+    if (response.statusCode == 200) return;
+    if (response.statusCode == 403) {
+      throw const AuthApiException(
+        'i18n.authDeleteAccountWrongPassword',
+        statusCode: 403,
+      );
+    }
+    _requireSuccess(response, 204, 'i18n.authDeleteAccountError');
   }
 }

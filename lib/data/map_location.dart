@@ -2,6 +2,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import 'location_preference.dart';
+
 /// Accés a GPS i permisos del mapa. Injectable als tests.
 class MapLocationService {
   MapLocationService({
@@ -13,7 +15,9 @@ class MapLocationService {
     Future<bool> Function()? wasPermissionRequested,
     Future<void> Function()? markPermissionRequested,
     FlutterSecureStorage? storage,
-  }) : _isServiceEnabled =
+    LocationPreference? preference,
+  }) : preference = preference ?? LocationPreference.shared,
+       _isServiceEnabled =
            isServiceEnabled ?? Geolocator.isLocationServiceEnabled,
        _checkPermission = checkPermission ?? Geolocator.checkPermission,
        _requestPermission = requestPermission ?? Geolocator.requestPermission,
@@ -28,6 +32,9 @@ class MapLocationService {
 
   static const _askedKey = 'map_location_permission_asked';
 
+  /// Preferència «usar la meva ubicació» (#301): si és false, no es llegeix GPS.
+  final LocationPreference preference;
+
   final Future<bool> Function() _isServiceEnabled;
   final Future<LocationPermission> Function() _checkPermission;
   final Future<LocationPermission> Function() _requestPermission;
@@ -40,9 +47,24 @@ class MapLocationService {
 
   Future<LocationPermission> checkPermission() => _checkPermission();
 
-  Future<LocationPermission> requestPermission() => _requestPermission();
+  /// Carrega la preferència i diu si es pot llegir la ubicació del dispositiu.
+  Future<bool> isLocationAllowed() async {
+    await preference.load();
+    return preference.enabled;
+  }
 
-  Future<LatLng> currentPosition() => _currentPosition();
+  Future<LocationPermission> requestPermission() async {
+    if (!await isLocationAllowed()) return LocationPermission.denied;
+    return _requestPermission();
+  }
+
+  /// Únic punt de lectura de posició del mapa: respecta la preferència.
+  Future<LatLng> currentPosition() async {
+    if (!await isLocationAllowed()) {
+      throw StateError('i18n.mapBannerDisabledByUser');
+    }
+    return _currentPosition();
+  }
 
   Future<bool> openAppSettings() => _openAppSettings();
 
