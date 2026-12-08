@@ -2,15 +2,46 @@ import 'package:flutter/foundation.dart';
 
 import 'event_chat_api.dart';
 
+/// Missatge propi que encara no ha confirmat el servidor (tasca #260).
+class EventChatPending {
+  const EventChatPending({
+    required this.localId,
+    required this.text,
+    required this.createdAt,
+    this.failed = false,
+  });
+
+  /// Identificador local (no és l'id del servidor).
+  final String localId;
+  final String text;
+  final DateTime createdAt;
+
+  /// L'enviament ha fallat: es pot tornar a provar.
+  final bool failed;
+
+  EventChatPending copyWith({required bool failed}) => EventChatPending(
+    localId: localId,
+    text: text,
+    createdAt: createdAt,
+    failed: failed,
+  );
+}
+
 /// Estat de la sala de xat d'un esdeveniment (H.U #64, tasca #261).
 ///
 /// Manté els missatges en ordre cronològic (del més antic al més nou),
 /// sense duplicats, i carrega les pàgines anteriors de l'historial.
 class EventChatController extends ChangeNotifier {
-  EventChatController({required this.eventId, required this._api, this.room});
+  EventChatController({
+    required this.eventId,
+    required this._api,
+    this.room,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
 
   final String eventId;
   final EventChatApi _api;
+  final DateTime Function() _clock;
 
   /// Sala de `GET /events/{id}/chat` (participants).
   EventChatRoom? room;
@@ -25,11 +56,16 @@ class EventChatController extends ChangeNotifier {
   bool _olderFailed = false;
   EventChatException? _error;
   bool _disposed = false;
+  final List<EventChatPending> _pending = [];
+  int _nextLocalId = 0;
 
   /// Missatges en ordre cronològic.
   List<EventChatMessage> get messages => _messages;
 
   String? get currentUserId => _currentUserId;
+
+  /// Missatges propis en curs d'enviament (o que han fallat), en ordre.
+  List<EventChatPending> get pending => List.unmodifiable(_pending);
 
   bool get isLoading => _loading;
 
@@ -117,6 +153,63 @@ class EventChatController extends ChangeNotifier {
       }),
     );
     _notify();
+  }
+
+  /// Envia un missatge (tasca #260). Es mostra a l'instant com a pendent i,
+  /// quan el servidor el confirma, passa a l'historial. Si falla, queda
+  /// marcat per tornar-lo a provar i es retorna l'error.
+  Future<EventChatException?> send(String text) async {
+    final clean = text.trim();
+    if (clean.isEmpty || _disposed) return null;
+    if (clean.runes.length > maxEventChatMessageLength) {
+      return const EventChatException(EventChatFailure.invalidText);
+    }
+    final pending = EventChatPending(
+      localId: 'pending-${_nextLocalId++}',
+      text: clean,
+      createdAt: _clock(),
+    );
+    _pending.add(pending);
+    _notify();
+    return _deliver(pending);
+  }
+
+  /// Torna a enviar un missatge que havia fallat.
+  Future<EventChatException?> retry(String localId) async {
+    final index = _pending.indexWhere((p) => p.localId == localId);
+    if (index < 0 || !_pending[index].failed) return null;
+    final pending = _pending[index] = _pending[index].copyWith(failed: false);
+    _notify();
+    return _deliver(pending);
+  }
+
+  /// Descarta un missatge que no s'ha pogut enviar.
+  void discard(String localId) {
+    _pending.removeWhere((p) => p.localId == localId && p.failed);
+    _notify();
+  }
+
+  Future<EventChatException?> _deliver(EventChatPending pending) async {
+    EventChatException? error;
+    EventChatMessage? sent;
+    try {
+      sent = await _api.sendMessage(eventId, pending.text);
+    } on EventChatException catch (e) {
+      error = e;
+    } catch (_) {
+      error = const EventChatException(EventChatFailure.unknown);
+    }
+    if (_disposed) return error;
+    final index = _pending.indexWhere((p) => p.localId == pending.localId);
+    if (sent != null) {
+      if (index >= 0) _pending.removeAt(index);
+      _currentUserId ??= sent.sender.id;
+      merge([sent]);
+    } else if (index >= 0) {
+      _pending[index] = pending.copyWith(failed: true);
+    }
+    _notify();
+    return error;
   }
 
   /// Missatge per id, si s'ha carregat.

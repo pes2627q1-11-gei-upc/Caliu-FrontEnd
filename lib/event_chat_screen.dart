@@ -74,14 +74,18 @@ class _EventChatScreenState extends State<EventChatScreen> {
           eventTitle: widget.eventTitle,
           room: _chat.room ?? widget.room,
         ),
-        body: Column(children: [Expanded(child: _body())]),
+        body: Column(
+          children: [
+            Expanded(child: _body()),
+            EventChatInputBar(chat: _chat),
+          ],
+        ),
       ),
     );
   }
 
   Widget _body() {
-    final messages = _chat.messages;
-    if (messages.isEmpty) {
+    if (_chat.messages.isEmpty && _chat.pending.isEmpty) {
       if (_chat.isLoading || (!_chat.isLoaded && _chat.error == null)) {
         return const Center(
           child: CircularProgressIndicator(color: CaliuColors.red),
@@ -107,7 +111,11 @@ class EventChatMessageList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rows = buildEventChatRows(chat.messages).reversed.toList();
+    final rows = buildEventChatRows(
+      chat.messages,
+      pending: chat.pending,
+      myId: chat.currentUserId,
+    ).reversed.toList();
     final showOlder = chat.hasOlder || chat.isLoadingOlder;
     return ListView.builder(
       key: const ValueKey('event-chat-list'),
@@ -155,16 +163,182 @@ class EventChatMessageList extends StatelessWidget {
             :final message,
             :final showAuthor,
             :final showAvatar,
+            :final pending,
           ) =>
             EventChatMessageTile(
               key: ValueKey('event-chat-message-${message.id}'),
               message: message,
-              isMine: chat.isMine(message),
+              isMine: pending != null || chat.isMine(message),
               showAuthor: showAuthor,
               showAvatar: showAvatar,
+              sendState: pending == null
+                  ? EventChatSendState.sent
+                  : pending.failed
+                  ? EventChatSendState.failed
+                  : EventChatSendState.sending,
+              onRetry: pending == null
+                  ? null
+                  : () => _retry(context, pending.localId),
             ),
         };
       },
+    );
+  }
+
+  Future<void> _retry(BuildContext context, String localId) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
+    final error = await chat.retry(localId);
+    if (error != null) showEventChatError(messenger, strings, error.message);
+  }
+}
+
+/// Explica un error del xat amb un SnackBar.
+void showEventChatError(
+  ScaffoldMessengerState? messenger,
+  AppLocalizations strings,
+  String message,
+) {
+  messenger
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(localizeMessage(strings, message))));
+}
+
+/// Camp de text i botó d'enviar (tasca #260).
+class EventChatInputBar extends StatefulWidget {
+  const EventChatInputBar({super.key, required this.chat});
+
+  final EventChatController chat;
+
+  @override
+  State<EventChatInputBar> createState() => _EventChatInputBarState();
+}
+
+class _EventChatInputBarState extends State<EventChatInputBar> {
+  final TextEditingController _input = TextEditingController();
+  final FocusNode _focus = FocusNode();
+
+  /// El comptador de caràcters només surt quan s'acosta al límit.
+  static const _counterFrom = maxEventChatMessageLength - 100;
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final text = _input.text;
+    if (text.trim().isEmpty) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
+    _input.clear();
+    _focus.requestFocus();
+    final error = await widget.chat.send(text);
+    if (error == null) return;
+    if (error.failure == EventChatFailure.invalidText && mounted) {
+      // No s'ha enviat ni s'ha afegit a la llista: es recupera el text.
+      _input.text = text;
+    }
+    showEventChatError(messenger, strings, error.message);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final enabled = widget.chat.isLoaded;
+    return Material(
+      color: CaliuColors.maroonDeep,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+          child: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _input,
+            builder: (context, value, _) {
+              final canSend = enabled && value.text.trim().isNotEmpty;
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('event-chat-input'),
+                      controller: _input,
+                      focusNode: _focus,
+                      enabled: enabled,
+                      minLines: 1,
+                      maxLines: 5,
+                      maxLength: maxEventChatMessageLength,
+                      textCapitalization: TextCapitalization.sentences,
+                      buildCounter:
+                          (
+                            context, {
+                            required currentLength,
+                            required isFocused,
+                            maxLength,
+                          }) => currentLength > _counterFrom
+                          ? Text(
+                              strings.eventChatCharacterCount(
+                                currentLength,
+                                maxLength ?? maxEventChatMessageLength,
+                              ),
+                              style: const TextStyle(color: Colors.white70),
+                            )
+                          : null,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: canSend ? (_) => _send() : null,
+                      style: const TextStyle(color: Colors.white),
+                      cursorColor: Colors.white,
+                      decoration: InputDecoration(
+                        hintText: strings.eventChatInputHint,
+                        hintStyle: const TextStyle(color: Colors.white60),
+                        filled: true,
+                        fillColor: CaliuColors.maroon,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide(
+                            color: CaliuColors.red.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide(
+                            color: CaliuColors.red.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: const BorderSide(color: CaliuColors.red),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    key: const ValueKey('event-chat-send'),
+                    tooltip: strings.eventChatSend,
+                    onPressed: canSend ? _send : null,
+                    style: IconButton.styleFrom(
+                      backgroundColor: CaliuColors.red,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: CaliuColors.red.withValues(
+                        alpha: 0.4,
+                      ),
+                      disabledForegroundColor: Colors.white70,
+                    ),
+                    icon: const Icon(Icons.send_rounded),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }
