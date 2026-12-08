@@ -259,15 +259,15 @@ class EventChatController extends ChangeNotifier {
     if (_disposed) return;
     switch (event) {
       case EventChatSocketConnected(:final userId):
-        final reconnected = _everConnected;
         _realtimeConnected = true;
         _everConnected = true;
         _reconnectAttempt = 0;
         _currentUserId ??= userId;
         _notify();
-        // Mentre no hi havia connexió poden haver arribat missatges: es
-        // recarrega l'historial persistent per omplir el buit (tasca #265).
-        if (reconnected) load();
+        // Tant en la primera connexió com en reconnectar-se, es torna a
+        // demanar l'historial i es fusiona per id: així no es perd cap
+        // missatge enviat mentre no hi havia connexió (#264 i #265).
+        if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
       case EventChatSocketDisconnected(:final isAuthFailure):
