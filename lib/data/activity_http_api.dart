@@ -7,6 +7,7 @@ import 'activity_api.dart';
 import 'attended_api.dart';
 import 'auth_session.dart';
 import 'event.dart';
+import 'events_api.dart';
 
 /// Lectura de les assistències del compte (tasca #229). Comú a l'activitat
 /// (H.U #36) i a l'historial (H.U #51), que són dues llistes de només lectura
@@ -47,7 +48,9 @@ class AttendanceHttpClient {
     try {
       response = await _client
           .get(
-            Uri.parse('$_baseUrl$path'),
+            Uri.parse(
+              '$_baseUrl$path',
+            ).replace(queryParameters: {'lang': defaultEventsLanguageCode()}),
             headers: {'authorization': 'Bearer $token'},
           )
           .timeout(_timeout);

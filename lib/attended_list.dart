@@ -10,6 +10,7 @@ import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/reload_on_locale_change.dart';
 import 'widgets/event_list_tile.dart';
 
 /// Historial complet d'esdeveniments passats als quals ha assistit l'usuari,
@@ -31,12 +32,14 @@ class AttendedList extends StatefulWidget {
   State<AttendedList> createState() => _AttendedListState();
 }
 
-class _AttendedListState extends State<AttendedList> {
+class _AttendedListState extends State<AttendedList>
+    with ReloadOnLocaleChange<AttendedList> {
   late final AttendedApi _api = widget.api ?? createAttendedApi();
 
   List<Event>? _events;
   AttendedApiException? _error;
   bool _loading = true;
+  int _request = 0;
 
   @override
   void initState() {
@@ -44,25 +47,29 @@ class _AttendedListState extends State<AttendedList> {
     _load();
   }
 
+  @override
+  void reloadForLocale() => _load();
+
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final events = await _api.fetchAttended();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = events;
         _error = null;
         _loading = false;
       });
     } on AttendedApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
         _error = const AttendedApiException('i18n.attendedLoadError');

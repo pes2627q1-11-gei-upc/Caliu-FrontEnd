@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'auth_session.dart';
 import 'event.dart';
+import 'events_api.dart';
 import 'favorite_alerts_api.dart';
 import 'favorites_api.dart';
 
@@ -32,7 +33,11 @@ class FavoritesHttpClient {
 
   /// Preferits del compte, amb l'estat de les alertes de cadascun.
   Future<List<(Event, bool)>> fetchFavorites() async {
-    final response = await _send('GET', '/users/me/favorites');
+    final response = await _send(
+      'GET',
+      '/users/me/favorites',
+      queryParameters: {'lang': defaultEventsLanguageCode()},
+    );
     _requireStatus(response, 200, 'i18n.favoritesLoadError');
     final dynamic decoded;
     try {
@@ -87,6 +92,7 @@ class FavoritesHttpClient {
     String method,
     String path, {
     Object? body,
+    Map<String, String>? queryParameters,
   }) async {
     final String? token;
     try {
@@ -101,7 +107,8 @@ class FavoritesHttpClient {
       'authorization': 'Bearer $token',
       if (body != null) 'content-type': 'application/json',
     };
-    final uri = Uri.parse('$_baseUrl$path');
+    final uri = Uri.parse('$_baseUrl$path')
+        .replace(queryParameters: queryParameters);
     final encoded = body == null ? null : jsonEncode(body);
     try {
       final request = switch (method) {

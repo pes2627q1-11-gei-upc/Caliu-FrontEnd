@@ -55,6 +55,7 @@ class RecommendationsApi {
             'lat': lat.toStringAsFixed(4),
             'lng': lng.toStringAsFixed(4),
           },
+          'lang': defaultEventsLanguageCode(),
           'page': '$page',
           'limit': '$safeLimit',
         },
