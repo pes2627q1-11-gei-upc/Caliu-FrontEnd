@@ -7,11 +7,7 @@ import 'event_chat_api.dart';
 /// Manté els missatges en ordre cronològic (del més antic al més nou),
 /// sense duplicats, i carrega les pàgines anteriors de l'historial.
 class EventChatController extends ChangeNotifier {
-  EventChatController({
-    required this.eventId,
-    required this._api,
-    this.room,
-  });
+  EventChatController({required this.eventId, required this._api, this.room});
 
   final String eventId;
   final EventChatApi _api;
