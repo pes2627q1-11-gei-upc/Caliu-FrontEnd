@@ -130,6 +130,19 @@ void _expectEntry(WidgetTester tester, String title, String subtitle) {
   expect((entry.subtitle! as Text).data, subtitle);
 }
 
+Future<void> _expectOnAccountList(WidgetTester tester, String text) async {
+  final finder = find.text(text);
+  await tester.scrollUntilVisible(
+    finder,
+    120,
+    scrollable: find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  expect(finder, findsOneWidget);
+}
+
 void _expectSelected(WidgetTester tester, String label) {
   final option = tester.widget<ListTile>(_option(label));
   expect((option.trailing! as Icon).icon, Icons.check);
@@ -305,12 +318,7 @@ void main() {
     expect(find.text('Account'), findsOneWidget);
     expect(find.text('Access your account'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Server status'),
-      200,
-      scrollable: _accountScrollable,
-    );
-    expect(find.text('Server status'), findsOneWidget);
+    await _expectOnAccountList(tester, 'Server status');
   });
   testWidgets('Perfil i navegació es mostren en castellà', (tester) async {
     final locales = await _controller();
@@ -320,11 +328,6 @@ void main() {
     expect(find.text('Cuenta'), findsOneWidget);
     expect(find.text('Accede a tu cuenta'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Estado del servidor'),
-      200,
-      scrollable: _accountScrollable,
-    );
-    expect(find.text('Estado del servidor'), findsOneWidget);
+    await _expectOnAccountList(tester, 'Estado del servidor');
   });
 }

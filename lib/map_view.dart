@@ -8,6 +8,7 @@ import 'data/event.dart';
 import 'data/event_marker_icons.dart';
 import 'data/event_query.dart';
 import 'data/events_api.dart';
+import 'data/locality_catalog.dart';
 import 'data/map_event_markers.dart';
 import 'data/map_location.dart';
 import 'data/search_radius.dart';
@@ -111,13 +112,19 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
 
   /// Cerca manual comarca/municipi (mode sense ubicació).
   List<EventLocation> _placeCatalog = const [];
-  bool _placeCatalogLoading = false;
-  String? _placeCatalogError;
   String _filterComarca = '';
   String _filterMunicipality = '';
 
   static const double _initialZoom = 14;
   static const double _cataloniaZoom = 7.5;
+
+  /// Catàleg complet de municipis (asset). El de l'API només alinea noms.
+  LocalityCatalog? _localities;
+  bool _localitiesLoading = false;
+  String? _localitiesError;
+  LocalityOption? _selectedLocality;
+  bool _placeHasNoEvents = false;
+  bool _placeHasNoCoordinates = false;
 
   CameraPosition? _lastCamera;
   LatLngBounds? _loadedBounds;
@@ -221,14 +228,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       forceRequestEvenIfAsked: false,
     );
     if (!mounted) return;
-    _loadedBounds = null;
-    _loadedZoom = null;
-    _confirmedEmptyBounds = null;
-    if (_hasPlaceFilter) {
-      await _loadForPlaceFilter(notifyIfEmpty: false);
-    } else {
-      await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
-    }
+    await _reloadKeepingPlace();
   }
 
   /// En tornar de Configuració: si encara érem sense ubicació, recomprova el permís.
@@ -323,6 +323,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     );
     if (!mounted) return;
     if (_showManualPlaceSearch) {
+      unawaited(_ensureLocalities());
       unawaited(_ensurePlaceCatalog());
     }
     setState(() => _mapReadyToShow = true);
@@ -349,9 +350,13 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         if (result.mode == _LocationMode.user) {
           _filterComarca = '';
           _filterMunicipality = '';
+          _selectedLocality = null;
+          _placeHasNoEvents = false;
+          _placeHasNoCoordinates = false;
         }
       });
       if (_showManualPlaceSearch) {
+        unawaited(_ensureLocalities());
         unawaited(_ensurePlaceCatalog());
       }
       await _moveCameraToFocus();
@@ -478,6 +483,12 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }
 
   Future<void> _moveCameraToFocus() async {
+    if (_selectedLocality != null &&
+        _locationMode != _LocationMode.user &&
+        _hasPlaceFilter) {
+      await _centerOnLocality(_selectedLocality!);
+      return;
+    }
     final controller = mapController;
     if (controller == null) return;
     try {
@@ -536,66 +547,137 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       await _offerOpenSettings();
     }
     if (!mounted) return;
+    await _reloadKeepingPlace();
+  }
+
+  Future<void> _reloadKeepingPlace() async {
     _loadedBounds = null;
     _loadedZoom = null;
     _confirmedEmptyBounds = null;
     if (_hasPlaceFilter) {
-      await _loadForPlaceFilter(notifyIfEmpty: false);
+      final selected = _selectedLocality;
+      if (selected != null) await _centerOnLocality(selected);
+      await _loadForPlaceFilter();
     } else {
       await _loadAroundFocus(focus: _focus, notifyIfEmpty: false);
     }
   }
 
-  Future<void> _ensurePlaceCatalog() async {
-    if (_placeCatalogLoading || _placeCatalog.isNotEmpty) return;
+  Future<void> _ensureLocalities() async {
+    if (_localitiesLoading || _localities != null) return;
     setState(() {
-      _placeCatalogLoading = true;
-      _placeCatalogError = null;
+      _localitiesLoading = true;
+      _localitiesError = null;
     });
     try {
-      final rows = await _eventsApi.fetchLocations();
+      final catalog = await LocalityCatalog.load();
       if (!mounted) return;
       setState(() {
-        _placeCatalog = rows;
-        _placeCatalogLoading = false;
+        _localities = catalog;
+        _localitiesLoading = false;
       });
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _placeCatalogLoading = false;
-        _placeCatalogError = 'i18n.mapLocationsLoadError';
+        _localitiesLoading = false;
+        _localitiesError = 'i18n.mapLocationsLoadError';
       });
     }
   }
 
-  Future<void> _onPlaceFilterChanged({
-    String? comarca,
-    String? municipality,
-  }) async {
+  /// Noms tal com els té l'API, per casar articles («l'Hospitalet»).
+  Future<void>? _placeCatalogFuture;
+
+  Future<void> _ensurePlaceCatalog() {
+    if (_placeCatalog.isNotEmpty) return Future.value();
+    final pending = _placeCatalogFuture;
+    if (pending != null) return pending;
+    final run = _loadPlaceCatalog();
+    _placeCatalogFuture = run;
+    return run;
+  }
+
+  Future<void> _loadPlaceCatalog() async {
+    try {
+      final rows = await _eventsApi.fetchLocations();
+      if (!mounted) return;
+      setState(() => _placeCatalog = rows);
+    } catch (_) {
+      _placeCatalogFuture = null;
+    }
+  }
+
+  Future<void> _onLocalitySelected(LocalityOption option) async {
+    await _ensurePlaceCatalog();
+    if (!mounted) return;
+    final query = resolvePlaceQuery(option, _placeCatalog);
     setState(() {
-      if (comarca != null) {
-        _filterComarca = comarca;
-        _filterMunicipality = '';
-      }
-      if (municipality != null) {
-        _filterMunicipality = municipality;
-      }
-      if (_filterComarca.isEmpty && _filterMunicipality.isEmpty) {
-        _focus = _cataloniaCenter;
-      }
+      _selectedLocality = option;
+      _filterComarca = query.comarca;
+      _filterMunicipality = query.municipality ?? '';
+      _placeHasNoEvents = false;
+      _placeHasNoCoordinates = false;
       _loadedBounds = null;
       _loadedZoom = null;
       _confirmedEmptyBounds = null;
     });
-    if (!_hasPlaceFilter) {
-      await _moveCameraToFocus();
-      if (mounted) await _reloadForVisibleRegion(force: true);
-      return;
-    }
-    await _loadForPlaceFilter(notifyIfEmpty: true);
+    await _centerOnLocality(option);
+    if (!mounted) return;
+    await _loadForPlaceFilter();
   }
 
-  Future<void> _loadForPlaceFilter({bool notifyIfEmpty = false}) async {
+  Future<void> _clearPlaceFilter() async {
+    setState(() {
+      _selectedLocality = null;
+      _filterComarca = '';
+      _filterMunicipality = '';
+      _placeHasNoEvents = false;
+      _placeHasNoCoordinates = false;
+      _focus = _cataloniaCenter;
+      _loadedBounds = null;
+      _loadedZoom = null;
+      _confirmedEmptyBounds = null;
+    });
+    await _moveCameraToFocus();
+    if (mounted) await _reloadForVisibleRegion(force: true);
+  }
+
+  /// Municipi: punt oficial, zoom 12. Comarca: requadre dels seus municipis.
+  Future<void> _centerOnLocality(LocalityOption option) async {
+    final controller = mapController;
+    if (option.isComarca) {
+      final bounds = LatLngBounds(
+        southwest: LatLng(option.south!, option.west!),
+        northeast: LatLng(option.north!, option.east!),
+      );
+      _focus = _boundsCenter(bounds);
+      _lastCamera = CameraPosition(target: _focus, zoom: _cataloniaZoom);
+      if (controller == null) return;
+      try {
+        await controller.animateCamera(
+          CameraUpdate.newLatLngBounds(bounds, 32),
+        );
+      } catch (_) {
+        // El mapa pot no estar llest encara.
+      }
+      return;
+    }
+    _focus = LatLng(option.lat!, option.lng!);
+    _lastCamera = CameraPosition(
+      target: _focus,
+      zoom: localityMunicipalityZoom,
+    );
+    if (controller == null) return;
+    try {
+      await controller.animateCamera(
+        CameraUpdate.newLatLngZoom(_focus, localityMunicipalityZoom),
+      );
+    } catch (_) {
+      // El mapa pot no estar llest encara.
+    }
+  }
+
+  Future<void> _loadForPlaceFilter() async {
     if (!mounted || !_hasPlaceFilter) return;
     final generation = ++_loadGeneration;
     _eventsRequestInFlight = true;
@@ -628,12 +710,9 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         );
         _selected = selectionAfterReload(_selected, _eventsById);
         _eventsRequestInFlight = false;
+        _placeHasNoEvents = page.items.isEmpty;
+        _placeHasNoCoordinates = page.items.isNotEmpty && withLocation.isEmpty;
       });
-      if (withLocation.isNotEmpty) {
-        await _fitEvents(withLocation);
-      } else if (notifyIfEmpty) {
-        _showMessage('i18n.mapNoEventsForPlace');
-      }
     } on EventsApiException catch (e) {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
@@ -642,39 +721,6 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       if (!mounted || generation != _loadGeneration) return;
       _eventsRequestInFlight = false;
       _showMessage('i18n.mapEventsLoadError');
-    }
-  }
-
-  Future<void> _fitEvents(List<Event> events) async {
-    final points = events.map((e) => e.location).whereType<LatLng>().toList();
-    if (points.isEmpty) return;
-    if (points.length == 1) {
-      _focus = points.single;
-      await _moveCameraToFocus();
-      return;
-    }
-    var minLat = points.first.latitude;
-    var maxLat = points.first.latitude;
-    var minLng = points.first.longitude;
-    var maxLng = points.first.longitude;
-    for (final p in points.skip(1)) {
-      minLat = minLat < p.latitude ? minLat : p.latitude;
-      maxLat = maxLat > p.latitude ? maxLat : p.latitude;
-      minLng = minLng < p.longitude ? minLng : p.longitude;
-      maxLng = maxLng > p.longitude ? maxLng : p.longitude;
-    }
-    final bounds = LatLngBounds(
-      southwest: LatLng(minLat, minLng),
-      northeast: LatLng(maxLat, maxLng),
-    );
-    _focus = _boundsCenter(bounds);
-    _lastCamera = CameraPosition(target: _focus, zoom: _initialZoom);
-    final controller = mapController;
-    if (controller == null) return;
-    try {
-      await controller.animateCamera(CameraUpdate.newLatLngBounds(bounds, 48));
-    } catch (_) {
-      await _moveCameraToFocus();
     }
   }
 
@@ -830,7 +876,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }) async {
     if (!mounted || _radius.locating) return;
     if (_hasPlaceFilter) {
-      await _loadForPlaceFilter(notifyIfEmpty: notifyIfEmpty);
+      await _loadForPlaceFilter();
       return;
     }
     final selectedCenter = _radius.center;
@@ -1066,63 +1112,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }
 
   Widget _buildManualPlaceSearch() {
-    final comarques =
-        _placeCatalog
-            .map((row) => row.comarca)
-            .where((name) => name.isNotEmpty)
-            .toSet()
-            .toList()
-          ..sort();
-    final municipis =
-        _placeCatalog
-            .where(
-              (row) => _filterComarca.isEmpty || row.comarca == _filterComarca,
-            )
-            .map((row) => row.municipality)
-            .where((name) => name.isNotEmpty)
-            .toSet()
-            .toList()
-          ..sort();
-
-    DropdownButtonFormField<String> selector({
-      required Key key,
-      required String label,
-      required String value,
-      required List<String> options,
-      required String emptyLabel,
-      required ValueChanged<String?> onChanged,
-    }) {
-      final available = [
-        if (value.isNotEmpty && !options.contains(value)) value,
-        ...options,
-      ];
-      return DropdownButtonFormField<String>(
-        key: key,
-        initialValue: value,
-        isExpanded: true,
-        dropdownColor: Colors.white,
-        style: const TextStyle(color: CaliuColors.maroonDeep, fontSize: 14),
-        decoration: InputDecoration(
-          labelText: label,
-          isDense: true,
-          filled: true,
-          fillColor: Colors.white,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 10,
-          ),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-        ),
-        items: [
-          DropdownMenuItem(value: '', child: Text(emptyLabel)),
-          ...available.map(
-            (name) => DropdownMenuItem(value: name, child: Text(name)),
-          ),
-        ],
-        onChanged: _placeCatalogLoading ? null : onChanged,
-      );
-    }
-
+    final catalog = _localities;
     return Material(
       key: const ValueKey('map-manual-place-search'),
       color: CaliuColors.beige,
@@ -1131,47 +1121,89 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: selector(
-                    key: const ValueKey('map-comarca-dropdown'),
-                    label: AppLocalizations.of(context).mapComarcaLabel,
-                    value: _filterComarca,
-                    options: comarques,
-                    emptyLabel: AppLocalizations.of(context).mapAllComarques,
-                    onChanged: (v) =>
-                        unawaited(_onPlaceFilterChanged(comarca: v ?? '')),
+            Autocomplete<LocalityOption>(
+              displayStringForOption: (option) => option.label,
+              optionsBuilder: (value) {
+                if (catalog == null) {
+                  return const Iterable<LocalityOption>.empty();
+                }
+                return catalog.suggest(value.text);
+              },
+              onSelected: (option) {
+                FocusManager.instance.primaryFocus?.unfocus();
+                unawaited(_onLocalitySelected(option));
+              },
+              fieldViewBuilder: (context, controller, focusNode, onSubmitted) {
+                final l10n = AppLocalizations.of(context);
+                return TextField(
+                  key: const ValueKey('map-locality-field'),
+                  controller: controller,
+                  focusNode: focusNode,
+                  style: const TextStyle(
+                    color: CaliuColors.maroonDeep,
+                    fontSize: 14,
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: selector(
-                    key: const ValueKey('map-municipality-dropdown'),
-                    label: AppLocalizations.of(context).mapMunicipalityLabel,
-                    value: _filterMunicipality,
-                    options: municipis,
-                    emptyLabel: AppLocalizations.of(context)
-                        .mapAllMunicipalities,
-                    onChanged: (v) =>
-                        unawaited(_onPlaceFilterChanged(municipality: v ?? '')),
+                  decoration: InputDecoration(
+                    hintText: l10n.mapLocalityHint,
+                    isDense: true,
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    suffixIcon: ListenableBuilder(
+                      listenable: controller,
+                      builder: (context, _) {
+                        if (controller.text.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        return IconButton(
+                          tooltip: l10n.searchClear,
+                          onPressed: () {
+                            controller.clear();
+                            unawaited(_clearPlaceFilter());
+                          },
+                          icon: const Icon(Icons.close, size: 18),
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
+                  onChanged: (text) {
+                    final selected = _selectedLocality;
+                    if (selected != null && text != selected.label) {
+                      unawaited(_clearPlaceFilter());
+                    }
+                  },
+                  onSubmitted: (_) => onSubmitted(),
+                );
+              },
             ),
-            if (_placeCatalogLoading)
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: LinearProgressIndicator(minHeight: 2),
-              ),
-            if (_placeCatalogError != null)
+            if (_localitiesError != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   localizeMessage(
                     AppLocalizations.of(context),
-                    _placeCatalogError!,
+                    _localitiesError!,
                   ),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: CaliuColors.maroonDeep,
+                  ),
+                ),
+              ),
+            if (_placeHasNoEvents || _placeHasNoCoordinates)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  _placeHasNoCoordinates
+                      ? AppLocalizations.of(context).mapNoCoordinatesForPlace
+                      : AppLocalizations.of(context).mapNoEventsForPlace,
+                  key: const ValueKey('map-locality-empty'),
                   style: const TextStyle(
                     fontSize: 12,
                     color: CaliuColors.maroonDeep,
@@ -1219,8 +1251,16 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) =>
-                            SearchScreen(radius: _radius, api: _eventsApi),
+                        builder: (_) => SearchScreen(
+                          radius: _radius,
+                          api: _eventsApi,
+                          initialLocation: _hasPlaceFilter
+                              ? EventLocation(
+                                  comarca: _filterComarca,
+                                  municipality: _filterMunicipality,
+                                )
+                              : null,
+                        ),
                       ),
                     );
                   },

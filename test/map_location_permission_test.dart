@@ -3,6 +3,7 @@ import 'support/localized_test_app.dart';
 import 'dart:convert';
 
 import 'package:caliu/data/events_api.dart';
+import 'package:caliu/data/locality_catalog.dart';
 import 'package:caliu/data/map_location.dart';
 import 'package:caliu/l10n/app_localizations_ca.dart';
 import 'package:caliu/map_view.dart';
@@ -98,6 +99,8 @@ Future<void> _pumpMap(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(() => LocalityCatalog.load());
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets(
@@ -156,10 +159,7 @@ void main() {
         find.byKey(const ValueKey('map-manual-place-search')),
         findsOneWidget,
       );
-      expect(
-        find.byKey(const ValueKey('map-comarca-dropdown')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('map-locality-field')), findsOneWidget);
       expect(find.byKey(const ValueKey('map-location-settings')), findsNothing);
       expect(fake.requestCalls, 0);
       expect(fake.positionCalls, 0);
@@ -323,15 +323,23 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    await tester.tap(find.byKey(const ValueKey('map-comarca-dropdown')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Garrotxa').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.enterText(
+      find.byKey(const ValueKey('map-locality-field')),
+      'garr',
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text('Garrotxa').hitTestable().last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
 
-    final comarcaField = find.byKey(const ValueKey('map-comarca-dropdown'));
     expect(
-      find.descendant(of: comarcaField, matching: find.text('Garrotxa')),
-      findsOneWidget,
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('map-locality-field')))
+          .controller
+          ?.text,
+      'Garrotxa',
     );
     expect(
       find.text(AppLocalizationsCa().mapBannerDeniedForever),
@@ -352,11 +360,11 @@ void main() {
     );
     expect(find.text(AppLocalizationsCa().mapBannerDenied), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('map-comarca-dropdown')),
-        matching: find.text('Garrotxa'),
-      ),
-      findsOneWidget,
+      tester
+          .widget<TextField>(find.byKey(const ValueKey('map-locality-field')))
+          .controller
+          ?.text,
+      'Garrotxa',
     );
   });
 }
