@@ -2637,5 +2637,30 @@
   "eventChatOk": "D’acord",
   "@eventChatOk": {
     "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatDeletedUser": "Usuari eliminat",
+  "@eventChatDeletedUser": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatToday": "Avui",
+  "@eventChatToday": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatYesterday": "Ahir",
+  "@eventChatYesterday": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatRetry": "Tornar a provar",
+  "@eventChatRetry": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatSentAt": "Enviat a les {time}",
+  "@eventChatSentAt": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -2189,4 +2189,21 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatOk => 'D’acord';
+
+  @override
+  String get eventChatDeletedUser => 'Usuari eliminat';
+
+  @override
+  String get eventChatToday => 'Avui';
+
+  @override
+  String get eventChatYesterday => 'Ahir';
+
+  @override
+  String get eventChatRetry => 'Tornar a provar';
+
+  @override
+  String eventChatSentAt(String time) {
+    return 'Enviat a les $time';
+  }
 }

@@ -584,5 +584,10 @@
   "eventChatLoginBody": "Sign in to talk with other people going to the event.",
   "eventChatMembersOnlyTitle": "Chat for attendees only",
   "eventChatMembersOnlyBody": "Mark “I'm going” to join the chat and coordinate with other attendees.",
-  "eventChatOk": "OK"
+  "eventChatOk": "OK",
+  "eventChatDeletedUser": "Deleted user",
+  "eventChatToday": "Today",
+  "eventChatYesterday": "Yesterday",
+  "eventChatRetry": "Try again",
+  "eventChatSentAt": "Sent at {time}"
 }
