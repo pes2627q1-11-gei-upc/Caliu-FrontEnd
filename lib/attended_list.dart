@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import 'activity_list.dart';
 import 'data/attended_api.dart';
 import 'data/event.dart';
-import 'data/locale_controller.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/reload_on_locale_change.dart';
 import 'widgets/event_list_tile.dart';
 
 /// Historial complet d'esdeveniments passats als quals ha assistit l'usuari,
@@ -32,32 +32,23 @@ class AttendedList extends StatefulWidget {
   State<AttendedList> createState() => _AttendedListState();
 }
 
-class _AttendedListState extends State<AttendedList> {
+class _AttendedListState extends State<AttendedList>
+    with ReloadOnLocaleChange<AttendedList> {
   late final AttendedApi _api = widget.api ?? createAttendedApi();
 
   List<Event>? _events;
   AttendedApiException? _error;
   bool _loading = true;
   int _request = 0;
-  final LocaleController _locales = LocaleController.shared;
 
   @override
   void initState() {
     super.initState();
-    _locales.addListener(_localeChanged);
     _load();
   }
 
   @override
-  void dispose() {
-    _locales.removeListener(_localeChanged);
-    super.dispose();
-  }
-
-  void _localeChanged() {
-    if (!mounted) return;
-    _load();
-  }
+  void reloadForLocale() => _load();
 
   Future<void> _load() async {
     final request = ++_request;
