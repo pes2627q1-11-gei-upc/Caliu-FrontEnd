@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
@@ -192,5 +193,71 @@ void main() {
 
     expect(going.isGoing(_id), isFalse);
     expect(going.isPending(_id), isFalse);
+  });
+
+  group('GoingController: un GET antic no trepitja un canvi confirmat', () {
+    const listed = {'id': _id, 'title': 'Concert al Palau'};
+
+    /// Backend simulat: cada GET respon, per ordre, quan es completa la seva
+    /// porta i amb la seva llista. El PUT i el DELETE responen 204 a l'instant.
+    GoingController controller(
+      List<(Completer<void>, List<Map<String, Object>>)> gets,
+    ) {
+      var calls = 0;
+      return GoingController(
+        _api((request) async {
+          if (request.method != 'GET') return http.Response('', 204);
+          final (gate, items) = gets[calls++];
+          await gate.future;
+          return http.Response(jsonEncode({'items': items}), 200);
+        }),
+      );
+    }
+
+    test('un pla desmarcat no torna a aparèixer', () async {
+      final slow = Completer<void>();
+      final going = controller([
+        (Completer<void>()..complete(), [listed]),
+        (slow, [listed]),
+      ]);
+      await going.load();
+      expect(going.isGoing(_id), isTrue);
+
+      // El GET surt abans del DELETE, però respon després amb el pla.
+      final loading = going.load();
+      expect(await going.toggle(_event), isFalse);
+      slow.complete();
+      await loading;
+
+      expect(going.isGoing(_id), isFalse);
+      expect(going.events, isEmpty);
+    });
+
+    test('un pla marcat no desapareix', () async {
+      final slow = Completer<void>();
+      final going = controller([(slow, [])]);
+
+      // El GET surt abans del PUT, però respon després sense el pla.
+      final loading = going.load();
+      expect(await going.toggle(_event), isTrue);
+      slow.complete();
+      await loading;
+
+      expect(going.isGoing(_id), isTrue);
+      expect(going.events.map((e) => e.id), [_id]);
+    });
+
+    test('un GET que surt després del canvi sí que mana', () async {
+      final going = controller([
+        (Completer<void>()..complete(), []),
+        (Completer<void>()..complete(), []),
+      ]);
+      expect(await going.toggle(_event), isTrue);
+
+      // Un altre dispositiu l'ha desmarcat: el GET nou ho ha de reflectir.
+      await going.load();
+
+      expect(going.isGoing(_id), isFalse);
+    });
   });
 }
