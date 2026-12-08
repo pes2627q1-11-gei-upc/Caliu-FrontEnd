@@ -49,10 +49,7 @@ Future<void> _pump(WidgetTester tester, EventChatApi api) async {
 
 void main() {
   testWidgets('en pujar carrega la pàgina anterior', (tester) async {
-    final api = _FlakyOlderApi(
-      chatHistory(eventChatPageSize + 5),
-      failures: 0,
-    );
+    final api = _FlakyOlderApi(chatHistory(eventChatPageSize + 5), failures: 0);
     await _pump(tester, api);
 
     // Només s'ha carregat la pàgina més recent.
@@ -103,7 +100,11 @@ void main() {
   });
 
   group('Separador de dia', () {
-    Future<String> label(WidgetTester tester, DateTime day, DateTime now) async {
+    Future<String> label(
+      WidgetTester tester,
+      DateTime day,
+      DateTime now,
+    ) async {
       await tester.pumpWidget(
         LocalizedTestApp(
           home: Scaffold(
