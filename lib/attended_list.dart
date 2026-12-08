@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'activity_list.dart';
 import 'data/attended_api.dart';
 import 'data/event.dart';
+import 'data/locale_controller.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -37,32 +38,47 @@ class _AttendedListState extends State<AttendedList> {
   List<Event>? _events;
   AttendedApiException? _error;
   bool _loading = true;
+  int _request = 0;
+  final LocaleController _locales = LocaleController.shared;
 
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
     _load();
   }
 
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final events = await _api.fetchAttended();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = events;
         _error = null;
         _loading = false;
       });
     } on AttendedApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
         _error = const AttendedApiException('i18n.attendedLoadError');

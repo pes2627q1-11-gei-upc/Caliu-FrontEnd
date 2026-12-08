@@ -1,7 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 
+import 'package:caliu/activity_list.dart';
+import 'package:caliu/attended_list.dart';
 import 'package:caliu/calendar_screen.dart';
+import 'package:caliu/data/activity_http_api.dart';
 import 'package:caliu/data/calendar_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/favorites_http_api.dart';
@@ -32,6 +36,8 @@ void main() {
     '/recommendations',
     '/users/me/calendar',
     '/users/me/favorites',
+    '/users/me/activity',
+    '/users/me/attended',
   ];
   for (final endpoint in endpoints) {
     for (final code in ['ca', 'es', 'en']) {
@@ -52,7 +58,14 @@ void main() {
     });
   }
 
-  for (final view in ['preferits', 'inici', 'recomanacions', 'calendari']) {
+  for (final view in [
+    'preferits',
+    'inici',
+    'recomanacions',
+    'calendari',
+    'activitat',
+    'historial',
+  ]) {
     testWidgets('$view torna a demanar i mostrar dades en canviar idioma', (
       tester,
     ) async {
@@ -103,6 +116,8 @@ void main() {
           favorites: favorites,
           locate: () async => null,
         ),
+        'activitat' ||
+        'historial' => Scaffold(body: _attendanceScreen(view, client, now)),
         _ => CalendarScreen(api: calendar, now: now),
       };
       await tester.pumpWidget(LocalizedTestApp(home: screen));
@@ -128,6 +143,50 @@ void main() {
       );
       expect(tester.takeException(), isNull);
     });
+  }
+
+  for (final view in ['activitat', 'historial']) {
+    for (final staleError in [false, true]) {
+      testWidgets('$view ignora la resposta antiga (error=$staleError)', (
+        tester,
+      ) async {
+        final old = Completer<http.Response>();
+        final requests = <Uri>[];
+        final client = MockClient((request) async {
+          requests.add(request.url);
+          if (request.url.queryParameters['lang'] == 'ca') return old.future;
+          return _response(request);
+        });
+        addTearDown(client.close);
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            home: Scaffold(
+              body: _attendanceScreen(
+                view,
+                client,
+                DateTime.utc(2026, 12, 4, 12),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(requests, hasLength(1));
+        await locales.setLocale(const Locale('en'));
+        await tester.pumpAndSettle();
+        expect(requests, hasLength(2));
+        expect(find.text('Activitat en'), findsOneWidget);
+        old.complete(
+          staleError
+              ? http.Response('', 503)
+              : _response(http.Request('GET', requests.first)),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Activitat en'), findsOneWidget);
+        expect(find.text('Activitat ca'), findsNothing);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
   }
 }
 
@@ -157,6 +216,22 @@ Future<void> _checkApi(String endpoint, String expected) async {
           session: session,
           baseUrl: 'http://api.test',
         ).fetchEvents(from: DateTime(2026, 12), to: DateTime(2027, 1));
+      case '/users/me/activity':
+        await HttpActivityApi(
+          AttendanceHttpClient(
+            client: client,
+            session: session,
+            baseUrl: 'http://api.test',
+          ),
+        ).fetchActivity();
+      case '/users/me/attended':
+        await HttpAttendedApi(
+          AttendanceHttpClient(
+            client: client,
+            session: session,
+            baseUrl: 'http://api.test',
+          ),
+        ).fetchAttended();
       case '/users/me/favorites':
         await FavoritesHttpClient(
           client: client,
@@ -183,18 +258,38 @@ Future<void> _checkApi(String endpoint, String expected) async {
   }
 }
 
-http.Response _response(http.Request request) => http.Response(
-  jsonEncode({
-    'items': [
-      {
-        'id': 'event',
-        '_id': 'event',
-        'title': 'Activitat ${request.url.queryParameters['lang']}',
-        'startDate': '2026-12-04T18:00:00Z',
-        'endDate': '2026-12-04T20:00:00Z',
-      },
-    ],
-  }),
-  200,
-  headers: {'content-type': 'application/json; charset=utf-8'},
-);
+Widget _attendanceScreen(String view, http.Client client, DateTime now) {
+  final attendance = AttendanceHttpClient(
+    client: client,
+    session: CalendarTestSession(),
+    baseUrl: 'http://api.test',
+  );
+  return view == 'activitat'
+      ? ActivityList(api: HttpActivityApi(attendance), now: now)
+      : AttendedList(api: HttpAttendedApi(attendance), now: now);
+}
+
+http.Response _response(http.Request request) {
+  final event = {
+    'id': 'event',
+    '_id': 'event',
+    'title': 'Activitat ${request.url.queryParameters['lang']}',
+    'startDate': '2026-12-04T18:00:00Z',
+    'endDate': '2026-12-04T20:00:00Z',
+  };
+  return http.Response(
+    jsonEncode({
+      'items': [
+        request.url.path == '/users/me/activity'
+            ? {
+                'id': 'attendance',
+                'event': event,
+                'attendedAt': '2026-12-04T19:00:00Z',
+              }
+            : event,
+      ],
+    }),
+    200,
+    headers: {'content-type': 'application/json; charset=utf-8'},
+  );
+}

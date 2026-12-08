@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'data/activity_api.dart';
 import 'data/event.dart';
+import 'data/locale_controller.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -49,32 +50,47 @@ class _ActivityListState extends State<ActivityList> {
   List<ActivityEntry>? _entries;
   ActivityApiException? _error;
   bool _loading = true;
+  int _request = 0;
+  final LocaleController _locales = LocaleController.shared;
 
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
     _load();
   }
 
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final entries = await _api.fetchActivity();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = entries;
         _error = null;
         _loading = false;
       });
     } on ActivityApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
         _error = const ActivityApiException('i18n.activityLoadError');
