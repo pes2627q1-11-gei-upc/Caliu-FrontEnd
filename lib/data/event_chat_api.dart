@@ -478,6 +478,11 @@ class MockEventChatApi implements EventChatApi {
 
   int _nextId = 0;
 
+  /// Desa un missatge d'una altra persona, com si l'hagués enviat mentre
+  /// l'app no estava connectada (tests).
+  void addMessage(EventChatMessage message) =>
+      _room(message.eventId).add(message);
+
   /// Marca o desmarca l'usuari com a membre d'una sala (tests).
   void setMember(String eventId, {required bool member}) {
     final members = _memberOf;

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'event_chat_api.dart';
+import 'event_chat_socket.dart';
 
 /// Missatge propi que encara no ha confirmat el servidor (tasca #260).
 class EventChatPending {
@@ -36,12 +39,18 @@ class EventChatController extends ChangeNotifier {
     required this.eventId,
     required this._api,
     this.room,
+    this._socket,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final String eventId;
   final EventChatApi _api;
   final DateTime Function() _clock;
+
+  /// Temps real (tasca #264). Sense socket (tests, mode demo), només REST.
+  final EventChatSocket? _socket;
+  StreamSubscription<EventChatSocketEvent>? _socketEvents;
+  bool _realtimeConnected = false;
 
   /// Sala de `GET /events/{id}/chat` (participants).
   EventChatRoom? room;
@@ -80,6 +89,9 @@ class EventChatController extends ChangeNotifier {
 
   /// Queden missatges anteriors per carregar.
   bool get hasOlder => _nextCursor != null;
+
+  /// El WebSocket està connectat i autenticat.
+  bool get isRealtimeConnected => _realtimeConnected;
 
   /// Error de l'última càrrega de l'historial (null si ha anat bé).
   EventChatException? get error => _error;
@@ -212,6 +224,47 @@ class EventChatController extends ChangeNotifier {
     return error;
   }
 
+  /// Comença a rebre els missatges nous en temps real (tasca #264).
+  Future<void> startRealtime() async {
+    final socket = _socket;
+    if (socket == null || _disposed) return;
+    _socketEvents ??= socket.events.listen(_onSocketEvent);
+    await socket.connect();
+  }
+
+  void _onSocketEvent(EventChatSocketEvent event) {
+    if (_disposed) return;
+    switch (event) {
+      case EventChatSocketConnected(:final userId):
+        _realtimeConnected = true;
+        _currentUserId ??= userId;
+        _notify();
+        // Entre el GET de l'historial i l'auth_ok pot haver arribat algun
+        // missatge que no és a cap dels dos: es torna a demanar l'historial
+        // i es fusiona per id (sense duplicats).
+        if (_loaded) load();
+      case EventChatSocketMessage(:final message):
+        _receive(message);
+      case EventChatSocketDisconnected():
+        _realtimeConnected = false;
+        _notify();
+    }
+  }
+
+  /// Missatge nou rebut pel WebSocket.
+  void _receive(EventChatMessage message) {
+    if (message.eventId != eventId) return;
+    // El propi pot arribar pel WebSocket abans que la resposta del POST:
+    // llavors substitueix el pendent amb el mateix text.
+    if (isMine(message) && _byId[message.id] == null) {
+      final index = _pending.indexWhere(
+        (p) => !p.failed && p.text == message.text,
+      );
+      if (index >= 0) _pending.removeAt(index);
+    }
+    merge([message]);
+  }
+
   /// Missatge per id, si s'ha carregat.
   EventChatMessage? messageById(String id) => _byId[id];
 
@@ -222,6 +275,8 @@ class EventChatController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _socketEvents?.cancel();
+    _socket?.close();
     super.dispose();
   }
 }
