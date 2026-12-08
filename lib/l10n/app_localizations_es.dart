@@ -2142,4 +2142,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get eventChatError =>
       'Ha habido un error en el chat. Vuelve a intentarlo.';
+
+  @override
+  String get eventChatTitle => 'Chat del evento';
+
+  @override
+  String eventChatMembers(int count) {
+    return 'Participantes: $count';
+  }
+
+  @override
+  String get eventChatEmptyTitle => 'Todavía no hay mensajes';
+
+  @override
+  String get eventChatEmptyBody =>
+      'Saluda y coordínate con el resto de asistentes antes del acto.';
 }

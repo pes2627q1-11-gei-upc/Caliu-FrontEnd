@@ -574,5 +574,9 @@
   "eventChatNotOwner": "You can only delete your own messages.",
   "eventChatNetworkError": "Couldn't connect to the chat. Check your connection and try again.",
   "eventChatResponseError": "Couldn't read the chat response. Please try again.",
-  "eventChatError": "Something went wrong in the chat. Please try again."
+  "eventChatError": "Something went wrong in the chat. Please try again.",
+  "eventChatTitle": "Event chat",
+  "eventChatMembers": "Participants: {count}",
+  "eventChatEmptyTitle": "No messages yet",
+  "eventChatEmptyBody": "Say hi and coordinate with other attendees before the event."
 }

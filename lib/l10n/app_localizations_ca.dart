@@ -2154,4 +2154,19 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get eventChatError =>
       'Hi ha hagut un error al xat. Torna-ho a provar.';
+
+  @override
+  String get eventChatTitle => 'Xat de l’esdeveniment';
+
+  @override
+  String eventChatMembers(int count) {
+    return 'Participants: $count';
+  }
+
+  @override
+  String get eventChatEmptyTitle => 'Encara no hi ha missatges';
+
+  @override
+  String get eventChatEmptyBody =>
+      'Saluda i coordina’t amb la resta d’assistents abans de l’acte.';
 }
