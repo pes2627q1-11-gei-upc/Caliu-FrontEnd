@@ -2119,4 +2119,39 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get checkInLocationRequired =>
       'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.';
+
+  @override
+  String get eventChatSessionRequired =>
+      'Inicia sessió per entrar al xat de l’esdeveniment.';
+
+  @override
+  String get eventChatNotMember =>
+      'Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.';
+
+  @override
+  String get eventChatNotFound =>
+      'Aquest esdeveniment o missatge ja no existeix.';
+
+  @override
+  String get eventChatInvalidText =>
+      'El missatge ha de tenir entre 1 i 1.000 caràcters.';
+
+  @override
+  String get eventChatRateLimited =>
+      'Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.';
+
+  @override
+  String get eventChatNotOwner => 'Només pots esborrar els teus missatges.';
+
+  @override
+  String get eventChatNetworkError =>
+      'No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get eventChatResponseError =>
+      'No s’ha pogut llegir la resposta del xat. Torna-ho a provar.';
+
+  @override
+  String get eventChatError =>
+      'Hi ha hagut un error al xat. Torna-ho a provar.';
 }
