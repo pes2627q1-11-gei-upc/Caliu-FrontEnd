@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'auth_session.dart';
 import 'event.dart';
+import 'events_api.dart';
 
 class CalendarApiException implements Exception {
   const CalendarApiException({this.statusCode});
@@ -38,6 +39,7 @@ class CalendarApi {
       }
       final uri = Uri.parse('$_baseUrl/users/me/calendar').replace(
         queryParameters: {
+          'lang': defaultEventsLanguageCode(),
           'from': calendarDateKey(from),
           'to': calendarDateKey(to),
         },

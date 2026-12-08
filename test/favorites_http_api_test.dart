@@ -1,3 +1,5 @@
+import 'package:caliu/data/events_api.dart';
+
 import 'support/localized_message.dart';
 
 import 'dart:convert';
@@ -91,7 +93,8 @@ void main() {
       expect(favorites.first.hasLocation, isTrue);
       final request = requests.single;
       expect(request.method, 'GET');
-      expect(request.url.toString(), '$_baseUrl/users/me/favorites');
+      expect(request.url.path, '/users/me/favorites');
+      expect(request.url.queryParameters['lang'], defaultEventsLanguageCode());
       expect(request.headers['authorization'], 'Bearer jwt-prova');
     });
 

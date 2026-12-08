@@ -1,3 +1,5 @@
+import 'package:caliu/data/events_api.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/calendar_api.dart';
@@ -29,6 +31,7 @@ void main() {
       expect(request.method, 'GET');
       expect(request.url.path, '/users/me/calendar');
       expect(request.url.queryParameters, {
+        'lang': defaultEventsLanguageCode(),
         'from': '2026-12-01',
         'to': '2027-01-01',
       });
