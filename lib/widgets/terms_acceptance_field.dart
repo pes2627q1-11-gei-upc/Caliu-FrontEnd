@@ -3,6 +3,7 @@ import 'package:caliu/l10n/app_messages.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../terms_screen.dart';
 import '../theme/caliu_colors.dart';
 
 /// Codi del missatge quan es prova de crear el compte sense acceptar els
@@ -20,7 +21,7 @@ class TermsAcceptanceField extends FormField<bool> {
     super.key,
     super.onSaved,
     ValueChanged<bool>? onChanged,
-    VoidCallback? onOpenTerms,
+    ValueChanged<TermsSection>? onOpenTerms,
     super.enabled,
   }) : super(
          initialValue: false,
@@ -58,9 +59,9 @@ class _TermsAcceptanceView extends StatefulWidget {
   final bool enabled;
   final ValueChanged<bool?> onChanged;
 
-  /// Obre el text dels termes (tasca #298). Si és null, es mostren sense
-  /// enllaç.
-  final VoidCallback? onOpenTerms;
+  /// Obre el document de l'enllaç tocat a [TermsScreen] (tasca #298). Si és
+  /// null, es mostren sense enllaç.
+  final ValueChanged<TermsSection>? onOpenTerms;
 
   @override
   State<_TermsAcceptanceView> createState() => _TermsAcceptanceViewState();
@@ -93,12 +94,16 @@ class _TermsAcceptanceViewState extends State<_TermsAcceptanceView> {
       fontWeight: FontWeight.w600,
       decoration: onOpenTerms != null ? TextDecoration.underline : null,
     );
-    TextSpan link(String text, TapGestureRecognizer recognizer) => TextSpan(
+    TextSpan link(
+      String text,
+      TapGestureRecognizer recognizer,
+      TermsSection section,
+    ) => TextSpan(
       text: text,
       style: linkStyle,
       recognizer: onOpenTerms == null
           ? null
-          : (recognizer..onTap = onOpenTerms),
+          : (recognizer..onTap = () => onOpenTerms(section)),
     );
 
     return Column(
@@ -128,9 +133,17 @@ class _TermsAcceptanceViewState extends State<_TermsAcceptanceView> {
                         style: textStyle,
                         children: [
                           TextSpan(text: strings.registerTermsPrefix),
-                          link(strings.registerTermsOfUse, _termsLink),
+                          link(
+                            strings.registerTermsOfUse,
+                            _termsLink,
+                            TermsSection.termsOfUse,
+                          ),
                           TextSpan(text: strings.registerTermsAnd),
-                          link(strings.registerPrivacyPolicy, _privacyLink),
+                          link(
+                            strings.registerPrivacyPolicy,
+                            _privacyLink,
+                            TermsSection.privacyPolicy,
+                          ),
                           TextSpan(text: strings.registerTermsSuffix),
                         ],
                       ),

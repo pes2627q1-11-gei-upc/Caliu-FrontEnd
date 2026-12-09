@@ -2032,6 +2032,117 @@ class AppLocalizationsCa extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get termsScreenTitle => 'Termes i privacitat';
+
+  @override
+  String get termsTabTermsOfUse => 'Termes d’ús';
+
+  @override
+  String get termsTabPrivacy => 'Privacitat';
+
+  @override
+  String get termsVersion =>
+      'Versió 1.0 · Darrera actualització: desembre de 2026';
+
+  @override
+  String get termsOfUse1Title => '1. Què és Caliu';
+
+  @override
+  String get termsOfUse1Body =>
+      'Caliu és una aplicació per descobrir i seguir activitats culturals arreu de Catalunya. L’ha desenvolupada l’equip Cultura’t com a projecte acadèmic de l’assignatura PES de la Facultat d’Informàtica de Barcelona (UPC). Si crees un compte, acceptes aquests termes d’ús i la política de privacitat.';
+
+  @override
+  String get termsOfUse2Title => '2. El teu compte';
+
+  @override
+  String get termsOfUse2Body =>
+      'Per crear un compte has de tenir almenys 14 anys i donar dades veraces. Ets responsable de mantenir la contrasenya en secret i de l’activitat que es faci amb el teu compte. Pots eliminar-lo en qualsevol moment des del teu perfil.';
+
+  @override
+  String get termsOfUse3Title => '3. Ús acceptable';
+
+  @override
+  String get termsOfUse3Body =>
+      'A les sales de xat dels esdeveniments i al teu perfil públic no pots publicar continguts ofensius, discriminatoris, il·legals o publicitaris, ni fer-te passar per una altra persona. Podem retirar els missatges que incompleixin aquestes normes i suspendre els comptes que les incompleixin de manera reiterada.';
+
+  @override
+  String get termsOfUse4Title => '4. Informació dels esdeveniments';
+
+  @override
+  String get termsOfUse4Body =>
+      'Els esdeveniments provenen de l’Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Fem el possible perquè la informació sigui correcta, però pot contenir errors o canvis d’última hora. Abans d’anar-hi, consulta la font oficial de l’organitzador. Caliu no es fa responsable de les cancel·lacions ni dels canvis d’horari, de preu o d’ubicació.';
+
+  @override
+  String get termsOfUse5Title => '5. Assoliments';
+
+  @override
+  String get termsOfUse5Body =>
+      'L’assistència als esdeveniments es valida amb la ubicació del dispositiu mentre l’esdeveniment té lloc. Si es detecta un intent de falsejar-la, es poden retirar els assoliments obtinguts.';
+
+  @override
+  String get termsOfUse6Title => '6. Assistent amb IA';
+
+  @override
+  String get termsOfUse6Body =>
+      'El xatbot genera suggeriments de manera automàtica i pot equivocar-se. Fes-lo servir com a orientació i no hi comparteixis dades personals sensibles.';
+
+  @override
+  String get termsOfUse7Title => '7. Canvis en els termes';
+
+  @override
+  String get termsOfUse7Body =>
+      'Podem actualitzar aquests termes. Si els canvis són rellevants, t’ho farem saber a l’aplicació i et demanarem que acceptis la nova versió per continuar fent servir el compte.';
+
+  @override
+  String get termsPrivacy1Title => '1. Responsable del tractament';
+
+  @override
+  String get termsPrivacy1Body =>
+      'L’equip Cultura’t, en el marc del projecte acadèmic de l’assignatura PES de la Facultat d’Informàtica de Barcelona (UPC), tracta les teves dades d’acord amb el Reglament general de protecció de dades (UE) 2016/679 (RGPD) i la Llei orgànica 3/2018 (LOPDGDD).';
+
+  @override
+  String get termsPrivacy2Title => '2. Quines dades recollim';
+
+  @override
+  String get termsPrivacy2Body =>
+      'Les dades del compte (nom d’usuari, correu electrònic i contrasenya, que es desa xifrada), la foto de perfil si en poses una, l’idioma i les etiquetes que t’interessen, els preferits, els esdeveniments on dius que aniràs o on has assistit, els assoliments, els usuaris que segueixes, els missatges que escrius als xats dels esdeveniments, les converses amb l’assistent i l’identificador del dispositiu per enviar-te notificacions.';
+
+  @override
+  String get termsPrivacy3Title => '3. Ubicació';
+
+  @override
+  String get termsPrivacy3Body =>
+      'Només fem servir la ubicació si ens dones permís. Serveix per mostrar els esdeveniments propers al mapa, per cercar per proximitat i per validar l’assistència a un esdeveniment mentre té lloc. No desem un historial dels teus desplaçaments. Pots retirar el permís en qualsevol moment des de la configuració del dispositiu: l’aplicació continuarà funcionant, però no podràs validar assistències.';
+
+  @override
+  String get termsPrivacy4Title => '4. Per a què les fem servir';
+
+  @override
+  String get termsPrivacy4Body =>
+      'Per oferir-te el servei que demanes en crear el compte (agenda, preferits, xats i assoliments), per fer-te recomanacions personalitzades i enviar-te les notificacions que hagis activat (amb el teu consentiment, que pots retirar des del perfil) i per mantenir la seguretat i moderar els xats (interès legítim). No venem les teves dades ni les fem servir per a publicitat.';
+
+  @override
+  String get termsPrivacy5Title => '5. Amb qui les compartim';
+
+  @override
+  String get termsPrivacy5Body =>
+      'Només amb els proveïdors que necessitem per fer funcionar l’aplicació: l’allotjament del servidor i de la base de dades, el servei de notificacions (Firebase), l’enviament de correus i el model d’IA de l’assistent (Google Gemini), que rep els missatges que li escrius per poder respondre. Els altres usuaris veuen el teu perfil públic i els missatges que escrius als xats.';
+
+  @override
+  String get termsPrivacy6Title => '6. Quant de temps les guardem';
+
+  @override
+  String get termsPrivacy6Body =>
+      'Mentre tinguis el compte actiu. Quan l’eliminis, esborrarem les teves dades personals. Els missatges que hagis escrit als xats es poden conservar de manera anònima perquè les converses dels altres usuaris continuïn tenint sentit.';
+
+  @override
+  String get termsPrivacy7Title => '7. Els teus drets';
+
+  @override
+  String get termsPrivacy7Body =>
+      'Pots accedir a les teves dades, rectificar-les, suprimir-les, demanar-ne la portabilitat, oposar-te al tractament o limitar-lo, i retirar el consentiment en qualsevol moment. Pots editar el perfil i eliminar el compte des de l’aplicació, i per a la resta de drets pots escriure a culturatcaliu@gmail.com. Si consideres que no hem tractat bé les teves dades, pots presentar una reclamació davant l’Agència Espanyola de Protecció de Dades.';
+
+  @override
   String get calendarTitle => 'Calendari';
 
   @override

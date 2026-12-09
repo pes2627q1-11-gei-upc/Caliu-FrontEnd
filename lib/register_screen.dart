@@ -6,6 +6,7 @@ import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
 import 'data/user_data_sync.dart';
+import 'terms_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/terms_acceptance_field.dart';
 
@@ -22,8 +23,8 @@ class RegisterScreen extends StatefulWidget {
   final AuthSessionStore? authSession;
 
   /// Obre el text dels termes i la política de privacitat (tasca #298).
-  /// Mentre no existeixi la pantalla, la casella es mostra sense enllaç.
-  final VoidCallback? onOpenTerms;
+  /// Per defecte, [TermsScreen] amb la pestanya de l'enllaç tocat.
+  final ValueChanged<TermsSection>? onOpenTerms;
 
   /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
   final UserDataSync? userData;
@@ -87,6 +88,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _isSubmitting = false;
       });
     }
+  }
+
+  /// Llegir els termes no els accepta: la casella queda com estava.
+  void _openTerms(TermsSection section) {
+    TermsScreen.open(context, section).ignore();
   }
 
   @override
@@ -220,7 +226,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           // valida i no es crea el compte (tasca #297).
           TermsAcceptanceField(
             enabled: !_isSubmitting,
-            onOpenTerms: widget.onOpenTerms,
+            onOpenTerms: widget.onOpenTerms ?? _openTerms,
           ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),

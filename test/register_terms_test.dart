@@ -152,7 +152,7 @@ void main() {
         LocalizedTestApp(
           home: Scaffold(
             body: Form(
-              child: TermsAcceptanceField(onOpenTerms: () => opened++),
+              child: TermsAcceptanceField(onOpenTerms: (_) => opened++),
             ),
           ),
         ),

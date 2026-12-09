@@ -1993,6 +1993,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get termsScreenTitle => 'Terms and privacy';
+
+  @override
+  String get termsTabTermsOfUse => 'Terms of use';
+
+  @override
+  String get termsTabPrivacy => 'Privacy';
+
+  @override
+  String get termsVersion => 'Version 1.0 · Last updated: December 2026';
+
+  @override
+  String get termsOfUse1Title => '1. What Caliu is';
+
+  @override
+  String get termsOfUse1Body =>
+      'Caliu is an app for discovering and following cultural activities all over Catalonia. It was developed by the Cultura’t team as an academic project for the PES course at the Barcelona School of Informatics (UPC). By creating an account, you accept these terms of use and the privacy policy.';
+
+  @override
+  String get termsOfUse2Title => '2. Your account';
+
+  @override
+  String get termsOfUse2Body =>
+      'To create an account you must be at least 14 years old and provide accurate information. You are responsible for keeping your password secret and for any activity on your account. You can delete it at any time from your profile.';
+
+  @override
+  String get termsOfUse3Title => '3. Acceptable use';
+
+  @override
+  String get termsOfUse3Body =>
+      'In event chat rooms and on your public profile you must not post offensive, discriminatory, illegal or advertising content, or impersonate anyone else. We may remove messages that break these rules and suspend accounts that break them repeatedly.';
+
+  @override
+  String get termsOfUse4Title => '4. Event information';
+
+  @override
+  String get termsOfUse4Body =>
+      'Events come from the Cultural Agenda in the Government of Catalonia’s open data. We do our best to keep the information accurate, but it may contain errors or last-minute changes. Before you go, check the organiser’s official source. Caliu is not responsible for cancellations or for changes to times, prices or locations.';
+
+  @override
+  String get termsOfUse5Title => '5. Achievements';
+
+  @override
+  String get termsOfUse5Body =>
+      'Attendance at events is verified with your device’s location while the event is taking place. If an attempt to fake it is detected, the achievements earned may be withdrawn.';
+
+  @override
+  String get termsOfUse6Title => '6. AI assistant';
+
+  @override
+  String get termsOfUse6Body =>
+      'The chatbot generates suggestions automatically and can make mistakes. Use it as a guide and do not share sensitive personal data with it.';
+
+  @override
+  String get termsOfUse7Title => '7. Changes to these terms';
+
+  @override
+  String get termsOfUse7Body =>
+      'We may update these terms. If the changes are significant, we will let you know in the app and ask you to accept the new version to keep using your account.';
+
+  @override
+  String get termsPrivacy1Title => '1. Data controller';
+
+  @override
+  String get termsPrivacy1Body =>
+      'The Cultura’t team, as part of the academic project for the PES course at the Barcelona School of Informatics (UPC), processes your data in accordance with the General Data Protection Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).';
+
+  @override
+  String get termsPrivacy2Title => '2. What data we collect';
+
+  @override
+  String get termsPrivacy2Body =>
+      'Your account details (username, email address and password, which is stored encrypted), your profile photo if you add one, your language and the tags you are interested in, your favourites, the events you say you will go to or have attended, your achievements, the users you follow, the messages you write in event chats, your conversations with the assistant and your device identifier for sending you notifications.';
+
+  @override
+  String get termsPrivacy3Title => '3. Location';
+
+  @override
+  String get termsPrivacy3Body =>
+      'We only use your location if you give us permission. It is used to show nearby events on the map, to search by proximity and to verify attendance at an event while it is taking place. We do not keep a history of your movements. You can withdraw permission at any time in your device settings: the app will keep working, but you will not be able to verify attendance.';
+
+  @override
+  String get termsPrivacy4Title => '4. What we use it for';
+
+  @override
+  String get termsPrivacy4Body =>
+      'To provide the service you ask for when you create an account (agenda, favourites, chats and achievements), to give you personalised recommendations and send you the notifications you have turned on (with your consent, which you can withdraw from your profile) and to keep the service secure and moderate the chats (legitimate interest). We do not sell your data or use it for advertising.';
+
+  @override
+  String get termsPrivacy5Title => '5. Who we share it with';
+
+  @override
+  String get termsPrivacy5Body =>
+      'Only with the providers we need to run the app: server and database hosting, the notification service (Firebase), email delivery and the assistant’s AI model (Google Gemini), which receives the messages you write to it so it can reply. Other users can see your public profile and the messages you write in chats.';
+
+  @override
+  String get termsPrivacy6Title => '6. How long we keep it';
+
+  @override
+  String get termsPrivacy6Body =>
+      'For as long as your account is active. When you delete it, we will erase your personal data. Messages you have written in chats may be kept anonymously so that other users’ conversations still make sense.';
+
+  @override
+  String get termsPrivacy7Title => '7. Your rights';
+
+  @override
+  String get termsPrivacy7Body =>
+      'You can access, rectify or erase your data, ask for data portability, object to or restrict its processing, and withdraw your consent at any time. You can edit your profile and delete your account in the app; for any other right, you can email culturatcaliu@gmail.com. If you believe we have not handled your data properly, you can file a complaint with the Spanish Data Protection Agency (AEPD).';
+
+  @override
   String get calendarTitle => 'Calendar';
 
   @override

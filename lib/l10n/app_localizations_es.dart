@@ -2022,6 +2022,117 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get termsScreenTitle => 'Términos y privacidad';
+
+  @override
+  String get termsTabTermsOfUse => 'Términos de uso';
+
+  @override
+  String get termsTabPrivacy => 'Privacidad';
+
+  @override
+  String get termsVersion =>
+      'Versión 1.0 · Última actualización: diciembre de 2026';
+
+  @override
+  String get termsOfUse1Title => '1. Qué es Caliu';
+
+  @override
+  String get termsOfUse1Body =>
+      'Caliu es una aplicación para descubrir y seguir actividades culturales en toda Cataluña. La ha desarrollado el equipo Cultura’t como proyecto académico de la asignatura PES de la Facultat d’Informàtica de Barcelona (UPC). Si creas una cuenta, aceptas estos términos de uso y la política de privacidad.';
+
+  @override
+  String get termsOfUse2Title => '2. Tu cuenta';
+
+  @override
+  String get termsOfUse2Body =>
+      'Para crear una cuenta debes tener al menos 14 años y dar datos veraces. Eres responsable de mantener la contraseña en secreto y de la actividad que se realice con tu cuenta. Puedes eliminarla en cualquier momento desde tu perfil.';
+
+  @override
+  String get termsOfUse3Title => '3. Uso aceptable';
+
+  @override
+  String get termsOfUse3Body =>
+      'En las salas de chat de los eventos y en tu perfil público no puedes publicar contenidos ofensivos, discriminatorios, ilegales o publicitarios, ni hacerte pasar por otra persona. Podemos retirar los mensajes que incumplan estas normas y suspender las cuentas que las incumplan de forma reiterada.';
+
+  @override
+  String get termsOfUse4Title => '4. Información de los eventos';
+
+  @override
+  String get termsOfUse4Body =>
+      'Los eventos provienen de la Agenda Cultural de los datos abiertos de la Generalitat de Catalunya. Hacemos lo posible para que la información sea correcta, pero puede contener errores o cambios de última hora. Antes de ir, consulta la fuente oficial del organizador. Caliu no se hace responsable de las cancelaciones ni de los cambios de horario, precio o ubicación.';
+
+  @override
+  String get termsOfUse5Title => '5. Logros';
+
+  @override
+  String get termsOfUse5Body =>
+      'La asistencia a los eventos se valida con la ubicación del dispositivo mientras el evento tiene lugar. Si se detecta un intento de falsearla, se pueden retirar los logros obtenidos.';
+
+  @override
+  String get termsOfUse6Title => '6. Asistente con IA';
+
+  @override
+  String get termsOfUse6Body =>
+      'El chatbot genera sugerencias de forma automática y puede equivocarse. Úsalo como orientación y no compartas en él datos personales sensibles.';
+
+  @override
+  String get termsOfUse7Title => '7. Cambios en los términos';
+
+  @override
+  String get termsOfUse7Body =>
+      'Podemos actualizar estos términos. Si los cambios son relevantes, te lo haremos saber en la aplicación y te pediremos que aceptes la nueva versión para seguir usando la cuenta.';
+
+  @override
+  String get termsPrivacy1Title => '1. Responsable del tratamiento';
+
+  @override
+  String get termsPrivacy1Body =>
+      'El equipo Cultura’t, en el marco del proyecto académico de la asignatura PES de la Facultat d’Informàtica de Barcelona (UPC), trata tus datos de acuerdo con el Reglamento general de protección de datos (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).';
+
+  @override
+  String get termsPrivacy2Title => '2. Qué datos recogemos';
+
+  @override
+  String get termsPrivacy2Body =>
+      'Los datos de la cuenta (nombre de usuario, correo electrónico y contraseña, que se guarda cifrada), la foto de perfil si pones una, el idioma y las etiquetas que te interesan, los favoritos, los eventos a los que dices que irás o a los que has asistido, los logros, los usuarios que sigues, los mensajes que escribes en los chats de los eventos, las conversaciones con el asistente y el identificador del dispositivo para enviarte notificaciones.';
+
+  @override
+  String get termsPrivacy3Title => '3. Ubicación';
+
+  @override
+  String get termsPrivacy3Body =>
+      'Solo usamos la ubicación si nos das permiso. Sirve para mostrar los eventos cercanos en el mapa, para buscar por proximidad y para validar la asistencia a un evento mientras tiene lugar. No guardamos un historial de tus desplazamientos. Puedes retirar el permiso en cualquier momento desde la configuración del dispositivo: la aplicación seguirá funcionando, pero no podrás validar asistencias.';
+
+  @override
+  String get termsPrivacy4Title => '4. Para qué los usamos';
+
+  @override
+  String get termsPrivacy4Body =>
+      'Para ofrecerte el servicio que pides al crear la cuenta (agenda, favoritos, chats y logros), para hacerte recomendaciones personalizadas y enviarte las notificaciones que hayas activado (con tu consentimiento, que puedes retirar desde el perfil) y para mantener la seguridad y moderar los chats (interés legítimo). No vendemos tus datos ni los usamos para publicidad.';
+
+  @override
+  String get termsPrivacy5Title => '5. Con quién los compartimos';
+
+  @override
+  String get termsPrivacy5Body =>
+      'Solo con los proveedores que necesitamos para que la aplicación funcione: el alojamiento del servidor y de la base de datos, el servicio de notificaciones (Firebase), el envío de correos y el modelo de IA del asistente (Google Gemini), que recibe los mensajes que le escribes para poder responder. Los demás usuarios ven tu perfil público y los mensajes que escribes en los chats.';
+
+  @override
+  String get termsPrivacy6Title => '6. Cuánto tiempo los guardamos';
+
+  @override
+  String get termsPrivacy6Body =>
+      'Mientras tengas la cuenta activa. Cuando la elimines, borraremos tus datos personales. Los mensajes que hayas escrito en los chats se pueden conservar de forma anónima para que las conversaciones de los demás usuarios sigan teniendo sentido.';
+
+  @override
+  String get termsPrivacy7Title => '7. Tus derechos';
+
+  @override
+  String get termsPrivacy7Body =>
+      'Puedes acceder a tus datos, rectificarlos, suprimirlos, solicitar su portabilidad, oponerte al tratamiento o limitarlo, y retirar el consentimiento en cualquier momento. Puedes editar el perfil y eliminar la cuenta desde la aplicación, y para el resto de derechos puedes escribir a culturatcaliu@gmail.com. Si consideras que no hemos tratado bien tus datos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos.';
+
+  @override
   String get calendarTitle => 'Calendario';
 
   @override

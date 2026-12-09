@@ -50,6 +50,7 @@ import 'package:caliu/data/recommendations_location.dart';
 import 'package:caliu/recommendations_screen.dart';
 import 'package:caliu/register_screen.dart';
 import 'package:caliu/search_screen.dart';
+import 'package:caliu/terms_screen.dart';
 import 'package:caliu/square_crop_screen.dart';
 import 'package:caliu/theme/caliu_colors.dart';
 import 'package:caliu/user_search_tab.dart';
@@ -175,6 +176,7 @@ void main() {
     expect(ProfileScreen, isNotNull);
     expect(RegisterScreen, isNotNull);
     expect(TermsAcceptanceField, isNotNull);
+    expect(TermsScreen, isNotNull);
     expect(SearchScreen, isNotNull);
     expect(CaliuColors, isNotNull);
     expect(CaliuChip, isNotNull);
