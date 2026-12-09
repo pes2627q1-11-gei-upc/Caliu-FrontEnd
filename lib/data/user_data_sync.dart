@@ -3,10 +3,11 @@ import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
 import 'going_controller.dart';
 import 'preferred_radius.dart';
+import 'warnings_controller.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
 /// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto.
+/// i foto. També els avisos de moderació pendents (tasca #327).
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -18,6 +19,7 @@ class UserDataSync {
     this.preferredRadius,
     this.avatar,
     this.going,
+    this.warnings,
   });
 
   /// Instància de l'app, amb els controladors compartits.
@@ -27,6 +29,7 @@ class UserDataSync {
     preferredRadius: PreferredRadius.shared,
     avatar: AvatarController.shared,
     going: GoingController.shared,
+    warnings: WarningsController.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
@@ -73,6 +76,7 @@ class UserDataSync {
   final PreferredRadius? preferredRadius;
   final AvatarController? avatar;
   final GoingController? going;
+  final WarningsController? warnings;
 
   Future<void>? _loading;
 
@@ -91,6 +95,7 @@ class UserDataSync {
           ?preferredRadius?.load(),
           ?avatar?.load(),
           ?going?.load(),
+          ?warnings?.load(),
         ]).whenComplete(() {
           if (identical(_loading, loading)) _loading = null;
         });
@@ -114,5 +119,6 @@ class UserDataSync {
     preferredRadius?.clear();
     avatar?.clear();
     going?.clear();
+    warnings?.clear();
   }
 }

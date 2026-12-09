@@ -603,5 +603,9 @@
   "eventChatDeleteBody": "Todo el mundo verá «Mensaje retirado por el autor» en su lugar. No se puede deshacer.",
   "eventChatDeleteConfirm": "Borrar",
   "eventChatCancel": "Cancelar",
-  "eventChatMessageOptions": "opciones del mensaje"
+  "eventChatMessageOptions": "opciones del mensaje",
+  "pendingWarningTitle": "Aviso del equipo de Caliu",
+  "pendingWarningCounter": "{position} de {total}",
+  "pendingWarningSentOn": "Enviado el {date}",
+  "pendingWarningAccept": "Entendido"
 }

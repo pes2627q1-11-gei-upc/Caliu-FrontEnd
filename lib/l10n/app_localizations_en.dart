@@ -2209,4 +2209,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'message options';
+
+  @override
+  String get pendingWarningTitle => 'Notice from the Caliu team';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Sent on $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Got it';
 }

@@ -3723,6 +3723,30 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'opcions del missatge'**
   String get eventChatMessageOptions;
+
+  /// Diàleg d'avisos de moderació pendents en obrir l'app (#327): títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avís de l\'equip de Caliu'**
+  String get pendingWarningTitle;
+
+  /// Diàleg d'avisos (#327): posició quan n'hi ha més d'un.
+  ///
+  /// In ca, this message translates to:
+  /// **'{position} de {total}'**
+  String pendingWarningCounter(int position, int total);
+
+  /// Diàleg d'avisos (#327): data de l'avís.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviat el {date}'**
+  String pendingWarningSentOn(String date);
+
+  /// Diàleg d'avisos (#327): botó que el marca com a llegit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Entesos'**
+  String get pendingWarningAccept;
 }
 
 class _AppLocalizationsDelegate
