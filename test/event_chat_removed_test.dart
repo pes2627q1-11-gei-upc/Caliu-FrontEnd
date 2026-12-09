@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:caliu/data/event_chat_api.dart';
 import 'package:caliu/data/event_chat_controller.dart';
 import 'package:caliu/data/event_chat_socket.dart';
@@ -106,7 +108,7 @@ void main() {
     expect(find.text('Missatge retirat per l’autor'), findsOneWidget);
   });
 
-  test('markDeleted ignora els d’altres sales i els desconeguts', () async {
+  test('markDeleted no afecta els altres missatges', () async {
     final chat = EventChatController(eventId: 'e1', api: MockEventChatApi());
     addTearDown(chat.dispose);
     chat.merge([chatMessage('m1')]);
@@ -118,4 +120,78 @@ void main() {
     expect(chat.messages.single.isDeleted, isTrue);
     expect(chat.messages.single.text, isNull);
   });
+
+  test('un esborrat d’un missatge encara no carregat s’aplica quan arriba', () {
+    final chat = EventChatController(eventId: 'e1', api: MockEventChatApi());
+    addTearDown(chat.dispose);
+
+    chat.markDeleted('m1', DateTime(2026, 12, 6, 18, 10));
+    expect(chat.messages, isEmpty);
+
+    chat.merge([chatMessage('m1', text: 'Telèfon equivocat')]);
+    expect(chat.messages.single.isDeleted, isTrue);
+    expect(chat.messages.single.text, isNull);
+    expect(chat.messages.single.deletedAt, DateTime(2026, 12, 6, 18, 10));
+
+    // Una còpia posterior sense esborrar tampoc el recupera.
+    chat.merge([chatMessage('m1', text: 'Telèfon equivocat')]);
+    expect(chat.messages.single.isDeleted, isTrue);
+  });
+
+  test(
+    'si message_deleted arriba abans que l’historial, el GET no el recupera',
+    () async {
+      final connector = FakeRealtimeConnector();
+      final gate = Completer<void>();
+      final chat = EventChatController(
+        eventId: 'e1',
+        api: _GatedHistoryApi(
+          gate.future,
+          seed: {
+            'e1': [chatMessage('m1', text: 'Telèfon equivocat')],
+          },
+        ),
+        socket: _socket(connector),
+      );
+      addTearDown(chat.dispose);
+
+      // L'historial tarda: mentrestant arriba l'esborrat pel WebSocket.
+      final loading = chat.load();
+      await chat.startRealtime();
+      connector.last
+        ..serverSends({'type': 'auth_ok', 'userId': 'me'})
+        ..serverSends({
+          'type': 'message_deleted',
+          'eventId': 'e1',
+          'messageId': 'm1',
+          'deletedAt': '2026-12-06T18:10:00.000Z',
+        });
+      await pumpEventQueue();
+      expect(chat.messages, isEmpty);
+
+      gate.complete();
+      await loading;
+
+      expect(chat.messages.single.id, 'm1');
+      expect(chat.messages.single.isDeleted, isTrue);
+      expect(chat.messages.single.text, isNull);
+    },
+  );
+}
+
+/// Repositori on l'historial no respon fins que el test ho diu.
+class _GatedHistoryApi extends MockEventChatApi {
+  _GatedHistoryApi(this._gate, {super.seed});
+
+  final Future<void> _gate;
+
+  @override
+  Future<EventChatPage> fetchMessages(
+    String eventId, {
+    String? before,
+    int limit = eventChatPageSize,
+  }) async {
+    await _gate;
+    return super.fetchMessages(eventId, before: before, limit: limit);
+  }
 }

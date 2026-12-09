@@ -69,6 +69,10 @@ class EventChatController extends ChangeNotifier {
   EventChatRoom? room;
 
   final Map<String, EventChatMessage> _byId = {};
+
+  /// Esborrats que han arribat pel WebSocket abans que el missatge (p. ex.
+  /// mentre encara es carrega l'historial): s'apliquen quan arriba.
+  final Map<String, DateTime> _tombstones = {};
   List<EventChatMessage> _messages = const [];
   String? _currentUserId;
   String? _nextCursor;
@@ -171,8 +175,10 @@ class EventChatController extends ChangeNotifier {
   /// Un missatge esborrat no torna a aparèixer amb text.
   void merge(Iterable<EventChatMessage> incoming) {
     var changed = false;
-    for (final message in incoming) {
+    for (var message in incoming) {
       if (message.eventId != eventId) continue;
+      final tombstone = _tombstones[message.id];
+      if (tombstone != null) message = message.markDeleted(tombstone);
       final previous = _byId[message.id];
       if (previous != null && previous.isDeleted && !message.isDeleted) {
         continue;
@@ -327,6 +333,7 @@ class EventChatController extends ChangeNotifier {
   /// Marca un missatge com a esborrat per l'autor (#267, tasca #269): es
   /// conserva al seu lloc però sense el text.
   void markDeleted(String messageId, DateTime at) {
+    _tombstones.putIfAbsent(messageId, () => at);
     final message = _byId[messageId];
     if (message == null || message.isDeleted) return;
     merge([message.markDeleted(at)]);
