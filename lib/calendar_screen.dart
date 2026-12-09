@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'data/calendar_api.dart';
 import 'data/calendar_dates.dart';
 import 'data/event.dart';
+import 'data/locale_controller.dart';
 import 'event_detail_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'login_screen.dart';
@@ -33,17 +34,26 @@ class _CalendarScreenState extends State<CalendarScreen> {
   bool _loading = true;
   int _requestId = 0;
 
+  final LocaleController _locales = LocaleController.shared;
+
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
     initializeDateFormatting();
     _load();
   }
 
   @override
   void dispose() {
+    _locales.removeListener(_localeChanged);
     if (widget.api == null) _api.close();
     super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
+    _load();
   }
 
   Future<void> _load() async {
