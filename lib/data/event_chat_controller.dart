@@ -69,6 +69,10 @@ class EventChatController extends ChangeNotifier {
   EventChatRoom? room;
 
   final Map<String, EventChatMessage> _byId = {};
+
+  /// Esborrats que han arribat pel WebSocket abans que el missatge (p. ex.
+  /// mentre encara es carrega l'historial): s'apliquen quan arriba.
+  final Map<String, DateTime> _tombstones = {};
   List<EventChatMessage> _messages = const [];
   String? _currentUserId;
   String? _nextCursor;
@@ -171,8 +175,10 @@ class EventChatController extends ChangeNotifier {
   /// Un missatge esborrat no torna a aparèixer amb text.
   void merge(Iterable<EventChatMessage> incoming) {
     var changed = false;
-    for (final message in incoming) {
+    for (var message in incoming) {
       if (message.eventId != eventId) continue;
+      final tombstone = _tombstones[message.id];
+      if (tombstone != null) message = message.markDeleted(tombstone);
       final previous = _byId[message.id];
       if (previous != null && previous.isDeleted && !message.isDeleted) {
         continue;
@@ -270,6 +276,12 @@ class EventChatController extends ChangeNotifier {
         if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
+      case EventChatSocketDeleted(
+        eventId: final deletedEventId,
+        :final messageId,
+        :final deletedAt,
+      ):
+        if (deletedEventId == eventId) markDeleted(messageId, deletedAt);
       case EventChatSocketDisconnected(:final isAuthFailure):
         _realtimeConnected = false;
         if (isAuthFailure) {
@@ -316,6 +328,45 @@ class EventChatController extends ChangeNotifier {
       if (index >= 0) _pending.removeAt(index);
     }
     merge([message]);
+  }
+
+  /// Marca un missatge com a esborrat per l'autor (#267, tasca #269): es
+  /// conserva al seu lloc però sense el text.
+  void markDeleted(String messageId, DateTime at) {
+    _tombstones.putIfAbsent(messageId, () => at);
+    final message = _byId[messageId];
+    if (message == null || message.isDeleted) return;
+    merge([message.markDeleted(at)]);
+  }
+
+  /// Es pot esborrar: és propi, ja s'ha enviat i no està esborrat.
+  bool canDelete(EventChatMessage message) =>
+      isMine(message) &&
+      !message.isDeleted &&
+      _byId.containsKey(message.id) &&
+      !_deleting.contains(message.id);
+
+  final Set<String> _deleting = {};
+
+  /// Esborra un missatge propi (H.U #65, tasca #268). Si va bé, queda com a
+  /// «Missatge retirat per l'autor»; si no, es retorna l'error.
+  Future<EventChatException?> delete(String messageId) async {
+    final message = _byId[messageId];
+    if (message == null || !canDelete(message) || _disposed) return null;
+    _deleting.add(messageId);
+    _notify();
+    try {
+      await _api.deleteMessage(eventId, messageId);
+      if (!_disposed) markDeleted(messageId, _clock());
+      return null;
+    } on EventChatException catch (e) {
+      return e;
+    } catch (_) {
+      return const EventChatException(EventChatFailure.unknown);
+    } finally {
+      _deleting.remove(messageId);
+      _notify();
+    }
   }
 
   /// Missatge per id, si s'ha carregat.

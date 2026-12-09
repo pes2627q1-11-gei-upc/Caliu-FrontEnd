@@ -2230,4 +2230,26 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get eventChatSessionExpired =>
       'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.';
+
+  @override
+  String get eventChatMessageRemoved => 'Missatge retirat per l’autor';
+
+  @override
+  String get eventChatDeleteAction => 'Esborrar el missatge';
+
+  @override
+  String get eventChatDeleteTitle => 'Vols esborrar el missatge?';
+
+  @override
+  String get eventChatDeleteBody =>
+      'Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.';
+
+  @override
+  String get eventChatDeleteConfirm => 'Esborrar';
+
+  @override
+  String get eventChatCancel => 'Cancel·lar';
+
+  @override
+  String get eventChatMessageOptions => 'opcions del missatge';
 }

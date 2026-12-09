@@ -596,5 +596,12 @@
   "eventChatNotSent": "Not sent · Try again",
   "eventChatCharacterCount": "{current}/{maximum}",
   "eventChatReconnecting": "Connection lost. Reconnecting…",
-  "eventChatSessionExpired": "Your session has expired. Sign in again to keep chatting."
+  "eventChatSessionExpired": "Your session has expired. Sign in again to keep chatting.",
+  "eventChatMessageRemoved": "Message removed by the author",
+  "eventChatDeleteAction": "Delete message",
+  "eventChatDeleteTitle": "Delete this message?",
+  "eventChatDeleteBody": "Everyone will see “Message removed by the author” instead. This can't be undone.",
+  "eventChatDeleteConfirm": "Delete",
+  "eventChatCancel": "Cancel",
+  "eventChatMessageOptions": "message options"
 }

@@ -3681,6 +3681,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.'**
   String get eventChatSessionExpired;
+
+  /// Xat de l’esdeveniment: missatge esborrat (#269).
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatge retirat per l’autor'**
+  String get eventChatMessageRemoved;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar el missatge'**
+  String get eventChatDeleteAction;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols esborrar el missatge?'**
+  String get eventChatDeleteTitle;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.'**
+  String get eventChatDeleteBody;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar'**
+  String get eventChatDeleteConfirm;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·lar'**
+  String get eventChatCancel;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'opcions del missatge'**
+  String get eventChatMessageOptions;
 }
 
 class _AppLocalizationsDelegate

@@ -596,5 +596,12 @@
   "eventChatNotSent": "No enviado · Reintentar",
   "eventChatCharacterCount": "{current}/{maximum}",
   "eventChatReconnecting": "Se ha perdido la conexión. Reconectando…",
-  "eventChatSessionExpired": "La sesión ha caducado. Vuelve a iniciar sesión para seguir chateando."
+  "eventChatSessionExpired": "La sesión ha caducado. Vuelve a iniciar sesión para seguir chateando.",
+  "eventChatMessageRemoved": "Mensaje retirado por el autor",
+  "eventChatDeleteAction": "Borrar el mensaje",
+  "eventChatDeleteTitle": "¿Quieres borrar el mensaje?",
+  "eventChatDeleteBody": "Todo el mundo verá «Mensaje retirado por el autor» en su lugar. No se puede deshacer.",
+  "eventChatDeleteConfirm": "Borrar",
+  "eventChatCancel": "Cancelar",
+  "eventChatMessageOptions": "opciones del mensaje"
 }
