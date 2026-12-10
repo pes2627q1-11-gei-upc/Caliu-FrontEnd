@@ -2032,6 +2032,20 @@ class AppLocalizationsCa extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get registerTermsUnavailable =>
+      'No s’han pogut carregar els termes d’ús.';
+
+  @override
+  String get registerTermsOutdated =>
+      'Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.';
+
+  @override
+  String get registerTermsOpenError => 'No s’han pogut obrir els termes d’ús.';
+
+  @override
+  String get registerTermsRetry => 'Tornar a provar';
+
+  @override
   String get calendarTitle => 'Calendari';
 
   @override

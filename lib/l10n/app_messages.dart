@@ -31,6 +31,8 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.loginSessionSaveError' => strings.loginSessionSaveError,
       'i18n.registerSessionSaveError' => strings.registerSessionSaveError,
       'i18n.registerTermsRequired' => strings.registerTermsRequired,
+      'i18n.registerTermsUnavailable' => strings.registerTermsUnavailable,
+      'i18n.registerTermsOutdated' => strings.registerTermsOutdated,
       'i18n.passwordResetSendError' => strings.passwordResetSendError,
       'i18n.passwordResetChangeError' => strings.passwordResetChangeError,
       'i18n.eventLoadError' => strings.eventLoadError,

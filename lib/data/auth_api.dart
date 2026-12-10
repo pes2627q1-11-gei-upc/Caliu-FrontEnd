@@ -7,11 +7,17 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 
+/// Codi del backend quan la versió dels termes enviada no és la vigent.
+const termsVersionMismatchCode = 'TERMS_VERSION_MISMATCH';
+
 class AuthApiException implements Exception {
-  const AuthApiException(this.message, {this.statusCode});
+  const AuthApiException(this.message, {this.statusCode, this.code});
 
   final String message;
   final int? statusCode;
+
+  /// Codi de l'error del backend (p. ex. [termsVersionMismatchCode]).
+  final String? code;
 
   @override
   String toString() => message;
@@ -61,6 +67,15 @@ class UserPreferences {
   final double? proximitatKm;
 }
 
+/// Termes vigents (`GET /auth/terms`): la versió que s'accepta en crear el
+/// compte i la pàgina HTTPS on es poden llegir.
+class TermsInfo {
+  const TermsInfo({required this.version, required this.url});
+
+  final String version;
+  final Uri url;
+}
+
 class AuthResult {
   const AuthResult({required this.user, required this.token});
 
@@ -76,18 +91,49 @@ class AuthApi {
   final http.Client _client;
   final String _baseUrl;
 
+  /// Termes vigents. Un 503 vol dir que el backend no els té configurats.
+  Future<TermsInfo> fetchTerms() async {
+    final response = await _send('GET', '/auth/terms');
+    _requireSuccess(response, 200, 'i18n.registerTermsUnavailable');
+    final decoded = _decode(response);
+    final version = decoded is Map<String, dynamic> ? decoded['version'] : null;
+    final url = decoded is Map<String, dynamic> && decoded['url'] is String
+        ? Uri.tryParse(decoded['url'] as String)
+        : null;
+    if (version is! String ||
+        version.isEmpty ||
+        url == null ||
+        url.scheme != 'https' ||
+        url.host.isEmpty) {
+      throw const AuthApiException('i18n.registerTermsUnavailable');
+    }
+    return TermsInfo(version: version, url: url);
+  }
+
   /// El registre crea el compte, la sessió i retorna el perfil autenticat.
+  /// [acceptedTermsVersion] és la versió de [fetchTerms] que s'ha acceptat.
   Future<AuthResult> register({
     required String username,
     required String email,
     required String password,
+    required String acceptedTermsVersion,
   }) async {
     final trimmedEmail = email.trim();
     final response = await _sendCredentials('/auth/register', {
       'username': username.trim(),
       'email': trimmedEmail,
       'password': password,
+      'acceptedTermsVersion': acceptedTermsVersion,
     });
+    // Els termes han canviat des que es van carregar: cal tornar-los a acceptar.
+    if (response.statusCode == 400 &&
+        _errorField(response, 'code') == termsVersionMismatchCode) {
+      throw const AuthApiException(
+        'i18n.registerTermsOutdated',
+        statusCode: 400,
+        code: termsVersionMismatchCode,
+      );
+    }
     _requireSuccess(
       response,
       201,
@@ -303,10 +349,10 @@ class AuthApi {
 
     final statusCode = response.statusCode;
     final message = switch (statusCode) {
-      400 => _errorMessage(response) ?? 'i18n.authReviewInput',
+      400 => _errorField(response, 'error') ?? 'i18n.authReviewInput',
       401 => 'i18n.authSessionInvalid',
       409 =>
-        _errorMessage(response) ??
+        _errorField(response, 'error') ??
             conflictMessage ??
             'i18n.authUsernameConflict',
       429 => 'i18n.authTooManyAttempts',
@@ -316,11 +362,11 @@ class AuthApi {
     throw AuthApiException(message, statusCode: statusCode);
   }
 
-  String? _errorMessage(http.Response response) {
+  String? _errorField(http.Response response, String field) {
     try {
       final decoded = jsonDecode(response.body);
-      if (decoded is Map<String, dynamic> && decoded['error'] is String) {
-        return decoded['error'] as String;
+      if (decoded is Map<String, dynamic> && decoded[field] is String) {
+        return decoded[field] as String;
       }
     } on FormatException {
       return null;

@@ -1993,6 +1993,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get registerTermsUnavailable =>
+      'The terms of use could not be loaded.';
+
+  @override
+  String get registerTermsOutdated =>
+      'The terms of use have been updated. Review them and accept them again to create the account.';
+
+  @override
+  String get registerTermsOpenError => 'The terms of use could not be opened.';
+
+  @override
+  String get registerTermsRetry => 'Try again';
+
+  @override
   String get calendarTitle => 'Calendar';
 
   @override
