@@ -3364,6 +3364,24 @@ abstract class AppLocalizations {
   /// **'.'**
   String get registerTermsSuffix;
 
+  /// Registre: GET /auth/terms ha fallat o el backend no té termes configurats.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar els termes d’ús. Torna-ho a provar més tard.'**
+  String get registerTermsUnavailable;
+
+  /// Registre: el backend ha respost TERMS_VERSION_MISMATCH.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.'**
+  String get registerTermsOutdated;
+
+  /// Registre: no s’ha pogut obrir la pàgina dels termes.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut obrir els termes d’ús.'**
+  String get registerTermsOpenError;
+
   /// Calendari d’interaccions: calendarTitle.
   ///
   /// In ca, this message translates to:

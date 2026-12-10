@@ -2022,6 +2022,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get registerTermsUnavailable =>
+      'No se han podido cargar los términos de uso. Vuelve a intentarlo más tarde.';
+
+  @override
+  String get registerTermsOutdated =>
+      'Los términos de uso se han actualizado. Revísalos y vuelve a aceptarlos para crear la cuenta.';
+
+  @override
+  String get registerTermsOpenError =>
+      'No se han podido abrir los términos de uso.';
+
+  @override
   String get calendarTitle => 'Calendario';
 
   @override

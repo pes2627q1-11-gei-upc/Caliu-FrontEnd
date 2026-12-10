@@ -2,6 +2,9 @@ import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/register_screen.dart';
 import 'package:caliu/widgets/terms_acceptance_field.dart';
+
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -31,17 +34,64 @@ const _authJson =
     '"preferences":[]},"token":"test-token","tokenType":"Bearer",'
     '"expiresIn":3600}';
 
+String _termsJson(String version) =>
+    '{"version":"$version","url":"https://example.cat/termes-v$version.html"}';
+
+const _mismatchJson =
+    '{"error":"Cal acceptar la versió vigent dels termes",'
+    '"code":"TERMS_VERSION_MISMATCH"}';
+
 class _Setup {
+  _Setup({this.termsVersions = const ['1.0'], this.mismatches = 0});
+
+  /// Versió que retorna cada crida a GET /auth/terms (l'última es repeteix).
+  final List<String> termsVersions;
+
+  /// Quants registres responen TERMS_VERSION_MISMATCH abans d'acceptar-ne un.
+  int mismatches;
+
   final session = _MemorySession();
+
+  /// Peticions de registre (GET /auth/terms es compta a part).
   final requests = <http.Request>[];
+  var termsFetches = 0;
+
   late final api = AuthApi(
     client: MockClient((request) async {
+      if (request.url.path == '/auth/terms') {
+        final index = termsFetches++;
+        return http.Response(
+          _termsJson(termsVersions[index.clamp(0, termsVersions.length - 1)]),
+          200,
+        );
+      }
       requests.add(request);
+      if (mismatches > 0) {
+        mismatches--;
+        return http.Response(_mismatchJson, 400);
+      }
       return http.Response(_authJson, 201);
     }),
     baseUrl: 'http://localhost:3000',
   );
+
+  String? sentVersion(int index) =>
+      (jsonDecode(requests[index].body)
+              as Map<String, dynamic>)['acceptedTermsVersion']
+          as String?;
 }
+
+Future<void> _acceptTerms(WidgetTester tester) async {
+  final checkbox = find.byKey(const ValueKey('register-terms'));
+  await tester.ensureVisible(checkbox);
+  await tester.pumpAndSettle();
+  await tester.tap(checkbox);
+  await tester.pump();
+}
+
+bool _termsAccepted(WidgetTester tester) => tester
+    .widget<Checkbox>(find.byKey(const ValueKey('register-terms')))
+    .value!;
 
 Future<void> _fillForm(WidgetTester tester) async {
   final fields = find.byType(TextFormField);
@@ -117,6 +167,7 @@ void main() {
 
       expect(find.text(_termsRequired), findsNothing);
       expect(setup.requests.single.url.path, '/auth/register');
+      expect(setup.sentVersion(0), '1.0');
       expect(setup.session.token, 'test-token');
     });
 
@@ -202,6 +253,136 @@ void main() {
         findsOneWidget,
       );
       expect(setup.requests, isEmpty);
+    });
+  });
+
+  group('Versió dels termes del backend', () {
+    testWidgets('els enllaços obren la pàgina de GET /auth/terms', (
+      tester,
+    ) async {
+      final setup = _Setup();
+      final opened = <Uri>[];
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: RegisterScreen(
+            authApi: setup.api,
+            authSession: setup.session,
+            openUrl: (url) async {
+              opened.add(url);
+              return true;
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final terms = find.textContaining('He llegit i accepto');
+      await tester.ensureVisible(terms);
+      await tester.pumpAndSettle();
+      await tester.tapOnText(find.textRange.ofSubstring('termes d’ús'));
+      await tester.pumpAndSettle();
+
+      expect(opened, [Uri.parse('https://example.cat/termes-v1.0.html')]);
+      expect(setup.termsFetches, 1);
+      expect(_termsAccepted(tester), isFalse);
+    });
+
+    testWidgets('si no es poden obrir, ho avisa', (tester) async {
+      final setup = _Setup();
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: RegisterScreen(
+            authApi: setup.api,
+            authSession: setup.session,
+            openUrl: (_) async => false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final terms = find.textContaining('He llegit i accepto');
+      await tester.ensureVisible(terms);
+      await tester.pumpAndSettle();
+      await tester.tapOnText(find.textRange.ofSubstring('termes d’ús'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('No s’han pogut obrir els termes d’ús.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets(
+      'si els termes han canviat, cal tornar-los a acceptar i envia la nova versió',
+      (tester) async {
+        final setup = _Setup(termsVersions: ['1.0', '2.0'], mismatches: 1);
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            home: RegisterScreen(
+              authApi: setup.api,
+              authSession: setup.session,
+            ),
+          ),
+        );
+
+        await _fillForm(tester);
+        await _acceptTerms(tester);
+        await _submit(tester);
+
+        expect(setup.sentVersion(0), '1.0');
+        expect(
+          find.text(
+            'Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a '
+            'acceptar per crear el compte.',
+          ),
+          findsOneWidget,
+        );
+        expect(_termsAccepted(tester), isFalse);
+        expect(setup.session.token, isNull);
+
+        await _acceptTerms(tester);
+        await _submit(tester);
+
+        expect(setup.requests, hasLength(2));
+        expect(setup.sentVersion(1), '2.0');
+        expect(setup.session.token, 'test-token');
+      },
+    );
+
+    testWidgets('sense termes al backend no es crea el compte', (tester) async {
+      final session = _MemorySession();
+      final paths = <String>[];
+      final api = AuthApi(
+        client: MockClient((request) async {
+          paths.add(request.url.path);
+          return http.Response(
+            '{"error":"Versió de termes sense configurar",'
+            '"code":"TERMS_NOT_CONFIGURED"}',
+            503,
+          );
+        }),
+        baseUrl: 'http://localhost:3000',
+      );
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: RegisterScreen(authApi: api, authSession: session),
+        ),
+      );
+
+      await _fillForm(tester);
+      await _acceptTerms(tester);
+      await _submit(tester);
+
+      expect(
+        find.text(
+          'No s’han pogut carregar els termes d’ús. Torna-ho a provar més '
+          'tard.',
+        ),
+        findsOneWidget,
+      );
+      // Ho torna a provar en enviar, però no arriba a registrar.
+      expect(paths, ['/auth/terms', '/auth/terms']);
+      expect(session.token, isNull);
     });
   });
 }

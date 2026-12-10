@@ -2464,6 +2464,18 @@
   "@registerTermsSuffix": {
     "description": "Text de la interfície: registerTermsSuffix."
   },
+  "registerTermsUnavailable": "No s’han pogut carregar els termes d’ús. Torna-ho a provar més tard.",
+  "@registerTermsUnavailable": {
+    "description": "Registre: GET /auth/terms ha fallat o el backend no té termes configurats."
+  },
+  "registerTermsOutdated": "Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.",
+  "@registerTermsOutdated": {
+    "description": "Registre: el backend ha respost TERMS_VERSION_MISMATCH."
+  },
+  "registerTermsOpenError": "No s’han pogut obrir els termes d’ús.",
+  "@registerTermsOpenError": {
+    "description": "Registre: no s’ha pogut obrir la pàgina dels termes."
+  },
   "calendarTitle": "Calendari",
   "calendarLogin": "Inicia sessió per veure el teu calendari",
   "calendarLoadError": "No s’ha pogut carregar el calendari. Torna-ho a provar.",

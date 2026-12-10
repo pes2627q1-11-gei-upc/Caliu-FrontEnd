@@ -1,6 +1,8 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
@@ -15,6 +17,7 @@ class RegisterScreen extends StatefulWidget {
     this.authApi,
     this.authSession,
     this.onOpenTerms,
+    this.openUrl,
     this.userData,
   });
 
@@ -22,8 +25,12 @@ class RegisterScreen extends StatefulWidget {
   final AuthSessionStore? authSession;
 
   /// Obre el text dels termes i la política de privacitat (tasca #298).
-  /// Mentre no existeixi la pantalla, la casella es mostra sense enllaç.
+  /// Per defecte, obre la pàgina que retorna `GET /auth/terms`.
   final VoidCallback? onOpenTerms;
+
+  /// Obre una URL fora de l'app. Per defecte, [launchUrl]; els tests en
+  /// passen una de pròpia.
+  final Future<bool> Function(Uri url)? openUrl;
 
   /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
   final UserDataSync? userData;
@@ -34,6 +41,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _termsKey = GlobalKey<FormFieldState<bool>>();
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -46,6 +54,46 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmation = true;
   String? _errorMessage;
+
+  /// Termes vigents: la versió que s'envia és la de la pàgina que s'ha
+  /// pogut obrir. Si la petició falla, es torna a provar en enviar.
+  Future<TermsInfo>? _termsRequest;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentTerms().ignore();
+  }
+
+  Future<TermsInfo> _currentTerms() {
+    return _termsRequest ??= _authApi.fetchTerms().catchError((
+      Object error,
+      StackTrace stackTrace,
+    ) {
+      _termsRequest = null;
+      Error.throwWithStackTrace(error, stackTrace);
+    });
+  }
+
+  Future<void> _openTerms() async {
+    try {
+      final terms = await _currentTerms();
+      final open =
+          widget.openUrl ??
+          (url) => launchUrl(url, mode: LaunchMode.externalApplication);
+      if (await open(terms.url)) return;
+    } on AuthApiException {
+      // Sense termes no hi ha res a obrir; es mostra l'avís.
+    } on PlatformException {
+      // El dispositiu no ha pogut obrir l'enllaç.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).registerTermsOpenError),
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -65,10 +113,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     try {
+      final terms = await _currentTerms();
       final result = await _authApi.register(
         username: _usernameController.text,
         email: _emailController.text,
         password: _passwordController.text,
+        acceptedTermsVersion: terms.version,
       );
       await _authSession.saveToken(result.token);
       // Preferits i preferències del compte que acaba d'entrar (#291).
@@ -76,6 +126,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (mounted) Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
       if (!mounted) return;
+      if (error.code == termsVersionMismatchCode) {
+        // Hi ha una versió nova: es carrega i s'ha de tornar a acceptar.
+        _termsRequest = null;
+        _currentTerms().ignore();
+        _termsKey.currentState?.didChange(false);
+      }
       setState(() {
         _errorMessage = error.message;
         _isSubmitting = false;
@@ -219,8 +275,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           // Obligatòria (RGPD, H.U #29): sense acceptar-la, el formulari no
           // valida i no es crea el compte (tasca #297).
           TermsAcceptanceField(
+            key: _termsKey,
             enabled: !_isSubmitting,
-            onOpenTerms: widget.onOpenTerms,
+            onOpenTerms: widget.onOpenTerms ?? _openTerms,
           ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),
