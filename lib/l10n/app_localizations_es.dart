@@ -2256,4 +2256,85 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opciones del mensaje';
+
+  @override
+  String get mobilityTitle => 'CÓMO LLEGAR';
+
+  @override
+  String get mobilityShow => 'Ver movilidad';
+
+  @override
+  String get mobilityScreenTitle => 'Movilidad sostenible';
+
+  @override
+  String get mobilityRoute => 'Ruta';
+
+  @override
+  String get mobilitySource => 'Datos de movilidad de WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Estación de bici';
+
+  @override
+  String get mobilityChargingPoint => 'Punto de recarga';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estaciones de bici a menos de $meters m',
+      one: '1 estación de bici a menos de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anclajes libres',
+      one: '1 anclaje libre',
+      zero: 'Ningún anclaje libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntos de recarga a menos de $meters m',
+      one: '1 punto de recarga a menos de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntos de movilidad sostenible en la zona',
+      one: '1 punto de movilidad sostenible en la zona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return 'a $meters m';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric eléctricas · $mechanical mecánicas · $slots anclajes';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available de $total conectores libres';
+  }
 }

@@ -2742,5 +2742,111 @@
   "eventChatMessageOptions": "opcions del missatge",
   "@eventChatMessageOptions": {
     "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "mobilityTitle": "COM ARRIBAR-HI",
+  "@mobilityTitle": {
+    "description": "Text de la interfície: mobilityTitle."
+  },
+  "mobilityShow": "Veure mobilitat",
+  "@mobilityShow": {
+    "description": "Text de la interfície: mobilityShow."
+  },
+  "mobilityScreenTitle": "Mobilitat sostenible",
+  "@mobilityScreenTitle": {
+    "description": "Text de la interfície: mobilityScreenTitle."
+  },
+  "mobilityRoute": "Ruta",
+  "@mobilityRoute": {
+    "description": "Text de la interfície: mobilityRoute."
+  },
+  "mobilitySource": "Dades de mobilitat de WayGo",
+  "@mobilitySource": {
+    "description": "Text de la interfície: mobilitySource."
+  },
+  "mobilityBikeStation": "Estació de bici",
+  "@mobilityBikeStation": {
+    "description": "Text de la interfície: mobilityBikeStation."
+  },
+  "mobilityChargingPoint": "Punt de recàrrega",
+  "@mobilityChargingPoint": {
+    "description": "Text de la interfície: mobilityChargingPoint."
+  },
+  "mobilityBikeStationsWithin": "{count, plural, one{1 estació de bici a menys de {meters} m} other{{count} estacions de bici a menys de {meters} m}}",
+  "@mobilityBikeStationsWithin": {
+    "description": "Text de la interfície: mobilityBikeStationsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityFreeSlots": "{count, plural, =0{Cap ancoratge lliure} one{1 ancoratge lliure} other{{count} ancoratges lliures}}",
+  "@mobilityFreeSlots": {
+    "description": "Text de la interfície: mobilityFreeSlots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargingPointsWithin": "{count, plural, one{1 punt de recàrrega a menys de {meters} m} other{{count} punts de recàrrega a menys de {meters} m}}",
+  "@mobilityChargingPointsWithin": {
+    "description": "Text de la interfície: mobilityChargingPointsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityNearbyPoints": "{count, plural, one{1 punt de mobilitat sostenible a la zona} other{{count} punts de mobilitat sostenible a la zona}}",
+  "@mobilityNearbyPoints": {
+    "description": "Text de la interfície: mobilityNearbyPoints.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityDistance": "a {meters} m",
+  "@mobilityDistance": {
+    "description": "Text de la interfície: mobilityDistance.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityBikeDetails": "{electric} elèctriques · {mechanical} mecàniques · {slots} ancoratges",
+  "@mobilityBikeDetails": {
+    "description": "Text de la interfície: mobilityBikeDetails.",
+    "placeholders": {
+      "electric": {
+        "type": "int"
+      },
+      "mechanical": {
+        "type": "int"
+      },
+      "slots": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargerDetails": "{available} de {total} connectors lliures",
+  "@mobilityChargerDetails": {
+    "description": "Text de la interfície: mobilityChargerDetails.",
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

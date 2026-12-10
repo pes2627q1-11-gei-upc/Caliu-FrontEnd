@@ -2223,4 +2223,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'message options';
+
+  @override
+  String get mobilityTitle => 'GETTING THERE';
+
+  @override
+  String get mobilityShow => 'See mobility options';
+
+  @override
+  String get mobilityScreenTitle => 'Sustainable mobility';
+
+  @override
+  String get mobilityRoute => 'Route';
+
+  @override
+  String get mobilitySource => 'Mobility data from WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Bike station';
+
+  @override
+  String get mobilityChargingPoint => 'Charging point';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bike stations within $meters m',
+      one: '1 bike station within $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free docks',
+      one: '1 free dock',
+      zero: 'No free docks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charging points within $meters m',
+      one: '1 charging point within $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sustainable mobility points nearby',
+      one: '1 sustainable mobility point nearby',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return '$meters m away';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric e-bikes · $mechanical bikes · $slots docks';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available of $total connectors free';
+  }
 }

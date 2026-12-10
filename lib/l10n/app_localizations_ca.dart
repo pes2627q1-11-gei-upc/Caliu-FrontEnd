@@ -2266,4 +2266,85 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opcions del missatge';
+
+  @override
+  String get mobilityTitle => 'COM ARRIBAR-HI';
+
+  @override
+  String get mobilityShow => 'Veure mobilitat';
+
+  @override
+  String get mobilityScreenTitle => 'Mobilitat sostenible';
+
+  @override
+  String get mobilityRoute => 'Ruta';
+
+  @override
+  String get mobilitySource => 'Dades de mobilitat de WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Estació de bici';
+
+  @override
+  String get mobilityChargingPoint => 'Punt de recàrrega';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estacions de bici a menys de $meters m',
+      one: '1 estació de bici a menys de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ancoratges lliures',
+      one: '1 ancoratge lliure',
+      zero: 'Cap ancoratge lliure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punts de recàrrega a menys de $meters m',
+      one: '1 punt de recàrrega a menys de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punts de mobilitat sostenible a la zona',
+      one: '1 punt de mobilitat sostenible a la zona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return 'a $meters m';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric elèctriques · $mechanical mecàniques · $slots ancoratges';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available de $total connectors lliures';
+  }
 }
