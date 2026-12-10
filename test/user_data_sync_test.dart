@@ -121,6 +121,12 @@ AuthApi _authApi() => AuthApi(
     if (request.url.path == '/auth/register') {
       return http.Response(_authJson(), 201);
     }
+    if (request.url.path == '/auth/terms') {
+      return http.Response(
+        '{"version":"1.0","url":"https://example.cat/termes.html"}',
+        200,
+      );
+    }
     throw StateError('Crida inesperada: ${request.url}');
   }),
   baseUrl: 'http://localhost:3000',

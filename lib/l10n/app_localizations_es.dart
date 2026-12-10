@@ -2022,6 +2022,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get registerTermsUnavailable =>
+      'No se han podido cargar los términos de uso.';
+
+  @override
+  String get registerTermsOutdated =>
+      'Los términos de uso se han actualizado. Revísalos y vuelve a aceptarlos para crear la cuenta.';
+
+  @override
+  String get registerTermsOpenError =>
+      'No se han podido abrir los términos de uso.';
+
+  @override
+  String get registerTermsRetry => 'Volver a intentarlo';
+
+  @override
   String get calendarTitle => 'Calendario';
 
   @override
@@ -2108,4 +2123,137 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get checkInLocationRequired =>
       'Necesitas la ubicación del dispositivo para hacer check-in. Permite el acceso a la ubicación en los ajustes del dispositivo e inténtalo de nuevo. Solo se enviará al servidor cuando confirmes la asistencia.';
+
+  @override
+  String get eventChatSessionRequired =>
+      'Inicia sesión para entrar en el chat del evento.';
+
+  @override
+  String get eventChatNotMember =>
+      'Solo quien ha marcado «Iré» o ha hecho check-in puede entrar en el chat.';
+
+  @override
+  String get eventChatNotFound => 'Este evento o mensaje ya no existe.';
+
+  @override
+  String get eventChatInvalidText =>
+      'El mensaje debe tener entre 1 y 1.000 caracteres.';
+
+  @override
+  String get eventChatRateLimited =>
+      'Has enviado demasiados mensajes seguidos. Espera un momento y vuelve a intentarlo.';
+
+  @override
+  String get eventChatNotOwner => 'Solo puedes borrar tus mensajes.';
+
+  @override
+  String get eventChatNetworkError =>
+      'No se ha podido conectar con el chat. Comprueba la conexión y vuelve a intentarlo.';
+
+  @override
+  String get eventChatResponseError =>
+      'No se ha podido leer la respuesta del chat. Vuelve a intentarlo.';
+
+  @override
+  String get eventChatError =>
+      'Ha habido un error en el chat. Vuelve a intentarlo.';
+
+  @override
+  String get eventChatTitle => 'Chat del evento';
+
+  @override
+  String eventChatMembers(int count) {
+    return 'Participantes: $count';
+  }
+
+  @override
+  String get eventChatEmptyTitle => 'Todavía no hay mensajes';
+
+  @override
+  String get eventChatEmptyBody =>
+      'Saluda y coordínate con el resto de asistentes antes del acto.';
+
+  @override
+  String get eventChatButton => 'Chat';
+
+  @override
+  String get eventChatLoginTitle => '¿Quieres entrar en el chat?';
+
+  @override
+  String get eventChatLoginBody =>
+      'Inicia sesión para hablar con el resto de asistentes del evento.';
+
+  @override
+  String get eventChatMembersOnlyTitle => 'Chat solo para asistentes';
+
+  @override
+  String get eventChatMembersOnlyBody =>
+      'Marca «Iré» para entrar en el chat y coordinarte con el resto de asistentes.';
+
+  @override
+  String get eventChatOk => 'De acuerdo';
+
+  @override
+  String get eventChatDeletedUser => 'Usuario eliminado';
+
+  @override
+  String get eventChatToday => 'Hoy';
+
+  @override
+  String get eventChatYesterday => 'Ayer';
+
+  @override
+  String get eventChatRetry => 'Volver a intentar';
+
+  @override
+  String eventChatSentAt(String time) {
+    return 'Enviado a las $time';
+  }
+
+  @override
+  String get eventChatInputHint => 'Escribe un mensaje…';
+
+  @override
+  String get eventChatSend => 'Enviar';
+
+  @override
+  String get eventChatSending => 'Enviando…';
+
+  @override
+  String get eventChatNotSent => 'No enviado · Reintentar';
+
+  @override
+  String eventChatCharacterCount(int current, int maximum) {
+    return '$current/$maximum';
+  }
+
+  @override
+  String get eventChatReconnecting =>
+      'Se ha perdido la conexión. Reconectando…';
+
+  @override
+  String get eventChatSessionExpired =>
+      'La sesión ha caducado. Vuelve a iniciar sesión para seguir chateando.';
+
+  @override
+  String get eventChatMessageRemoved => 'Mensaje retirado por el autor';
+
+  @override
+  String get eventChatDeleteAction => 'Borrar el mensaje';
+
+  @override
+  String get eventChatDeleteTitle => '¿Quieres borrar el mensaje?';
+
+  @override
+  String get eventChatDeleteBody =>
+      'Todo el mundo verá «Mensaje retirado por el autor» en su lugar. No se puede deshacer.';
+
+  @override
+  String get eventChatDeleteConfirm => 'Borrar';
+
+  @override
+  String get eventChatCancel => 'Cancelar';
+
+  @override
+  String get eventChatMessageOptions => 'opciones del mensaje';
 }

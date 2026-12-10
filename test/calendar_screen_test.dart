@@ -166,11 +166,19 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('calendar-next-month')));
     await tester.pumpAndSettle();
-    expect(ranges.last, {'from': '2027-01-01', 'to': '2027-02-01'});
+    expect(ranges.last, {
+      'lang': defaultEventsLanguageCode(),
+      'from': '2027-01-01',
+      'to': '2027-02-01',
+    });
     expect(find.text('Concert de Nadal'), findsNothing);
     await tester.tap(find.byKey(const Key('calendar-previous-month')));
     await tester.pumpAndSettle();
-    expect(ranges.last, {'from': '2026-12-01', 'to': '2027-01-01'});
+    expect(ranges.last, {
+      'lang': defaultEventsLanguageCode(),
+      'from': '2026-12-01',
+      'to': '2027-01-01',
+    });
   });
 
   testWidgets('#329: febrer de traspàs mostra el dia 29', (tester) async {

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../data/auth_session.dart';
 import '../data/event.dart';
+import '../data/locale_controller.dart';
 import '../data/favorites_controller.dart';
 import '../data/recommendations_api.dart';
 import '../data/recommendations_location.dart';
@@ -91,9 +92,12 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
   Timer? _refreshTimer;
   Set<String> _favoriteIds = {};
 
+  final LocaleController _locales = LocaleController.shared;
+
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
     _favoriteIds = _currentFavoriteIds();
     _favorites.addListener(_favoritesChanged);
     if (widget.isActive) _load();
@@ -107,9 +111,16 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
 
   @override
   void dispose() {
+    _locales.removeListener(_localeChanged);
     _refreshTimer?.cancel();
     _favorites.removeListener(_favoritesChanged);
     super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted || !widget.isActive) return;
+    _refreshTimer?.cancel();
+    _load();
   }
 
   Set<String> _currentFavoriteIds() =>
