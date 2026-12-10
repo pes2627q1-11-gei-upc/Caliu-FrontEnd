@@ -37,6 +37,12 @@ const _authJson =
 String _termsJson(String version) =>
     '{"version":"$version","url":"https://example.cat/termes-v$version.html"}';
 
+const _notConfiguredJson =
+    '{"error":"Versió de termes sense configurar",'
+    '"code":"TERMS_NOT_CONFIGURED"}';
+
+const _unavailable = 'No s’han pogut carregar els termes d’ús.';
+
 const _mismatchJson =
     '{"error":"Cal acceptar la versió vigent dels termes",'
     '"code":"TERMS_VERSION_MISMATCH"}';
@@ -44,8 +50,9 @@ const _mismatchJson =
 class _Setup {
   _Setup({this.termsVersions = const ['1.0'], this.mismatches = 0});
 
-  /// Versió que retorna cada crida a GET /auth/terms (l'última es repeteix).
-  final List<String> termsVersions;
+  /// Versió que retorna cada crida a GET /auth/terms (l'última es repeteix);
+  /// null respon 503 (termes sense configurar).
+  final List<String?> termsVersions;
 
   /// Quants registres responen TERMS_VERSION_MISMATCH abans d'acceptar-ne un.
   int mismatches;
@@ -60,10 +67,10 @@ class _Setup {
     client: MockClient((request) async {
       if (request.url.path == '/auth/terms') {
         final index = termsFetches++;
-        return http.Response(
-          _termsJson(termsVersions[index.clamp(0, termsVersions.length - 1)]),
-          200,
-        );
+        final version = termsVersions[index.clamp(0, termsVersions.length - 1)];
+        return version == null
+            ? http.Response(_notConfiguredJson, 503)
+            : http.Response(_termsJson(version), 200);
       }
       requests.add(request);
       if (mismatches > 0) {
@@ -233,6 +240,8 @@ void main() {
         ),
       );
 
+      // Espera els termes de GET /auth/terms: fins llavors no es poden marcar.
+      await tester.pumpAndSettle();
       expect(find.textContaining('I have read and accept the'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('register-terms')));
       await tester.pump();
@@ -349,40 +358,63 @@ void main() {
       },
     );
 
-    testWidgets('sense termes al backend no es crea el compte', (tester) async {
-      final session = _MemorySession();
-      final paths = <String>[];
-      final api = AuthApi(
-        client: MockClient((request) async {
-          paths.add(request.url.path);
-          return http.Response(
-            '{"error":"Versió de termes sense configurar",'
-            '"code":"TERMS_NOT_CONFIGURED"}',
-            503,
-          );
-        }),
-        baseUrl: 'http://localhost:3000',
-      );
+    testWidgets('sense termes carregats no es poden acceptar', (tester) async {
+      final setup = _Setup(termsVersions: [null]);
       await tester.pumpWidget(
         LocalizedTestApp(
-          home: RegisterScreen(authApi: api, authSession: session),
+          home: RegisterScreen(authApi: setup.api, authSession: setup.session),
         ),
       );
+      await tester.pumpAndSettle();
 
+      expect(find.text(_unavailable), findsOneWidget);
       await _fillForm(tester);
       await _acceptTerms(tester);
+      expect(_termsAccepted(tester), isFalse);
       await _submit(tester);
 
-      expect(
-        find.text(
-          'No s’han pogut carregar els termes d’ús. Torna-ho a provar més '
-          'tard.',
-        ),
-        findsOneWidget,
-      );
-      // Ho torna a provar en enviar, però no arriba a registrar.
-      expect(paths, ['/auth/terms', '/auth/terms']);
-      expect(session.token, isNull);
+      expect(setup.requests, isEmpty);
+      expect(setup.termsFetches, 1);
+      expect(setup.session.token, isNull);
     });
+
+    testWidgets(
+      'si el primer GET falla, el reintent no accepta els termes per si sol',
+      (tester) async {
+        final setup = _Setup(termsVersions: [null, '1.0']);
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            home: RegisterScreen(
+              authApi: setup.api,
+              authSession: setup.session,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await _fillForm(tester);
+
+        final retry = find.text('Tornar a provar');
+        await tester.ensureVisible(retry);
+        await tester.pumpAndSettle();
+        await tester.tap(retry);
+        await tester.pumpAndSettle();
+
+        expect(setup.termsFetches, 2);
+        expect(find.text(_unavailable), findsNothing);
+        expect(_termsAccepted(tester), isFalse);
+
+        // Sense acceptar els termes carregats, no hi ha cap registre.
+        await _submit(tester);
+        expect(find.text(_termsRequired), findsOneWidget);
+        expect(setup.requests, isEmpty);
+
+        await _acceptTerms(tester);
+        await _submit(tester);
+
+        expect(setup.requests, hasLength(1));
+        expect(setup.sentVersion(0), '1.0');
+        expect(setup.session.token, 'test-token');
+      },
+    );
   });
 }

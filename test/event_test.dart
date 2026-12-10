@@ -165,6 +165,7 @@ void main() {
         ('{"version":"1.0","url":"http://example.cat/termes.html"}', 200),
         ('{"version":"","url":"https://example.cat/termes.html"}', 200),
         ('{"version":"1.0"}', 200),
+        ('{"version":"1.0","url":"https:/termes.html"}', 200),
       ]) {
         final api = AuthApi(
           client: MockClient((_) async => http.Response(body, status)),

@@ -100,10 +100,14 @@ class AuthApi {
     final url = decoded is Map<String, dynamic> && decoded['url'] is String
         ? Uri.tryParse(decoded['url'] as String)
         : null;
-    if (version is! String || version.isEmpty || url?.scheme != 'https') {
+    if (version is! String ||
+        version.isEmpty ||
+        url == null ||
+        url.scheme != 'https' ||
+        url.host.isEmpty) {
       throw const AuthApiException('i18n.registerTermsUnavailable');
     }
-    return TermsInfo(version: version, url: url!);
+    return TermsInfo(version: version, url: url);
   }
 
   /// El registre crea el compte, la sessió i retorna el perfil autenticat.

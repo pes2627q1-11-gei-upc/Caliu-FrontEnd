@@ -55,35 +55,53 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscureConfirmation = true;
   String? _errorMessage;
 
-  /// Termes vigents: la versió que s'envia és la de la pàgina que s'ha
-  /// pogut obrir. Si la petició falla, es torna a provar en enviar.
-  Future<TermsInfo>? _termsRequest;
+  /// Termes vigents (`GET /auth/terms`). Mentre no n'hi ha, no es poden
+  /// acceptar.
+  TermsInfo? _terms;
+  bool _termsFailed = false;
+
+  /// Versió que es va acceptar en marcar la casella; és la que s'envia.
+  String? _acceptedTermsVersion;
 
   @override
   void initState() {
     super.initState();
-    _currentTerms().ignore();
+    _loadTerms();
   }
 
-  Future<TermsInfo> _currentTerms() {
-    return _termsRequest ??= _authApi.fetchTerms().catchError((
-      Object error,
-      StackTrace stackTrace,
-    ) {
-      _termsRequest = null;
-      Error.throwWithStackTrace(error, stackTrace);
+  Future<void> _loadTerms() async {
+    TermsInfo? terms;
+    try {
+      terms = await _authApi.fetchTerms();
+    } on AuthApiException {
+      terms = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _terms = terms;
+      _termsFailed = terms == null;
+      // Una versió diferent de l'acceptada s'ha de tornar a acceptar.
+      if (terms?.version != _acceptedTermsVersion) _rejectTerms();
     });
   }
 
+  void _retryTerms() {
+    setState(() => _termsFailed = false);
+    _loadTerms();
+  }
+
+  void _rejectTerms() {
+    _acceptedTermsVersion = null;
+    _termsKey.currentState?.didChange(false);
+  }
+
   Future<void> _openTerms() async {
+    final terms = _terms;
     try {
-      final terms = await _currentTerms();
       final open =
           widget.openUrl ??
           (url) => launchUrl(url, mode: LaunchMode.externalApplication);
-      if (await open(terms.url)) return;
-    } on AuthApiException {
-      // Sense termes no hi ha res a obrir; es mostra l'avís.
+      if (terms != null && await open(terms.url)) return;
     } on PlatformException {
       // El dispositiu no ha pogut obrir l'enllaç.
     }
@@ -107,18 +125,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _register() async {
     if (_isSubmitting) return;
     if (!_formKey.currentState!.validate()) return;
+    final acceptedTermsVersion = _acceptedTermsVersion;
+    if (acceptedTermsVersion == null) {
+      setState(() => _errorMessage = 'i18n.registerTermsRequired');
+      return;
+    }
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
     });
 
     try {
-      final terms = await _currentTerms();
       final result = await _authApi.register(
         username: _usernameController.text,
         email: _emailController.text,
         password: _passwordController.text,
-        acceptedTermsVersion: terms.version,
+        acceptedTermsVersion: acceptedTermsVersion,
       );
       await _authSession.saveToken(result.token);
       // Preferits i preferències del compte que acaba d'entrar (#291).
@@ -128,9 +150,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       if (error.code == termsVersionMismatchCode) {
         // Hi ha una versió nova: es carrega i s'ha de tornar a acceptar.
-        _termsRequest = null;
-        _currentTerms().ignore();
-        _termsKey.currentState?.didChange(false);
+        _rejectTerms();
+        _loadTerms();
       }
       setState(() {
         _errorMessage = error.message;
@@ -274,11 +295,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
           const SizedBox(height: 12),
           // Obligatòria (RGPD, H.U #29): sense acceptar-la, el formulari no
           // valida i no es crea el compte (tasca #297).
+          // Només es poden acceptar uns termes carregats: es desa quina versió.
           TermsAcceptanceField(
             key: _termsKey,
-            enabled: !_isSubmitting,
+            enabled: !_isSubmitting && _terms != null,
+            onChanged: (accepted) =>
+                _acceptedTermsVersion = accepted ? _terms?.version : null,
             onOpenTerms: widget.onOpenTerms ?? _openTerms,
           ),
+          if (_termsFailed)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).registerTermsUnavailable,
+                    style: const TextStyle(color: CaliuColors.red),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _retryTerms,
+                  child: Text(AppLocalizations.of(context).registerTermsRetry),
+                ),
+              ],
+            ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),
             _RegistrationError(message: message),

@@ -2033,7 +2033,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get registerTermsUnavailable =>
-      'No s’han pogut carregar els termes d’ús. Torna-ho a provar més tard.';
+      'No s’han pogut carregar els termes d’ús.';
 
   @override
   String get registerTermsOutdated =>
@@ -2041,6 +2041,9 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get registerTermsOpenError => 'No s’han pogut obrir els termes d’ús.';
+
+  @override
+  String get registerTermsRetry => 'Tornar a provar';
 
   @override
   String get calendarTitle => 'Calendari';
