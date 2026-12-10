@@ -6,17 +6,20 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_chat_api.dart';
 import 'data/event_sharing.dart';
 import 'data/event_when.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
 import 'data/going_controller.dart';
+import 'data/locale_controller.dart';
 import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
 import 'widgets/check_in_button.dart';
+import 'widgets/event_chat_button.dart';
 import 'widgets/finished_badge.dart';
 import 'widgets/favorite_button.dart';
 import 'widgets/going_button.dart';
@@ -26,9 +29,12 @@ class EventDetailScreen extends StatefulWidget {
     super.key,
     required this.eventId,
     this.initialEvent,
+    this.api,
+    this.localeController,
     this.favorites,
     this.alerts,
     this.going,
+    this.chatApi,
     this.showAlerts = favoriteAlertsAvailable,
     this.shareEvent = shareEventText,
     this.now,
@@ -36,6 +42,12 @@ class EventDetailScreen extends StatefulWidget {
 
   final String eventId;
   final Event? initialEvent;
+
+  /// Per als tests; per defecte, [EventsApi] amb l'idioma de l'app.
+  final EventsApi? api;
+
+  /// Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
 
   /// Per defecte, [FavoritesController.shared].
   final FavoritesController? favorites;
@@ -45,6 +57,9 @@ class EventDetailScreen extends StatefulWidget {
 
   /// «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
   final GoingController? going;
+
+  /// Xat de l'esdeveniment (H.U #63). Per defecte, [createEventChatApi].
+  final EventChatApi? chatApi;
 
   /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
   /// ja funcionen ([favoriteAlertsAvailable]).
@@ -64,7 +79,9 @@ class EventDetailScreen extends StatefulWidget {
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
-  final EventsApi _api = EventsApi();
+  late final EventsApi _api = widget.api ?? EventsApi();
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
 
   late Event? _event = widget.initialEvent;
   bool _loading = true;
@@ -74,6 +91,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
     _load();
   }
 
@@ -408,6 +437,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             now: now,
                           ),
                           if (canCheckIn) CheckInButton(eventId: event.id),
+                          EventChatButton(event: event, api: widget.chatApi),
                           const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(

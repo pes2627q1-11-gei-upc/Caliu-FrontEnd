@@ -12,6 +12,7 @@ import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
 import 'widgets/finished_badge.dart';
+import 'widgets/reload_on_locale_change.dart';
 
 /// Historial d'assistència de l'usuari, per a la pestanya Activitat del
 /// perfil (tasca #152, H.U #36). Separa les assistències dels darrers
@@ -45,12 +46,14 @@ class ActivityList extends StatefulWidget {
   State<ActivityList> createState() => _ActivityListState();
 }
 
-class _ActivityListState extends State<ActivityList> {
+class _ActivityListState extends State<ActivityList>
+    with ReloadOnLocaleChange<ActivityList> {
   late final ActivityApi _api = widget.api ?? createActivityApi();
 
   List<ActivityEntry>? _entries;
   ActivityApiException? _error;
   bool _loading = true;
+  int _request = 0;
 
   @override
   void initState() {
@@ -58,25 +61,29 @@ class _ActivityListState extends State<ActivityList> {
     _load();
   }
 
+  @override
+  void reloadForLocale() => _load();
+
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final entries = await _api.fetchActivity();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = entries;
         _error = null;
         _loading = false;
       });
     } on ActivityApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
         _error = const ActivityApiException('i18n.activityLoadError');

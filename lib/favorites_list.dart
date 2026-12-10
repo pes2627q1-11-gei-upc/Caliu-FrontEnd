@@ -3,6 +3,7 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/event.dart';
+import 'data/locale_controller.dart';
 import 'data/event_when.dart';
 import 'data/favorites_api.dart';
 import 'data/favorite_alerts_controller.dart';
@@ -53,11 +54,25 @@ class _FavoritesListState extends State<FavoritesList> {
   late final FavoritesController _favorites =
       widget.favorites ?? FavoritesController.shared;
 
+  final LocaleController _locales = LocaleController.shared;
+
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
     _favorites.load();
     widget.alerts?.load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
+    _favorites.load();
   }
 
   /// Sense sessió: obre el login i, si va bé, carrega els preferits (#191).

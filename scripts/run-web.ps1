@@ -9,10 +9,12 @@
 #   .\scripts\run-web.ps1
 #   .\scripts\run-web.ps1 -NoWebSecurity   # si el backend encara no té CORS (només dev!)
 #   .\scripts\run-web.ps1 -ChatDemo        # xat amb respostes d'exemple (targetes i itinerari), sense Gemini
+#   .\scripts\run-web.ps1 -EventChatDemo   # xat dels esdeveniments simulat: s'hi entra sense «Hi aniré»
 
 param(
     [switch] $NoWebSecurity,
-    [switch] $ChatDemo
+    [switch] $ChatDemo,
+    [switch] $EventChatDemo
 )
 
 $ErrorActionPreference = "Stop"
@@ -45,6 +47,9 @@ if ($NoWebSecurity) {
 }
 if ($ChatDemo) {
     $flutterArgs += "--dart-define=CHAT_DEMO=true"
+}
+if ($EventChatDemo) {
+    $flutterArgs += "--dart-define=EVENT_CHAT_DEMO=true"
 }
 
 Write-Host "==> flutter $($flutterArgs -join ' ')"

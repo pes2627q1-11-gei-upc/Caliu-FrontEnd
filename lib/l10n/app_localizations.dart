@@ -3376,6 +3376,30 @@ abstract class AppLocalizations {
   /// **'.'**
   String get registerTermsSuffix;
 
+  /// Registre: GET /auth/terms ha fallat o el backend no té termes configurats.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar els termes d’ús.'**
+  String get registerTermsUnavailable;
+
+  /// Registre: el backend ha respost TERMS_VERSION_MISMATCH.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.'**
+  String get registerTermsOutdated;
+
+  /// Registre: no s’ha pogut obrir la pàgina dels termes.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut obrir els termes d’ús.'**
+  String get registerTermsOpenError;
+
+  /// Registre: torna a demanar GET /auth/terms.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get registerTermsRetry;
+
   /// Calendari d’interaccions: calendarTitle.
   ///
   /// In ca, this message translates to:
@@ -3507,6 +3531,234 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.'**
   String get checkInLocationRequired;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per entrar al xat de l’esdeveniment.'**
+  String get eventChatSessionRequired;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.'**
+  String get eventChatNotMember;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment o missatge ja no existeix.'**
+  String get eventChatNotFound;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'El missatge ha de tenir entre 1 i 1.000 caràcters.'**
+  String get eventChatInvalidText;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.'**
+  String get eventChatRateLimited;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Només pots esborrar els teus missatges.'**
+  String get eventChatNotOwner;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.'**
+  String get eventChatNetworkError;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut llegir la resposta del xat. Torna-ho a provar.'**
+  String get eventChatResponseError;
+
+  /// Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259).
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi ha hagut un error al xat. Torna-ho a provar.'**
+  String get eventChatError;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat de l’esdeveniment'**
+  String get eventChatTitle;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Participants: {count}'**
+  String eventChatMembers(int count);
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no hi ha missatges'**
+  String get eventChatEmptyTitle;
+
+  /// Xat de l’esdeveniment: pantalla de la sala (#255).
+  ///
+  /// In ca, this message translates to:
+  /// **'Saluda i coordina’t amb la resta d’assistents abans de l’acte.'**
+  String get eventChatEmptyBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat'**
+  String get eventChatButton;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols entrar al xat?'**
+  String get eventChatLoginTitle;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.'**
+  String get eventChatLoginBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat només per a assistents'**
+  String get eventChatMembersOnlyTitle;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.'**
+  String get eventChatMembersOnlyBody;
+
+  /// Xat de l’esdeveniment: botó «Xat» de la fitxa (#254).
+  ///
+  /// In ca, this message translates to:
+  /// **'D’acord'**
+  String get eventChatOk;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuari eliminat'**
+  String get eventChatDeletedUser;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Avui'**
+  String get eventChatToday;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ahir'**
+  String get eventChatYesterday;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tornar a provar'**
+  String get eventChatRetry;
+
+  /// Xat de l’esdeveniment: llista de missatges (#261).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviat a les {time}'**
+  String eventChatSentAt(String time);
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu un missatge…'**
+  String get eventChatInputHint;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviar'**
+  String get eventChatSend;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviant…'**
+  String get eventChatSending;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'No enviat · Tornar a provar'**
+  String get eventChatNotSent;
+
+  /// Xat de l’esdeveniment: enviament de missatges (#260).
+  ///
+  /// In ca, this message translates to:
+  /// **'{current}/{maximum}'**
+  String eventChatCharacterCount(int current, int maximum);
+
+  /// Xat de l’esdeveniment: reconnexió (#265).
+  ///
+  /// In ca, this message translates to:
+  /// **'S’ha perdut la connexió. Reconnectant…'**
+  String get eventChatReconnecting;
+
+  /// Xat de l’esdeveniment: reconnexió (#265).
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.'**
+  String get eventChatSessionExpired;
+
+  /// Xat de l’esdeveniment: missatge esborrat (#269).
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatge retirat per l’autor'**
+  String get eventChatMessageRemoved;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar el missatge'**
+  String get eventChatDeleteAction;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols esborrar el missatge?'**
+  String get eventChatDeleteTitle;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.'**
+  String get eventChatDeleteBody;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar'**
+  String get eventChatDeleteConfirm;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·lar'**
+  String get eventChatCancel;
+
+  /// Xat de l’esdeveniment: esborrar un missatge propi (#268).
+  ///
+  /// In ca, this message translates to:
+  /// **'opcions del missatge'**
+  String get eventChatMessageOptions;
 }
 
 class _AppLocalizationsDelegate

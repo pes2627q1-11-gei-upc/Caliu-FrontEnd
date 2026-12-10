@@ -319,6 +319,8 @@ void main() {
     final json = {..._upcomingJson, 'endDate': null};
     await _openEvent(tester, json);
 
+    await tester.ensureVisible(find.text('Afegir al calendari'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Afegir al calendari'));
     await tester.pumpAndSettle();
 
@@ -350,6 +352,8 @@ void main() {
     expect(find.text('Música & dansa'), findsOneWidget);
     expect(find.text('Afegir al calendari'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Afegir al calendari'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Afegir al calendari'));
     await tester.pumpAndSettle();
 

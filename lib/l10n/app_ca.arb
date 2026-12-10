@@ -2472,6 +2472,22 @@
   "@registerTermsSuffix": {
     "description": "Text de la interfície: registerTermsSuffix."
   },
+  "registerTermsUnavailable": "No s’han pogut carregar els termes d’ús.",
+  "@registerTermsUnavailable": {
+    "description": "Registre: GET /auth/terms ha fallat o el backend no té termes configurats."
+  },
+  "registerTermsOutdated": "Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.",
+  "@registerTermsOutdated": {
+    "description": "Registre: el backend ha respost TERMS_VERSION_MISMATCH."
+  },
+  "registerTermsOpenError": "No s’han pogut obrir els termes d’ús.",
+  "@registerTermsOpenError": {
+    "description": "Registre: no s’ha pogut obrir la pàgina dels termes."
+  },
+  "registerTermsRetry": "Tornar a provar",
+  "@registerTermsRetry": {
+    "description": "Registre: torna a demanar GET /auth/terms."
+  },
   "calendarTitle": "Calendari",
   "calendarLogin": "Inicia sessió per veure el teu calendari",
   "calendarLoadError": "No s’ha pogut carregar el calendari. Torna-ho a provar.",
@@ -2564,5 +2580,175 @@
   "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.",
   "@checkInLocationRequired": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "eventChatSessionRequired": "Inicia sessió per entrar al xat de l’esdeveniment.",
+  "@eventChatSessionRequired": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotMember": "Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.",
+  "@eventChatNotMember": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotFound": "Aquest esdeveniment o missatge ja no existeix.",
+  "@eventChatNotFound": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatInvalidText": "El missatge ha de tenir entre 1 i 1.000 caràcters.",
+  "@eventChatInvalidText": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatRateLimited": "Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.",
+  "@eventChatRateLimited": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNotOwner": "Només pots esborrar els teus missatges.",
+  "@eventChatNotOwner": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatNetworkError": "No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.",
+  "@eventChatNetworkError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatResponseError": "No s’ha pogut llegir la resposta del xat. Torna-ho a provar.",
+  "@eventChatResponseError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatError": "Hi ha hagut un error al xat. Torna-ho a provar.",
+  "@eventChatError": {
+    "description": "Xat de l’esdeveniment (H.U #63–#65): errors del repositori (#259)."
+  },
+  "eventChatTitle": "Xat de l’esdeveniment",
+  "@eventChatTitle": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatMembers": "Participants: {count}",
+  "@eventChatMembers": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventChatEmptyTitle": "Encara no hi ha missatges",
+  "@eventChatEmptyTitle": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatEmptyBody": "Saluda i coordina’t amb la resta d’assistents abans de l’acte.",
+  "@eventChatEmptyBody": {
+    "description": "Xat de l’esdeveniment: pantalla de la sala (#255)."
+  },
+  "eventChatButton": "Xat",
+  "@eventChatButton": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatLoginTitle": "Vols entrar al xat?",
+  "@eventChatLoginTitle": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatLoginBody": "Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.",
+  "@eventChatLoginBody": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatMembersOnlyTitle": "Xat només per a assistents",
+  "@eventChatMembersOnlyTitle": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatMembersOnlyBody": "Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.",
+  "@eventChatMembersOnlyBody": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatOk": "D’acord",
+  "@eventChatOk": {
+    "description": "Xat de l’esdeveniment: botó «Xat» de la fitxa (#254)."
+  },
+  "eventChatDeletedUser": "Usuari eliminat",
+  "@eventChatDeletedUser": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatToday": "Avui",
+  "@eventChatToday": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatYesterday": "Ahir",
+  "@eventChatYesterday": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatRetry": "Tornar a provar",
+  "@eventChatRetry": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261)."
+  },
+  "eventChatSentAt": "Enviat a les {time}",
+  "@eventChatSentAt": {
+    "description": "Xat de l’esdeveniment: llista de missatges (#261).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventChatInputHint": "Escriu un missatge…",
+  "@eventChatInputHint": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatSend": "Enviar",
+  "@eventChatSend": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatSending": "Enviant…",
+  "@eventChatSending": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatNotSent": "No enviat · Tornar a provar",
+  "@eventChatNotSent": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
+  },
+  "eventChatCharacterCount": "{current}/{maximum}",
+  "@eventChatCharacterCount": {
+    "description": "Xat de l’esdeveniment: enviament de missatges (#260).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "eventChatReconnecting": "S’ha perdut la connexió. Reconnectant…",
+  "@eventChatReconnecting": {
+    "description": "Xat de l’esdeveniment: reconnexió (#265)."
+  },
+  "eventChatSessionExpired": "La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.",
+  "@eventChatSessionExpired": {
+    "description": "Xat de l’esdeveniment: reconnexió (#265)."
+  },
+  "eventChatMessageRemoved": "Missatge retirat per l’autor",
+  "@eventChatMessageRemoved": {
+    "description": "Xat de l’esdeveniment: missatge esborrat (#269)."
+  },
+  "eventChatDeleteAction": "Esborrar el missatge",
+  "@eventChatDeleteAction": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteTitle": "Vols esborrar el missatge?",
+  "@eventChatDeleteTitle": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteBody": "Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.",
+  "@eventChatDeleteBody": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatDeleteConfirm": "Esborrar",
+  "@eventChatDeleteConfirm": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatCancel": "Cancel·lar",
+  "@eventChatCancel": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "eventChatMessageOptions": "opcions del missatge",
+  "@eventChatMessageOptions": {
+    "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
   }
 }

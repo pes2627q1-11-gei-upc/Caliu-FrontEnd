@@ -86,12 +86,26 @@ import 'package:caliu/widgets/chat/typing_indicator.dart';
 import 'package:caliu/widgets/profile_avatar.dart';
 import 'package:caliu/widgets/recommendation_card.dart';
 import 'package:caliu/widgets/user_avatar.dart';
+import 'package:caliu/data/event_chat_api.dart';
+import 'package:caliu/event_chat_screen.dart';
+import 'package:caliu/widgets/event_chat_button.dart';
+import 'package:caliu/data/event_chat_controller.dart';
+import 'package:caliu/widgets/event_chat/event_chat_message_tile.dart';
+import 'package:caliu/data/event_chat_socket.dart';
+import 'package:caliu/data/realtime/realtime_channel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
     // Referències mínimes perquè l'analitzador no elimini els imports.
     expect(apiBaseUrl, isA<String>());
+    expect(connectRealtimeChannel, isNotNull);
+    expect(EventChatSocket, isNotNull);
+    expect(EventChatMessageTile, isNotNull);
+    expect(EventChatController, isNotNull);
+    expect(EventChatButton, isNotNull);
+    expect(EventChatScreen, isNotNull);
+    expect(HttpEventChatApi, isNotNull);
     expect(recommendationsLocationIfAllowed, isNotNull);
     expect(HomeRecommendations, isNotNull);
     expect(RecommendationCard, isNotNull);
