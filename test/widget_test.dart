@@ -60,9 +60,15 @@ void main() {
     final api = AuthApi(
       client: MockClient((request) async {
         switch (request.url.path) {
+          case '/auth/terms':
+            return http.Response(
+              '{"version":"1.0","url":"https://example.cat/termes.html"}',
+              200,
+            );
           case '/auth/register':
             expect(request.method, 'POST');
             expect(request.body, contains('"username":"Nuria_42"'));
+            expect(request.body, contains('"acceptedTermsVersion":"1.0"'));
             return http.Response(_authResponse(), 201);
           case '/auth/login':
             expect(request.method, 'POST');

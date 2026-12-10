@@ -40,6 +40,7 @@ void main() {
               'username': 'marc',
               'email': 'marc@example.com',
               'password': 'contrasenya-segura',
+              'acceptedTermsVersion': '1.0',
             });
             return http.Response(_authBody(), 201);
           case '/auth/login':
@@ -71,6 +72,7 @@ void main() {
         username: ' marc ',
         email: 'marc@example.com',
         password: 'contrasenya-segura',
+        acceptedTermsVersion: '1.0',
       );
 
       expect(paths, ['POST /auth/register']);
@@ -137,6 +139,80 @@ void main() {
           ),
         );
       }
+    });
+
+    test('llegeix els termes vigents de GET /auth/terms', () async {
+      final api = AuthApi(
+        client: MockClient((request) async {
+          expect('${request.method} ${request.url.path}', 'GET /auth/terms');
+          return http.Response(
+            '{"version":"1.0","url":"https://example.cat/termes-v1.0.html"}',
+            200,
+          );
+        }),
+        baseUrl: 'http://localhost:3000',
+      );
+
+      final terms = await api.fetchTerms();
+
+      expect(terms.version, '1.0');
+      expect(terms.url, Uri.parse('https://example.cat/termes-v1.0.html'));
+    });
+
+    test('rebutja termes sense configurar o amb una URL no HTTPS', () async {
+      for (final (body, status) in [
+        ('{"error":"Versió de termes sense configurar"}', 503),
+        ('{"version":"1.0","url":"http://example.cat/termes.html"}', 200),
+        ('{"version":"","url":"https://example.cat/termes.html"}', 200),
+        ('{"version":"1.0"}', 200),
+        ('{"version":"1.0","url":"https:/termes.html"}', 200),
+      ]) {
+        final api = AuthApi(
+          client: MockClient((_) async => http.Response(body, status)),
+          baseUrl: 'http://localhost:3000',
+        );
+        await expectLater(
+          api.fetchTerms(),
+          throwsA(
+            isA<AuthApiException>().having(
+              (error) => error.message,
+              'message',
+              'i18n.registerTermsUnavailable',
+            ),
+          ),
+        );
+      }
+    });
+
+    test('distingeix TERMS_VERSION_MISMATCH de la resta de 400', () async {
+      Future<AuthApiException> registerWith(String body) async {
+        final api = AuthApi(
+          client: MockClient((_) async => http.Response(body, 400)),
+          baseUrl: 'http://localhost:3000',
+        );
+        try {
+          await api.register(
+            username: 'marc',
+            email: 'marc@example.com',
+            password: 'contrasenya-segura',
+            acceptedTermsVersion: '0.9',
+          );
+        } on AuthApiException catch (error) {
+          return error;
+        }
+        fail('el registre havia de fallar');
+      }
+
+      final mismatch = await registerWith(
+        '{"error":"Cal acceptar la versió vigent dels termes",'
+        '"code":"TERMS_VERSION_MISMATCH"}',
+      );
+      expect(mismatch.code, termsVersionMismatchCode);
+      expect(mismatch.message, 'i18n.registerTermsOutdated');
+
+      final invalid = await registerWith('{"error":"Correu no vàlid"}');
+      expect(invalid.code, isNull);
+      expect(invalid.message, 'Correu no vàlid');
     });
 
     test('no exposa detalls de connexió si la xarxa falla', () async {

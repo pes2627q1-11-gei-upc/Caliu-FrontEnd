@@ -2032,6 +2032,20 @@ class AppLocalizationsCa extends AppLocalizations {
   String get registerTermsSuffix => '.';
 
   @override
+  String get registerTermsUnavailable =>
+      'No s’han pogut carregar els termes d’ús.';
+
+  @override
+  String get registerTermsOutdated =>
+      'Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.';
+
+  @override
+  String get registerTermsOpenError => 'No s’han pogut obrir els termes d’ús.';
+
+  @override
+  String get registerTermsRetry => 'Tornar a provar';
+
+  @override
   String get calendarTitle => 'Calendari';
 
   @override
@@ -2119,6 +2133,139 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get checkInLocationRequired =>
       'Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.';
+
+  @override
+  String get eventChatSessionRequired =>
+      'Inicia sessió per entrar al xat de l’esdeveniment.';
+
+  @override
+  String get eventChatNotMember =>
+      'Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.';
+
+  @override
+  String get eventChatNotFound =>
+      'Aquest esdeveniment o missatge ja no existeix.';
+
+  @override
+  String get eventChatInvalidText =>
+      'El missatge ha de tenir entre 1 i 1.000 caràcters.';
+
+  @override
+  String get eventChatRateLimited =>
+      'Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.';
+
+  @override
+  String get eventChatNotOwner => 'Només pots esborrar els teus missatges.';
+
+  @override
+  String get eventChatNetworkError =>
+      'No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get eventChatResponseError =>
+      'No s’ha pogut llegir la resposta del xat. Torna-ho a provar.';
+
+  @override
+  String get eventChatError =>
+      'Hi ha hagut un error al xat. Torna-ho a provar.';
+
+  @override
+  String get eventChatTitle => 'Xat de l’esdeveniment';
+
+  @override
+  String eventChatMembers(int count) {
+    return 'Participants: $count';
+  }
+
+  @override
+  String get eventChatEmptyTitle => 'Encara no hi ha missatges';
+
+  @override
+  String get eventChatEmptyBody =>
+      'Saluda i coordina’t amb la resta d’assistents abans de l’acte.';
+
+  @override
+  String get eventChatButton => 'Xat';
+
+  @override
+  String get eventChatLoginTitle => 'Vols entrar al xat?';
+
+  @override
+  String get eventChatLoginBody =>
+      'Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.';
+
+  @override
+  String get eventChatMembersOnlyTitle => 'Xat només per a assistents';
+
+  @override
+  String get eventChatMembersOnlyBody =>
+      'Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.';
+
+  @override
+  String get eventChatOk => 'D’acord';
+
+  @override
+  String get eventChatDeletedUser => 'Usuari eliminat';
+
+  @override
+  String get eventChatToday => 'Avui';
+
+  @override
+  String get eventChatYesterday => 'Ahir';
+
+  @override
+  String get eventChatRetry => 'Tornar a provar';
+
+  @override
+  String eventChatSentAt(String time) {
+    return 'Enviat a les $time';
+  }
+
+  @override
+  String get eventChatInputHint => 'Escriu un missatge…';
+
+  @override
+  String get eventChatSend => 'Enviar';
+
+  @override
+  String get eventChatSending => 'Enviant…';
+
+  @override
+  String get eventChatNotSent => 'No enviat · Tornar a provar';
+
+  @override
+  String eventChatCharacterCount(int current, int maximum) {
+    return '$current/$maximum';
+  }
+
+  @override
+  String get eventChatReconnecting => 'S’ha perdut la connexió. Reconnectant…';
+
+  @override
+  String get eventChatSessionExpired =>
+      'La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.';
+
+  @override
+  String get eventChatMessageRemoved => 'Missatge retirat per l’autor';
+
+  @override
+  String get eventChatDeleteAction => 'Esborrar el missatge';
+
+  @override
+  String get eventChatDeleteTitle => 'Vols esborrar el missatge?';
+
+  @override
+  String get eventChatDeleteBody =>
+      'Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.';
+
+  @override
+  String get eventChatDeleteConfirm => 'Esborrar';
+
+  @override
+  String get eventChatCancel => 'Cancel·lar';
+
+  @override
+  String get eventChatMessageOptions => 'opcions del missatge';
 
   @override
   String get mobilityTitle => 'COM ARRIBAR-HI';

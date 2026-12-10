@@ -9,6 +9,7 @@ import 'data/event_count_preview.dart';
 import 'data/event_query.dart';
 import 'data/events_api.dart';
 import 'data/favorites_controller.dart';
+import 'data/locale_controller.dart';
 import 'data/search_radius.dart';
 import 'event_detail_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -20,6 +21,7 @@ class SearchScreen extends StatefulWidget {
     super.key,
     this.radius,
     this.api,
+    this.localeController,
     this.favorites,
     this.homeHeader,
     this.initialLocation,
@@ -27,6 +29,9 @@ class SearchScreen extends StatefulWidget {
 
   final SearchRadius? radius;
   final EventsApi? api;
+
+  /// Per defecte, [LocaleController.shared].
+  final LocaleController? localeController;
 
   /// Localitat triada al mapa. Sense valor, conserva la cerca habitual.
   final EventLocation? initialLocation;
@@ -49,6 +54,8 @@ class _SearchScreenState extends State<SearchScreen> {
   static const _selectorMinKm = 1.0;
   static const _selectorMaxKm = 50.0;
   late final EventsApi _api = widget.api ?? EventsApi();
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
   late final SearchRadius _radius = widget.radius ?? SearchRadius();
   double _draftRadius = _initialRadiusKm;
   int _request = 0;
@@ -88,7 +95,13 @@ class _SearchScreenState extends State<SearchScreen> {
         .clamp(_selectorMinKm, _selectorMaxKm)
         .roundToDouble();
     _radius.addListener(_radiusChanged);
+    _locales.addListener(_localeChanged);
     _loadCategories();
+    _runSearch();
+  }
+
+  void _localeChanged() {
+    if (!mounted || !_searched) return;
     _runSearch();
   }
 
@@ -117,6 +130,7 @@ class _SearchScreenState extends State<SearchScreen> {
     _editingRadius?.dispose();
     _locationsVersion.dispose();
     _filterPreview?.dispose();
+    _locales.removeListener(_localeChanged);
     _radius.removeListener(_radiusChanged);
     if (widget.radius == null) _radius.dispose();
     _searchController.dispose();
