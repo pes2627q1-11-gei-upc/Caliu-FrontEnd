@@ -30,11 +30,11 @@
 
   <h2>2. Quines dades guardem</h2>
   <ul>
-    <li><strong>Compte:</strong> correu electrònic, nom d’usuari, nom visible, foto de perfil (si en poses) i la contrasenya xifrada (mai en text pla). Si entres amb Google, guardem l’identificador del teu compte de Google en lloc de la contrasenya.</li>
+    <li><strong>Compte:</strong> correu electrònic, nom d’usuari, nom visible, foto de perfil (si en poses) i un resum criptogràfic de la contrasenya (hash amb bcrypt); la contrasenya mai no es desa en text pla. Si entres amb Google, guardem l’identificador del teu compte de Google en lloc de la contrasenya.</li>
     <li><strong>Activitat:</strong> els actes que marques com a preferits, «Hi aniré» o als quals has assistit, les persones que segueixes, les teves preferències i els assoliments.</li>
     <li><strong>Assistència:</strong> per confirmar que ets en un acte, l’app envia la teva ubicació en aquell moment. Només la fem servir per comprovar la distància; no la desem.</li>
     <li><strong>Xats:</strong> els missatges que escrius al xat dels actes i les converses amb l’assistent.</li>
-    <li><strong>Notificacions:</strong> un identificador del dispositiu per enviar-te avisos (recordatoris, missatges), que s’esborra quan tanques la sessió.</li>
+    <li><strong>Notificacions:</strong> un identificador del dispositiu per enviar-te avisos (recordatoris, missatges). Quan tanques la sessió, l’app demana al servidor que l’esborri; si en aquell moment no hi ha connexió, la sessió es tanca igualment al mòbil i l’identificador pot quedar desat fins que tornis a iniciar i tancar la sessió en aquell mòbil. Pots deixar de rebre avisos en qualsevol moment des de la configuració de notificacions.</li>
     <li><strong>Configuració:</strong> idioma, distància de proximitat i quines notificacions vols rebre.</li>
     <li><strong>Termes:</strong> la versió d’aquests termes que has acceptat i quan.</li>
   </ul>
@@ -45,7 +45,7 @@
     <li>Enviar-te les notificacions que tens activades, com el recordatori una hora abans d’un acte.</li>
     <li>Mantenir la seguretat i moderar els xats.</li>
   </ul>
-  <p>No venem ni cedim les teves dades a ningú i no hi ha publicitat.</p>
+  <p>No venem les teves dades ni les fem servir per a publicitat. Només les tracten els proveïdors de l’apartat següent, i només per prestar el servei que hi descrivim.</p>
 
   <h2>4. Serveis externs</h2>
   <ul>
@@ -65,7 +65,7 @@
   </ul>
 
   <h2>6. Els teus drets</h2>
-  <p>Pots consultar i modificar les teves dades des del perfil. Per demanar-ne una còpia, la rectificació o l’esborrament del compte, escriu a <a href="mailto:culturatcaliu@gmail.com">culturatcaliu@gmail.com</a>. Guardem les dades mentre el compte estigui actiu.</p>
+  <p>Pots consultar i modificar les teves dades des del perfil, i també esborrar-hi el compte. Per demanar-ne una còpia, la rectificació o qualsevol altra petició, escriu a <a href="mailto:culturatcaliu@gmail.com">culturatcaliu@gmail.com</a>. Guardem les dades mentre el compte estigui actiu.</p>
 
   <h2>7. Canvis en aquests termes</h2>
   <p>Si canviem aquests termes, en publicarem una versió nova i l’app et demanarà que l’acceptis abans de crear un compte.</p>
