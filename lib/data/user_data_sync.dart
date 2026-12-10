@@ -3,10 +3,12 @@ import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
 import 'going_controller.dart';
 import 'preferred_radius.dart';
+import 'push_notifications.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
 /// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto.
+/// i foto. També registra el dispositiu per a les notificacions push
+/// (H.U #20, tasca #272).
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -18,6 +20,7 @@ class UserDataSync {
     this.preferredRadius,
     this.avatar,
     this.going,
+    this.push,
   });
 
   /// Instància de l'app, amb els controladors compartits.
@@ -27,6 +30,7 @@ class UserDataSync {
     preferredRadius: PreferredRadius.shared,
     avatar: AvatarController.shared,
     going: GoingController.shared,
+    push: PushNotificationService.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
@@ -38,6 +42,7 @@ class UserDataSync {
     PreferredRadius? preferredRadius,
     AvatarController? avatar,
     GoingController? going,
+    PushNotificationService? push,
   }) {
     final s = shared;
     if ((favorites == null || identical(favorites, s.favorites)) &&
@@ -45,7 +50,8 @@ class UserDataSync {
         (preferredRadius == null ||
             identical(preferredRadius, s.preferredRadius)) &&
         (avatar == null || identical(avatar, s.avatar)) &&
-        (going == null || identical(going, s.going))) {
+        (going == null || identical(going, s.going)) &&
+        (push == null || identical(push, s.push))) {
       return s;
     }
     return UserDataSync(
@@ -54,6 +60,7 @@ class UserDataSync {
       preferredRadius: preferredRadius ?? s.preferredRadius,
       avatar: avatar ?? s.avatar,
       going: going ?? s.going,
+      push: push ?? s.push,
     );
   }
 
@@ -74,6 +81,10 @@ class UserDataSync {
   final AvatarController? avatar;
   final GoingController? going;
 
+  /// Notificacions push. No forma part de la càrrega que s'espera: pot quedar
+  /// pendent del diàleg de permís, i les pantalles no n'han de dependre.
+  final PushNotificationService? push;
+
   Future<void>? _loading;
 
   /// Carrega totes les dades del servidor. Cada controlador gestiona els seus
@@ -83,6 +94,8 @@ class UserDataSync {
   Future<void> load() {
     final current = _loading;
     if (current != null) return current;
+    // Mai llança; no s'espera (vegeu [push]).
+    push?.load().ignore();
     late final Future<void> loading;
     loading =
         Future.wait<void>([
@@ -114,5 +127,6 @@ class UserDataSync {
     preferredRadius?.clear();
     avatar?.clear();
     going?.clear();
+    push?.clear();
   }
 }
