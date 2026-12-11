@@ -2266,4 +2266,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pendingWarningAccept => 'Got it';
+
+  @override
+  String get loginIdentifier => 'Username or email';
+
+  @override
+  String get authIdentifierRequired => 'Enter your username or email.';
+
+  @override
+  String get authIncorrectCredentials => 'Incorrect credentials';
 }

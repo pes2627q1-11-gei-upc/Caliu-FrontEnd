@@ -2800,5 +2800,17 @@
   "pendingWarningAccept": "Entesos",
   "@pendingWarningAccept": {
     "description": "Diàleg d'avisos (#327): botó que el marca com a llegit."
+  },
+  "loginIdentifier": "Nom d’usuari o correu",
+  "@loginIdentifier": {
+    "description": "Etiqueta del camp d'identitat del login."
+  },
+  "authIdentifierRequired": "El nom d’usuari o correu és obligatori.",
+  "@authIdentifierRequired": {
+    "description": "Validació del camp buit al login."
+  },
+  "authIncorrectCredentials": "Credencials incorrectes",
+  "@authIncorrectCredentials": {
+    "description": "Error del login per als estats HTTP 400 i 401."
   }
 }

@@ -2299,4 +2299,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pendingWarningAccept => 'Entendido';
+
+  @override
+  String get loginIdentifier => 'Nombre de usuario o correo';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nombre de usuario o correo es obligatorio.';
+
+  @override
+  String get authIncorrectCredentials => 'Credenciales incorrectas';
 }
