@@ -101,6 +101,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _errorMessage = error.message;
+        // Compte bloquejat (tasca #325): no cal tornar a provar la contrasenya.
+        if (error.code == accountBlockedCode) _passwordController.clear();
         _isSubmitting = false;
       });
     } on Exception {
@@ -214,7 +216,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       if (_errorMessage case final message?) ...[
                         const SizedBox(height: 16),
-                        _LoginError(message: message),
+                        _LoginError(
+                          message: message,
+                          blocked: message == 'i18n.authAccountBlocked',
+                        ),
                       ],
                       const SizedBox(height: 20),
                       FilledButton(
@@ -248,13 +253,17 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 class _LoginError extends StatelessWidget {
-  const _LoginError({required this.message});
+  const _LoginError({required this.message, this.blocked = false});
 
   final String message;
+
+  /// Compte bloquejat per un administrador (tasca #325).
+  final bool blocked;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: blocked ? const ValueKey('login-account-blocked') : null,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: CaliuColors.red.withValues(alpha: 0.08),
@@ -264,7 +273,10 @@ class _LoginError extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.error_outline, color: CaliuColors.red),
+          Icon(
+            blocked ? Icons.block : Icons.error_outline,
+            color: CaliuColors.red,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

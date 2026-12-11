@@ -3855,6 +3855,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Tria un nom d\'usuari per crear el compte.'**
   String get googleRegistrationRequired;
+
+  /// Inici de sessió (amb contrasenya o amb Google) d'un compte bloquejat per un administrador (H.U #235, tasca #325).
+  ///
+  /// In ca, this message translates to:
+  /// **'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.'**
+  String get authAccountBlocked;
 }
 
 class _AppLocalizationsDelegate
