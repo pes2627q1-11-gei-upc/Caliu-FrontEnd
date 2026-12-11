@@ -51,45 +51,44 @@ class ChatMarkdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final base = style ?? _defaultStyle;
     final heading = base.copyWith(fontWeight: FontWeight.w700);
-    final styleSheet = MarkdownStyleSheet.fromTheme(Theme.of(context))
-        .copyWith(
-          p: base,
-          a: base.copyWith(
-            color: CaliuColors.maroonAccent,
-            decoration: TextDecoration.underline,
-            decorationColor: CaliuColors.maroonAccent,
+    final styleSheet = MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+      p: base,
+      a: base.copyWith(
+        color: CaliuColors.maroonAccent,
+        decoration: TextDecoration.underline,
+        decorationColor: CaliuColors.maroonAccent,
+      ),
+      strong: const TextStyle(fontWeight: FontWeight.w700),
+      em: const TextStyle(fontStyle: FontStyle.italic),
+      h1: heading.copyWith(fontSize: 19),
+      h2: heading.copyWith(fontSize: 17),
+      h3: heading.copyWith(fontSize: 16),
+      h4: heading,
+      h5: heading,
+      h6: heading,
+      listBullet: base,
+      blockquote: base.copyWith(color: CaliuColors.textMuted),
+      blockquoteDecoration: BoxDecoration(
+        border: Border(
+          left: BorderSide(
+            color: CaliuColors.maroon.withValues(alpha: 0.25),
+            width: 3,
           ),
-          strong: const TextStyle(fontWeight: FontWeight.w700),
-          em: const TextStyle(fontStyle: FontStyle.italic),
-          h1: heading.copyWith(fontSize: 19),
-          h2: heading.copyWith(fontSize: 17),
-          h3: heading.copyWith(fontSize: 16),
-          h4: heading,
-          h5: heading,
-          h6: heading,
-          listBullet: base,
-          blockquote: base.copyWith(color: CaliuColors.textMuted),
-          blockquoteDecoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(
-                color: CaliuColors.maroon.withValues(alpha: 0.25),
-                width: 3,
-              ),
-            ),
-          ),
-          code: base.copyWith(
-            fontFamily: 'monospace',
-            fontSize: (base.fontSize ?? 15) - 1,
-            backgroundColor: CaliuColors.beige,
-          ),
-          codeblockDecoration: BoxDecoration(
-            color: CaliuColors.beige,
-            borderRadius: BorderRadius.circular(6),
-          ),
-          tableHead: heading,
-          tableBody: base,
-          blockSpacing: 8,
-        );
+        ),
+      ),
+      code: base.copyWith(
+        fontFamily: 'monospace',
+        fontSize: (base.fontSize ?? 15) - 1,
+        backgroundColor: CaliuColors.beige,
+      ),
+      codeblockDecoration: BoxDecoration(
+        color: CaliuColors.beige,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      tableHead: heading,
+      tableBody: base,
+      blockSpacing: 8,
+    );
 
     return SelectionArea(
       child: MarkdownBody(

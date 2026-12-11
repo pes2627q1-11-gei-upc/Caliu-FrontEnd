@@ -64,12 +64,7 @@ Future<void> _pumpBubble(
 }
 
 ChatMessage _assistant(String text, {List<Event> events = const []}) =>
-    ChatMessage(
-      id: 'a1',
-      role: ChatRole.assistant,
-      text: text,
-      events: events,
-    );
+    ChatMessage(id: 'a1', role: ChatRole.assistant, text: text, events: events);
 
 /// Tots els fragments de text pintats (dels `Text.rich` del Markdown).
 List<TextSpan> _spans(WidgetTester tester) {
@@ -120,10 +115,7 @@ void main() {
       expect(find.byType(ChatMarkdown), findsOneWidget);
       expect(find.text('Avui hi ha jazz al Born.'), findsOneWidget);
       expect(find.textContaining('**'), findsNothing);
-      expect(
-        _spanWithText(tester, 'jazz').style?.fontWeight,
-        FontWeight.w700,
-      );
+      expect(_spanWithText(tester, 'jazz').style?.fontWeight, FontWeight.w700);
     });
 
     testWidgets('cursiva i títols', (tester) async {
@@ -134,10 +126,7 @@ void main() {
 
       expect(find.text('Plans'), findsOneWidget);
       expect(find.textContaining('#'), findsNothing);
-      expect(
-        _spanWithText(tester, 'Plans').style?.fontWeight,
-        FontWeight.w700,
-      );
+      expect(_spanWithText(tester, 'Plans').style?.fontWeight, FontWeight.w700);
       expect(
         _spanWithText(tester, 'gratuït').style?.fontStyle,
         FontStyle.italic,
@@ -354,10 +343,7 @@ void main() {
       expect(find.textContaining('**'), findsNothing);
       expect(find.byType(ChatFiltersRow), findsOneWidget);
       expect(find.byType(ChatEventCard), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('chat-event-h2-evt-1')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('chat-event-h2-evt-1')), findsOneWidget);
     });
   });
 }
