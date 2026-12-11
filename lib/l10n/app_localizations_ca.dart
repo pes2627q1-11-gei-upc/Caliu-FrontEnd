@@ -2310,4 +2310,14 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get pendingWarningAccept => 'Entesos';
+
+  @override
+  String get loginIdentifier => 'Nom d’usuari o correu';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nom d’usuari o correu és obligatori.';
+
+  @override
+  String get authIncorrectCredentials => 'Credencials incorrectes';
 }

@@ -45,7 +45,9 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text(language == 'es' ? 'Correo electrónico' : 'Email address'),
+        find.text(
+          language == 'es' ? 'Nombre de usuario o correo' : 'Username or email',
+        ),
         findsOneWidget,
       );
       await tester.tap(find.byType(FilledButton));
@@ -53,8 +55,8 @@ void main() {
       expect(
         find.text(
           language == 'es'
-              ? 'El correo electrónico es obligatorio.'
-              : 'Enter your email address.',
+              ? 'El nombre de usuario o correo es obligatorio.'
+              : 'Enter your username or email.',
         ),
         findsOneWidget,
       );

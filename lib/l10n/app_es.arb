@@ -617,5 +617,8 @@
   "pendingWarningTitle": "Aviso del equipo de Caliu",
   "pendingWarningCounter": "{position} de {total}",
   "pendingWarningSentOn": "Enviado el {date}",
-  "pendingWarningAccept": "Entendido"
+  "pendingWarningAccept": "Entendido",
+  "loginIdentifier": "Nombre de usuario o correo",
+  "authIdentifierRequired": "El nombre de usuario o correo es obligatorio.",
+  "authIncorrectCredentials": "Credenciales incorrectas"
 }

@@ -41,7 +41,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -55,10 +55,11 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _resetNotice;
 
   Future<void> _openForgotPassword() async {
+    final identifier = _identifierController.text.trim();
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) => ForgotPasswordScreen(
-          initialEmail: _emailController.text,
+          initialEmail: identifier.contains('@') ? identifier : '',
           api: widget.passwordResetApi,
         ),
       ),
@@ -74,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _identifierController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -89,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       final result = await _authApi.login(
-        email: _emailController.text,
+        identifier: _identifierController.text,
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
@@ -156,15 +157,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                       const SizedBox(height: 24),
                       TextFormField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
+                        controller: _identifierController,
+                        keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context).loginEmail,
-                          prefixIcon: const Icon(Icons.email_outlined),
+                          labelText: AppLocalizations.of(context)
+                              .loginIdentifier,
+                          prefixIcon: const Icon(Icons.person_outline),
                           border: const OutlineInputBorder(),
                         ),
-                        validator: (value) => AuthValidators.email(
+                        validator: (value) => AuthValidators.loginIdentifier(
                           value,
                           strings: AppLocalizations.of(context),
                         ),

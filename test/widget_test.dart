@@ -51,7 +51,10 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
 
-    expect(find.text('El correu electrònic és obligatori.'), findsOneWidget);
+    expect(
+      find.text('El nom d’usuari o correu és obligatori.'),
+      findsOneWidget,
+    );
     expect(find.text('La contrasenya és obligatòria.'), findsOneWidget);
   });
 

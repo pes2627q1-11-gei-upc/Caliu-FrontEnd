@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3807,6 +3804,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Entesos'**
   String get pendingWarningAccept;
+
+  /// Etiqueta del camp d'identitat del login.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari o correu'**
+  String get loginIdentifier;
+
+  /// Validació del camp buit al login.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari o correu és obligatori.'**
+  String get authIdentifierRequired;
+
+  /// Error del login per als estats HTTP 400 i 401.
+  ///
+  /// In ca, this message translates to:
+  /// **'Credencials incorrectes'**
+  String get authIncorrectCredentials;
 }
 
 class _AppLocalizationsDelegate
