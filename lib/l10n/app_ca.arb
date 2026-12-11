@@ -2754,5 +2754,34 @@
   "eventChatMessageOptions": "opcions del missatge",
   "@eventChatMessageOptions": {
     "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "pendingWarningTitle": "Avís de l'equip de Caliu",
+  "@pendingWarningTitle": {
+    "description": "Diàleg d'avisos de moderació pendents en obrir l'app (#327): títol."
+  },
+  "pendingWarningCounter": "{position} de {total}",
+  "@pendingWarningCounter": {
+    "description": "Diàleg d'avisos (#327): posició quan n'hi ha més d'un.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingWarningSentOn": "Enviat el {date}",
+  "@pendingWarningSentOn": {
+    "description": "Diàleg d'avisos (#327): data de l'avís.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingWarningAccept": "Entesos",
+  "@pendingWarningAccept": {
+    "description": "Diàleg d'avisos (#327): botó que el marca com a llegit."
   }
 }

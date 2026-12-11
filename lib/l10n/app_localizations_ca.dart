@@ -2277,4 +2277,20 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opcions del missatge';
+
+  @override
+  String get pendingWarningTitle => 'Avís de l\'equip de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviat el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entesos';
 }
