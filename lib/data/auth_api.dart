@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import 'google_identity.dart';
 
 /// Codi del backend quan la versió dels termes enviada no és la vigent.
 const termsVersionMismatchCode = 'TERMS_VERSION_MISMATCH';
@@ -142,6 +143,57 @@ class AuthApi {
     );
 
     return _parseAuthResponse(response, expectedStatus: 201);
+  }
+
+  /// Entra amb el compte de Google ([idToken]) a `POST /auth/google`
+  /// (H.U #233, tasques #313 del backend i #316/#317 de l'app).
+  ///
+  /// - Si el compte de Google encara no en té cap a Caliu, llança un
+  ///   [AuthApiException] amb [googleRegistrationRequiredCode]: cal repetir-ho
+  ///   amb [username] i [acceptedTermsVersion].
+  /// - Si ja hi ha un compte amb aquest correu, llança un [AuthApiException]
+  ///   amb [googleLinkPasswordCode]: cal repetir-ho amb la [password].
+  Future<AuthResult> loginWithGoogle({
+    required String idToken,
+    String? username,
+    String? acceptedTermsVersion,
+    String? password,
+  }) async {
+    final response = await _send(
+      'POST',
+      '/auth/google',
+      body: {
+        'idToken': idToken,
+        'username': ?username?.trim(),
+        'acceptedTermsVersion': ?acceptedTermsVersion,
+        'password': ?password,
+      },
+    );
+    final code = _errorField(response, 'code');
+    final status = response.statusCode;
+    final error = switch (status) {
+      409 when code == googleRegistrationRequiredCode =>
+        'i18n.googleRegistrationRequired',
+      400 when code == termsVersionMismatchCode => 'i18n.registerTermsOutdated',
+      403 => 'i18n.googleLinkWrongPassword',
+      401 => 'i18n.googleTokenRejected',
+      503 when code == 'TERMS_NOT_CONFIGURED' =>
+        'i18n.registerTermsUnavailable',
+      503 => 'i18n.googleUnavailable',
+      _ => null,
+    };
+    if (error != null) {
+      throw AuthApiException(
+        error,
+        statusCode: status,
+        code: status == 403 ? googleLinkPasswordCode : code,
+      );
+    }
+    // 201 si s'acaba de crear el compte; 200 si ja existia.
+    return _parseAuthResponse(
+      response,
+      expectedStatus: status == 201 ? 201 : 200,
+    );
   }
 
   Future<AuthResult> login({

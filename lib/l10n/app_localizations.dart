@@ -3789,6 +3789,72 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Entesos'**
   String get pendingWarningAccept;
+
+  /// Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria el teu nom d\'usuari'**
+  String get googleUsernameTitle;
+
+  /// Accés amb Google (H.U #233, #316/#317): text de la pantalla del primer accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.'**
+  String get googleUsernameIntro;
+
+  /// Accés amb Google (H.U #233, #316/#317): botó que crea el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Crea el compte'**
+  String get googleUsernameSubmit;
+
+  /// Accés amb Google (H.U #233, #316/#317): títol del diàleg per vincular un compte existent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja tens un compte amb aquest correu'**
+  String get googleLinkTitle;
+
+  /// Accés amb Google (H.U #233, #316/#317): text del diàleg per vincular.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.'**
+  String get googleLinkBody;
+
+  /// Accés amb Google (H.U #233, #316/#317): botó del diàleg per vincular.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vincula'**
+  String get googleLinkSubmit;
+
+  /// Accés amb Google (H.U #233, #316/#317): error de Google en triar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut iniciar sessió amb Google. Torna-ho a provar.'**
+  String get googleSignInFailed;
+
+  /// Accés amb Google (H.U #233, #316/#317): el backend no accepta el token (401).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut confirmar el compte de Google. Torna-ho a provar.'**
+  String get googleTokenRejected;
+
+  /// Accés amb Google (H.U #233, #316/#317): el backend no té Google configurat (503).
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'accés amb Google no està disponible ara mateix.'**
+  String get googleUnavailable;
+
+  /// Accés amb Google (H.U #233, #316/#317): contrasenya incorrecta en vincular (403).
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no és correcta.'**
+  String get googleLinkWrongPassword;
+
+  /// Accés amb Google (H.U #233, #316/#317): primer accés: cal triar el nom d'usuari (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria un nom d\'usuari per crear el compte.'**
+  String get googleRegistrationRequired;
 }
 
 class _AppLocalizationsDelegate

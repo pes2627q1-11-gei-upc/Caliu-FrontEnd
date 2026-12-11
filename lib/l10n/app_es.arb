@@ -614,5 +614,16 @@
   "pendingWarningTitle": "Aviso del equipo de Caliu",
   "pendingWarningCounter": "{position} de {total}",
   "pendingWarningSentOn": "Enviado el {date}",
-  "pendingWarningAccept": "Entendido"
+  "pendingWarningAccept": "Entendido",
+  "googleUsernameTitle": "Elige tu nombre de usuario",
+  "googleUsernameIntro": "Es la primera vez que entras con Google. Elige el nombre con el que te verán los demás usuarios y acepta los términos.",
+  "googleUsernameSubmit": "Crear la cuenta",
+  "googleLinkTitle": "Ya tienes una cuenta con este correo",
+  "googleLinkBody": "Escribe la contraseña de tu cuenta de Caliu para vincularla con Google. Después podrás entrar de las dos maneras.",
+  "googleLinkSubmit": "Vincular",
+  "googleSignInFailed": "No se ha podido iniciar sesión con Google. Vuelve a intentarlo.",
+  "googleTokenRejected": "No se ha podido confirmar la cuenta de Google. Vuelve a intentarlo.",
+  "googleUnavailable": "El acceso con Google no está disponible ahora mismo.",
+  "googleLinkWrongPassword": "La contraseña no es correcta.",
+  "googleRegistrationRequired": "Elige un nombre de usuario para crear la cuenta."
 }

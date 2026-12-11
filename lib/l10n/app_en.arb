@@ -614,5 +614,16 @@
   "pendingWarningTitle": "Notice from the Caliu team",
   "pendingWarningCounter": "{position} of {total}",
   "pendingWarningSentOn": "Sent on {date}",
-  "pendingWarningAccept": "Got it"
+  "pendingWarningAccept": "Got it",
+  "googleUsernameTitle": "Choose your username",
+  "googleUsernameIntro": "This is your first time signing in with Google. Choose the name other users will see and accept the terms.",
+  "googleUsernameSubmit": "Create account",
+  "googleLinkTitle": "You already have an account with this email",
+  "googleLinkBody": "Enter your Caliu password to link it with Google. You'll then be able to sign in either way.",
+  "googleLinkSubmit": "Link",
+  "googleSignInFailed": "Couldn't sign in with Google. Please try again.",
+  "googleTokenRejected": "Your Google account couldn't be confirmed. Please try again.",
+  "googleUnavailable": "Signing in with Google isn't available right now.",
+  "googleLinkWrongPassword": "The password is incorrect.",
+  "googleRegistrationRequired": "Choose a username to create your account."
 }
