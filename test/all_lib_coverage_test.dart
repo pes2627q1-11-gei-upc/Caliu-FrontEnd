@@ -93,6 +93,7 @@ import 'package:caliu/widgets/event_chat/event_chat_message_tile.dart';
 import 'package:caliu/data/event_chat_socket.dart';
 import 'package:caliu/data/realtime/realtime_channel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:caliu/data/going_http_api.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
@@ -154,7 +155,8 @@ void main() {
     expect(requestLogin, isA<Function>());
     expect(GoingButton, isNotNull);
     expect(GoingController, isNotNull);
-    expect(MockGoingApi, isNotNull);
+    expect(createGoingApi, isA<Function>());
+    expect(HttpGoingApi, isNotNull);
     expect(FavoritesList, isNotNull);
     expect(GoingList, isNotNull);
     expect(ActivityList, isNotNull);

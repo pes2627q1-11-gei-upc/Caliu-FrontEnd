@@ -1996,6 +1996,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goingLoadError => 'No se han podido cargar tus planes';
 
   @override
+  String get goingNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get goingEventNotFound => 'Este evento ya no existe';
+
+  @override
+  String get goingEventEnded => 'Este evento ya ha terminado o se ha archivado';
+
+  @override
   String get goingEmptyTitle => 'Todavía no tienes ningún plan';
 
   @override

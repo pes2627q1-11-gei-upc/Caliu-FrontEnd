@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_sharing.dart';
-import 'package:caliu/data/going_api.dart';
 import 'package:caliu/data/going_controller.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/l10n/app_localizations.dart';
@@ -14,6 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'support/localized_test_app.dart';
+import 'support/going_mocks.dart';
 
 const _eventJson = {
   'id': 'concert',

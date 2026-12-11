@@ -1967,6 +1967,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goingLoadError => 'Could not load your plans';
 
   @override
+  String get goingNetworkError =>
+      'Could not connect to the server. Check your connection and try again.';
+
+  @override
+  String get goingEventNotFound => 'This event no longer exists';
+
+  @override
+  String get goingEventEnded => 'This event has already ended or been archived';
+
+  @override
   String get goingEmptyTitle => 'You don\'t have any plans yet';
 
   @override

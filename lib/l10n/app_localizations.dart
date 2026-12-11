@@ -3316,6 +3316,24 @@ abstract class AppLocalizations {
   /// **'No s\'han pogut carregar els teus plans'**
   String get goingLoadError;
 
+  /// Text de la interfície: goingNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get goingNetworkError;
+
+  /// Text de la interfície: goingEventNotFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja no existeix'**
+  String get goingEventNotFound;
+
+  /// Text de la interfície: goingEventEnded.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat o s\'ha arxivat'**
+  String get goingEventEnded;
+
   /// Text de la interfície: goingEmptyTitle.
   ///
   /// In ca, this message translates to:

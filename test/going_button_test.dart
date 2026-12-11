@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/localized_test_app.dart';
+import 'support/going_mocks.dart';
 
 final _now = DateTime(2026, 12, 1, 12);
 
