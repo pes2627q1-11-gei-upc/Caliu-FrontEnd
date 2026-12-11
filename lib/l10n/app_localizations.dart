@@ -3861,6 +3861,18 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.'**
   String get authAccountBlocked;
+
+  /// Botó d'entrar amb Google a la pantalla de login (H.U #233, tasca #315).
+  ///
+  /// In ca, this message translates to:
+  /// **'Continua amb Google'**
+  String get googleContinue;
+
+  /// Separador entre el login amb contrasenya i el de Google (tasca #315).
+  ///
+  /// In ca, this message translates to:
+  /// **'o'**
+  String get loginOr;
 }
 
 class _AppLocalizationsDelegate
