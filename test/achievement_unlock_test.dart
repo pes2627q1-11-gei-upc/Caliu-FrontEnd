@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:caliu/data/achievement_unlocks.dart';
@@ -36,6 +37,25 @@ class _ScriptedAchievements implements AchievementsApi {
     final response = responses[calls++];
     if (response is Exception) throw response;
     return response as List<Achievement>;
+  }
+}
+
+/// La primera consulta queda aturada fins que el test la deixa acabar.
+class _GatedAchievements implements AchievementsApi {
+  _GatedAchievements(this.before, this.after);
+
+  final List<Achievement> before;
+  final List<Achievement> after;
+  final gate = Completer<void>();
+  int calls = 0;
+
+  @override
+  Future<List<Achievement>> fetchAchievements() async {
+    if (calls++ == 0) {
+      await gate.future;
+      return before;
+    }
+    return after;
   }
 }
 
@@ -244,6 +264,56 @@ void main() {
 
       expect(find.text('Assistència confirmada!'), findsOneWidget);
       expect(find.byKey(const ValueKey('achievement-unlocked')), findsNothing);
+    });
+    testWidgets('el POST espera la consulta d’abans (revisió de la PR #90)', (
+      tester,
+    ) async {
+      final achievements = _GatedAchievements(
+        [_medal('a', progress: 0)],
+        [_medal('a', progress: 1)],
+      );
+      final posts = <http.Request>[];
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: Scaffold(
+            body: CheckInButton(
+              eventId: 'event-1',
+              api: CheckInApi(
+                session: CheckInSession(),
+                client: MockClient((request) async {
+                  posts.add(request);
+                  return http.Response(jsonEncode(checkInResponse()), 201);
+                }),
+              ),
+              locationService: MapLocationService(
+                isServiceEnabled: () async => true,
+                checkPermission: () async => LocationPermission.whileInUse,
+              ),
+              currentPosition: () async => checkInPosition(),
+              achievementsApi: achievements,
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.byKey(const ValueKey('check-in-button')));
+      // Ubicació ja obtinguda, però la primera consulta encara no ha acabat.
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(achievements.calls, 1);
+      expect(posts, isEmpty);
+
+      achievements.gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(posts, hasLength(1));
+      expect(achievements.calls, 2);
+      expect(
+        find.byKey(const ValueKey('achievement-unlocked')),
+        findsOneWidget,
+      );
+      expect(find.text('Medalla a'), findsOneWidget);
     });
   });
 }

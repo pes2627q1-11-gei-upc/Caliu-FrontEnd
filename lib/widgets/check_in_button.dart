@@ -137,7 +137,9 @@ class _CheckInButtonState extends State<CheckInButton> {
       if (!mounted) return;
       if (!hasSession && !await _login()) return;
       // Estat de les medalles abans del check-in, mentre es demana la
-      // ubicació (tasca #250).
+      // ubicació (tasca #250). S'espera abans del POST: si el servidor la
+      // respongués després de registrar l'assistència, ja inclouria la
+      // medalla nova i l'avís no sortiria.
       final before = _fetchAchievements();
       if (!mounted || !await _ensureLocationPermission()) return;
       if (!mounted) return;
@@ -147,6 +149,7 @@ class _CheckInButtonState extends State<CheckInButton> {
                 desiredAccuracy: LocationAccuracy.high,
                 timeLimit: const Duration(seconds: 8),
               ));
+      final previous = await before;
       if (!mounted) return;
       final result = await _api.checkIn(
         widget.eventId,
@@ -155,7 +158,6 @@ class _CheckInButtonState extends State<CheckInButton> {
         accuracy: position.accuracy,
       );
       if (!result.alreadyCheckedIn) {
-        final previous = await before;
         final current = previous == null ? null : await _fetchAchievements();
         if (previous != null && current != null) {
           unlocked = newlyUnlocked(previous, current);
