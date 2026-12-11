@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/terms_url.dart';
 import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/terms_acceptance_field.dart';
@@ -97,11 +98,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _openTerms() async {
     final terms = _terms;
+    // La pàgina en l'idioma de l'app: termes, terminos o terms (tasca #298).
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final page = terms == null
+        ? null
+        : localizedTermsUrl(terms.url, languageCode);
     try {
       final open =
           widget.openUrl ??
           (url) => launchUrl(url, mode: LaunchMode.externalApplication);
-      if (terms != null && await open(terms.url)) return;
+      if (page != null && await open(page)) return;
     } on PlatformException {
       // El dispositiu no ha pogut obrir l'enllaç.
     }
