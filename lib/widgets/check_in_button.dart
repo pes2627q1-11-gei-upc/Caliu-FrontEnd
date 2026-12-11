@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../data/achievement_unlocks.dart';
+import '../data/achievements_api.dart';
 import '../data/check_in_api.dart';
 import '../data/map_location.dart';
 import '../l10n/app_localizations.dart';
 import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
+import 'achievement_unlocked_dialog.dart';
 import 'login_prompt.dart';
 
 /// Check-in verificat pel servidor (#246 / #247, H.U #42).
+///
+/// Si el check-in és nou i desbloqueja medalles, ho avisa amb un diàleg
+/// (H.U #18, tasca #250).
 class CheckInButton extends StatefulWidget {
   const CheckInButton({
     super.key,
@@ -17,6 +23,8 @@ class CheckInButton extends StatefulWidget {
     this.locationService,
     this.currentPosition,
     this.loginBuilder,
+    this.achievementsApi,
+    this.achievementsBuilder,
   });
 
   final String eventId;
@@ -25,6 +33,14 @@ class CheckInButton extends StatefulWidget {
   final Future<Position> Function()? currentPosition;
   final WidgetBuilder? loginBuilder;
 
+  /// Assoliments per saber quines medalles desbloqueja el check-in. Per
+  /// defecte, el backend; si els tests injecten [api] però no aquest, no es
+  /// consulten.
+  final AchievementsApi? achievementsApi;
+
+  /// Per als tests; per defecte, la pantalla d'Assoliments.
+  final WidgetBuilder? achievementsBuilder;
+
   @override
   State<CheckInButton> createState() => _CheckInButtonState();
 }
@@ -32,6 +48,9 @@ class CheckInButton extends StatefulWidget {
 class _CheckInButtonState extends State<CheckInButton> {
   late final _api = widget.api ?? CheckInApi();
   late final _location = widget.locationService ?? MapLocationService();
+  late final AchievementsApi? _achievements =
+      widget.achievementsApi ??
+      (widget.api == null ? createAchievementsApi() : null);
   bool _busy = false;
 
   @override
@@ -97,13 +116,31 @@ class _CheckInButtonState extends State<CheckInButton> {
     loginBuilder: widget.loginBuilder ?? (_) => const LoginScreen(),
   );
 
+  /// Catàleg amb el progrés actual, o null si no es pot consultar: l'avís
+  /// de medalles és opcional i mai no ha de fer fallar el check-in.
+  Future<List<Achievement>?> _fetchAchievements() async {
+    final api = _achievements;
+    if (api == null) return null;
+    try {
+      return await api.fetchAchievements();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _checkIn() async {
     if (_busy) return;
     setState(() => _busy = true);
+    var unlocked = const <Achievement>[];
     try {
       final hasSession = await _api.hasSession();
       if (!mounted) return;
       if (!hasSession && !await _login()) return;
+      // Estat de les medalles abans del check-in, mentre es demana la
+      // ubicació (tasca #250). S'espera abans del POST: si el servidor la
+      // respongués després de registrar l'assistència, ja inclouria la
+      // medalla nova i l'avís no sortiria.
+      final before = _fetchAchievements();
       if (!mounted || !await _ensureLocationPermission()) return;
       if (!mounted) return;
       final position =
@@ -112,6 +149,7 @@ class _CheckInButtonState extends State<CheckInButton> {
                 desiredAccuracy: LocationAccuracy.high,
                 timeLimit: const Duration(seconds: 8),
               ));
+      final previous = await before;
       if (!mounted) return;
       final result = await _api.checkIn(
         widget.eventId,
@@ -119,6 +157,12 @@ class _CheckInButtonState extends State<CheckInButton> {
         lng: position.longitude,
         accuracy: position.accuracy,
       );
+      if (!result.alreadyCheckedIn) {
+        final current = previous == null ? null : await _fetchAchievements();
+        if (previous != null && current != null) {
+          unlocked = newlyUnlocked(previous, current);
+        }
+      }
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
       _show(
@@ -146,6 +190,13 @@ class _CheckInButtonState extends State<CheckInButton> {
       if (mounted) _show(AppLocalizations.of(context).mapBannerGpsFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+    if (unlocked.isNotEmpty && mounted) {
+      await showAchievementsUnlocked(
+        context,
+        unlocked,
+        achievementsBuilder: widget.achievementsBuilder,
+      );
     }
   }
 

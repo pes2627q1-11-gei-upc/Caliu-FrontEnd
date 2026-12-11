@@ -3466,6 +3466,24 @@ abstract class AppLocalizations {
   /// **'Assistència confirmada!'**
   String get checkInConfirmed;
 
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}'**
+  String achievementUnlockedTitle(int count);
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure assoliments'**
+  String get achievementUnlockedView;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar'**
+  String get achievementUnlockedClose;
+
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
   /// In ca, this message translates to:
