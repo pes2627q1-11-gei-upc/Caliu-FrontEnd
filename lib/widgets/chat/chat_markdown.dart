@@ -38,7 +38,7 @@ class ChatMarkdown extends StatelessWidget {
   static Uri? safeLink(String? href) {
     if (href == null) return null;
     final uri = Uri.tryParse(href.trim());
-    if (uri == null || !uri.hasAuthority) return null;
+    if (uri == null || uri.host.isEmpty) return null;
     final scheme = uri.scheme.toLowerCase();
     return scheme == 'http' || scheme == 'https' ? uri : null;
   }
