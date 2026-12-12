@@ -2,6 +2,7 @@
 // sense tests (p. ex. map_view). Sense això lcov només té el que els tests toquen.
 import 'package:caliu/achievements_screen.dart';
 import 'package:caliu/admin/admin_gate.dart';
+import 'package:caliu/admin/admin_history_section.dart';
 import 'package:caliu/admin/admin_panel_screen.dart';
 import 'package:caliu/admin/admin_scope.dart';
 import 'package:caliu/admin/admin_text_dialog.dart';
@@ -112,6 +113,7 @@ void main() {
     expect(AdminScope, isNotNull);
     expect(showAdminTextDialog, isA<Function>());
     expect(AdminUsersSection, isNotNull);
+    expect(AdminHistorySection, isNotNull);
     expect(createAdminApi, isA<Function>());
     expect(admin_entry.main, isA<Function>());
     expect(connectRealtimeChannel, isNotNull);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 import '../widgets/centered_message.dart';
+import 'admin_history_section.dart';
 import 'admin_scope.dart';
 import 'admin_users_section.dart';
 
@@ -39,6 +40,7 @@ class AdminPanelScreen extends StatefulWidget {
 Widget buildAdminSection(BuildContext context, AdminSection section) {
   return switch (section) {
     AdminSection.users => const AdminUsersSection(),
+    AdminSection.history => const AdminHistorySection(),
     _ => _ComingSoon(section: section),
   };
 }

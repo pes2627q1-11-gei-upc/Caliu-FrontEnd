@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../data/admin_api.dart';
 import '../theme/caliu_colors.dart';
 import '../widgets/centered_message.dart';
+import 'admin_history_section.dart';
 import 'admin_scope.dart';
 import 'admin_text_dialog.dart';
 
@@ -359,6 +360,8 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
             onWarn: () => _act(user, _UserAction.warn),
             onBlock: user.isAdmin ? null : () => _act(user, _UserAction.block),
             onUnblock: () => _act(user, _UserAction.unblock),
+            onHistory: () =>
+                AdminUserHistoryScreen.open(context, user, api: _api),
           );
         },
       ),
@@ -374,6 +377,7 @@ class AdminUserTile extends StatelessWidget {
     required this.onWarn,
     required this.onBlock,
     required this.onUnblock,
+    this.onHistory,
     this.busy = false,
   });
 
@@ -384,6 +388,9 @@ class AdminUserTile extends StatelessWidget {
   /// Null si no es pot bloquejar (administradors).
   final VoidCallback? onBlock;
   final VoidCallback onUnblock;
+
+  /// Obre l'historial de moderació de l'usuari (tasca #338).
+  final VoidCallback? onHistory;
 
   @override
   Widget build(BuildContext context) {
@@ -441,6 +448,14 @@ class AdminUserTile extends StatelessWidget {
               tooltip: strings.adminUserActions,
               onSelected: (action) => action(),
               itemBuilder: (context) => [
+                if (onHistory case final history?)
+                  PopupMenuItem(
+                    value: history,
+                    child: ListTile(
+                      leading: const Icon(Icons.history),
+                      title: Text(strings.adminActionHistory),
+                    ),
+                  ),
                 PopupMenuItem(
                   value: onWarn,
                   child: ListTile(

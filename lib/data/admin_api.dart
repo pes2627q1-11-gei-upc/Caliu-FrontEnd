@@ -123,6 +123,75 @@ class AdminUser {
   }
 }
 
+enum ModerationActionType { block, unblock, warning }
+
+/// Qui ha fet una acció de moderació o a qui. [username] és null si el compte
+/// ja no existeix (l'historial es conserva igualment).
+class ModerationPerson {
+  const ModerationPerson({required this.id, this.username});
+
+  final String id;
+  final String? username;
+
+  static ModerationPerson? fromJson(Object? json) {
+    if (json is! Map<String, dynamic> || json['id'] is! String) return null;
+    final username = json['username'];
+    return ModerationPerson(
+      id: json['id'] as String,
+      username: username is String && username.isNotEmpty ? username : null,
+    );
+  }
+}
+
+/// Entrada del registre de moderació (`GET /admin/moderation-actions`,
+/// tasques #324 i #333 del backend). En un avís, [reason] és el text enviat.
+class ModerationAction {
+  const ModerationAction({
+    required this.id,
+    required this.type,
+    required this.reason,
+    required this.at,
+    required this.admin,
+    required this.user,
+  });
+
+  final String id;
+  final ModerationActionType type;
+  final String reason;
+  final DateTime at;
+  final ModerationPerson admin;
+  final ModerationPerson user;
+
+  /// Null si l'entrada no té el format esperat o és d'un tipus desconegut.
+  static ModerationAction? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final id = json['id'];
+    final type = ModerationActionType.values
+        .where((value) => value.name == json['action'])
+        .firstOrNull;
+    final reason = json['reason'];
+    final at = parseAdminDate(json['at']);
+    final admin = ModerationPerson.fromJson(json['admin']);
+    final user = ModerationPerson.fromJson(json['user']);
+    if (id is! String ||
+        type == null ||
+        reason is! String ||
+        at == null ||
+        admin == null ||
+        user == null) {
+      return null;
+    }
+    return ModerationAction(
+      id: id,
+      type: type,
+      reason: reason,
+      at: at,
+      admin: admin,
+      user: user,
+    );
+  }
+}
+
 /// Data ISO del backend en hora local; null si no n'és una.
 DateTime? parseAdminDate(Object? value) =>
     value is String ? DateTime.tryParse(value)?.toLocal() : null;
@@ -147,6 +216,15 @@ abstract interface class AdminApi {
 
   /// `POST /users/{id}/warnings`: avís que l'usuari veurà en obrir l'app.
   Future<void> sendWarning(String userId, {required String text});
+
+  /// Registre de moderació, del més recent al més antic, opcionalment d'un
+  /// sol usuari i d'un tipus d'acció (`GET /admin/moderation-actions`).
+  Future<AdminPage<ModerationAction>> fetchModerationActions({
+    String? userId,
+    ModerationActionType? type,
+    int page = 1,
+    int limit = adminPageSize,
+  });
 }
 
 /// Instància que fa servir l'app: els endpoints reals del backend.
@@ -215,6 +293,22 @@ class HttpAdminApi implements AdminApi {
       throw const AdminApiException(statusCode: 404, code: 'USER_NOT_FOUND');
     }
     requireStatus(response, 201);
+  }
+
+  @override
+  Future<AdminPage<ModerationAction>> fetchModerationActions({
+    String? userId,
+    ModerationActionType? type,
+    int page = 1,
+    int limit = adminPageSize,
+  }) async {
+    final json = await getJson('/admin/moderation-actions', {
+      'userId': ?userId,
+      if (type != null) 'action': type.name,
+      'page': '$page',
+      'limit': '$limit',
+    });
+    return parsePage(json, ModerationAction.fromJson, page: page, limit: limit);
   }
 
   Future<void> _moderate(String path, Map<String, String> body) async {

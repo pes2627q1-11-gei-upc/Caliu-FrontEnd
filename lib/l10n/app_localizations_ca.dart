@@ -2500,4 +2500,53 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get adminUserNotFound => 'Aquest usuari ja no existeix.';
+
+  @override
+  String get adminHistoryFilterAll => 'Totes';
+
+  @override
+  String get adminHistoryFilterBlock => 'Bloquejos';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Desbloquejos';
+
+  @override
+  String get adminHistoryFilterWarning => 'Avisos';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin ha bloquejat $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin ha desbloquejat $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin ha enviat un avís a $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'un compte eliminat';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date a les $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No hi ha cap acció de moderació.';
+
+  @override
+  String get adminHistoryLoadError => 'No s\'ha pogut carregar l\'historial.';
+
+  @override
+  String get adminActionHistory => 'Historial de moderació';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return 'Historial de $user';
+  }
 }

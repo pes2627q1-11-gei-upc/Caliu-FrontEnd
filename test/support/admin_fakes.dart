@@ -50,9 +50,12 @@ AuthApi fakeAuthApi(http.Response Function() me, {List<String>? calls}) =>
 
 /// [AdminApi] en memòria: filtra [users] com el backend i registra les crides.
 class FakeAdminApi implements AdminApi {
-  FakeAdminApi({List<AdminUser>? users}) : users = [...?users];
+  FakeAdminApi({List<AdminUser>? users, List<ModerationAction>? actions})
+    : users = [...?users],
+      actions = [...?actions];
 
   List<AdminUser> users;
+  List<ModerationAction> actions;
   final calls = <String>[];
 
   /// Error que llançarà la propera crida (i després s'esborra).
@@ -109,6 +112,27 @@ class FakeAdminApi implements AdminApi {
     calls.add('warn $userId $text');
     _maybeFail();
   }
+
+  @override
+  Future<AdminPage<ModerationAction>> fetchModerationActions({
+    String? userId,
+    ModerationActionType? type,
+    int page = 1,
+    int limit = adminPageSize,
+  }) async {
+    calls.add('history user=$userId type=${type?.name} page=$page');
+    _maybeFail();
+    final matching = actions
+        .where((a) => userId == null || a.user.id == userId)
+        .where((a) => type == null || a.type == type)
+        .toList();
+    return AdminPage(
+      items: matching.skip((page - 1) * limit).take(limit).toList(),
+      page: page,
+      limit: limit,
+      total: matching.length,
+    );
+  }
 }
 
 /// Usuari de prova per al llistat del panell.
@@ -124,4 +148,20 @@ AdminUser adminUser(
   isAdmin: isAdmin,
   status: blocked ? AdminUserStatus.blocked : AdminUserStatus.active,
   blockReason: reason,
+);
+
+/// Acció de moderació de prova feta per `@anna_admin`.
+ModerationAction moderationAction(
+  String id,
+  ModerationActionType type, {
+  String user = 'laia',
+  String? username = 'laia',
+  String reason = 'Motiu de prova',
+}) => ModerationAction(
+  id: id,
+  type: type,
+  reason: reason,
+  at: DateTime(2026, 12, 9, 18, 30),
+  admin: const ModerationPerson(id: 'id-anna', username: 'anna_admin'),
+  user: ModerationPerson(id: 'id-$user', username: username),
 );

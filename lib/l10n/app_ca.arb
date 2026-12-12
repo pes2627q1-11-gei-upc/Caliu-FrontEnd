@@ -3065,5 +3065,94 @@
   "adminUserNotFound": "Aquest usuari ja no existeix.",
   "@adminUserNotFound": {
     "description": "Panell d'administració: l'usuari ja no existeix (404)."
+  },
+  "adminHistoryFilterAll": "Totes",
+  "@adminHistoryFilterAll": {
+    "description": "Historial de moderació: filtre sense tipus."
+  },
+  "adminHistoryFilterBlock": "Bloquejos",
+  "@adminHistoryFilterBlock": {
+    "description": "Historial de moderació: filtre de bloquejos."
+  },
+  "adminHistoryFilterUnblock": "Desbloquejos",
+  "@adminHistoryFilterUnblock": {
+    "description": "Historial de moderació: filtre de desbloquejos."
+  },
+  "adminHistoryFilterWarning": "Avisos",
+  "@adminHistoryFilterWarning": {
+    "description": "Historial de moderació: filtre d'avisos."
+  },
+  "adminHistoryBlock": "{admin} ha bloquejat {user}",
+  "@adminHistoryBlock": {
+    "description": "Historial de moderació: un administrador ha bloquejat un usuari.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryUnblock": "{admin} ha desbloquejat {user}",
+  "@adminHistoryUnblock": {
+    "description": "Historial de moderació: un administrador ha desbloquejat un usuari.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryWarning": "{admin} ha enviat un avís a {user}",
+  "@adminHistoryWarning": {
+    "description": "Historial de moderació: un administrador ha enviat un avís.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryDeletedUser": "un compte eliminat",
+  "@adminHistoryDeletedUser": {
+    "description": "Historial de moderació: compte que ja no existeix."
+  },
+  "adminHistoryDate": "{date} a les {time}",
+  "@adminHistoryDate": {
+    "description": "Historial de moderació: data i hora d'una acció.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryEmpty": "No hi ha cap acció de moderació.",
+  "@adminHistoryEmpty": {
+    "description": "Historial de moderació: cap acció."
+  },
+  "adminHistoryLoadError": "No s'ha pogut carregar l'historial.",
+  "@adminHistoryLoadError": {
+    "description": "Historial de moderació: error de càrrega."
+  },
+  "adminActionHistory": "Historial de moderació",
+  "@adminActionHistory": {
+    "description": "Llistat d'usuaris: obrir l'historial de moderació d'un usuari."
+  },
+  "adminUserHistoryTitle": "Historial de {user}",
+  "@adminUserHistoryTitle": {
+    "description": "Fitxa d'un usuari: títol amb el seu nom.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
   }
 }

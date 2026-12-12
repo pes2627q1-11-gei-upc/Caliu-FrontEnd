@@ -184,6 +184,63 @@ void main() {
     });
   });
 
+  group('GET /admin/moderation-actions', () {
+    test('filtra per usuari i tipus i llegeix les entrades', () async {
+      final (api, requests) = _api(
+        (_) => jsonResponse({
+          'items': [
+            {
+              'id': 'm1',
+              'action': 'block',
+              'reason': 'Spam',
+              'at': '2026-12-09T17:30:00.000Z',
+              'admin': {'id': 'a1', 'username': 'anna'},
+              'user': {'id': 'u1', 'username': null},
+            },
+            {
+              'id': 'm2',
+              'action': 'desconeguda',
+              'reason': 'x',
+              'at': '2026-12-09T17:30:00.000Z',
+              'admin': {'id': 'a1'},
+              'user': {'id': 'u1'},
+            },
+          ],
+          'page': 1,
+          'limit': 20,
+          'total': 1,
+        }),
+      );
+
+      final page = await api.fetchModerationActions(
+        userId: 'u1',
+        type: ModerationActionType.block,
+      );
+
+      expect(requests.single.url.path, '/admin/moderation-actions');
+      expect(requests.single.url.queryParameters, {
+        'userId': 'u1',
+        'action': 'block',
+        'page': '1',
+        'limit': '20',
+      });
+      final action = page.items.single;
+      expect(action.type, ModerationActionType.block);
+      expect(action.admin.username, 'anna');
+      expect(action.user.username, isNull);
+      expect(action.at, DateTime.utc(2026, 12, 9, 17, 30).toLocal());
+    });
+
+    test('sense filtres només envia la paginació', () async {
+      final (api, requests) = _api(
+        (_) => jsonResponse({'items': [], 'page': 3, 'limit': 20, 'total': 41}),
+      );
+      final page = await api.fetchModerationActions(page: 3);
+      expect(requests.single.url.queryParameters.keys, ['page', 'limit']);
+      expect(page.hasMore, isFalse);
+    });
+  });
+
   test('l’usuari bloquejat i desbloquejat conserva les dades', () {
     final user = adminUser('laia');
     final blocked = user.blocked(reason: 'Spam');

@@ -2455,4 +2455,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminUserNotFound => 'This user no longer exists.';
+
+  @override
+  String get adminHistoryFilterAll => 'All';
+
+  @override
+  String get adminHistoryFilterBlock => 'Blocks';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Unblocks';
+
+  @override
+  String get adminHistoryFilterWarning => 'Warnings';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin blocked $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin unblocked $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin sent a warning to $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'a deleted account';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'There are no moderation actions.';
+
+  @override
+  String get adminHistoryLoadError => 'Couldn\'t load the history.';
+
+  @override
+  String get adminActionHistory => 'Moderation history';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return '$user\'s history';
+  }
 }

@@ -672,5 +672,18 @@
   "adminAlreadyBlocked": "Este usuario ya estaba bloqueado.",
   "adminNotBlocked": "Este usuario ya no estaba bloqueado.",
   "adminCannotBlockAdmin": "No se puede bloquear a un administrador.",
-  "adminUserNotFound": "Este usuario ya no existe."
+  "adminUserNotFound": "Este usuario ya no existe.",
+  "adminHistoryFilterAll": "Todas",
+  "adminHistoryFilterBlock": "Bloqueos",
+  "adminHistoryFilterUnblock": "Desbloqueos",
+  "adminHistoryFilterWarning": "Avisos",
+  "adminHistoryBlock": "{admin} ha bloqueado a {user}",
+  "adminHistoryUnblock": "{admin} ha desbloqueado a {user}",
+  "adminHistoryWarning": "{admin} ha enviado un aviso a {user}",
+  "adminHistoryDeletedUser": "una cuenta eliminada",
+  "adminHistoryDate": "{date} a las {time}",
+  "adminHistoryEmpty": "No hay ninguna acción de moderación.",
+  "adminHistoryLoadError": "No se ha podido cargar el historial.",
+  "adminActionHistory": "Historial de moderación",
+  "adminUserHistoryTitle": "Historial de {user}"
 }

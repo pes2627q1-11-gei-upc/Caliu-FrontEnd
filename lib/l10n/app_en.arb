@@ -672,5 +672,18 @@
   "adminAlreadyBlocked": "This user was already blocked.",
   "adminNotBlocked": "This user wasn't blocked anymore.",
   "adminCannotBlockAdmin": "Admins can't be blocked.",
-  "adminUserNotFound": "This user no longer exists."
+  "adminUserNotFound": "This user no longer exists.",
+  "adminHistoryFilterAll": "All",
+  "adminHistoryFilterBlock": "Blocks",
+  "adminHistoryFilterUnblock": "Unblocks",
+  "adminHistoryFilterWarning": "Warnings",
+  "adminHistoryBlock": "{admin} blocked {user}",
+  "adminHistoryUnblock": "{admin} unblocked {user}",
+  "adminHistoryWarning": "{admin} sent a warning to {user}",
+  "adminHistoryDeletedUser": "a deleted account",
+  "adminHistoryDate": "{date} at {time}",
+  "adminHistoryEmpty": "There are no moderation actions.",
+  "adminHistoryLoadError": "Couldn't load the history.",
+  "adminActionHistory": "Moderation history",
+  "adminUserHistoryTitle": "{user}'s history"
 }

@@ -4134,6 +4134,84 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Aquest usuari ja no existeix.'**
   String get adminUserNotFound;
+
+  /// Historial de moderació: filtre sense tipus.
+  ///
+  /// In ca, this message translates to:
+  /// **'Totes'**
+  String get adminHistoryFilterAll;
+
+  /// Historial de moderació: filtre de bloquejos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejos'**
+  String get adminHistoryFilterBlock;
+
+  /// Historial de moderació: filtre de desbloquejos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desbloquejos'**
+  String get adminHistoryFilterUnblock;
+
+  /// Historial de moderació: filtre d'avisos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avisos'**
+  String get adminHistoryFilterWarning;
+
+  /// Historial de moderació: un administrador ha bloquejat un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha bloquejat {user}'**
+  String adminHistoryBlock(String admin, String user);
+
+  /// Historial de moderació: un administrador ha desbloquejat un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha desbloquejat {user}'**
+  String adminHistoryUnblock(String admin, String user);
+
+  /// Historial de moderació: un administrador ha enviat un avís.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha enviat un avís a {user}'**
+  String adminHistoryWarning(String admin, String user);
+
+  /// Historial de moderació: compte que ja no existeix.
+  ///
+  /// In ca, this message translates to:
+  /// **'un compte eliminat'**
+  String get adminHistoryDeletedUser;
+
+  /// Historial de moderació: data i hora d'una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'{date} a les {time}'**
+  String adminHistoryDate(String date, String time);
+
+  /// Historial de moderació: cap acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'No hi ha cap acció de moderació.'**
+  String get adminHistoryEmpty;
+
+  /// Historial de moderació: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'historial.'**
+  String get adminHistoryLoadError;
+
+  /// Llistat d'usuaris: obrir l'historial de moderació d'un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de moderació'**
+  String get adminActionHistory;
+
+  /// Fitxa d'un usuari: títol amb el seu nom.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de {user}'**
+  String adminUserHistoryTitle(String user);
 }
 
 class _AppLocalizationsDelegate
