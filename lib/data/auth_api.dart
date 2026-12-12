@@ -204,21 +204,27 @@ class AuthApi {
   }
 
   Future<AuthResult> login({
-    required String email,
+    required String identifier,
     required String password,
   }) async {
+    final trimmedIdentifier = identifier.trim();
     final response = await _sendCredentials('/auth/login', {
-      'email': email.trim(),
+      trimmedIdentifier.contains('@') ? 'email' : 'identifier':
+          trimmedIdentifier,
       'password': password,
     });
-    // Només surt amb la contrasenya correcta: el compte existeix però un
-    // administrador l'ha bloquejat.
     if (response.statusCode == 403 &&
         _errorField(response, 'code') == accountBlockedCode) {
       throw const AuthApiException(
         'i18n.authAccountBlocked',
         statusCode: 403,
         code: accountBlockedCode,
+      );
+    }
+    if (response.statusCode == 400 || response.statusCode == 401) {
+      throw AuthApiException(
+        'i18n.authIncorrectCredentials',
+        statusCode: response.statusCode,
       );
     }
     return _parseAuthResponse(response, expectedStatus: 200);

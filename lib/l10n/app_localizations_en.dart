@@ -2058,6 +2058,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkInConfirmed => 'Attendance confirmed!';
 
   @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You earned $count medals!',
+      one: 'You earned a medal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'View achievements';
+
+  @override
+  String get achievementUnlockedClose => 'Close';
+
+  @override
   String get checkInAlreadyConfirmed =>
       'Your attendance was already confirmed.';
 
@@ -2249,6 +2266,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pendingWarningAccept => 'Got it';
+
+  @override
+  String get loginIdentifier => 'Username or email';
+
+  @override
+  String get authIdentifierRequired => 'Enter your username or email.';
+
+  @override
+  String get authIncorrectCredentials => 'Incorrect credentials';
 
   @override
   String get googleUsernameTitle => 'Choose your username';

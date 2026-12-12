@@ -64,7 +64,8 @@ void main() {
   group('AuthApi: compte bloquejat (tasca #325)', () {
     test('el login amb contrasenya el distingeix', () async {
       await expectLater(
-        _api(_blocked).login(email: 'laia@example.org', password: 'secret12'),
+        _api(_blocked)
+            .login(identifier: 'laia@example.org', password: 'secret12'),
         _blockedError(),
       );
     });
@@ -74,7 +75,7 @@ void main() {
         () => http.Response(jsonEncode({'error': 'Prohibit'}), 403),
       );
       await expectLater(
-        api.login(email: 'laia@example.org', password: 'secret12'),
+        api.login(identifier: 'laia@example.org', password: 'secret12'),
         throwsA(
           isA<AuthApiException>()
               .having((e) => e.code, 'code', isNull)

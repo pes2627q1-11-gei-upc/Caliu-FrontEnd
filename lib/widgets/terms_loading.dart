@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/auth_api.dart';
+import '../data/terms_url.dart';
 import '../theme/caliu_colors.dart';
 import 'terms_acceptance_field.dart';
 
@@ -56,11 +57,15 @@ mixin TermsLoading<T extends StatefulWidget> on State<T> {
 
   Future<void> openTerms() async {
     final current = terms;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final page = current == null
+        ? null
+        : localizedTermsUrl(current.url, languageCode);
     try {
       final open =
           termsUrlOpener ??
           (url) => launchUrl(url, mode: LaunchMode.externalApplication);
-      if (current != null && await open(current.url)) return;
+      if (page != null && await open(page)) return;
     } on PlatformException {
       // El dispositiu no ha pogut obrir l'enllaç.
     }

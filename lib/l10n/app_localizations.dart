@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3466,6 +3463,24 @@ abstract class AppLocalizations {
   /// **'Assistència confirmada!'**
   String get checkInConfirmed;
 
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}'**
+  String achievementUnlockedTitle(int count);
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure assoliments'**
+  String get achievementUnlockedView;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar'**
+  String get achievementUnlockedClose;
+
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
   /// In ca, this message translates to:
@@ -3789,6 +3804,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Entesos'**
   String get pendingWarningAccept;
+
+  /// Etiqueta del camp d'identitat del login.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari o correu'**
+  String get loginIdentifier;
+
+  /// Validació del camp buit al login.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari o correu és obligatori.'**
+  String get authIdentifierRequired;
+
+  /// Error del login per als estats HTTP 400 i 401.
+  ///
+  /// In ca, this message translates to:
+  /// **'Credencials incorrectes'**
+  String get authIncorrectCredentials;
 
   /// Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés.
   ///

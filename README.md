@@ -32,6 +32,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 - **Cerca i filtres** (text, categories/chips, radi).
 - Parla amb el backend **només** per HTTP/JSON; contracte: OpenAPI del repo backend.
 - **Veure al mapa** des de la fitxa centra el mapa de Caliu en l’esdeveniment i obre la previsualització del marcador quan hi ha coordenades.
+- **Avís de medalles** (H.U #18): si un check-in nou desbloqueja medalles, la fitxa ho avisa amb un diàleg que permet obrir els Assoliments. El backend no diu quines medalles desbloqueja el check-in, així que l'app compara `GET /achievements` d'abans i de després. Si alguna consulta falla, el check-in funciona igual però sense avís.
 - **Afegir al calendari** obre un esborrany a Google Calendar amb el lloc i l’enllaç oficial, si estan disponibles. Si l’agenda només indica el dia, l’esborrany és de dia sencer. Si hi ha hora d’inici però falta la de fi, proposa una durada de 2 hores. Si l’interval dura 14 dies o més, proposa avui quan ja està en curs (segons el dia de Madrid), o el primer dia si encara no ha començat. En els intervals amb hora manté l’hora d’inici i proposa 2 hores, sense superar el final real de l’activitat. Les activitats llargues ja finalitzades no mostren el botó. S’utilitza `/calendar/render` per obrir l’esborrany a Android.
 
 El selector de radi de la cerca permet aplicar entre 1 i 50 km, d'1 en 1, des de la

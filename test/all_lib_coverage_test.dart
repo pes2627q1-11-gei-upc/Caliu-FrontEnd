@@ -81,6 +81,7 @@ import 'package:caliu/widgets/chat/chat_bubble.dart';
 import 'package:caliu/widgets/chat/chat_event_card.dart';
 import 'package:caliu/widgets/chat/chat_filters_row.dart';
 import 'package:caliu/widgets/chat/chat_itinerary_card.dart';
+import 'package:caliu/widgets/chat/chat_markdown.dart';
 import 'package:caliu/widgets/chat/typing_indicator.dart';
 import 'package:caliu/widgets/profile_avatar.dart';
 import 'package:caliu/widgets/recommendation_card.dart';
@@ -200,5 +201,6 @@ void main() {
     expect(appChatLocale, isA<Function>());
     expect(ChatFiltersRow, isNotNull);
     expect(ChatItineraryCard, isNotNull);
+    expect(ChatMarkdown, isNotNull);
   });
 }

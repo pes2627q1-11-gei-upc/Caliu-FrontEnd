@@ -35,6 +35,13 @@ class AuthValidators {
     return null;
   }
 
+  static String? loginIdentifier(String? value, {AppLocalizations? strings}) {
+    strings ??= defaultAppLocalizations;
+    final candidate = value?.trim() ?? '';
+    if (candidate.isEmpty) return strings.authIdentifierRequired;
+    return candidate.contains('@') ? email(candidate, strings: strings) : null;
+  }
+
   static String? password(String? value, {AppLocalizations? strings}) {
     strings ??= defaultAppLocalizations;
     final candidate = value ?? '';

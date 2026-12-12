@@ -103,6 +103,7 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.authLoadCategoriesError' => strings.authLoadCategoriesError,
       'i18n.authReviewInput' => strings.authReviewInput,
       'i18n.authSessionInvalid' => strings.authSessionInvalid,
+      'i18n.authIncorrectCredentials' => strings.authIncorrectCredentials,
       'i18n.authTooManyAttempts' => strings.authTooManyAttempts,
       'i18n.authServerError' => strings.authServerError,
       'i18n.authLogoutError' => strings.authLogoutError,

@@ -103,10 +103,15 @@ class DemoChatApi extends ChatApi {
         role: ChatRole.user,
         text: message.trim(),
       ),
+      // Com el backend (issue #385): la resposta desada conserva les
+      // targetes, els filtres i l'itinerari.
       ChatMessage(
         id: 'hd${_nextMessage++}',
         role: ChatRole.assistant,
         text: reply.reply,
+        events: reply.events,
+        filters: reply.filters,
+        plan: reply.plan,
       ),
     ]);
     session.lastActivityAt = DateTime.now();
@@ -185,10 +190,11 @@ class DemoChatApi extends ChatApi {
     return ChatReply(
       sessionId: 'demo',
       reply:
-          'Avui a la tarda a Barcelona tens dues opcions gratuïtes:\n'
-          '• Concert de jazz al Born, a les 19:30 al Born Centre de Cultura.\n'
-          '• Taller de titelles per a famílies, a les 17:00 a la Biblioteca '
-          'Jaume Fuster.',
+          'Avui a la tarda a Barcelona tens **dues opcions gratuïtes**:\n\n'
+          '- **Concert de jazz al Born**, a les 19:30 al Born Centre de '
+          'Cultura.\n'
+          '- **Taller de titelles per a famílies**, a les 17:00 a la '
+          'Biblioteca Jaume Fuster.',
       events: events,
       filters: ChatFilters(
         from: _today(15),
