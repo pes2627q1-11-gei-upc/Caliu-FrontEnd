@@ -84,6 +84,10 @@ MAPS_API_KEY=la_teva_clau_aqui
 3. Activa **Maps SDK for Android** a Google Cloud Console.
 4. `android/local.properties` està al `.gitignore`. No posis mai la clau al `AndroidManifest.xml`.
 
+## Login amb Google
+
+El botó «Continua amb Google» només surt si l'app es compila amb el client web de Google Cloud (`GOOGLE_WEB_CLIENT_ID`, el mateix del backend). Com configurar-lo per a web, Android i iOS: [`docs/google-login.md`](docs/google-login.md).
+
 ## Backend local
 
 Cal el repo [Caliu-Backend](https://github.com/pes2627q1-11-gei-upc/Caliu-Backend) amb `.env` (copieu `.env.example` allà).

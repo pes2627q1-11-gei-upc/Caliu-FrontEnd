@@ -20,6 +20,7 @@ import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
 import 'widgets/check_in_button.dart';
 import 'widgets/event_chat_button.dart';
+import 'widgets/finished_badge.dart';
 import 'widgets/favorite_button.dart';
 import 'widgets/going_button.dart';
 
@@ -36,6 +37,7 @@ class EventDetailScreen extends StatefulWidget {
     this.chatApi,
     this.showAlerts = favoriteAlertsAvailable,
     this.shareEvent = shareEventText,
+    this.now,
   });
 
   final String eventId;
@@ -64,6 +66,13 @@ class EventDetailScreen extends StatefulWidget {
   final bool showAlerts;
 
   final ShareEventText shareEvent;
+
+  /// Per als tests; per defecte, l'hora actual.
+  final DateTime? now;
+
+  /// Marge després de la fi en què el backend encara accepta el check-in
+  /// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
+  static const checkInGrace = Duration(minutes: 30);
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -268,9 +277,20 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final chips = <String>{...event.categories, ...event.tags}.toList();
     final price = _priceLabel(event);
     final place = event.placeLine;
-    final calendarUri = event.googleCalendarUri(
-      strings: AppLocalizations.of(context),
+    final now = widget.now ?? DateTime.now();
+    // Esdeveniment acabat (#288): s'avisa i s'amaguen les accions que ja no
+    // tenen sentit (alertes, afegir al calendari; «Hi aniré» ja s'amaga sol).
+    final finished = eventHasEnded(event, now);
+    final canCheckIn = !eventHasEnded(
+      event,
+      now.subtract(EventDetailScreen.checkInGrace),
     );
+    final calendarUri = finished
+        ? null
+        : event.googleCalendarUri(
+            now: now,
+            strings: AppLocalizations.of(context),
+          );
 
     return Scaffold(
       backgroundColor: CaliuColors.beige,
@@ -317,6 +337,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     widget.favorites ??
                                     FavoritesController.shared;
                                 if (!widget.showAlerts ||
+                                    finished ||
                                     !favorites.isFavorite(event.id)) {
                                   return const SizedBox.shrink();
                                 }
@@ -405,9 +426,17 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             Icons.schedule,
                             detailWhen(event, AppLocalizations.of(context)),
                           ),
+                          if (finished) ...[
+                            const SizedBox(height: 10),
+                            const _FinishedNotice(),
+                          ],
                           const SizedBox(height: 14),
-                          GoingButton(event: event, controller: widget.going),
-                          CheckInButton(eventId: event.id),
+                          GoingButton(
+                            event: event,
+                            controller: widget.going,
+                            now: now,
+                          ),
+                          if (canCheckIn) CheckInButton(eventId: event.id),
                           EventChatButton(event: event, api: widget.chatApi),
                           const SizedBox(height: 6),
                           if (calendarUri != null)
@@ -591,6 +620,27 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               color: CaliuColors.textMuted,
               height: 1.3,
             ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Avís de la fitxa quan l'esdeveniment ja ha acabat (tasca #288).
+class _FinishedNotice extends StatelessWidget {
+  const _FinishedNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const FinishedBadge(),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            AppLocalizations.of(context).eventFinishedNotice,
+            style: const TextStyle(fontSize: 13, color: CaliuColors.textMuted),
           ),
         ),
       ],
