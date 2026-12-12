@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:caliu/admin/admin_scope.dart';
 import 'package:caliu/admin/admin_users_section.dart';
 import 'package:caliu/data/admin_api.dart';
@@ -132,7 +134,7 @@ void main() {
     await tester.tap(find.byKey(const Key('admin-dialog-confirm')));
     await tester.pumpAndSettle();
 
-    expect(api.calls.last, 'block id-laia Spam');
+    expect(api.calls, contains('block id-laia Spam'));
     expect(find.text('Bloquejat'), findsOneWidget);
     expect(find.text('S\'ha bloquejat @laia.'), findsOneWidget);
   });
@@ -147,7 +149,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('admin-dialog-text')), 'Ok');
     await tester.tap(find.byKey(const Key('admin-dialog-confirm')));
     await tester.pumpAndSettle();
-    expect(api.calls.last, 'unblock id-pau Ok');
+    expect(api.calls, contains('unblock id-pau Ok'));
     expect(find.text('Bloquejat'), findsNothing);
 
     await _openActions(tester, 'id-pau');
@@ -178,6 +180,8 @@ void main() {
     final api = FakeAdminApi(users: [adminUser('laia')]);
     await _pump(tester, api);
 
+    // Un altre administrador ja l'ha bloquejat.
+    api.users = [adminUser('laia', blocked: true)];
     api.nextError = const AdminApiException(
       statusCode: 409,
       code: 'USER_ALREADY_BLOCKED',
@@ -211,5 +215,112 @@ void main() {
     await _pump(tester, api, onAccessLost: () => lost++);
 
     expect(lost, 1);
+  });
+
+  Future<void> moderate(
+    WidgetTester tester,
+    String id,
+    String action, {
+    bool settle = true,
+  }) async {
+    await _openActions(tester, id);
+    await tester.tap(find.text(action));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('admin-dialog-text')), 'Motiu');
+    await tester.tap(find.byKey(const Key('admin-dialog-confirm')));
+    // Amb una petició pendent, l'indicador de càrrega no s'atura mai.
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+  }
+
+  testWidgets('bloquejar amb «Actius» el treu del filtre i del recompte', (
+    tester,
+  ) async {
+    final api = FakeAdminApi(users: [adminUser('laia'), adminUser('pau')]);
+    await _pump(tester, api);
+    await tester.tap(find.text('Actius'));
+    await tester.pumpAndSettle();
+    expect(find.text('Resultats: 2'), findsOneWidget);
+
+    await moderate(tester, 'id-laia', 'Bloqueja');
+
+    expect(api.calls.last, 'users q= status=active page=1');
+    expect(find.text('@laia'), findsNothing);
+    expect(find.text('@pau'), findsOneWidget);
+    expect(find.text('Resultats: 1'), findsOneWidget);
+  });
+
+  testWidgets('desbloquejar amb «Bloquejats» el treu del filtre', (
+    tester,
+  ) async {
+    final api = FakeAdminApi(
+      users: [
+        adminUser('laia', blocked: true),
+        adminUser('pau', blocked: true),
+      ],
+    );
+    await _pump(tester, api);
+    await tester.tap(find.text('Bloquejats'));
+    await tester.pumpAndSettle();
+
+    await moderate(tester, 'id-pau', 'Desbloqueja');
+
+    expect(find.text('@pau'), findsNothing);
+    expect(find.text('Resultats: 1'), findsOneWidget);
+  });
+
+  testWidgets('un 409 recarrega la consulta amb l’estat real', (tester) async {
+    final api = FakeAdminApi(users: [adminUser('laia'), adminUser('pau')]);
+    await _pump(tester, api);
+    await tester.tap(find.text('Actius'));
+    await tester.pumpAndSettle();
+
+    // Un altre administrador ja l'ha bloquejat.
+    api.users = [adminUser('laia', blocked: true), adminUser('pau')];
+    api.nextError = const AdminApiException(
+      statusCode: 409,
+      code: 'USER_ALREADY_BLOCKED',
+    );
+    await moderate(tester, 'id-laia', 'Bloqueja');
+
+    expect(find.text('Aquest usuari ja estava bloquejat.'), findsOneWidget);
+    expect(find.text('@laia'), findsNothing);
+    expect(find.text('Resultats: 1'), findsOneWidget);
+  });
+
+  testWidgets('una resposta que arriba després de sortir del panell s’ignora', (
+    tester,
+  ) async {
+    final api = FakeAdminApi(users: [adminUser('laia')])
+      ..hold = Completer<void>();
+    await _pump(tester, api);
+
+    await moderate(tester, 'id-laia', 'Bloqueja', settle: false);
+    expect(api.calls.last, 'block id-laia Motiu');
+
+    // Es surt del panell mentre la petició encara està pendent.
+    await tester.pumpWidget(const LocalizedTestApp(home: SizedBox()));
+    api.hold!.complete();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(api.calls.where((c) => c.startsWith('users')), hasLength(1));
+  });
+
+  testWidgets('un error en resposta tardana tampoc fa res', (tester) async {
+    final api = FakeAdminApi(users: [adminUser('laia')])
+      ..hold = Completer<void>();
+    await _pump(tester, api);
+
+    await moderate(tester, 'id-laia', 'Bloqueja', settle: false);
+    api.nextError = const AdminApiException(statusCode: 500);
+    await tester.pumpWidget(const LocalizedTestApp(home: SizedBox()));
+    api.hold!.complete();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }

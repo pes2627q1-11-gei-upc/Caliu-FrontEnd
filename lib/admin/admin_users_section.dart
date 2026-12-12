@@ -62,17 +62,21 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
     _StatusFilter.blocked => AdminUserStatus.blocked,
   };
 
-  Future<void> _load({bool more = false}) async {
+  /// Carrega la primera pàgina de la consulta actual o, amb [more], la
+  /// següent. Amb [silent] es manté el llistat visible mentre es recarrega.
+  Future<void> _load({bool more = false, bool silent = false}) async {
     final requestId = ++_requestId;
     final page = more ? (_lastPage?.page ?? 0) + 1 : 1;
-    setState(() {
-      if (more) {
-        _loadingMore = true;
-      } else {
-        _loading = true;
-        _error = null;
-      }
-    });
+    if (!silent) {
+      setState(() {
+        if (more) {
+          _loadingMore = true;
+        } else {
+          _loading = true;
+          _error = null;
+        }
+      });
+    }
     try {
       final result = await _api.fetchUsers(
         query: _search.text,
@@ -97,7 +101,7 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
       setState(() {
         _loading = false;
         _loadingMore = false;
-        if (more) {
+        if (more || silent) {
           _showMessage(AppLocalizations.of(context).adminUsersLoadError);
         } else {
           _error = error;
@@ -125,12 +129,6 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  void _replace(AdminUser user) {
-    setState(() {
-      _users = [for (final u in _users) u.id == user.id ? user : u];
-    });
   }
 
   Future<void> _act(AdminUser user, _UserAction action) async {
@@ -169,19 +167,21 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
     if (text == null || !mounted) return;
 
     setState(() => _busy.add(user.id));
+    late String message;
+    var statusChanged = false;
     try {
       switch (action) {
         case _UserAction.block:
           await _api.blockUser(user.id, reason: text);
-          _replace(user.blocked(reason: text));
-          _showMessage(strings.adminBlockedDone(name));
+          message = strings.adminBlockedDone(name);
+          statusChanged = true;
         case _UserAction.unblock:
           await _api.unblockUser(user.id, reason: text);
-          _replace(user.unblocked());
-          _showMessage(strings.adminUnblockedDone(name));
+          message = strings.adminUnblockedDone(name);
+          statusChanged = true;
         case _UserAction.warn:
           await _api.sendWarning(user.id, text: text);
-          _showMessage(strings.adminWarningSent(name));
+          message = strings.adminWarningSent(name);
       }
     } on AdminApiException catch (error) {
       if (!mounted) return;
@@ -189,37 +189,32 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
         AdminScope.maybeOf(context)?.onAccessLost();
         return;
       }
-      _showMessage(_actionError(strings, user, error));
+      (message, statusChanged) = _actionError(strings, error);
     } finally {
       if (mounted) setState(() => _busy.remove(user.id));
     }
+    // La resposta pot arribar després de sortir del panell o tancar la sessió.
+    if (!mounted) return;
+    _showMessage(message);
+    // L'estat del compte ha canviat (o ja havia canviat): es torna a demanar la
+    // consulta actual perquè el filtre i el recompte reflecteixin l'estat real.
+    if (statusChanged) await _load(silent: true);
   }
 
-  /// Missatge d'un error d'acció. Si l'estat real ja era l'objectiu (un altre
-  /// administrador s'hi ha avançat), s'actualitza la fila.
-  String _actionError(
+  /// Missatge d'un error d'acció i si l'estat de l'usuari al backend no és el
+  /// que mostra el llistat (un altre administrador s'hi ha avançat o el compte
+  /// ja no existeix): llavors cal tornar a carregar la consulta.
+  (String, bool) _actionError(
     AppLocalizations strings,
-    AdminUser user,
     AdminApiException error,
   ) {
-    switch (error.code) {
-      case 'USER_ALREADY_BLOCKED':
-        _replace(user.blocked(reason: user.blockReason ?? ''));
-        return strings.adminAlreadyBlocked;
-      case 'USER_NOT_BLOCKED':
-        _replace(user.unblocked());
-        return strings.adminNotBlocked;
-      case 'CANNOT_BLOCK_ADMIN':
-        return strings.adminCannotBlockAdmin;
-      case 'USER_NOT_FOUND':
-        setState(() => _users = [..._users]..remove(user));
-        return strings.adminUserNotFound;
-    }
-    if (error.statusCode == 404) {
-      setState(() => _users = [..._users]..remove(user));
-      return strings.adminUserNotFound;
-    }
-    return strings.adminActionError;
+    return switch (error.code) {
+      'USER_ALREADY_BLOCKED' => (strings.adminAlreadyBlocked, true),
+      'USER_NOT_BLOCKED' => (strings.adminNotBlocked, true),
+      'CANNOT_BLOCK_ADMIN' => (strings.adminCannotBlockAdmin, false),
+      _ when error.statusCode == 404 => (strings.adminUserNotFound, true),
+      _ => (strings.adminActionError, false),
+    };
   }
 
   @override
