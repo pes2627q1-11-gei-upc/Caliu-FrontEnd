@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// Placeholder del cercador de la capçalera d'Inici
   ///
   /// In ca, this message translates to:
-  /// **'Cerca esdeveniments, llocs, persones'**
+  /// **'Cerca esdeveniments, llocs'**
   String get homeSearchHint;
 
   /// Tooltip del botó de perfil de la capçalera d'Inici

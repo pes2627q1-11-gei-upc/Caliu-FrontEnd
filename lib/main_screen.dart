@@ -22,6 +22,7 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  static const _profileTabIndex = 3;
   static const Color _barColor = Color(0xFF2B0A0D);
   static const Color _selectedColor = Color(0xFFF2A33A);
   static const Color _inactiveColor = Color(0xFFE5D5C5);
@@ -54,7 +55,7 @@ class _MainScreenState extends State<MainScreen> {
     // cerca que s'obre des del mapa). «Veure tot» porta a «Per a tu».
     SearchScreen(
       radius: _radius,
-      onOpenProfile: () => setState(() => _selectedIndex = 3),
+      onOpenProfile: () => setState(() => _selectedIndex = _profileTabIndex),
       homeHeader: HomeRecommendations(
         isActive: _selectedIndex == 0,
         onSeeAll: () => setState(() => _selectedIndex = 1),
@@ -67,7 +68,7 @@ class _MainScreenState extends State<MainScreen> {
     // o de «Per a tu»).
     // Tasca #309: després d'eliminar el compte, torna a Inici.
     ProfileScreen(
-      isActive: _selectedIndex == 3,
+      isActive: _selectedIndex == _profileTabIndex,
       onAccountDeleted: () => setState(() => _selectedIndex = 0),
     ),
     // H.U #11: assistent. `isActive` fa que revisi la sessió en tornar-hi.

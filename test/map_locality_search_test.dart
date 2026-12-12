@@ -194,6 +194,11 @@ void main() {
     expect(decoration.fillColor, homeBar.backgroundColor!.resolve({}));
     expect(mapField.style, homeBar.textStyle!.resolve({}));
     expect(decoration.hintStyle, homeBar.hintStyle!.resolve({}));
+    final hintColor = decoration.hintStyle!.color!;
+    final textColor = mapField.style!.color!;
+    expect(hintColor.withValues(alpha: 1), textColor);
+    expect(hintColor.a, greaterThan(0));
+    expect(hintColor.a, lessThan(textColor.a));
     expect(decoration.prefixIcon, same(homeBar.leading));
     final border = decoration.enabledBorder! as OutlineInputBorder;
     expect(border.borderSide, homeBar.side!.resolve({}));

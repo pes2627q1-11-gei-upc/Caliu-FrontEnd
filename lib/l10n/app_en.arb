@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "homeSearchHint": "Search events, places, people",
+  "homeSearchHint": "Search events, places",
   "homeOpenProfile": "Open profile",
   "homeClearSearch": "Clear search",
   "notificationSettingsTitle": "Notifications",

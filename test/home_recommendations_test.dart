@@ -343,9 +343,9 @@ void main() {
     );
 
     for (final entry in {
-      'ca': ['Cerca esdeveniments, llocs, persones', 'Obrir el perfil'],
-      'es': ['Busca eventos, lugares, personas', 'Abrir el perfil'],
-      'en': ['Search events, places, people', 'Open profile'],
+      'ca': ['Cerca esdeveniments, llocs', 'Obrir el perfil'],
+      'es': ['Busca eventos, lugares', 'Abrir el perfil'],
+      'en': ['Search events, places', 'Open profile'],
     }.entries) {
       testWidgets('capçalera d\'Inici accessible en ${entry.key}', (
         tester,
@@ -372,6 +372,10 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(find.text('Caliu'), findsOneWidget);
+          expect(
+            find.image(const AssetImage('assets/logo-mark.png')),
+            findsOneWidget,
+          );
           expect(find.byType(SearchBar), findsOneWidget);
           expect(find.text(entry.value[0]), findsOneWidget);
           final profile = find.byTooltip(entry.value[1]);

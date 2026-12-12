@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get homeSearchHint => 'Search events, places, people';
+  String get homeSearchHint => 'Search events, places';
 
   @override
   String get homeOpenProfile => 'Open profile';

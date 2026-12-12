@@ -957,7 +957,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.textStyle)
           : null,
       hintStyle: home
-          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.textStyle)
+          ? WidgetStatePropertyAll(CaliuSearchFieldStyle.hintStyle)
           : null,
       leading: home ? CaliuSearchFieldStyle.leading : const Icon(Icons.search),
       trailing: [
@@ -1008,7 +1008,7 @@ class _SearchScreenState extends State<SearchScreen> {
       title: Row(
         children: [
           Image.asset(
-            'docs/assets/logo-mark.png',
+            'assets/logo-mark.png',
             width: 28,
             height: 40,
             excludeFromSemantics: true,

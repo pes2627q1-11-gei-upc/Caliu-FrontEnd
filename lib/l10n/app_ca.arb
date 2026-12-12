@@ -1,6 +1,6 @@
 {
   "@@locale": "ca",
-  "homeSearchHint": "Cerca esdeveniments, llocs, persones",
+  "homeSearchHint": "Cerca esdeveniments, llocs",
   "@homeSearchHint": {
     "description": "Placeholder del cercador de la capçalera d'Inici"
   },

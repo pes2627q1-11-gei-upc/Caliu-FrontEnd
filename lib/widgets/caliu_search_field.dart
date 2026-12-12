@@ -9,6 +9,9 @@ abstract final class CaliuSearchFieldStyle {
   static const borderSide = BorderSide(color: CaliuColors.red);
   static const borderRadius = BorderRadius.all(Radius.circular(16));
   static const textStyle = TextStyle(color: foregroundColor);
+  static final hintStyle = textStyle.copyWith(
+    color: foregroundColor.withValues(alpha: 0.7),
+  );
   static const leading = Icon(Icons.search, color: foregroundColor);
   static const shape = RoundedRectangleBorder(borderRadius: borderRadius);
   static const _inputBorder = OutlineInputBorder(
@@ -21,7 +24,7 @@ abstract final class CaliuSearchFieldStyle {
     Widget? suffixIcon,
   }) => InputDecoration(
     hintText: hintText,
-    hintStyle: textStyle,
+    hintStyle: hintStyle,
     filled: true,
     fillColor: backgroundColor,
     isDense: true,
