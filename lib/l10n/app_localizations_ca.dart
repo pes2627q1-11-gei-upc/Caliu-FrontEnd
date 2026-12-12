@@ -10,15 +10,6 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
-  String get homeSearchHint => 'Cerca esdeveniments, llocs';
-
-  @override
-  String get homeOpenProfile => 'Obrir el perfil';
-
-  @override
-  String get homeClearSearch => 'Esborrar la cerca';
-
-  @override
   String get notificationSettingsTitle => 'Notificacions';
 
   @override
@@ -499,12 +490,6 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventFree => 'Gratuït';
-
-  @override
-  String get eventFinished => 'Finalitzat';
-
-  @override
-  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
 
   @override
   String get eventLoadError => 'Error carregant l\'esdeveniment';
@@ -2335,6 +2320,311 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get authIncorrectCredentials => 'Credencials incorrectes';
+
+  @override
+  String get adminPanelTitle => 'Panell d\'administració';
+
+  @override
+  String get adminSectionSummary => 'Resum';
+
+  @override
+  String get adminSectionUsers => 'Usuaris';
+
+  @override
+  String get adminSectionHistory => 'Historial';
+
+  @override
+  String get adminSignInTitle => 'Accés d\'administració';
+
+  @override
+  String get adminSignInMessage =>
+      'Inicia sessió amb un compte d\'administrador per gestionar Caliu.';
+
+  @override
+  String get adminSignInAction => 'Inicia sessió';
+
+  @override
+  String get adminForbiddenTitle => 'Accés restringit';
+
+  @override
+  String get adminForbiddenMessage =>
+      'Aquest compte no té permisos d\'administrador.';
+
+  @override
+  String get adminSwitchAccount => 'Canvia de compte';
+
+  @override
+  String get adminBack => 'Torna';
+
+  @override
+  String get adminSignOut => 'Tanca la sessió';
+
+  @override
+  String get adminAccessCheckError =>
+      'No s\'ha pogut comprovar l\'accés. Torna-ho a provar.';
+
+  @override
+  String get adminRetry => 'Torna-ho a provar';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Sessió de $username';
+  }
+
+  @override
+  String get adminUsersSearchHint => 'Cerca per nom d\'usuari o correu';
+
+  @override
+  String get adminUsersFilterAll => 'Tots';
+
+  @override
+  String get adminUsersFilterActive => 'Actius';
+
+  @override
+  String get adminUsersFilterBlocked => 'Bloquejats';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Resultats: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'Cap usuari coincideix amb la cerca.';
+
+  @override
+  String get adminUsersLoadError => 'No s\'han pogut carregar els usuaris.';
+
+  @override
+  String get adminLoadMore => 'Carrega\'n més';
+
+  @override
+  String get adminUserStatusActive => 'Actiu';
+
+  @override
+  String get adminUserStatusBlocked => 'Bloquejat';
+
+  @override
+  String get adminUserRoleAdmin => 'Administrador';
+
+  @override
+  String get adminUserUnnamed => 'Sense nom d\'usuari';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Motiu: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Accions';
+
+  @override
+  String get adminActionWarn => 'Envia un avís';
+
+  @override
+  String get adminActionBlock => 'Bloqueja';
+
+  @override
+  String get adminActionUnblock => 'Desbloqueja';
+
+  @override
+  String adminBlockTitle(String user) {
+    return 'Vols bloquejar $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return 'Vols desbloquejar $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'Podrà tornar a iniciar sessió.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Avís per a $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'L\'usuari el veurà la propera vegada que obri l\'app.';
+
+  @override
+  String get adminReasonLabel => 'Motiu';
+
+  @override
+  String get adminWarningTextLabel => 'Text de l\'avís';
+
+  @override
+  String get adminFieldRequired => 'Aquest camp és obligatori.';
+
+  @override
+  String get adminCancel => 'Cancel·la';
+
+  @override
+  String get adminSend => 'Envia';
+
+  @override
+  String adminBlockedDone(String user) {
+    return 'S\'ha bloquejat $user.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return 'S\'ha desbloquejat $user.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'S\'ha enviat l\'avís a $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'No s\'ha pogut completar l\'acció. Torna-ho a provar.';
+
+  @override
+  String get adminAlreadyBlocked => 'Aquest usuari ja estava bloquejat.';
+
+  @override
+  String get adminNotBlocked => 'Aquest usuari ja no estava bloquejat.';
+
+  @override
+  String get adminCannotBlockAdmin => 'No es pot bloquejar un administrador.';
+
+  @override
+  String get adminUserNotFound => 'Aquest usuari ja no existeix.';
+
+  @override
+  String get adminHistoryFilterAll => 'Totes';
+
+  @override
+  String get adminHistoryFilterBlock => 'Bloquejos';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Desbloquejos';
+
+  @override
+  String get adminHistoryFilterWarning => 'Avisos';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin ha bloquejat $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin ha desbloquejat $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin ha enviat un avís a $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'un compte eliminat';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date a les $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No hi ha cap acció de moderació.';
+
+  @override
+  String get adminHistoryLoadError => 'No s\'ha pogut carregar l\'historial.';
+
+  @override
+  String get adminActionHistory => 'Historial de moderació';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return 'Historial de $user';
+  }
+
+  @override
+  String get adminSummaryTitle => 'Estat del sistema';
+
+  @override
+  String get adminSummaryRefresh => 'Actualitza';
+
+  @override
+  String get adminSummaryLoadError =>
+      'No s\'han pogut carregar les dades del sistema.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Dades de les $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Usuaris registrats';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins administradors · $blocked bloquejats';
+  }
+
+  @override
+  String get adminStatEvents => 'Esdeveniments al catàleg';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived arxivats';
+  }
+
+  @override
+  String get adminSyncTitle => 'Última sincronització de l\'Agenda Cultural';
+
+  @override
+  String get adminSyncNever => 'Encara no s\'ha fet cap sincronització.';
+
+  @override
+  String get adminSyncSuccess => 'Correcta';
+
+  @override
+  String get adminSyncRetryScheduled => 'Pendent de reintent';
+
+  @override
+  String get adminSyncFailed => 'Ha fallat';
+
+  @override
+  String get adminSyncUnknown => 'Estat desconegut';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Proper intent: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read llegits · $inserted nous · $updated actualitzats · $errors errors';
+  }
+
+  @override
+  String get homeSearchHint => 'Cerca esdeveniments, llocs';
+
+  @override
+  String get homeOpenProfile => 'Obrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Esborrar la cerca';
+
+  @override
+  String get eventFinished => 'Finalitzat';
+
+  @override
+  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
 
   @override
   String get googleUsernameTitle => 'Tria el teu nom d\'usuari';

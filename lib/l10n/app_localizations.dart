@@ -97,24 +97,6 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
-  /// Placeholder del cercador de la capçalera d'Inici
-  ///
-  /// In ca, this message translates to:
-  /// **'Cerca esdeveniments, llocs'**
-  String get homeSearchHint;
-
-  /// Tooltip del botó de perfil de la capçalera d'Inici
-  ///
-  /// In ca, this message translates to:
-  /// **'Obrir el perfil'**
-  String get homeOpenProfile;
-
-  /// Tooltip per esborrar el cercador de la capçalera d'Inici
-  ///
-  /// In ca, this message translates to:
-  /// **'Esborrar la cerca'**
-  String get homeClearSearch;
-
   /// Títol de la secció de preferències de notificació del perfil
   ///
   /// In ca, this message translates to:
@@ -984,18 +966,6 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Gratuït'**
   String get eventFree;
-
-  /// Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa).
-  ///
-  /// In ca, this message translates to:
-  /// **'Finalitzat'**
-  String get eventFinished;
-
-  /// Avís de la fitxa d'un esdeveniment que ja ha acabat.
-  ///
-  /// In ca, this message translates to:
-  /// **'Aquest esdeveniment ja ha acabat.'**
-  String get eventFinishedNotice;
 
   /// Text de la interfície: eventLoadError.
   ///
@@ -3852,6 +3822,521 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Credencials incorrectes'**
   String get authIncorrectCredentials;
+
+  /// Panell d'administració (H.U #237): títol i botó del perfil per obrir-lo.
+  ///
+  /// In ca, this message translates to:
+  /// **'Panell d\'administració'**
+  String get adminPanelTitle;
+
+  /// Panell d'administració: secció de resum del sistema.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resum'**
+  String get adminSectionSummary;
+
+  /// Panell d'administració: secció d'usuaris.
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuaris'**
+  String get adminSectionUsers;
+
+  /// Panell d'administració: secció de l'historial de moderació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial'**
+  String get adminSectionHistory;
+
+  /// Panell d'administració sense sessió: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accés d\'administració'**
+  String get adminSignInTitle;
+
+  /// Panell d'administració sense sessió: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió amb un compte d\'administrador per gestionar Caliu.'**
+  String get adminSignInMessage;
+
+  /// Panell d'administració sense sessió: botó per iniciar-la.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get adminSignInAction;
+
+  /// Panell d'administració amb un compte sense rol d'administrador: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accés restringit'**
+  String get adminForbiddenTitle;
+
+  /// Panell d'administració amb un compte sense rol d'administrador: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest compte no té permisos d\'administrador.'**
+  String get adminForbiddenMessage;
+
+  /// Panell d'administració: tancar la sessió i entrar amb un altre compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Canvia de compte'**
+  String get adminSwitchAccount;
+
+  /// Panell d'administració: tornar a la pantalla anterior.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna'**
+  String get adminBack;
+
+  /// Panell d'administració web: tancar la sessió.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tanca la sessió'**
+  String get adminSignOut;
+
+  /// Panell d'administració: error en comprovar l'accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut comprovar l\'accés. Torna-ho a provar.'**
+  String get adminAccessCheckError;
+
+  /// Panell d'administració: tornar a provar una càrrega fallida.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna-ho a provar'**
+  String get adminRetry;
+
+  /// Panell d'administració: compte amb què s'ha entrat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sessió de {username}'**
+  String adminSignedInAs(String username);
+
+  /// Panell d'administració, usuaris: pista del camp de cerca.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca per nom d\'usuari o correu'**
+  String get adminUsersSearchHint;
+
+  /// Panell d'administració, usuaris: filtre sense estat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tots'**
+  String get adminUsersFilterAll;
+
+  /// Panell d'administració, usuaris: filtre de comptes actius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actius'**
+  String get adminUsersFilterActive;
+
+  /// Panell d'administració, usuaris: filtre de comptes bloquejats.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejats'**
+  String get adminUsersFilterBlocked;
+
+  /// Panell d'administració, usuaris: nombre de resultats.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resultats: {count}'**
+  String adminUsersTotal(int count);
+
+  /// Panell d'administració, usuaris: cap resultat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap usuari coincideix amb la cerca.'**
+  String get adminUsersEmpty;
+
+  /// Panell d'administració, usuaris: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els usuaris.'**
+  String get adminUsersLoadError;
+
+  /// Panell d'administració: carregar la pàgina següent d'un llistat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Carrega\'n més'**
+  String get adminLoadMore;
+
+  /// Panell d'administració: estat d'un compte actiu.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actiu'**
+  String get adminUserStatusActive;
+
+  /// Panell d'administració: estat d'un compte bloquejat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejat'**
+  String get adminUserStatusBlocked;
+
+  /// Panell d'administració: etiqueta d'un compte d'administrador.
+  ///
+  /// In ca, this message translates to:
+  /// **'Administrador'**
+  String get adminUserRoleAdmin;
+
+  /// Panell d'administració: compte sense nom d'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense nom d\'usuari'**
+  String get adminUserUnnamed;
+
+  /// Panell d'administració: motiu del bloqueig d'un compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Motiu: {reason}'**
+  String adminUserBlockedReason(String reason);
+
+  /// Panell d'administració: menú d'accions d'un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accions'**
+  String get adminUserActions;
+
+  /// Panell d'administració: enviar un avís a un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia un avís'**
+  String get adminActionWarn;
+
+  /// Panell d'administració: bloquejar un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloqueja'**
+  String get adminActionBlock;
+
+  /// Panell d'administració: desbloquejar un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desbloqueja'**
+  String get adminActionUnblock;
+
+  /// Confirmació de bloqueig: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols bloquejar {user}?'**
+  String adminBlockTitle(String user);
+
+  /// Confirmació de bloqueig: conseqüències.
+  ///
+  /// In ca, this message translates to:
+  /// **'No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.'**
+  String get adminBlockMessage;
+
+  /// Desbloqueig: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols desbloquejar {user}?'**
+  String adminUnblockTitle(String user);
+
+  /// Desbloqueig: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Podrà tornar a iniciar sessió.'**
+  String get adminUnblockMessage;
+
+  /// Enviar un avís: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avís per a {user}'**
+  String adminWarnTitle(String user);
+
+  /// Enviar un avís: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'usuari el veurà la propera vegada que obri l\'app.'**
+  String get adminWarnMessage;
+
+  /// Bloqueig o desbloqueig: camp del motiu (obligatori).
+  ///
+  /// In ca, this message translates to:
+  /// **'Motiu'**
+  String get adminReasonLabel;
+
+  /// Enviar un avís: camp del text.
+  ///
+  /// In ca, this message translates to:
+  /// **'Text de l\'avís'**
+  String get adminWarningTextLabel;
+
+  /// Panell d'administració: camp obligatori buit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest camp és obligatori.'**
+  String get adminFieldRequired;
+
+  /// Panell d'administració: cancel·lar una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·la'**
+  String get adminCancel;
+
+  /// Enviar un avís: botó de confirmació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia'**
+  String get adminSend;
+
+  /// Bloqueig fet.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha bloquejat {user}.'**
+  String adminBlockedDone(String user);
+
+  /// Desbloqueig fet.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha desbloquejat {user}.'**
+  String adminUnblockedDone(String user);
+
+  /// Avís enviat.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha enviat l\'avís a {user}.'**
+  String adminWarningSent(String user);
+
+  /// Panell d'administració: error genèric d'una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut completar l\'acció. Torna-ho a provar.'**
+  String get adminActionError;
+
+  /// Bloqueig: el compte ja estava bloquejat (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja estava bloquejat.'**
+  String get adminAlreadyBlocked;
+
+  /// Desbloqueig: el compte no estava bloquejat (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja no estava bloquejat.'**
+  String get adminNotBlocked;
+
+  /// Bloqueig: no es pot bloquejar un administrador (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'No es pot bloquejar un administrador.'**
+  String get adminCannotBlockAdmin;
+
+  /// Panell d'administració: l'usuari ja no existeix (404).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja no existeix.'**
+  String get adminUserNotFound;
+
+  /// Historial de moderació: filtre sense tipus.
+  ///
+  /// In ca, this message translates to:
+  /// **'Totes'**
+  String get adminHistoryFilterAll;
+
+  /// Historial de moderació: filtre de bloquejos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejos'**
+  String get adminHistoryFilterBlock;
+
+  /// Historial de moderació: filtre de desbloquejos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desbloquejos'**
+  String get adminHistoryFilterUnblock;
+
+  /// Historial de moderació: filtre d'avisos.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avisos'**
+  String get adminHistoryFilterWarning;
+
+  /// Historial de moderació: un administrador ha bloquejat un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha bloquejat {user}'**
+  String adminHistoryBlock(String admin, String user);
+
+  /// Historial de moderació: un administrador ha desbloquejat un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha desbloquejat {user}'**
+  String adminHistoryUnblock(String admin, String user);
+
+  /// Historial de moderació: un administrador ha enviat un avís.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admin} ha enviat un avís a {user}'**
+  String adminHistoryWarning(String admin, String user);
+
+  /// Historial de moderació: compte que ja no existeix.
+  ///
+  /// In ca, this message translates to:
+  /// **'un compte eliminat'**
+  String get adminHistoryDeletedUser;
+
+  /// Historial de moderació: data i hora d'una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'{date} a les {time}'**
+  String adminHistoryDate(String date, String time);
+
+  /// Historial de moderació: cap acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'No hi ha cap acció de moderació.'**
+  String get adminHistoryEmpty;
+
+  /// Historial de moderació: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut carregar l\'historial.'**
+  String get adminHistoryLoadError;
+
+  /// Llistat d'usuaris: obrir l'historial de moderació d'un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de moderació'**
+  String get adminActionHistory;
+
+  /// Fitxa d'un usuari: títol amb el seu nom.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial de {user}'**
+  String adminUserHistoryTitle(String user);
+
+  /// Resum del panell: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estat del sistema'**
+  String get adminSummaryTitle;
+
+  /// Resum del panell: tornar a carregar les dades.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actualitza'**
+  String get adminSummaryRefresh;
+
+  /// Resum del panell: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les dades del sistema.'**
+  String get adminSummaryLoadError;
+
+  /// Resum del panell: hora de les dades.
+  ///
+  /// In ca, this message translates to:
+  /// **'Dades de les {time}'**
+  String adminSummaryGeneratedAt(String time);
+
+  /// Resum del panell: nombre total d'usuaris.
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuaris registrats'**
+  String get adminStatUsers;
+
+  /// Resum del panell: administradors i comptes bloquejats.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admins} administradors · {blocked} bloquejats'**
+  String adminStatUsersDetail(String admins, String blocked);
+
+  /// Resum del panell: esdeveniments al catàleg (no arxivats).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments al catàleg'**
+  String get adminStatEvents;
+
+  /// Resum del panell: esdeveniments arxivats.
+  ///
+  /// In ca, this message translates to:
+  /// **'{archived} arxivats'**
+  String adminStatEventsDetail(String archived);
+
+  /// Resum del panell: última sincronització de l'Agenda Cultural.
+  ///
+  /// In ca, this message translates to:
+  /// **'Última sincronització de l\'Agenda Cultural'**
+  String get adminSyncTitle;
+
+  /// Resum del panell: la sincronització no s'ha executat mai.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no s\'ha fet cap sincronització.'**
+  String get adminSyncNever;
+
+  /// Resultat de la sincronització: correcta.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correcta'**
+  String get adminSyncSuccess;
+
+  /// Resultat de la sincronització: ha fallat i es tornarà a provar.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pendent de reintent'**
+  String get adminSyncRetryScheduled;
+
+  /// Resultat de la sincronització: ha fallat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ha fallat'**
+  String get adminSyncFailed;
+
+  /// Resultat de la sincronització: estat desconegut.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estat desconegut'**
+  String get adminSyncUnknown;
+
+  /// Sincronització: quan es tornarà a provar.
+  ///
+  /// In ca, this message translates to:
+  /// **'Proper intent: {date}'**
+  String adminSyncNextRetry(String date);
+
+  /// Sincronització: comptadors de l'última execució.
+  ///
+  /// In ca, this message translates to:
+  /// **'{read} llegits · {inserted} nous · {updated} actualitzats · {errors} errors'**
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  );
+
+  /// Placeholder del cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca esdeveniments, llocs'**
+  String get homeSearchHint;
+
+  /// Tooltip del botó de perfil de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir el perfil'**
+  String get homeOpenProfile;
+
+  /// Tooltip per esborrar el cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar la cerca'**
+  String get homeClearSearch;
+
+  /// Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa).
+  ///
+  /// In ca, this message translates to:
+  /// **'Finalitzat'**
+  String get eventFinished;
+
+  /// Avís de la fitxa d'un esdeveniment que ja ha acabat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat.'**
+  String get eventFinishedNotice;
 
   /// Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés.
   ///
