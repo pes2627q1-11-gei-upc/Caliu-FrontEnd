@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/google_identity.dart';
 import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/google_sign_in_section.dart';
 import 'widgets/terms_loading.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -17,6 +19,7 @@ class RegisterScreen extends StatefulWidget {
     this.onOpenTerms,
     this.openUrl,
     this.userData,
+    this.googleIdentity,
   });
 
   final AuthApi? authApi;
@@ -32,6 +35,10 @@ class RegisterScreen extends StatefulWidget {
 
   /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
   final UserDataSync? userData;
+
+  /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
+  /// selector real si l'app té el client de Google; si no, no hi ha botó.
+  final GoogleIdentity? googleIdentity;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -272,6 +279,16 @@ class _RegisterScreenState extends State<RegisterScreen>
                     ),
                   )
                 : Text(AppLocalizations.of(context).registerTitle),
+          ),
+          // Tasca #315: el primer accés amb Google crea el compte (#316).
+          GoogleSignInSection(
+            identity: widget.googleIdentity,
+            enabled: !_isSubmitting,
+            authApi: _authApi,
+            authSession: _authSession,
+            userData: widget.userData,
+            onSignedIn: () => Navigator.of(context).pop(true),
+            onError: (message) => setState(() => _errorMessage = message),
           ),
         ],
       ),
