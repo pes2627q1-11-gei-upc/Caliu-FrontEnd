@@ -11,6 +11,10 @@ import 'google_identity.dart';
 /// Codi del backend quan la versió dels termes enviada no és la vigent.
 const termsVersionMismatchCode = 'TERMS_VERSION_MISMATCH';
 
+/// Codi del backend (403) quan un administrador ha bloquejat el compte
+/// (H.U #235, tasques #322 del backend i #325 de l'app).
+const accountBlockedCode = 'ACCOUNT_BLOCKED';
+
 class AuthApiException implements Exception {
   const AuthApiException(this.message, {this.statusCode, this.code});
 
@@ -175,6 +179,7 @@ class AuthApi {
       409 when code == googleRegistrationRequiredCode =>
         'i18n.googleRegistrationRequired',
       400 when code == termsVersionMismatchCode => 'i18n.registerTermsOutdated',
+      403 when code == accountBlockedCode => 'i18n.authAccountBlocked',
       403 => 'i18n.googleLinkWrongPassword',
       401 => 'i18n.googleTokenRejected',
       503 when code == 'TERMS_NOT_CONFIGURED' =>
@@ -186,7 +191,9 @@ class AuthApi {
       throw AuthApiException(
         error,
         statusCode: status,
-        code: status == 403 ? googleLinkPasswordCode : code,
+        code: status == 403 && code != accountBlockedCode
+            ? googleLinkPasswordCode
+            : code,
       );
     }
     // 201 si s'acaba de crear el compte; 200 si ja existia.
@@ -204,6 +211,16 @@ class AuthApi {
       'email': email.trim(),
       'password': password,
     });
+    // Només surt amb la contrasenya correcta: el compte existeix però un
+    // administrador l'ha bloquejat.
+    if (response.statusCode == 403 &&
+        _errorField(response, 'code') == accountBlockedCode) {
+      throw const AuthApiException(
+        'i18n.authAccountBlocked',
+        statusCode: 403,
+        code: accountBlockedCode,
+      );
+    }
     return _parseAuthResponse(response, expectedStatus: 200);
   }
 

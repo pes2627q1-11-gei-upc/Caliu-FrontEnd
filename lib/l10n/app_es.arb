@@ -625,5 +625,8 @@
   "googleTokenRejected": "No se ha podido confirmar la cuenta de Google. Vuelve a intentarlo.",
   "googleUnavailable": "El acceso con Google no está disponible ahora mismo.",
   "googleLinkWrongPassword": "La contraseña no es correcta.",
-  "googleRegistrationRequired": "Elige un nombre de usuario para crear la cuenta."
+  "googleRegistrationRequired": "Elige un nombre de usuario para crear la cuenta.",
+  "authAccountBlocked": "Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.",
+  "googleContinue": "Continuar con Google",
+  "loginOr": "o"
 }

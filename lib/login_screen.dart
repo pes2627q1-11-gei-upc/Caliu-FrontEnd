@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/google_identity.dart';
+import 'data/google_sign_in_identity.dart';
 import 'data/user_data_sync.dart';
 import 'data/password_reset_api.dart';
 import 'forgot_password_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/google_sign_in_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -19,6 +22,7 @@ class LoginScreen extends StatefulWidget {
     this.userData,
     this.passwordResetApi,
     this.showForgotPassword = passwordResetAvailable,
+    this.googleIdentity,
   });
 
   final String? notice;
@@ -34,6 +38,10 @@ class LoginScreen extends StatefulWidget {
   /// Mostrar l'enllaç «He oblidat la contrasenya». Per defecte, només si el
   /// backend ja envia el correu ([passwordResetAvailable]).
   final bool showForgotPassword;
+
+  /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
+  /// selector real si l'app té el client de Google; si no, no hi ha botó.
+  final GoogleIdentity? googleIdentity;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -101,6 +109,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _errorMessage = error.message;
+        // Compte bloquejat (tasca #325): no cal tornar a provar la contrasenya.
+        if (error.code == accountBlockedCode) _passwordController.clear();
         _isSubmitting = false;
       });
     } on Exception {
@@ -214,7 +224,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       if (_errorMessage case final message?) ...[
                         const SizedBox(height: 16),
-                        _LoginError(message: message),
+                        _LoginError(
+                          message: message,
+                          blocked: message == 'i18n.authAccountBlocked',
+                        ),
                       ],
                       const SizedBox(height: 20),
                       FilledButton(
@@ -235,6 +248,17 @@ class _LoginScreenState extends State<LoginScreen> {
                               )
                             : Text(AppLocalizations.of(context).loginTitle),
                       ),
+                      // Tasca #315: només si l'app té el client de Google.
+                      _GoogleSection(
+                        identity: widget.googleIdentity,
+                        enabled: !_isSubmitting,
+                        authApi: _authApi,
+                        authSession: _authSession,
+                        userData: widget.userData,
+                        onSignedIn: () => Navigator.of(context).pop(true),
+                        onError: (message) =>
+                            setState(() => _errorMessage = message),
+                      ),
                     ],
                   ),
                 ),
@@ -247,14 +271,78 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
+/// Separador «o» i el botó «Continua amb Google» (tasca #315). No es mostra
+/// res si l'app no té el client de Google.
+class _GoogleSection extends StatelessWidget {
+  const _GoogleSection({
+    required this.identity,
+    required this.enabled,
+    required this.authApi,
+    required this.authSession,
+    required this.userData,
+    required this.onSignedIn,
+    required this.onError,
+  });
+
+  final GoogleIdentity? identity;
+  final bool enabled;
+  final AuthApi authApi;
+  final AuthSessionStore authSession;
+  final UserDataSync? userData;
+  final VoidCallback onSignedIn;
+  final ValueChanged<String> onError;
+
+  @override
+  Widget build(BuildContext context) {
+    if (identity == null && !googleSignInConfigured) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Expanded(child: Divider()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(
+                  AppLocalizations.of(context).loginOr,
+                  style: const TextStyle(color: CaliuColors.textMuted),
+                ),
+              ),
+              const Expanded(child: Divider()),
+            ],
+          ),
+          const SizedBox(height: 16),
+          GoogleSignInButton(
+            identity: identity,
+            enabled: enabled,
+            authApi: authApi,
+            authSession: authSession,
+            userData: userData,
+            onSignedIn: onSignedIn,
+            onError: onError,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _LoginError extends StatelessWidget {
-  const _LoginError({required this.message});
+  const _LoginError({required this.message, this.blocked = false});
 
   final String message;
+
+  /// Compte bloquejat per un administrador (tasca #325).
+  final bool blocked;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: blocked ? const ValueKey('login-account-blocked') : null,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: CaliuColors.red.withValues(alpha: 0.08),
@@ -264,7 +352,10 @@ class _LoginError extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.error_outline, color: CaliuColors.red),
+          Icon(
+            blocked ? Icons.block : Icons.error_outline,
+            color: CaliuColors.red,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

@@ -2332,4 +2332,14 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get googleRegistrationRequired =>
       'Tria un nom d\'usuari per crear el compte.';
+
+  @override
+  String get authAccountBlocked =>
+      'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.';
+
+  @override
+  String get googleContinue => 'Continua amb Google';
+
+  @override
+  String get loginOr => 'o';
 }

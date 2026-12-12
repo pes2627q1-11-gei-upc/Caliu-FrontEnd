@@ -2288,4 +2288,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleRegistrationRequired =>
       'Choose a username to create your account.';
+
+  @override
+  String get authAccountBlocked =>
+      'Your account has been blocked. If you think this is a mistake, please contact the Caliu team.';
+
+  @override
+  String get googleContinue => 'Continue with Google';
+
+  @override
+  String get loginOr => 'or';
 }
