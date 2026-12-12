@@ -22,6 +22,7 @@ class Event {
     this.url,
     this.images = const [],
     this.distanceMeters,
+    this.archivedAt,
   });
 
   final String id;
@@ -41,6 +42,11 @@ class Event {
   final String? url;
   final List<String> images;
   final int? distanceMeters;
+
+  /// Quan el backend l'ha arxivat perquè ja ha acabat (tasques #285/#286).
+  /// Només arriba als preferits, l'historial i la fitxa: els llistats no
+  /// retornen esdeveniments arxivats.
+  final DateTime? archivedAt;
 
   bool get hasLocation => location != null;
 
@@ -266,6 +272,7 @@ class Event {
       distanceMeters: json['distanceMeters'] is num
           ? (json['distanceMeters'] as num).toInt()
           : null,
+      archivedAt: parseDate(json['archivedAt']),
     );
   }
 }

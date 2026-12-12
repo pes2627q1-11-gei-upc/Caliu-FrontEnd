@@ -985,6 +985,18 @@ abstract class AppLocalizations {
   /// **'Gratuït'**
   String get eventFree;
 
+  /// Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa).
+  ///
+  /// In ca, this message translates to:
+  /// **'Finalitzat'**
+  String get eventFinished;
+
+  /// Avís de la fitxa d'un esdeveniment que ja ha acabat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat.'**
+  String get eventFinishedNotice;
+
   /// Text de la interfície: eventLoadError.
   ///
   /// In ca, this message translates to:

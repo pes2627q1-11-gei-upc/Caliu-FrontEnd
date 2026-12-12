@@ -630,6 +630,14 @@
   "@eventFree": {
     "description": "Text de la interfície: eventFree."
   },
+  "eventFinished": "Finalitzat",
+  "@eventFinished": {
+    "description": "Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa)."
+  },
+  "eventFinishedNotice": "Aquest esdeveniment ja ha acabat.",
+  "@eventFinishedNotice": {
+    "description": "Avís de la fitxa d'un esdeveniment que ja ha acabat."
+  },
   "eventLoadError": "Error carregant l'esdeveniment",
   "@eventLoadError": {
     "description": "Text de la interfície: eventLoadError."

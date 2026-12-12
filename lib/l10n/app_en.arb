@@ -148,6 +148,8 @@
   "eventDateTime": "{date} · {time}",
   "eventKilometers": "{distance} km",
   "eventFree": "Free",
+  "eventFinished": "Finished",
+  "eventFinishedNotice": "This event has already ended.",
   "eventLoadError": "Could not load the event",
   "eventInvalidOfficialUrl": "The official link is invalid",
   "eventOpenUrlError": "Could not open the link",
