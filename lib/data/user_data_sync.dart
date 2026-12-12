@@ -3,11 +3,13 @@ import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
 import 'going_controller.dart';
 import 'preferred_radius.dart';
+import 'push_notifications.dart';
 import 'warnings_controller.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
 /// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto. També els avisos de moderació pendents (tasca #327).
+/// i foto. També els avisos de moderació pendents (tasca #327) i el registre
+/// del dispositiu per a les notificacions push (H.U #20, tasca #272).
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -20,6 +22,7 @@ class UserDataSync {
     this.avatar,
     this.going,
     this.warnings,
+    this.push,
   });
 
   /// Instància de l'app, amb els controladors compartits.
@@ -30,11 +33,14 @@ class UserDataSync {
     avatar: AvatarController.shared,
     going: GoingController.shared,
     warnings: WarningsController.shared,
+    push: PushNotificationService.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
   /// Si tots són els de l'app, retorna [shared] perquè les càrregues que
   /// llança el login i les de la pantalla es comparteixin.
+  /// Si no, no registra el dispositiu per a push ni carrega els avisos: les
+  /// pantalles amb controladors injectats no han d'inicialitzar Firebase.
   static UserDataSync of({
     FavoritesController? favorites,
     FavoriteAlertsController? alerts,
@@ -78,6 +84,10 @@ class UserDataSync {
   final GoingController? going;
   final WarningsController? warnings;
 
+  /// Notificacions push. No forma part de la càrrega que s'espera: pot quedar
+  /// pendent del diàleg de permís, i les pantalles no n'han de dependre.
+  final PushNotificationService? push;
+
   Future<void>? _loading;
 
   /// Carrega totes les dades del servidor. Cada controlador gestiona els seus
@@ -87,6 +97,8 @@ class UserDataSync {
   Future<void> load() {
     final current = _loading;
     if (current != null) return current;
+    // Mai llança; no s'espera (vegeu [push]).
+    push?.load().ignore();
     late final Future<void> loading;
     loading =
         Future.wait<void>([
@@ -120,5 +132,6 @@ class UserDataSync {
     avatar?.clear();
     going?.clear();
     warnings?.clear();
+    push?.clear();
   }
 }
