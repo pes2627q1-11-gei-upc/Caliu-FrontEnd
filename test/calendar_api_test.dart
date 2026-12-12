@@ -39,10 +39,10 @@ void main() {
       return calendarResponse([calendarConcert, calendarExhibition]);
     });
     final events = await api.fetchEvents(from: from, to: to);
-    expect(events.map((event) => event.id), ['concert', 'expo']);
-    expect(events.first.title, 'Concert de Nadal');
-    expect(events.first.startDate, DateTime.utc(2026, 12, 4, 18));
-    expect(events.first.endDate, DateTime.utc(2026, 12, 4, 20));
+    expect(events.map((item) => item.event.id), ['concert', 'expo']);
+    expect(events.first.event.title, 'Concert de Nadal');
+    expect(events.first.event.startDate, DateTime.utc(2026, 12, 4, 18));
+    expect(events.first.event.endDate, DateTime.utc(2026, 12, 4, 20));
   });
 
   test('conserva images i admet actes sense imatge amb un sol GET', () async {
@@ -62,9 +62,9 @@ void main() {
     });
     final events = await api.fetchEvents(from: from, to: to);
     expect(calls, 1);
-    expect(events.first.id, calendarConcert['_id']);
-    expect(events.first.imageUrl, 'https://example.test/concert.jpg');
-    expect(events.skip(1).map((event) => event.imageUrl), [null, null]);
+    expect(events.first.event.id, calendarConcert['_id']);
+    expect(events.first.event.imageUrl, 'https://example.test/concert.jpg');
+    expect(events.skip(1).map((item) => item.event.imageUrl), [null, null]);
   });
 
   test('llista buida i acte sense data de fi són respostes vàlides', () async {
@@ -79,7 +79,45 @@ void main() {
       ),
     );
     expect(await api.fetchEvents(from: from, to: to), isEmpty);
-    expect((await api.fetchEvents(from: from, to: to)).single.endDate, isNull);
+    expect(
+      (await api.fetchEvents(from: from, to: to)).single.event.endDate,
+      isNull,
+    );
+  });
+
+  for (final (rawSources, expected) in <(Object?, Set<CalendarEventSource>)>[
+    (['favorite'], {CalendarEventSource.favorite}),
+    (['going'], {CalendarEventSource.going}),
+    (
+      ['favorite', 'going'],
+      {CalendarEventSource.favorite, CalendarEventSource.going},
+    ),
+    (null, {}),
+    ('favorite', {}),
+    ({'favorite': true}, {}),
+    (<String>[], {}),
+    (['unknown', null, 7, {}], {}),
+    (['unknown', 'going', 'going', null], {CalendarEventSource.going}),
+  ]) {
+    test('interpreta sources sense trencar el parseig: $rawSources', () async {
+      final api = apiWith(
+        (_) async => calendarResponse([
+          {...calendarConcert, 'sources': rawSources},
+        ]),
+      );
+      final item = (await api.fetchEvents(from: from, to: to)).single;
+      expect(item.sources, expected);
+      expect(item.event.id, 'concert');
+      expect(item.event.title, 'Concert de Nadal');
+      expect(item.event.startDate, DateTime.utc(2026, 12, 4, 18));
+    });
+  }
+
+  test('admet un backend antic sense el camp sources', () async {
+    final api = apiWith((_) async => calendarResponse([calendarConcert]));
+    final item = (await api.fetchEvents(from: from, to: to)).single;
+    expect(item.sources, isEmpty);
+    expect(item.event.id, 'concert');
   });
 
   for (final token in [null, '']) {

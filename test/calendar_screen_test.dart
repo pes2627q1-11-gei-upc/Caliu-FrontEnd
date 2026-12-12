@@ -58,6 +58,80 @@ Finder _marker(int day) => find.byKey(
 );
 
 void main() {
+  for (final (language, favorite, going, both) in [
+    ('ca', 'Preferits', 'Hi aniré', 'Preferits i «Hi aniré»'),
+    ('es', 'Favoritos', 'Iré', 'Favoritos e «Iré»'),
+    ('en', 'Favorites', "I'm going", 'Favorites and going'),
+  ]) {
+    testWidgets('#382: cada acte mostra només els seus orígens ($language)', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await _pump(
+        tester,
+        _api(
+          (_) async => calendarResponse([
+            {
+              ...calendarConcert,
+              '_id': 'favorite',
+              'sources': ['favorite'],
+            },
+            {
+              ...calendarConcert,
+              '_id': 'going',
+              'sources': ['going'],
+            },
+            {
+              ...calendarConcert,
+              '_id': 'both',
+              'sources': ['favorite', 'going'],
+            },
+            {...calendarConcert, '_id': 'legacy'},
+          ]),
+        ),
+        locale: Locale(language),
+      );
+      for (final (id, label) in [
+        ('favorite', favorite),
+        ('going', going),
+        ('both', both),
+        ('legacy', both),
+      ]) {
+        final tile = find.byWidgetPredicate(
+          (widget) => widget is EventListTile && widget.event.id == id,
+        );
+        await tester.ensureVisible(tile);
+        expect(tester.widget<EventListTile>(tile).subtitle, label);
+        expect(
+          find.descendant(of: tile, matching: find.text(label)),
+          findsOneWidget,
+        );
+      }
+    });
+  }
+
+  for (final sources in <Object?>[
+    null,
+    'favorite',
+    <String>[],
+    ['unknown', null, 7],
+  ]) {
+    testWidgets('#382: sources invàlid conserva el text antic: $sources', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        _api(
+          (_) async => calendarResponse([
+            {...calendarConcert, 'sources': sources},
+          ]),
+        ),
+      );
+      expect(find.text('Preferits i «Hi aniré»'), findsOneWidget);
+    });
+  }
+
   testWidgets(
     'manté el placeholder dels actes sense images o amb images buit',
     (tester) async {

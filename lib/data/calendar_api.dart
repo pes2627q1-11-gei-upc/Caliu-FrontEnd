@@ -14,6 +14,20 @@ class CalendarApiException implements Exception {
   bool get isUnauthorized => statusCode == 401;
 }
 
+enum CalendarEventSource { favorite, going }
+
+class CalendarEvent {
+  CalendarEvent({
+    required this.event,
+    required Iterable<CalendarEventSource> sources,
+  }) : sources = Set.unmodifiable(sources);
+
+  final Event event;
+
+  /// Buit si el backend no proporciona cap origen reconegut.
+  final Set<CalendarEventSource> sources;
+}
+
 /// Calendari personal: preferits i «Hi aniré», sense assistències passades.
 class CalendarApi {
   CalendarApi({http.Client? client, String? baseUrl, AuthSessionStore? session})
@@ -27,7 +41,7 @@ class CalendarApi {
 
   /// Dies [from, to) en hora de Barcelona. L'API retorna els actes que se
   /// solapen amb el rang, també si van començar abans del primer dia.
-  Future<List<Event>> fetchEvents({
+  Future<List<CalendarEvent>> fetchEvents({
     required DateTime from,
     required DateTime to,
   }) async {
@@ -54,7 +68,7 @@ class CalendarApi {
       if (decoded is! Map<String, dynamic> || decoded['items'] is! List) {
         throw const CalendarApiException();
       }
-      final events = <Event>[];
+      final events = <CalendarEvent>[];
       for (final item in decoded['items'] as List) {
         if (item is! Map<String, dynamic> ||
             item['_id'] is! String ||
@@ -72,7 +86,20 @@ class CalendarApi {
           throw const CalendarApiException();
         }
         // Aquest endpoint fa servir _id, mentre que Event espera id.
-        events.add(Event.fromJson({...item, 'id': item['_id']}));
+        final rawSources = item['sources'];
+        events.add(
+          CalendarEvent(
+            event: Event.fromJson({...item, 'id': item['_id']}),
+            sources: {
+              if (rawSources is List)
+                for (final source in rawSources)
+                  if (source == 'favorite')
+                    CalendarEventSource.favorite
+                  else if (source == 'going')
+                    CalendarEventSource.going,
+            },
+          ),
+        );
       }
       return List.unmodifiable(events);
     } on CalendarApiException {
