@@ -35,6 +35,10 @@ class _FakeMessaging implements PushMessaging {
   Completer<void>? deletion;
   Map<String, String>? initial;
 
+  /// Errors del plugin per provar que el servei no llança mai.
+  bool failInitial = false;
+  bool failDeletion = false;
+
   int initializations = 0;
   int permissionRequests = 0;
   int tokenRequests = 0;
@@ -70,11 +74,15 @@ class _FakeMessaging implements PushMessaging {
   Future<void> deleteToken() async {
     deletions++;
     await deletion?.future;
+    if (failDeletion) throw StateError('FCM no respon');
     calls.add('deleteToken');
   }
 
   @override
-  Future<Map<String, String>?> initialNotification() async => initial;
+  Future<Map<String, String>?> initialNotification() async {
+    if (failInitial) throw StateError('FCM no respon');
+    return initial;
+  }
 
   @override
   Stream<Map<String, String>> get onNotificationOpened => opened.stream;
@@ -224,6 +232,20 @@ void main() {
       expect(setup.api.registrations.last.authToken, 'jwt-anna');
     });
 
+    test('si falla l\'enviament del token renovat, no llança', () async {
+      final setup = _Setup();
+      await setup.service.load();
+      setup.api.error = const DeviceTokensException(statusCode: 500);
+
+      setup.messaging.refreshes.add('fcm-2');
+      await pumpEventQueue();
+
+      setup.api.error = null;
+      setup.messaging.refreshes.add('fcm-3');
+      await pumpEventQueue();
+      expect(setup.sentTokens, ['fcm-1', 'fcm-3']);
+    });
+
     test('les crides repetides no dupliquen l\'escolta del token', () async {
       final setup = _Setup();
       await setup.service.load();
@@ -287,6 +309,24 @@ void main() {
       expect(setup.messaging.deletions, 1);
     });
 
+    test(
+      'si no es pot invalidar el token, el login següent continua',
+      () async {
+        final setup = _Setup();
+        await setup.service.load();
+        setup.messaging.failDeletion = true;
+
+        setup.service.clear();
+        await pumpEventQueue();
+        setup.messaging.failDeletion = false;
+        await setup.service.load();
+        await pumpEventQueue();
+
+        expect(setup.messaging.deletions, 1);
+        expect(setup.sentTokens, ['fcm-1', 'fcm-1']);
+      },
+    );
+
     test('sense token obtingut, no crida Firebase', () async {
       final setup = _Setup(session: null);
       await setup.service.load();
@@ -346,6 +386,19 @@ void main() {
 
       expect(first, isEmpty);
       expect(second, hasLength(1));
+    });
+
+    test('si FCM falla en llegir la inicial, les següents arriben', () async {
+      final setup = _Setup();
+      setup.messaging.failInitial = true;
+      final received = <Map<String, String>>[];
+
+      setup.service.setOpenedHandler(received.add);
+      await pumpEventQueue();
+      setup.messaging.opened.add({'type': 'event_reminder', 'eventId': 'e2'});
+      await pumpEventQueue();
+
+      expect(received.map(eventReminderId), ['e2']);
     });
 
     test('sense Firebase configurat no es crida mai', () async {
