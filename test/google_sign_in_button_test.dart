@@ -7,6 +7,7 @@ import 'package:caliu/data/google_identity.dart';
 import 'package:caliu/data/google_sign_in_identity.dart';
 import 'package:caliu/data/user_data_sync.dart';
 import 'package:caliu/login_screen.dart';
+import 'package:caliu/register_screen.dart';
 import 'package:caliu/widgets/google_sign_in_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -144,6 +145,22 @@ AuthApi _api(http.Response response, [List<String>? tokens]) => AuthApi(
     tokens?.add(
       (jsonDecode(request.body) as Map<String, dynamic>)['idToken'] as String,
     );
+    return response;
+  }),
+);
+
+final _terms = _json({
+  'version': '1.0',
+  'url': 'https://example.cat/termes.html',
+}, 200);
+
+/// Com [_api], però també respon `GET /auth/terms`, que el registre carrega
+/// en obrir-se. [paths] recull la resta de peticions.
+AuthApi _registerApi(http.Response response, [List<String>? paths]) => AuthApi(
+  baseUrl: 'http://127.0.0.1:3000',
+  client: MockClient((request) async {
+    if (request.url.path == '/auth/terms') return _terms;
+    paths?.add(request.url.path);
     return response;
   }),
 );
@@ -355,6 +372,86 @@ void main() {
       expect(find.byIcon(Icons.error_outline), findsNothing);
       expect(find.text('Continua amb Google'), findsOneWidget);
       expect(google.signOuts, 1);
+    });
+  });
+
+  group('Botó «Continua amb Google» al registre', () {
+    Future<void> pumpRegister(
+      WidgetTester tester, {
+      GoogleIdentity? google,
+      AuthApi? api,
+      AuthSessionStore? session,
+    }) async {
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push<bool>(
+                  MaterialPageRoute<bool>(
+                    builder: (_) => RegisterScreen(
+                      authApi: api ?? _registerApi(_session),
+                      authSession: session ?? _MemorySession(),
+                      userData: UserDataSync(),
+                      googleIdentity: google,
+                    ),
+                  ),
+                ),
+                child: const Text('Obre el registre'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Obre el registre'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('sense el client de Google no hi ha botó', (tester) async {
+      await pumpRegister(tester);
+
+      expect(find.byKey(const ValueKey('google-sign-in')), findsNothing);
+      expect(find.text('Continua amb Google'), findsNothing);
+    });
+
+    testWidgets('entra amb Google i tanca el registre', (tester) async {
+      final session = _MemorySession();
+      final paths = <String>[];
+      await pumpRegister(
+        tester,
+        google: _FakeGoogle(),
+        api: _registerApi(_session, paths),
+        session: session,
+      );
+
+      expect(find.text('o'), findsOneWidget);
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(paths, ['/auth/google']);
+      expect(session.token, 'jwt-1');
+      expect(find.text('Obre el registre'), findsOneWidget);
+    });
+
+    testWidgets('un error es mostra al registre', (tester) async {
+      await pumpRegister(
+        tester,
+        google: _FakeGoogle(),
+        api: _registerApi(_json({'error': 'x'}, 401)),
+      );
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          "No s'ha pogut confirmar el compte de Google. Torna-ho a provar.",
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Obre el registre'), findsNothing);
     });
   });
 
