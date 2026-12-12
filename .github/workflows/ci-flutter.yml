@@ -7,6 +7,11 @@ on:
     branches: [main, development]
   workflow_dispatch:
 
+# Només cancel·lem PR antigues; cada push conserva la seva execució.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -15,8 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,6 +56,25 @@ jobs:
           name: flutter-coverage
           path: coverage/lcov.info
           retention-days: 7
+
+  # Sonar espera la cobertura; el build pot avançar en paral·lel.
+  sonarcloud:
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutter-coverage
+          path: coverage/
+      # Reutilitzem les descàrregues de l'escàner entre execucions.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: sonar-${{ runner.os }}-${{ hashFiles('.github/workflows/ci-flutter.yml') }}
+          restore-keys: sonar-${{ runner.os }}-
       - name: Comprova el token de SonarCloud
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -75,8 +97,8 @@ jobs:
         run: echo "::notice::SonarCloud s'omet a les PR de forks; els tests i el llindar de cobertura s'han executat."
 
   # Web de testing: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
-  # Només si analyze-test ha passat (format, analyze, tests, cobertura i SonarCloud).
-  # Concurrència als jobs, no al workflow: un push nou no cancel·la analyze-test.
+  # Només si analyze-test ha passat (format, analyze, tests i cobertura).
+  # Concurrència global només per a PR: un push nou no cancel·la analyze-test.
   # build va al grup pages-build; només deploy usa pages, així un build nou no cancel·la un deploy en curs.
   build:
     needs: analyze-test
@@ -118,7 +140,8 @@ jobs:
           path: build/web
 
   deploy:
-    needs: build
+    # No publiquem fins que el build i el Quality Gate hagin passat.
+    needs: [build, sonarcloud]
     runs-on: ubuntu-latest
     permissions:
       contents: read

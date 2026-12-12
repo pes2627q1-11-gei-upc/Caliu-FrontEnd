@@ -97,6 +97,24 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// Placeholder del cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca esdeveniments, llocs'**
+  String get homeSearchHint;
+
+  /// Tooltip del botó de perfil de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir el perfil'**
+  String get homeOpenProfile;
+
+  /// Tooltip per esborrar el cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar la cerca'**
+  String get homeClearSearch;
+
   /// Títol de la secció de preferències de notificació del perfil
   ///
   /// In ca, this message translates to:
