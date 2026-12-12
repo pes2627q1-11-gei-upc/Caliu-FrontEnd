@@ -3532,5 +3532,43 @@
   "shareLinkError": "No s’ha pogut crear l’enllaç. Torna-ho a provar.",
   "@shareLinkError": {
     "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "sharedPlanTitle": "Pla compartit",
+  "@sharedPlanTitle": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
+  },
+  "sharedPlanCount": "{count, plural, one{1 esdeveniment} other{{count} esdeveniments}}",
+  "@sharedPlanCount": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedPlanMissing": "{count, plural, one{1 esdeveniment ja no existeix.} other{{count} esdeveniments ja no existeixen.}}",
+  "@sharedPlanMissing": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedPlanNotFound": "Aquest enllaç no existeix",
+  "@sharedPlanNotFound": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
+  },
+  "sharedPlanNotFoundBody": "Comprova que l’enllaç estigui sencer o demana’n un de nou.",
+  "@sharedPlanNotFoundBody": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
+  },
+  "sharedPlanEmpty": "Aquest pla ja no està disponible",
+  "@sharedPlanEmpty": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
+  },
+  "sharedPlanError": "No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.",
+  "@sharedPlanError": {
+    "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
   }
 }

@@ -4619,6 +4619,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No s’ha pogut crear l’enllaç. Torna-ho a provar.'**
   String get shareLinkError;
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Pla compartit'**
+  String get sharedPlanTitle;
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 esdeveniment} other{{count} esdeveniments}}'**
+  String sharedPlanCount(int count);
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 esdeveniment ja no existeix.} other{{count} esdeveniments ja no existeixen.}}'**
+  String sharedPlanMissing(int count);
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest enllaç no existeix'**
+  String get sharedPlanNotFound;
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Comprova que l’enllaç estigui sencer o demana’n un de nou.'**
+  String get sharedPlanNotFoundBody;
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest pla ja no està disponible'**
+  String get sharedPlanEmpty;
+
+  /// Pla compartit obert des d’un enllaç (#346, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.'**
+  String get sharedPlanError;
 }
 
 class _AppLocalizationsDelegate

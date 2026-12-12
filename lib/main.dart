@@ -3,6 +3,7 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/resolve_app_locale.dart';
 
 import 'data/locale_controller.dart';
+import 'deep_links.dart';
 import 'data/user_data_sync.dart';
 import 'main_screen.dart';
 
@@ -48,6 +49,8 @@ class MyApp extends StatelessWidget {
             useMaterial3: true,
           ),
           home: home ?? const MainScreen(),
+          // Enllaços compartits oberts amb l'app instal·lada (#346).
+          onGenerateRoute: deepLinkRoute,
         );
       },
     );

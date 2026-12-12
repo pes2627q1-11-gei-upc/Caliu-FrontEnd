@@ -752,5 +752,12 @@
   "shareLinkRateLimited": "You have created too many links in a short time. Wait a minute and try again.",
   "shareLinkUnavailable": "The link cannot be created right now. Please try again.",
   "shareLinkNetworkError": "Could not connect to create the link. Check your connection and try again.",
-  "shareLinkError": "Could not create the link. Please try again."
+  "shareLinkError": "Could not create the link. Please try again.",
+  "sharedPlanTitle": "Shared plan",
+  "sharedPlanCount": "{count, plural, one{1 event} other{{count} events}}",
+  "sharedPlanMissing": "{count, plural, one{1 event no longer exists.} other{{count} events no longer exist.}}",
+  "sharedPlanNotFound": "This link does not exist",
+  "sharedPlanNotFoundBody": "Check that the link is complete or ask for a new one.",
+  "sharedPlanEmpty": "This plan is no longer available",
+  "sharedPlanError": "Could not load the plan. Check your connection and try again."
 }
