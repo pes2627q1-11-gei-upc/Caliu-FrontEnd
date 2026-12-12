@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'auth_session.dart';
 import 'event.dart';
 import 'going_api.dart';
+import 'push_notifications.dart';
 
 /// Estat compartit de «Hi aniré» (H.U #17), perquè el botó de la fitxa i la
 /// llista del perfil (tasca #243) estiguin sempre sincronitzats.
@@ -12,13 +13,22 @@ import 'going_api.dart';
 /// Els canvis són optimistes: el botó canvia a l'instant i, si la petició
 /// falla, es desfà el canvi i es rellança l'error perquè la UI l'expliqui.
 class GoingController extends ChangeNotifier {
-  GoingController(this._api, {this.session});
+  GoingController(this._api, {this.session, this.onMarkedGoing});
 
   /// Instància de l'app. Els tests n'injecten una de pròpia.
   static final GoingController shared = () {
     final session = AuthSession();
-    return GoingController(createGoingApi(session: session), session: session);
+    return GoingController(
+      createGoingApi(session: session),
+      session: session,
+      // Els recordatoris són dels «Hi aniré»: és quan té sentit demanar el
+      // permís de notificacions (tasca #272).
+      onMarkedGoing: PushNotificationService.shared.enable,
+    );
   }();
+
+  /// Es crida cada cop que el servidor confirma un «Hi aniré» nou.
+  final void Function()? onMarkedGoing;
 
   final GoingApi _api;
 
@@ -160,6 +170,7 @@ class GoingController extends ChangeNotifier {
       await _api.setGoing(event, going: !wasGoing);
       if (session == _sessionGeneration) {
         _confirmed[id] = (event: event, going: !wasGoing, seq: ++_confirmedSeq);
+        if (!wasGoing) onMarkedGoing?.call();
       }
       return !wasGoing;
     } catch (_) {

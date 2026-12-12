@@ -34,11 +34,16 @@ class FirebasePushMessaging implements PushMessaging {
   }
 
   @override
-  Future<bool> requestPermission() async {
-    final settings = await _messaging.requestPermission();
-    return settings.authorizationStatus == AuthorizationStatus.authorized ||
-        settings.authorizationStatus == AuthorizationStatus.provisional;
-  }
+  Future<bool> requestPermission() async =>
+      _canNotify(await _messaging.requestPermission());
+
+  @override
+  Future<bool> hasPermission() async =>
+      _canNotify(await _messaging.getNotificationSettings());
+
+  static bool _canNotify(NotificationSettings settings) =>
+      settings.authorizationStatus == AuthorizationStatus.authorized ||
+      settings.authorizationStatus == AuthorizationStatus.provisional;
 
   @override
   // ignore: deprecated_member_use
