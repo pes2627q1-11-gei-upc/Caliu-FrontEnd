@@ -2831,5 +2831,13 @@
   "authAccountBlocked": "El teu compte està bloquejat. Si creus que és un error, posa't en contacte amb l'equip de Caliu.",
   "@authAccountBlocked": {
     "description": "Inici de sessió (amb contrasenya o amb Google) d'un compte bloquejat per un administrador (H.U #235, tasca #325)."
+  },
+  "googleContinue": "Continua amb Google",
+  "@googleContinue": {
+    "description": "Botó d'entrar amb Google a la pantalla de login (H.U #233, tasca #315)."
+  },
+  "loginOr": "o",
+  "@loginOr": {
+    "description": "Separador entre el login amb contrasenya i el de Google (tasca #315)."
   }
 }

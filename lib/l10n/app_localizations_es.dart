@@ -2325,4 +2325,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get authAccountBlocked =>
       'Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.';
+
+  @override
+  String get googleContinue => 'Continuar con Google';
+
+  @override
+  String get loginOr => 'o';
 }

@@ -626,5 +626,7 @@
   "googleUnavailable": "Signing in with Google isn't available right now.",
   "googleLinkWrongPassword": "The password is incorrect.",
   "googleRegistrationRequired": "Choose a username to create your account.",
-  "authAccountBlocked": "Your account has been blocked. If you think this is a mistake, please contact the Caliu team."
+  "authAccountBlocked": "Your account has been blocked. If you think this is a mistake, please contact the Caliu team.",
+  "googleContinue": "Continue with Google",
+  "loginOr": "or"
 }
