@@ -10,15 +10,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get homeSearchHint => 'Search events, places';
-
-  @override
-  String get homeOpenProfile => 'Open profile';
-
-  @override
-  String get homeClearSearch => 'Clear search';
-
-  @override
   String get notificationSettingsTitle => 'Notifications';
 
   @override
@@ -495,12 +486,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventFree => 'Free';
-
-  @override
-  String get eventFinished => 'Finished';
-
-  @override
-  String get eventFinishedNotice => 'This event has already ended.';
 
   @override
   String get eventLoadError => 'Could not load the event';
@@ -2292,6 +2277,310 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authIncorrectCredentials => 'Incorrect credentials';
 
   @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get adminSectionSummary => 'Overview';
+
+  @override
+  String get adminSectionUsers => 'Users';
+
+  @override
+  String get adminSectionHistory => 'History';
+
+  @override
+  String get adminSignInTitle => 'Admin access';
+
+  @override
+  String get adminSignInMessage =>
+      'Sign in with an admin account to manage Caliu.';
+
+  @override
+  String get adminSignInAction => 'Sign in';
+
+  @override
+  String get adminForbiddenTitle => 'Restricted access';
+
+  @override
+  String get adminForbiddenMessage =>
+      'This account doesn\'t have admin permissions.';
+
+  @override
+  String get adminSwitchAccount => 'Switch account';
+
+  @override
+  String get adminBack => 'Back';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminAccessCheckError =>
+      'Couldn\'t check your access. Please try again.';
+
+  @override
+  String get adminRetry => 'Try again';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Signed in as $username';
+  }
+
+  @override
+  String get adminUsersSearchHint => 'Search by username or email';
+
+  @override
+  String get adminUsersFilterAll => 'All';
+
+  @override
+  String get adminUsersFilterActive => 'Active';
+
+  @override
+  String get adminUsersFilterBlocked => 'Blocked';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Results: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'No users match your search.';
+
+  @override
+  String get adminUsersLoadError => 'Couldn\'t load the users.';
+
+  @override
+  String get adminLoadMore => 'Load more';
+
+  @override
+  String get adminUserStatusActive => 'Active';
+
+  @override
+  String get adminUserStatusBlocked => 'Blocked';
+
+  @override
+  String get adminUserRoleAdmin => 'Admin';
+
+  @override
+  String get adminUserUnnamed => 'No username';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Actions';
+
+  @override
+  String get adminActionWarn => 'Send a warning';
+
+  @override
+  String get adminActionBlock => 'Block';
+
+  @override
+  String get adminActionUnblock => 'Unblock';
+
+  @override
+  String adminBlockTitle(String user) {
+    return 'Block $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'They won\'t be able to sign in and all their sessions will be closed. You can unblock them later.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return 'Unblock $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'They\'ll be able to sign in again.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Warning for $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'They\'ll see it the next time they open the app.';
+
+  @override
+  String get adminReasonLabel => 'Reason';
+
+  @override
+  String get adminWarningTextLabel => 'Warning text';
+
+  @override
+  String get adminFieldRequired => 'This field is required.';
+
+  @override
+  String get adminCancel => 'Cancel';
+
+  @override
+  String get adminSend => 'Send';
+
+  @override
+  String adminBlockedDone(String user) {
+    return '$user has been blocked.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return '$user has been unblocked.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'Warning sent to $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'Couldn\'t complete the action. Please try again.';
+
+  @override
+  String get adminAlreadyBlocked => 'This user was already blocked.';
+
+  @override
+  String get adminNotBlocked => 'This user wasn\'t blocked anymore.';
+
+  @override
+  String get adminCannotBlockAdmin => 'Admins can\'t be blocked.';
+
+  @override
+  String get adminUserNotFound => 'This user no longer exists.';
+
+  @override
+  String get adminHistoryFilterAll => 'All';
+
+  @override
+  String get adminHistoryFilterBlock => 'Blocks';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Unblocks';
+
+  @override
+  String get adminHistoryFilterWarning => 'Warnings';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin blocked $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin unblocked $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin sent a warning to $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'a deleted account';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'There are no moderation actions.';
+
+  @override
+  String get adminHistoryLoadError => 'Couldn\'t load the history.';
+
+  @override
+  String get adminActionHistory => 'Moderation history';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return '$user\'s history';
+  }
+
+  @override
+  String get adminSummaryTitle => 'System status';
+
+  @override
+  String get adminSummaryRefresh => 'Refresh';
+
+  @override
+  String get adminSummaryLoadError => 'Couldn\'t load the system data.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Data as of $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Registered users';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins admins · $blocked blocked';
+  }
+
+  @override
+  String get adminStatEvents => 'Events in the catalog';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived archived';
+  }
+
+  @override
+  String get adminSyncTitle => 'Last Agenda Cultural sync';
+
+  @override
+  String get adminSyncNever => 'No sync has run yet.';
+
+  @override
+  String get adminSyncSuccess => 'Succeeded';
+
+  @override
+  String get adminSyncRetryScheduled => 'Retry scheduled';
+
+  @override
+  String get adminSyncFailed => 'Failed';
+
+  @override
+  String get adminSyncUnknown => 'Unknown status';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Next attempt: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read read · $inserted new · $updated updated · $errors errors';
+  }
+
+  @override
+  String get homeSearchHint => 'Search events, places';
+
+  @override
+  String get homeOpenProfile => 'Open profile';
+
+  @override
+  String get homeClearSearch => 'Clear search';
+
+  @override
+  String get eventFinished => 'Finished';
+
+  @override
+  String get eventFinishedNotice => 'This event has already ended.';
+
+  @override
   String get googleUsernameTitle => 'Choose your username';
 
   @override
@@ -2339,6 +2628,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginOr => 'or';
+
+  @override
+  String get mobilityTitle => 'GETTING THERE';
+
+  @override
+  String get mobilityShow => 'See mobility options';
+
+  @override
+  String get mobilityScreenTitle => 'Sustainable mobility';
+
+  @override
+  String get mobilityRoute => 'Route';
+
+  @override
+  String get mobilitySource => 'Mobility data from WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Bike station';
+
+  @override
+  String get mobilityChargingPoint => 'Charging point';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bike stations within $meters m',
+      one: '1 bike station within $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free docks',
+      one: '1 free dock',
+      zero: 'No free docks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charging points within $meters m',
+      one: '1 charging point within $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sustainable mobility points nearby',
+      one: '1 sustainable mobility point nearby',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return '$meters m away';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric e-bikes · $mechanical bikes · $slots docks';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available of $total connectors free';
+  }
 
   @override
   String get googleSignInCancelled =>

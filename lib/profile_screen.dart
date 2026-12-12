@@ -5,6 +5,7 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/app_messages.dart';
 
 import 'achievements_screen.dart';
+import 'admin/admin_gate.dart';
 import 'activity_list.dart';
 import 'attended_list.dart';
 import 'calendar_screen.dart';
@@ -964,6 +965,23 @@ class _ProfileScreenState extends State<ProfileScreen>
                 icon: const Icon(Icons.emoji_events_outlined),
                 label: Text(AppLocalizations.of(context).profileAchievements),
               ),
+              // Panell d'administració (H.U #237): només per a administradors.
+              if (profile.isAdmin) ...[
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  key: const Key('open-admin-panel'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AdminGate(
+                        authApi: _authApi,
+                        authSession: _authSession,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.admin_panel_settings_outlined),
+                  label: Text(AppLocalizations.of(context).adminPanelTitle),
+                ),
+              ],
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _leavingAccount ? null : _logout,

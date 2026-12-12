@@ -1,17 +1,5 @@
 {
   "@@locale": "ca",
-  "homeSearchHint": "Cerca esdeveniments, llocs",
-  "@homeSearchHint": {
-    "description": "Placeholder del cercador de la capçalera d'Inici"
-  },
-  "homeOpenProfile": "Obrir el perfil",
-  "@homeOpenProfile": {
-    "description": "Tooltip del botó de perfil de la capçalera d'Inici"
-  },
-  "homeClearSearch": "Esborrar la cerca",
-  "@homeClearSearch": {
-    "description": "Tooltip per esborrar el cercador de la capçalera d'Inici"
-  },
   "notificationSettingsTitle": "Notificacions",
   "@notificationSettingsTitle": {
     "description": "Títol de la secció de preferències de notificació del perfil"
@@ -629,14 +617,6 @@
   "eventFree": "Gratuït",
   "@eventFree": {
     "description": "Text de la interfície: eventFree."
-  },
-  "eventFinished": "Finalitzat",
-  "@eventFinished": {
-    "description": "Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa)."
-  },
-  "eventFinishedNotice": "Aquest esdeveniment ja ha acabat.",
-  "@eventFinishedNotice": {
-    "description": "Avís de la fitxa d'un esdeveniment que ja ha acabat."
   },
   "eventLoadError": "Error carregant l'esdeveniment",
   "@eventLoadError": {
@@ -2833,6 +2813,465 @@
   "@authIncorrectCredentials": {
     "description": "Error del login per als estats HTTP 400 i 401."
   },
+  "adminPanelTitle": "Panell d'administració",
+  "@adminPanelTitle": {
+    "description": "Panell d'administració (H.U #237): títol i botó del perfil per obrir-lo."
+  },
+  "adminSectionSummary": "Resum",
+  "@adminSectionSummary": {
+    "description": "Panell d'administració: secció de resum del sistema."
+  },
+  "adminSectionUsers": "Usuaris",
+  "@adminSectionUsers": {
+    "description": "Panell d'administració: secció d'usuaris."
+  },
+  "adminSectionHistory": "Historial",
+  "@adminSectionHistory": {
+    "description": "Panell d'administració: secció de l'historial de moderació."
+  },
+  "adminSignInTitle": "Accés d'administració",
+  "@adminSignInTitle": {
+    "description": "Panell d'administració sense sessió: títol."
+  },
+  "adminSignInMessage": "Inicia sessió amb un compte d'administrador per gestionar Caliu.",
+  "@adminSignInMessage": {
+    "description": "Panell d'administració sense sessió: explicació."
+  },
+  "adminSignInAction": "Inicia sessió",
+  "@adminSignInAction": {
+    "description": "Panell d'administració sense sessió: botó per iniciar-la."
+  },
+  "adminForbiddenTitle": "Accés restringit",
+  "@adminForbiddenTitle": {
+    "description": "Panell d'administració amb un compte sense rol d'administrador: títol."
+  },
+  "adminForbiddenMessage": "Aquest compte no té permisos d'administrador.",
+  "@adminForbiddenMessage": {
+    "description": "Panell d'administració amb un compte sense rol d'administrador: explicació."
+  },
+  "adminSwitchAccount": "Canvia de compte",
+  "@adminSwitchAccount": {
+    "description": "Panell d'administració: tancar la sessió i entrar amb un altre compte."
+  },
+  "adminBack": "Torna",
+  "@adminBack": {
+    "description": "Panell d'administració: tornar a la pantalla anterior."
+  },
+  "adminSignOut": "Tanca la sessió",
+  "@adminSignOut": {
+    "description": "Panell d'administració web: tancar la sessió."
+  },
+  "adminAccessCheckError": "No s'ha pogut comprovar l'accés. Torna-ho a provar.",
+  "@adminAccessCheckError": {
+    "description": "Panell d'administració: error en comprovar l'accés."
+  },
+  "adminRetry": "Torna-ho a provar",
+  "@adminRetry": {
+    "description": "Panell d'administració: tornar a provar una càrrega fallida."
+  },
+  "adminSignedInAs": "Sessió de {username}",
+  "@adminSignedInAs": {
+    "description": "Panell d'administració: compte amb què s'ha entrat.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersSearchHint": "Cerca per nom d'usuari o correu",
+  "@adminUsersSearchHint": {
+    "description": "Panell d'administració, usuaris: pista del camp de cerca."
+  },
+  "adminUsersFilterAll": "Tots",
+  "@adminUsersFilterAll": {
+    "description": "Panell d'administració, usuaris: filtre sense estat."
+  },
+  "adminUsersFilterActive": "Actius",
+  "@adminUsersFilterActive": {
+    "description": "Panell d'administració, usuaris: filtre de comptes actius."
+  },
+  "adminUsersFilterBlocked": "Bloquejats",
+  "@adminUsersFilterBlocked": {
+    "description": "Panell d'administració, usuaris: filtre de comptes bloquejats."
+  },
+  "adminUsersTotal": "Resultats: {count}",
+  "@adminUsersTotal": {
+    "description": "Panell d'administració, usuaris: nombre de resultats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersEmpty": "Cap usuari coincideix amb la cerca.",
+  "@adminUsersEmpty": {
+    "description": "Panell d'administració, usuaris: cap resultat."
+  },
+  "adminUsersLoadError": "No s'han pogut carregar els usuaris.",
+  "@adminUsersLoadError": {
+    "description": "Panell d'administració, usuaris: error de càrrega."
+  },
+  "adminLoadMore": "Carrega'n més",
+  "@adminLoadMore": {
+    "description": "Panell d'administració: carregar la pàgina següent d'un llistat."
+  },
+  "adminUserStatusActive": "Actiu",
+  "@adminUserStatusActive": {
+    "description": "Panell d'administració: estat d'un compte actiu."
+  },
+  "adminUserStatusBlocked": "Bloquejat",
+  "@adminUserStatusBlocked": {
+    "description": "Panell d'administració: estat d'un compte bloquejat."
+  },
+  "adminUserRoleAdmin": "Administrador",
+  "@adminUserRoleAdmin": {
+    "description": "Panell d'administració: etiqueta d'un compte d'administrador."
+  },
+  "adminUserUnnamed": "Sense nom d'usuari",
+  "@adminUserUnnamed": {
+    "description": "Panell d'administració: compte sense nom d'usuari."
+  },
+  "adminUserBlockedReason": "Motiu: {reason}",
+  "@adminUserBlockedReason": {
+    "description": "Panell d'administració: motiu del bloqueig d'un compte.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserActions": "Accions",
+  "@adminUserActions": {
+    "description": "Panell d'administració: menú d'accions d'un usuari."
+  },
+  "adminActionWarn": "Envia un avís",
+  "@adminActionWarn": {
+    "description": "Panell d'administració: enviar un avís a un usuari."
+  },
+  "adminActionBlock": "Bloqueja",
+  "@adminActionBlock": {
+    "description": "Panell d'administració: bloquejar un usuari."
+  },
+  "adminActionUnblock": "Desbloqueja",
+  "@adminActionUnblock": {
+    "description": "Panell d'administració: desbloquejar un usuari."
+  },
+  "adminBlockTitle": "Vols bloquejar {user}?",
+  "@adminBlockTitle": {
+    "description": "Confirmació de bloqueig: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBlockMessage": "No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.",
+  "@adminBlockMessage": {
+    "description": "Confirmació de bloqueig: conseqüències."
+  },
+  "adminUnblockTitle": "Vols desbloquejar {user}?",
+  "@adminUnblockTitle": {
+    "description": "Desbloqueig: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockMessage": "Podrà tornar a iniciar sessió.",
+  "@adminUnblockMessage": {
+    "description": "Desbloqueig: explicació."
+  },
+  "adminWarnTitle": "Avís per a {user}",
+  "@adminWarnTitle": {
+    "description": "Enviar un avís: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarnMessage": "L'usuari el veurà la propera vegada que obri l'app.",
+  "@adminWarnMessage": {
+    "description": "Enviar un avís: explicació."
+  },
+  "adminReasonLabel": "Motiu",
+  "@adminReasonLabel": {
+    "description": "Bloqueig o desbloqueig: camp del motiu (obligatori)."
+  },
+  "adminWarningTextLabel": "Text de l'avís",
+  "@adminWarningTextLabel": {
+    "description": "Enviar un avís: camp del text."
+  },
+  "adminFieldRequired": "Aquest camp és obligatori.",
+  "@adminFieldRequired": {
+    "description": "Panell d'administració: camp obligatori buit."
+  },
+  "adminCancel": "Cancel·la",
+  "@adminCancel": {
+    "description": "Panell d'administració: cancel·lar una acció."
+  },
+  "adminSend": "Envia",
+  "@adminSend": {
+    "description": "Enviar un avís: botó de confirmació."
+  },
+  "adminBlockedDone": "S'ha bloquejat {user}.",
+  "@adminBlockedDone": {
+    "description": "Bloqueig fet.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockedDone": "S'ha desbloquejat {user}.",
+  "@adminUnblockedDone": {
+    "description": "Desbloqueig fet.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarningSent": "S'ha enviat l'avís a {user}.",
+  "@adminWarningSent": {
+    "description": "Avís enviat.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionError": "No s'ha pogut completar l'acció. Torna-ho a provar.",
+  "@adminActionError": {
+    "description": "Panell d'administració: error genèric d'una acció."
+  },
+  "adminAlreadyBlocked": "Aquest usuari ja estava bloquejat.",
+  "@adminAlreadyBlocked": {
+    "description": "Bloqueig: el compte ja estava bloquejat (409)."
+  },
+  "adminNotBlocked": "Aquest usuari ja no estava bloquejat.",
+  "@adminNotBlocked": {
+    "description": "Desbloqueig: el compte no estava bloquejat (409)."
+  },
+  "adminCannotBlockAdmin": "No es pot bloquejar un administrador.",
+  "@adminCannotBlockAdmin": {
+    "description": "Bloqueig: no es pot bloquejar un administrador (409)."
+  },
+  "adminUserNotFound": "Aquest usuari ja no existeix.",
+  "@adminUserNotFound": {
+    "description": "Panell d'administració: l'usuari ja no existeix (404)."
+  },
+  "adminHistoryFilterAll": "Totes",
+  "@adminHistoryFilterAll": {
+    "description": "Historial de moderació: filtre sense tipus."
+  },
+  "adminHistoryFilterBlock": "Bloquejos",
+  "@adminHistoryFilterBlock": {
+    "description": "Historial de moderació: filtre de bloquejos."
+  },
+  "adminHistoryFilterUnblock": "Desbloquejos",
+  "@adminHistoryFilterUnblock": {
+    "description": "Historial de moderació: filtre de desbloquejos."
+  },
+  "adminHistoryFilterWarning": "Avisos",
+  "@adminHistoryFilterWarning": {
+    "description": "Historial de moderació: filtre d'avisos."
+  },
+  "adminHistoryBlock": "{admin} ha bloquejat {user}",
+  "@adminHistoryBlock": {
+    "description": "Historial de moderació: un administrador ha bloquejat un usuari.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryUnblock": "{admin} ha desbloquejat {user}",
+  "@adminHistoryUnblock": {
+    "description": "Historial de moderació: un administrador ha desbloquejat un usuari.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryWarning": "{admin} ha enviat un avís a {user}",
+  "@adminHistoryWarning": {
+    "description": "Historial de moderació: un administrador ha enviat un avís.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryDeletedUser": "un compte eliminat",
+  "@adminHistoryDeletedUser": {
+    "description": "Historial de moderació: compte que ja no existeix."
+  },
+  "adminHistoryDate": "{date} a les {time}",
+  "@adminHistoryDate": {
+    "description": "Historial de moderació: data i hora d'una acció.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryEmpty": "No hi ha cap acció de moderació.",
+  "@adminHistoryEmpty": {
+    "description": "Historial de moderació: cap acció."
+  },
+  "adminHistoryLoadError": "No s'ha pogut carregar l'historial.",
+  "@adminHistoryLoadError": {
+    "description": "Historial de moderació: error de càrrega."
+  },
+  "adminActionHistory": "Historial de moderació",
+  "@adminActionHistory": {
+    "description": "Llistat d'usuaris: obrir l'historial de moderació d'un usuari."
+  },
+  "adminUserHistoryTitle": "Historial de {user}",
+  "@adminUserHistoryTitle": {
+    "description": "Fitxa d'un usuari: títol amb el seu nom.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSummaryTitle": "Estat del sistema",
+  "@adminSummaryTitle": {
+    "description": "Resum del panell: títol."
+  },
+  "adminSummaryRefresh": "Actualitza",
+  "@adminSummaryRefresh": {
+    "description": "Resum del panell: tornar a carregar les dades."
+  },
+  "adminSummaryLoadError": "No s'han pogut carregar les dades del sistema.",
+  "@adminSummaryLoadError": {
+    "description": "Resum del panell: error de càrrega."
+  },
+  "adminSummaryGeneratedAt": "Dades de les {time}",
+  "@adminSummaryGeneratedAt": {
+    "description": "Resum del panell: hora de les dades.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatUsers": "Usuaris registrats",
+  "@adminStatUsers": {
+    "description": "Resum del panell: nombre total d'usuaris."
+  },
+  "adminStatUsersDetail": "{admins} administradors · {blocked} bloquejats",
+  "@adminStatUsersDetail": {
+    "description": "Resum del panell: administradors i comptes bloquejats.",
+    "placeholders": {
+      "admins": {
+        "type": "String"
+      },
+      "blocked": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatEvents": "Esdeveniments al catàleg",
+  "@adminStatEvents": {
+    "description": "Resum del panell: esdeveniments al catàleg (no arxivats)."
+  },
+  "adminStatEventsDetail": "{archived} arxivats",
+  "@adminStatEventsDetail": {
+    "description": "Resum del panell: esdeveniments arxivats.",
+    "placeholders": {
+      "archived": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncTitle": "Última sincronització de l'Agenda Cultural",
+  "@adminSyncTitle": {
+    "description": "Resum del panell: última sincronització de l'Agenda Cultural."
+  },
+  "adminSyncNever": "Encara no s'ha fet cap sincronització.",
+  "@adminSyncNever": {
+    "description": "Resum del panell: la sincronització no s'ha executat mai."
+  },
+  "adminSyncSuccess": "Correcta",
+  "@adminSyncSuccess": {
+    "description": "Resultat de la sincronització: correcta."
+  },
+  "adminSyncRetryScheduled": "Pendent de reintent",
+  "@adminSyncRetryScheduled": {
+    "description": "Resultat de la sincronització: ha fallat i es tornarà a provar."
+  },
+  "adminSyncFailed": "Ha fallat",
+  "@adminSyncFailed": {
+    "description": "Resultat de la sincronització: ha fallat."
+  },
+  "adminSyncUnknown": "Estat desconegut",
+  "@adminSyncUnknown": {
+    "description": "Resultat de la sincronització: estat desconegut."
+  },
+  "adminSyncNextRetry": "Proper intent: {date}",
+  "@adminSyncNextRetry": {
+    "description": "Sincronització: quan es tornarà a provar.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncCounts": "{read} llegits · {inserted} nous · {updated} actualitzats · {errors} errors",
+  "@adminSyncCounts": {
+    "description": "Sincronització: comptadors de l'última execució.",
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "inserted": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearchHint": "Cerca esdeveniments, llocs",
+  "@homeSearchHint": {
+    "description": "Placeholder del cercador de la capçalera d'Inici"
+  },
+  "homeOpenProfile": "Obrir el perfil",
+  "@homeOpenProfile": {
+    "description": "Tooltip del botó de perfil de la capçalera d'Inici"
+  },
+  "homeClearSearch": "Esborrar la cerca",
+  "@homeClearSearch": {
+    "description": "Tooltip per esborrar el cercador de la capçalera d'Inici"
+  },
+  "eventFinished": "Finalitzat",
+  "@eventFinished": {
+    "description": "Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa)."
+  },
+  "eventFinishedNotice": "Aquest esdeveniment ja ha acabat.",
+  "@eventFinishedNotice": {
+    "description": "Avís de la fitxa d'un esdeveniment que ja ha acabat."
+  },
   "googleUsernameTitle": "Tria el teu nom d'usuari",
   "@googleUsernameTitle": {
     "description": "Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés."
@@ -2888,6 +3327,112 @@
   "loginOr": "o",
   "@loginOr": {
     "description": "Separador entre el login amb contrasenya i el de Google (tasca #315)."
+  },
+  "mobilityTitle": "COM ARRIBAR-HI",
+  "@mobilityTitle": {
+    "description": "Text de la interfície: mobilityTitle."
+  },
+  "mobilityShow": "Veure mobilitat",
+  "@mobilityShow": {
+    "description": "Text de la interfície: mobilityShow."
+  },
+  "mobilityScreenTitle": "Mobilitat sostenible",
+  "@mobilityScreenTitle": {
+    "description": "Text de la interfície: mobilityScreenTitle."
+  },
+  "mobilityRoute": "Ruta",
+  "@mobilityRoute": {
+    "description": "Text de la interfície: mobilityRoute."
+  },
+  "mobilitySource": "Dades de mobilitat de WayGo",
+  "@mobilitySource": {
+    "description": "Text de la interfície: mobilitySource."
+  },
+  "mobilityBikeStation": "Estació de bici",
+  "@mobilityBikeStation": {
+    "description": "Text de la interfície: mobilityBikeStation."
+  },
+  "mobilityChargingPoint": "Punt de recàrrega",
+  "@mobilityChargingPoint": {
+    "description": "Text de la interfície: mobilityChargingPoint."
+  },
+  "mobilityBikeStationsWithin": "{count, plural, one{1 estació de bici a menys de {meters} m} other{{count} estacions de bici a menys de {meters} m}}",
+  "@mobilityBikeStationsWithin": {
+    "description": "Text de la interfície: mobilityBikeStationsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityFreeSlots": "{count, plural, =0{Cap ancoratge lliure} one{1 ancoratge lliure} other{{count} ancoratges lliures}}",
+  "@mobilityFreeSlots": {
+    "description": "Text de la interfície: mobilityFreeSlots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargingPointsWithin": "{count, plural, one{1 punt de recàrrega a menys de {meters} m} other{{count} punts de recàrrega a menys de {meters} m}}",
+  "@mobilityChargingPointsWithin": {
+    "description": "Text de la interfície: mobilityChargingPointsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityNearbyPoints": "{count, plural, one{1 punt de mobilitat sostenible a la zona} other{{count} punts de mobilitat sostenible a la zona}}",
+  "@mobilityNearbyPoints": {
+    "description": "Text de la interfície: mobilityNearbyPoints.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityDistance": "a {meters} m",
+  "@mobilityDistance": {
+    "description": "Text de la interfície: mobilityDistance.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityBikeDetails": "{electric} elèctriques · {mechanical} mecàniques · {slots} ancoratges",
+  "@mobilityBikeDetails": {
+    "description": "Text de la interfície: mobilityBikeDetails.",
+    "placeholders": {
+      "electric": {
+        "type": "int"
+      },
+      "mechanical": {
+        "type": "int"
+      },
+      "slots": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargerDetails": "{available} de {total} connectors lliures",
+  "@mobilityChargerDetails": {
+    "description": "Text de la interfície: mobilityChargerDetails.",
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "googleSignInCancelled": "Has cancel·lat l'accés amb Google. Pots tornar-ho a provar quan vulguis.",
   "@googleSignInCancelled": {

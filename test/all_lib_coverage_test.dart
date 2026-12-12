@@ -1,11 +1,19 @@
 // Carrega tot lib/ perquè `flutter test --coverage` compti també fitxers
 // sense tests (p. ex. map_view). Sense això lcov només té el que els tests toquen.
 import 'package:caliu/achievements_screen.dart';
+import 'package:caliu/admin/admin_gate.dart';
+import 'package:caliu/admin/admin_history_section.dart';
+import 'package:caliu/admin/admin_panel_screen.dart';
+import 'package:caliu/admin/admin_scope.dart';
+import 'package:caliu/admin/admin_summary_section.dart';
+import 'package:caliu/admin/admin_text_dialog.dart';
+import 'package:caliu/admin/admin_users_section.dart';
 import 'package:caliu/activity_list.dart';
 import 'package:caliu/attended_list.dart';
 import 'package:caliu/config.dart';
 import 'package:caliu/data/achievements_api.dart';
 import 'package:caliu/data/achievements_http_api.dart';
+import 'package:caliu/data/admin_api.dart';
 import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/activity_http_api.dart';
 import 'package:caliu/data/attended_api.dart';
@@ -17,6 +25,7 @@ import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/avatar_http_api.dart';
 import 'package:caliu/data/date_range_filter.dart';
 import 'package:caliu/data/event.dart';
+import 'package:caliu/data/event_mobility.dart';
 import 'package:caliu/data/event_query.dart';
 import 'package:caliu/data/event_sharing.dart';
 import 'package:caliu/data/event_when.dart';
@@ -38,6 +47,7 @@ import 'package:caliu/follow_lists_screen.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
 import 'package:caliu/main.dart';
+import 'package:caliu/main_admin.dart' as admin_entry;
 import 'package:caliu/main_screen.dart';
 import 'package:caliu/new_password_screen.dart';
 import 'package:caliu/map_view.dart';
@@ -57,6 +67,7 @@ import 'package:caliu/widgets/alerts_toggle_button.dart';
 import 'package:caliu/widgets/caliu_chip.dart';
 import 'package:caliu/widgets/centered_message.dart';
 import 'package:caliu/widgets/event_list_tile.dart';
+import 'package:caliu/widgets/event_mobility_section.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/favorite_button.dart';
 import 'package:caliu/widgets/favorites_login_prompt.dart';
@@ -101,6 +112,15 @@ void main() {
   test('inclou tot lib/ a la cobertura', () {
     // Referències mínimes perquè l'analitzador no elimini els imports.
     expect(apiBaseUrl, isA<String>());
+    expect(AdminGate, isNotNull);
+    expect(AdminPanelScreen, isNotNull);
+    expect(AdminScope, isNotNull);
+    expect(showAdminTextDialog, isA<Function>());
+    expect(AdminUsersSection, isNotNull);
+    expect(AdminHistorySection, isNotNull);
+    expect(AdminSummarySection, isNotNull);
+    expect(createAdminApi, isA<Function>());
+    expect(admin_entry.main, isA<Function>());
     expect(connectRealtimeChannel, isNotNull);
     expect(EventChatSocket, isNotNull);
     expect(EventChatMessageTile, isNotNull);
@@ -132,6 +152,8 @@ void main() {
     expect(formatEventShareText, isA<Function>());
     expect(shareEventText, isA<Function>());
     expect(EventsApi, isNotNull);
+    expect(EventMobilityApi, isNotNull);
+    expect(EventMobilitySection, isNotNull);
     expect(MockPasswordResetApi, isNotNull);
     expect(HttpPasswordResetApi, isNotNull);
     expect(ForgotPasswordScreen, isNotNull);
