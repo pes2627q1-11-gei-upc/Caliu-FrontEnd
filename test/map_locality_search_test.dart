@@ -10,7 +10,10 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/app_localizations_ca.dart';
 import 'package:caliu/map_view.dart';
 import 'package:caliu/search_screen.dart';
+import 'package:caliu/theme/caliu_colors.dart';
+import 'package:caliu/widgets/caliu_search_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -144,6 +147,115 @@ void main() {
   setUpAll(() => LocalityCatalog.load());
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('el camp del mapa comparteix l\'aspecte del cercador d\'Inici', (
+    tester,
+  ) async {
+    await _openMap(tester, _api([]));
+    final mapField = tester.widget<TextField>(
+      find.byKey(const ValueKey('map-locality-field')),
+    );
+    final decoration = mapField.decoration!;
+    final mapFieldHeight = tester
+        .getSize(find.byKey(const ValueKey('map-locality-field')))
+        .height;
+    expect(decoration.hintText, AppLocalizationsCa().mapLocalityHint);
+    expect(
+      tester
+          .widget<Material>(
+            find.byKey(const ValueKey('map-manual-place-search')),
+          )
+          .color,
+      CaliuColors.maroonDeep,
+    );
+    final separator =
+        tester
+                .widget<DecoratedBox>(
+                  find
+                      .descendant(
+                        of: find.byKey(
+                          const ValueKey('map-manual-place-search'),
+                        ),
+                        matching: find.byType(DecoratedBox),
+                      )
+                      .first,
+                )
+                .decoration
+            as BoxDecoration;
+    expect(separator.border!.bottom, const BorderSide(color: CaliuColors.red));
+
+    await tester.pumpWidget(
+      LocalizedTestApp(
+        home: SearchScreen(api: _api([]), homeHeader: const SizedBox.shrink()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final homeBar = tester.widget<SearchBar>(find.byType(SearchBar));
+    expect(decoration.fillColor, homeBar.backgroundColor!.resolve({}));
+    expect(mapField.style, homeBar.textStyle!.resolve({}));
+    expect(decoration.hintStyle, homeBar.hintStyle!.resolve({}));
+    final hintColor = decoration.hintStyle!.color!;
+    final textColor = mapField.style!.color!;
+    expect(hintColor.withValues(alpha: 1), textColor);
+    expect(hintColor.a, greaterThan(0));
+    expect(hintColor.a, lessThan(textColor.a));
+    expect(decoration.prefixIcon, same(homeBar.leading));
+    final border = decoration.enabledBorder! as OutlineInputBorder;
+    expect(border.borderSide, homeBar.side!.resolve({}));
+    expect(
+      border.borderRadius,
+      (homeBar.shape!.resolve({})! as RoundedRectangleBorder).borderRadius,
+    );
+    expect(decoration.focusedBorder, border);
+    expect(mapFieldHeight, tester.getSize(find.byType(SearchBar)).height);
+  });
+
+  for (final width in [320.0, 800.0]) {
+    testWidgets('suggeriments arrodonits amb amplada del camp a $width', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _openMap(tester, _api([]));
+      final field = find.byKey(const ValueKey('map-locality-field'));
+      await tester.enterText(field, 'ab');
+      await tester.pumpAndSettle();
+      final suggestions = find.byType(CaliuSearchSuggestions<LocalityOption>);
+      final panel = find.descendant(
+        of: suggestions,
+        matching: find.byType(Material),
+      );
+      expect(tester.getSize(panel).width, tester.getSize(field).width);
+      expect(tester.getTopLeft(panel).dx, tester.getTopLeft(field).dx);
+      final material = tester.widget<Material>(panel);
+      expect(material.color, CaliuColors.beige);
+      expect(
+        material.borderRadius,
+        const BorderRadius.all(Radius.circular(16)),
+      );
+      expect(material.clipBehavior, Clip.antiAlias);
+      expect(
+        tester.widget<Text>(find.text('Abrera · Baix Llobregat')).style!.color,
+        CaliuColors.maroonDeep,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      expect(AutocompleteHighlightedOption.of(tester.element(suggestions)), 1);
+      final clear = tester.widget<IconButton>(
+        find.descendant(of: field, matching: find.byType(IconButton)),
+      );
+      expect(clear.color, CaliuColors.beige);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(field).controller!.text,
+        'Abrera · Baix Llobregat',
+      );
+      expect(suggestions, findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('suggereix a partir de 2 lletres i filtra mentre s\'escriu', (
     tester,
