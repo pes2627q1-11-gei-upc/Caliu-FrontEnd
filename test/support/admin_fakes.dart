@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:caliu/data/admin_api.dart';
@@ -67,6 +68,10 @@ class FakeAdminApi implements AdminApi {
   );
   final calls = <String>[];
 
+  /// Si no és null, bloquejar i desbloquejar esperen que es completi (per
+  /// simular una resposta lenta).
+  Completer<void>? hold;
+
   /// Error que llançarà la propera crida (i després s'esborra).
   AdminApiException? nextError;
 
@@ -107,13 +112,22 @@ class FakeAdminApi implements AdminApi {
   @override
   Future<void> blockUser(String userId, {required String reason}) async {
     calls.add('block $userId $reason');
+    await hold?.future;
     _maybeFail();
+    _update(userId, (u) => u.blocked(reason: reason));
   }
 
   @override
   Future<void> unblockUser(String userId, {required String reason}) async {
     calls.add('unblock $userId $reason');
+    await hold?.future;
     _maybeFail();
+    _update(userId, (u) => u.unblocked());
+  }
+
+  /// Aplica un canvi a l'usuari com ho faria el backend.
+  void _update(String userId, AdminUser Function(AdminUser user) change) {
+    users = [for (final u in users) u.id == userId ? change(u) : u];
   }
 
   @override
