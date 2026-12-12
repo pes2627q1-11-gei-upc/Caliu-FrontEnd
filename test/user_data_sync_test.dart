@@ -188,6 +188,8 @@ void main() {
       );
       final own = FavoritesController(MockFavoritesApi(latency: Duration.zero));
       expect(UserDataSync.of(favorites: own), isNot(same(UserDataSync.shared)));
+      // Amb controladors injectats (tests) no es toca Firebase.
+      expect(UserDataSync.of(favorites: own).push, isNull);
     });
 
     test(

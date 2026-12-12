@@ -4,11 +4,12 @@ import 'favorites_controller.dart';
 import 'going_controller.dart';
 import 'preferred_radius.dart';
 import 'push_notifications.dart';
+import 'warnings_controller.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
 /// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto. També registra el dispositiu per a les notificacions push
-/// (H.U #20, tasca #272).
+/// i foto. També els avisos de moderació pendents (tasca #327) i el registre
+/// del dispositiu per a les notificacions push (H.U #20, tasca #272).
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -20,6 +21,7 @@ class UserDataSync {
     this.preferredRadius,
     this.avatar,
     this.going,
+    this.warnings,
     this.push,
   });
 
@@ -30,19 +32,21 @@ class UserDataSync {
     preferredRadius: PreferredRadius.shared,
     avatar: AvatarController.shared,
     going: GoingController.shared,
+    warnings: WarningsController.shared,
     push: PushNotificationService.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
   /// Si tots són els de l'app, retorna [shared] perquè les càrregues que
   /// llança el login i les de la pantalla es comparteixin.
+  /// Si no, no registra el dispositiu per a push ni carrega els avisos: les
+  /// pantalles amb controladors injectats no han d'inicialitzar Firebase.
   static UserDataSync of({
     FavoritesController? favorites,
     FavoriteAlertsController? alerts,
     PreferredRadius? preferredRadius,
     AvatarController? avatar,
     GoingController? going,
-    PushNotificationService? push,
   }) {
     final s = shared;
     if ((favorites == null || identical(favorites, s.favorites)) &&
@@ -50,8 +54,7 @@ class UserDataSync {
         (preferredRadius == null ||
             identical(preferredRadius, s.preferredRadius)) &&
         (avatar == null || identical(avatar, s.avatar)) &&
-        (going == null || identical(going, s.going)) &&
-        (push == null || identical(push, s.push))) {
+        (going == null || identical(going, s.going))) {
       return s;
     }
     return UserDataSync(
@@ -60,7 +63,6 @@ class UserDataSync {
       preferredRadius: preferredRadius ?? s.preferredRadius,
       avatar: avatar ?? s.avatar,
       going: going ?? s.going,
-      push: push ?? s.push,
     );
   }
 
@@ -80,6 +82,7 @@ class UserDataSync {
   final PreferredRadius? preferredRadius;
   final AvatarController? avatar;
   final GoingController? going;
+  final WarningsController? warnings;
 
   /// Notificacions push. No forma part de la càrrega que s'espera: pot quedar
   /// pendent del diàleg de permís, i les pantalles no n'han de dependre.
@@ -104,6 +107,7 @@ class UserDataSync {
           ?preferredRadius?.load(),
           ?avatar?.load(),
           ?going?.load(),
+          ?warnings?.load(),
         ]).whenComplete(() {
           if (identical(_loading, loading)) _loading = null;
         });
@@ -127,6 +131,7 @@ class UserDataSync {
     preferredRadius?.clear();
     avatar?.clear();
     going?.clear();
+    warnings?.clear();
     push?.clear();
   }
 }

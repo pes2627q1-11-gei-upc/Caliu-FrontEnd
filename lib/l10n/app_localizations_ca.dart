@@ -2006,6 +2006,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get goingLoadError => 'No s\'han pogut carregar els teus plans';
 
   @override
+  String get goingNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get goingEventNotFound => 'Aquest esdeveniment ja no existeix';
+
+  @override
+  String get goingEventEnded =>
+      'Aquest esdeveniment ja ha acabat o s\'ha arxivat';
+
+  @override
   String get goingEmptyTitle => 'Encara no tens cap pla';
 
   @override
@@ -2085,6 +2096,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has aconseguit $count medalles!',
+      one: 'Has aconseguit una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Veure assoliments';
+
+  @override
+  String get achievementUnlockedClose => 'Tancar';
 
   @override
   String get checkInAlreadyConfirmed =>
@@ -2266,4 +2294,465 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opcions del missatge';
+
+  @override
+  String get pendingWarningTitle => 'Avís de l\'equip de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviat el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entesos';
+
+  @override
+  String get loginIdentifier => 'Nom d’usuari o correu';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nom d’usuari o correu és obligatori.';
+
+  @override
+  String get authIncorrectCredentials => 'Credencials incorrectes';
+
+  @override
+  String get adminPanelTitle => 'Panell d\'administració';
+
+  @override
+  String get adminSectionSummary => 'Resum';
+
+  @override
+  String get adminSectionUsers => 'Usuaris';
+
+  @override
+  String get adminSectionHistory => 'Historial';
+
+  @override
+  String get adminSignInTitle => 'Accés d\'administració';
+
+  @override
+  String get adminSignInMessage =>
+      'Inicia sessió amb un compte d\'administrador per gestionar Caliu.';
+
+  @override
+  String get adminSignInAction => 'Inicia sessió';
+
+  @override
+  String get adminForbiddenTitle => 'Accés restringit';
+
+  @override
+  String get adminForbiddenMessage =>
+      'Aquest compte no té permisos d\'administrador.';
+
+  @override
+  String get adminSwitchAccount => 'Canvia de compte';
+
+  @override
+  String get adminBack => 'Torna';
+
+  @override
+  String get adminSignOut => 'Tanca la sessió';
+
+  @override
+  String get adminAccessCheckError =>
+      'No s\'ha pogut comprovar l\'accés. Torna-ho a provar.';
+
+  @override
+  String get adminRetry => 'Torna-ho a provar';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Sessió de $username';
+  }
+
+  @override
+  String get adminUsersSearchHint => 'Cerca per nom d\'usuari o correu';
+
+  @override
+  String get adminUsersFilterAll => 'Tots';
+
+  @override
+  String get adminUsersFilterActive => 'Actius';
+
+  @override
+  String get adminUsersFilterBlocked => 'Bloquejats';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Resultats: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'Cap usuari coincideix amb la cerca.';
+
+  @override
+  String get adminUsersLoadError => 'No s\'han pogut carregar els usuaris.';
+
+  @override
+  String get adminLoadMore => 'Carrega\'n més';
+
+  @override
+  String get adminUserStatusActive => 'Actiu';
+
+  @override
+  String get adminUserStatusBlocked => 'Bloquejat';
+
+  @override
+  String get adminUserRoleAdmin => 'Administrador';
+
+  @override
+  String get adminUserUnnamed => 'Sense nom d\'usuari';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Motiu: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Accions';
+
+  @override
+  String get adminActionWarn => 'Envia un avís';
+
+  @override
+  String get adminActionBlock => 'Bloqueja';
+
+  @override
+  String get adminActionUnblock => 'Desbloqueja';
+
+  @override
+  String adminBlockTitle(String user) {
+    return 'Vols bloquejar $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return 'Vols desbloquejar $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'Podrà tornar a iniciar sessió.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Avís per a $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'L\'usuari el veurà la propera vegada que obri l\'app.';
+
+  @override
+  String get adminReasonLabel => 'Motiu';
+
+  @override
+  String get adminWarningTextLabel => 'Text de l\'avís';
+
+  @override
+  String get adminFieldRequired => 'Aquest camp és obligatori.';
+
+  @override
+  String get adminCancel => 'Cancel·la';
+
+  @override
+  String get adminSend => 'Envia';
+
+  @override
+  String adminBlockedDone(String user) {
+    return 'S\'ha bloquejat $user.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return 'S\'ha desbloquejat $user.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'S\'ha enviat l\'avís a $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'No s\'ha pogut completar l\'acció. Torna-ho a provar.';
+
+  @override
+  String get adminAlreadyBlocked => 'Aquest usuari ja estava bloquejat.';
+
+  @override
+  String get adminNotBlocked => 'Aquest usuari ja no estava bloquejat.';
+
+  @override
+  String get adminCannotBlockAdmin => 'No es pot bloquejar un administrador.';
+
+  @override
+  String get adminUserNotFound => 'Aquest usuari ja no existeix.';
+
+  @override
+  String get adminHistoryFilterAll => 'Totes';
+
+  @override
+  String get adminHistoryFilterBlock => 'Bloquejos';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Desbloquejos';
+
+  @override
+  String get adminHistoryFilterWarning => 'Avisos';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin ha bloquejat $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin ha desbloquejat $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin ha enviat un avís a $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'un compte eliminat';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date a les $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No hi ha cap acció de moderació.';
+
+  @override
+  String get adminHistoryLoadError => 'No s\'ha pogut carregar l\'historial.';
+
+  @override
+  String get adminActionHistory => 'Historial de moderació';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return 'Historial de $user';
+  }
+
+  @override
+  String get adminSummaryTitle => 'Estat del sistema';
+
+  @override
+  String get adminSummaryRefresh => 'Actualitza';
+
+  @override
+  String get adminSummaryLoadError =>
+      'No s\'han pogut carregar les dades del sistema.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Dades de les $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Usuaris registrats';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins administradors · $blocked bloquejats';
+  }
+
+  @override
+  String get adminStatEvents => 'Esdeveniments al catàleg';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived arxivats';
+  }
+
+  @override
+  String get adminSyncTitle => 'Última sincronització de l\'Agenda Cultural';
+
+  @override
+  String get adminSyncNever => 'Encara no s\'ha fet cap sincronització.';
+
+  @override
+  String get adminSyncSuccess => 'Correcta';
+
+  @override
+  String get adminSyncRetryScheduled => 'Pendent de reintent';
+
+  @override
+  String get adminSyncFailed => 'Ha fallat';
+
+  @override
+  String get adminSyncUnknown => 'Estat desconegut';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Proper intent: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read llegits · $inserted nous · $updated actualitzats · $errors errors';
+  }
+
+  @override
+  String get homeSearchHint => 'Cerca esdeveniments, llocs';
+
+  @override
+  String get homeOpenProfile => 'Obrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Esborrar la cerca';
+
+  @override
+  String get eventFinished => 'Finalitzat';
+
+  @override
+  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
+
+  @override
+  String get googleUsernameTitle => 'Tria el teu nom d\'usuari';
+
+  @override
+  String get googleUsernameIntro =>
+      'És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.';
+
+  @override
+  String get googleUsernameSubmit => 'Crea el compte';
+
+  @override
+  String get googleLinkTitle => 'Ja tens un compte amb aquest correu';
+
+  @override
+  String get googleLinkBody =>
+      'Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.';
+
+  @override
+  String get googleLinkSubmit => 'Vincula';
+
+  @override
+  String get googleSignInFailed =>
+      'No s\'ha pogut iniciar sessió amb Google. Torna-ho a provar.';
+
+  @override
+  String get googleTokenRejected =>
+      'No s\'ha pogut confirmar el compte de Google. Torna-ho a provar.';
+
+  @override
+  String get googleUnavailable =>
+      'L\'accés amb Google no està disponible ara mateix.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contrasenya no és correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Tria un nom d\'usuari per crear el compte.';
+
+  @override
+  String get authAccountBlocked =>
+      'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.';
+
+  @override
+  String get googleContinue => 'Continua amb Google';
+
+  @override
+  String get loginOr => 'o';
+
+  @override
+  String get mobilityTitle => 'COM ARRIBAR-HI';
+
+  @override
+  String get mobilityShow => 'Veure mobilitat';
+
+  @override
+  String get mobilityScreenTitle => 'Mobilitat sostenible';
+
+  @override
+  String get mobilityRoute => 'Ruta';
+
+  @override
+  String get mobilitySource => 'Dades de mobilitat de WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Estació de bici';
+
+  @override
+  String get mobilityChargingPoint => 'Punt de recàrrega';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estacions de bici a menys de $meters m',
+      one: '1 estació de bici a menys de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ancoratges lliures',
+      one: '1 ancoratge lliure',
+      zero: 'Cap ancoratge lliure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punts de recàrrega a menys de $meters m',
+      one: '1 punt de recàrrega a menys de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punts de mobilitat sostenible a la zona',
+      one: '1 punt de mobilitat sostenible a la zona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return 'a $meters m';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric elèctriques · $mechanical mecàniques · $slots ancoratges';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available de $total connectors lliures';
+  }
 }

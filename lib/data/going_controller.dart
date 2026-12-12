@@ -35,6 +35,14 @@ class GoingController extends ChangeNotifier {
   /// mentrestant no el trepitgi.
   final Map<String, ({Event event, bool going})> _optimistic = {};
 
+  /// Canvis confirmats pel servidor, amb el número d'ordre de quan es van
+  /// confirmar. Un GET que ja era en curs quan es va confirmar un canvi el
+  /// pot respondre sense tenir-lo en compte: [load] els torna a aplicar.
+  final Map<String, ({Event event, bool going, int seq})> _confirmed = {};
+
+  /// Puja cada cop que el servidor confirma un canvi.
+  int _confirmedSeq = 0;
+
   bool _loaded = false;
   bool _loading = false;
   GoingApiException? _error;
@@ -84,6 +92,8 @@ class GoingController extends ChangeNotifier {
   /// guarda a [error] perquè la pestanya del perfil l'expliqui.
   Future<void> load() async {
     final generation = ++_loadGeneration;
+    // Els canvis confirmats a partir d'ara poden no sortir a la resposta.
+    final confirmedBefore = _confirmedSeq;
     _loading = true;
     notifyListeners();
     List<Event>? going;
@@ -100,10 +110,16 @@ class GoingController extends ChangeNotifier {
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
-      // Els tocs que encara són en curs manen sobre la resposta.
+      // Els canvis confirmats mentre el GET era en curs i els tocs que
+      // encara són en curs manen sobre la resposta.
+      for (final change in _confirmed.values) {
+        if (change.seq > confirmedBefore) _apply(change.event, change.going);
+      }
       for (final pending in _optimistic.values) {
         _apply(pending.event, pending.going);
       }
+      // Els anteriors ja surten a aquesta resposta: no cal recordar-los.
+      _confirmed.removeWhere((_, change) => change.seq <= confirmedBefore);
       _loaded = true;
     } else if (error!.isUnauthorized) {
       _events.clear();
@@ -121,6 +137,7 @@ class GoingController extends ChangeNotifier {
     _events.clear();
     _inFlight.clear();
     _optimistic.clear();
+    _confirmed.clear();
     _loaded = false;
     _loading = false;
     _error = null;
@@ -141,6 +158,9 @@ class GoingController extends ChangeNotifier {
     _set(event, !wasGoing);
     try {
       await _api.setGoing(event, going: !wasGoing);
+      if (session == _sessionGeneration) {
+        _confirmed[id] = (event: event, going: !wasGoing, seq: ++_confirmedSeq);
+      }
       return !wasGoing;
     } catch (_) {
       if (session == _sessionGeneration) _set(event, wasGoing);

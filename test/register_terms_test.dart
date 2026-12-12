@@ -296,6 +296,38 @@ void main() {
       expect(_termsAccepted(tester), isFalse);
     });
 
+    for (final (language, link, page) in [
+      ('es', 'términos de uso', 'terminos-v1.0.html'),
+      ('en', 'terms of use', 'terms-v1.0.html'),
+    ]) {
+      testWidgets('en $language obre la pàgina $page', (tester) async {
+        final setup = _Setup();
+        final opened = <Uri>[];
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            locale: Locale(language),
+            home: RegisterScreen(
+              authApi: setup.api,
+              authSession: setup.session,
+              openUrl: (url) async {
+                opened.add(url);
+                return true;
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final terms = find.textContaining(link);
+        await tester.ensureVisible(terms);
+        await tester.pumpAndSettle();
+        await tester.tapOnText(find.textRange.ofSubstring(link));
+        await tester.pumpAndSettle();
+
+        expect(opened, [Uri.parse('https://example.cat/$page')]);
+      });
+    }
+
     testWidgets('si no es poden obrir, ho avisa', (tester) async {
       final setup = _Setup();
       await tester.pumpWidget(

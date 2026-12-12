@@ -143,6 +143,39 @@ flutter build web --release --dart-define-from-file=.env
 
 ---
 
+## 5. Panell d'administració web (H.U #237)
+
+El panell d'administració és el mateix projecte Flutter amb un altre punt
+d'entrada, `lib/main_admin.dart`, que obre directament el panell (`AdminGate`)
+en lloc de l'app. Des de l'app, els administradors també hi accedeixen amb el
+botó *Panell d'administració* del Perfil.
+
+- **URL:** `https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/`
+- **Deploy:** el job `build` compila el panell amb `--target lib/main_admin.dart`
+  i `--base-href /Caliu-FrontEnd/admin/`, el versiona amb el mateix script i el
+  copia a `build/web/admin` abans de pujar l'artefacte. No cal cap secret ni
+  canvi a Pages.
+- **CORS:** és el mateix origen que la web de l'app
+  (`https://pes2627q1-11-gei-upc.github.io`), que ja és a `CORS_ORIGINS`.
+- **Sessió:** com que comparteixen origen, la web de l'app i el panell
+  comparteixen la sessió desada al navegador.
+- **Accés:** només comptes amb `role: admin`. El panell ho comprova amb
+  `GET /users/me` i el backend ho torna a exigir a cada endpoint `/admin/*`
+  (401 sense sessió, 403 sense rol). Per donar el rol a un compte, vegeu
+  `apps/api-node/src/scripts/setUserRole.js` al backend.
+
+**En local:**
+```bash
+flutter run -d chrome --web-port 5000 -t lib/main_admin.dart --dart-define-from-file=.env
+```
+
+**Compilar en local:**
+```bash
+flutter build web --release -t lib/main_admin.dart --base-href /admin/ -o build/web-admin --dart-define-from-file=.env
+```
+
+---
+
 ## Actualitzacions i memòria cau
 
 El workflow executa `scripts/version-web-build.mjs` després de compilar i abans
@@ -184,3 +217,4 @@ descarregar fitxers versionats que ja no existeixen al nou artefacte.
 | 5 | Admin repo | Secret `MAPS_API_KEY` (*Settings → Secrets and variables → Actions*) | Pendent |
 | 6 | Frontend | Publicació web dins de `ci-flutter.yml` (després del CI) | Fet |
 | 7 | Admin repo | Activar GitHub Pages (Source: GitHub Actions) | Pendent |
+| 8 | Frontend | Panell d'administració a `/Caliu-FrontEnd/admin/` (H.U #237) | Fet |

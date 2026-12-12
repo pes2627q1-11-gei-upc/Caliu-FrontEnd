@@ -135,8 +135,8 @@ class ChatController extends ChangeNotifier {
   /// s'ha pogut obrir (l'error queda a [error]).
   Future<bool> openSession(String id) async {
     if (isTyping || creatingSession) return false;
-    // Ja és la conversa oberta: es conserven les targetes i els itineraris,
-    // que el backend no desa.
+    // Ja és la conversa oberta: no es torna a demanar i es conserven les
+    // targetes i els itineraris tal com s'han rebut.
     if (id == sessionId && !loadingConversation) return true;
     final token = await _readToken();
     if (_disposed) return false;

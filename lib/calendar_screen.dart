@@ -30,6 +30,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   late DateTime _month = DateTime(_today.year, _today.month);
   late DateTime _selectedDay = _today;
   Map<DateTime, List<Event>> _days = {};
+  Map<String, Set<CalendarEventSource>> _sources = {};
   CalendarApiException? _error;
   bool _loading = true;
   int _requestId = 0;
@@ -63,6 +64,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       _loading = true;
       _error = null;
       _days = {};
+      _sources = {};
     });
     try {
       final events = await _api.fetchEvents(
@@ -71,7 +73,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
       );
       if (!mounted || requestId != _requestId) return;
       setState(() {
-        _days = calendarEventsByDay(events, month);
+        _days = calendarEventsByDay(
+          events.map((item) => item.event).toList(),
+          month,
+        );
+        _sources = {for (final item in events) item.event.id: item.sources};
         _loading = false;
       });
     } on CalendarApiException catch (error) {
@@ -110,6 +116,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
     // La fitxa pot haver canviat els preferits o «Hi aniré».
     if (mounted) await _load();
+  }
+
+  String _eventSource(Event event, AppLocalizations strings) {
+    final sources = _sources[event.id];
+    if (sources?.length == 1) {
+      return sources!.contains(CalendarEventSource.favorite)
+          ? strings.publicFavoritesTitle
+          : strings.profileGoingTab;
+    }
+    return strings.calendarEventSource;
   }
 
   @override
@@ -307,7 +323,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: EventListTile(
                 event: event,
-                subtitle: strings.calendarEventSource,
+                subtitle: _eventSource(event, strings),
                 onTap: () => _openDetail(event),
               ),
             ),

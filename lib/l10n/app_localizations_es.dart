@@ -1996,6 +1996,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goingLoadError => 'No se han podido cargar tus planes';
 
   @override
+  String get goingNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get goingEventNotFound => 'Este evento ya no existe';
+
+  @override
+  String get goingEventEnded => 'Este evento ya ha terminado o se ha archivado';
+
+  @override
   String get goingEmptyTitle => 'Todavía no tienes ningún plan';
 
   @override
@@ -2076,6 +2086,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checkInConfirmed => '¡Asistencia confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¡Has conseguido $count medallas!',
+      one: '¡Has conseguido una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Ver logros';
+
+  @override
+  String get achievementUnlockedClose => 'Cerrar';
 
   @override
   String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
@@ -2256,4 +2283,466 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opciones del mensaje';
+
+  @override
+  String get pendingWarningTitle => 'Aviso del equipo de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviado el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entendido';
+
+  @override
+  String get loginIdentifier => 'Nombre de usuario o correo';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nombre de usuario o correo es obligatorio.';
+
+  @override
+  String get authIncorrectCredentials => 'Credenciales incorrectas';
+
+  @override
+  String get adminPanelTitle => 'Panel de administración';
+
+  @override
+  String get adminSectionSummary => 'Resumen';
+
+  @override
+  String get adminSectionUsers => 'Usuarios';
+
+  @override
+  String get adminSectionHistory => 'Historial';
+
+  @override
+  String get adminSignInTitle => 'Acceso de administración';
+
+  @override
+  String get adminSignInMessage =>
+      'Inicia sesión con una cuenta de administrador para gestionar Caliu.';
+
+  @override
+  String get adminSignInAction => 'Iniciar sesión';
+
+  @override
+  String get adminForbiddenTitle => 'Acceso restringido';
+
+  @override
+  String get adminForbiddenMessage =>
+      'Esta cuenta no tiene permisos de administrador.';
+
+  @override
+  String get adminSwitchAccount => 'Cambiar de cuenta';
+
+  @override
+  String get adminBack => 'Volver';
+
+  @override
+  String get adminSignOut => 'Cerrar sesión';
+
+  @override
+  String get adminAccessCheckError =>
+      'No se ha podido comprobar el acceso. Vuelve a intentarlo.';
+
+  @override
+  String get adminRetry => 'Reintentar';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Sesión de $username';
+  }
+
+  @override
+  String get adminUsersSearchHint => 'Busca por nombre de usuario o correo';
+
+  @override
+  String get adminUsersFilterAll => 'Todos';
+
+  @override
+  String get adminUsersFilterActive => 'Activos';
+
+  @override
+  String get adminUsersFilterBlocked => 'Bloqueados';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Resultados: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'Ningún usuario coincide con la búsqueda.';
+
+  @override
+  String get adminUsersLoadError => 'No se han podido cargar los usuarios.';
+
+  @override
+  String get adminLoadMore => 'Cargar más';
+
+  @override
+  String get adminUserStatusActive => 'Activo';
+
+  @override
+  String get adminUserStatusBlocked => 'Bloqueado';
+
+  @override
+  String get adminUserRoleAdmin => 'Administrador';
+
+  @override
+  String get adminUserUnnamed => 'Sin nombre de usuario';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Acciones';
+
+  @override
+  String get adminActionWarn => 'Enviar un aviso';
+
+  @override
+  String get adminActionBlock => 'Bloquear';
+
+  @override
+  String get adminActionUnblock => 'Desbloquear';
+
+  @override
+  String adminBlockTitle(String user) {
+    return '¿Quieres bloquear a $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'No podrá iniciar sesión y se cerrarán todas sus sesiones. Podrás desbloquearlo más adelante.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return '¿Quieres desbloquear a $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'Podrá volver a iniciar sesión.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Aviso para $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'El usuario lo verá la próxima vez que abra la app.';
+
+  @override
+  String get adminReasonLabel => 'Motivo';
+
+  @override
+  String get adminWarningTextLabel => 'Texto del aviso';
+
+  @override
+  String get adminFieldRequired => 'Este campo es obligatorio.';
+
+  @override
+  String get adminCancel => 'Cancelar';
+
+  @override
+  String get adminSend => 'Enviar';
+
+  @override
+  String adminBlockedDone(String user) {
+    return 'Se ha bloqueado a $user.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return 'Se ha desbloqueado a $user.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'Se ha enviado el aviso a $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'No se ha podido completar la acción. Vuelve a intentarlo.';
+
+  @override
+  String get adminAlreadyBlocked => 'Este usuario ya estaba bloqueado.';
+
+  @override
+  String get adminNotBlocked => 'Este usuario ya no estaba bloqueado.';
+
+  @override
+  String get adminCannotBlockAdmin =>
+      'No se puede bloquear a un administrador.';
+
+  @override
+  String get adminUserNotFound => 'Este usuario ya no existe.';
+
+  @override
+  String get adminHistoryFilterAll => 'Todas';
+
+  @override
+  String get adminHistoryFilterBlock => 'Bloqueos';
+
+  @override
+  String get adminHistoryFilterUnblock => 'Desbloqueos';
+
+  @override
+  String get adminHistoryFilterWarning => 'Avisos';
+
+  @override
+  String adminHistoryBlock(String admin, String user) {
+    return '$admin ha bloqueado a $user';
+  }
+
+  @override
+  String adminHistoryUnblock(String admin, String user) {
+    return '$admin ha desbloqueado a $user';
+  }
+
+  @override
+  String adminHistoryWarning(String admin, String user) {
+    return '$admin ha enviado un aviso a $user';
+  }
+
+  @override
+  String get adminHistoryDeletedUser => 'una cuenta eliminada';
+
+  @override
+  String adminHistoryDate(String date, String time) {
+    return '$date a las $time';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No hay ninguna acción de moderación.';
+
+  @override
+  String get adminHistoryLoadError => 'No se ha podido cargar el historial.';
+
+  @override
+  String get adminActionHistory => 'Historial de moderación';
+
+  @override
+  String adminUserHistoryTitle(String user) {
+    return 'Historial de $user';
+  }
+
+  @override
+  String get adminSummaryTitle => 'Estado del sistema';
+
+  @override
+  String get adminSummaryRefresh => 'Actualizar';
+
+  @override
+  String get adminSummaryLoadError =>
+      'No se han podido cargar los datos del sistema.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Datos de las $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Usuarios registrados';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins administradores · $blocked bloqueados';
+  }
+
+  @override
+  String get adminStatEvents => 'Eventos en el catálogo';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived archivados';
+  }
+
+  @override
+  String get adminSyncTitle => 'Última sincronización de la Agenda Cultural';
+
+  @override
+  String get adminSyncNever => 'Todavía no se ha hecho ninguna sincronización.';
+
+  @override
+  String get adminSyncSuccess => 'Correcta';
+
+  @override
+  String get adminSyncRetryScheduled => 'Pendiente de reintento';
+
+  @override
+  String get adminSyncFailed => 'Ha fallado';
+
+  @override
+  String get adminSyncUnknown => 'Estado desconocido';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Próximo intento: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read leídos · $inserted nuevos · $updated actualizados · $errors errores';
+  }
+
+  @override
+  String get homeSearchHint => 'Busca eventos, lugares';
+
+  @override
+  String get homeOpenProfile => 'Abrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Borrar la búsqueda';
+
+  @override
+  String get eventFinished => 'Finalizado';
+
+  @override
+  String get eventFinishedNotice => 'Este evento ya ha terminado.';
+
+  @override
+  String get googleUsernameTitle => 'Elige tu nombre de usuario';
+
+  @override
+  String get googleUsernameIntro =>
+      'Es la primera vez que entras con Google. Elige el nombre con el que te verán los demás usuarios y acepta los términos.';
+
+  @override
+  String get googleUsernameSubmit => 'Crear la cuenta';
+
+  @override
+  String get googleLinkTitle => 'Ya tienes una cuenta con este correo';
+
+  @override
+  String get googleLinkBody =>
+      'Escribe la contraseña de tu cuenta de Caliu para vincularla con Google. Después podrás entrar de las dos maneras.';
+
+  @override
+  String get googleLinkSubmit => 'Vincular';
+
+  @override
+  String get googleSignInFailed =>
+      'No se ha podido iniciar sesión con Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleTokenRejected =>
+      'No se ha podido confirmar la cuenta de Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleUnavailable =>
+      'El acceso con Google no está disponible ahora mismo.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contraseña no es correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Elige un nombre de usuario para crear la cuenta.';
+
+  @override
+  String get authAccountBlocked =>
+      'Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.';
+
+  @override
+  String get googleContinue => 'Continuar con Google';
+
+  @override
+  String get loginOr => 'o';
+
+  @override
+  String get mobilityTitle => 'CÓMO LLEGAR';
+
+  @override
+  String get mobilityShow => 'Ver movilidad';
+
+  @override
+  String get mobilityScreenTitle => 'Movilidad sostenible';
+
+  @override
+  String get mobilityRoute => 'Ruta';
+
+  @override
+  String get mobilitySource => 'Datos de movilidad de WayGo';
+
+  @override
+  String get mobilityBikeStation => 'Estación de bici';
+
+  @override
+  String get mobilityChargingPoint => 'Punto de recarga';
+
+  @override
+  String mobilityBikeStationsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estaciones de bici a menos de $meters m',
+      one: '1 estación de bici a menos de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityFreeSlots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anclajes libres',
+      one: '1 anclaje libre',
+      zero: 'Ningún anclaje libre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityChargingPointsWithin(int count, int meters) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntos de recarga a menos de $meters m',
+      one: '1 punto de recarga a menos de $meters m',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityNearbyPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntos de movilidad sostenible en la zona',
+      one: '1 punto de movilidad sostenible en la zona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilityDistance(int meters) {
+    return 'a $meters m';
+  }
+
+  @override
+  String mobilityBikeDetails(int electric, int mechanical, int slots) {
+    return '$electric eléctricas · $mechanical mecánicas · $slots anclajes';
+  }
+
+  @override
+  String mobilityChargerDetails(int available, int total) {
+    return '$available de $total conectores libres';
+  }
 }

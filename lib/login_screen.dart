@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/google_identity.dart';
 import 'data/user_data_sync.dart';
 import 'data/password_reset_api.dart';
 import 'forgot_password_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/google_sign_in_section.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -19,6 +21,7 @@ class LoginScreen extends StatefulWidget {
     this.userData,
     this.passwordResetApi,
     this.showForgotPassword = passwordResetAvailable,
+    this.googleIdentity,
   });
 
   final String? notice;
@@ -35,13 +38,17 @@ class LoginScreen extends StatefulWidget {
   /// backend ja envia el correu ([passwordResetAvailable]).
   final bool showForgotPassword;
 
+  /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
+  /// selector real si l'app té el client de Google; si no, no hi ha botó.
+  final GoogleIdentity? googleIdentity;
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -55,10 +62,11 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _resetNotice;
 
   Future<void> _openForgotPassword() async {
+    final identifier = _identifierController.text.trim();
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) => ForgotPasswordScreen(
-          initialEmail: _emailController.text,
+          initialEmail: identifier.contains('@') ? identifier : '',
           api: widget.passwordResetApi,
         ),
       ),
@@ -74,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _identifierController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -89,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       final result = await _authApi.login(
-        email: _emailController.text,
+        identifier: _identifierController.text,
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
@@ -101,6 +109,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _errorMessage = error.message;
+        // Compte bloquejat (tasca #325): no cal tornar a provar la contrasenya.
+        if (error.code == accountBlockedCode) _passwordController.clear();
         _isSubmitting = false;
       });
     } on Exception {
@@ -156,15 +166,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                       const SizedBox(height: 24),
                       TextFormField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
+                        controller: _identifierController,
+                        keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context).loginEmail,
-                          prefixIcon: const Icon(Icons.email_outlined),
+                          labelText: AppLocalizations.of(context)
+                              .loginIdentifier,
+                          prefixIcon: const Icon(Icons.person_outline),
                           border: const OutlineInputBorder(),
                         ),
-                        validator: (value) => AuthValidators.email(
+                        validator: (value) => AuthValidators.loginIdentifier(
                           value,
                           strings: AppLocalizations.of(context),
                         ),
@@ -214,7 +225,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       if (_errorMessage case final message?) ...[
                         const SizedBox(height: 16),
-                        _LoginError(message: message),
+                        _LoginError(
+                          message: message,
+                          blocked: message == 'i18n.authAccountBlocked',
+                        ),
                       ],
                       const SizedBox(height: 20),
                       FilledButton(
@@ -235,6 +249,17 @@ class _LoginScreenState extends State<LoginScreen> {
                               )
                             : Text(AppLocalizations.of(context).loginTitle),
                       ),
+                      // Tasca #315: només si l'app té el client de Google.
+                      GoogleSignInSection(
+                        identity: widget.googleIdentity,
+                        enabled: !_isSubmitting,
+                        authApi: _authApi,
+                        authSession: _authSession,
+                        userData: widget.userData,
+                        onSignedIn: () => Navigator.of(context).pop(true),
+                        onError: (message) =>
+                            setState(() => _errorMessage = message),
+                      ),
                     ],
                   ),
                 ),
@@ -248,13 +273,17 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 class _LoginError extends StatelessWidget {
-  const _LoginError({required this.message});
+  const _LoginError({required this.message, this.blocked = false});
 
   final String message;
+
+  /// Compte bloquejat per un administrador (tasca #325).
+  final bool blocked;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: blocked ? const ValueKey('login-account-blocked') : null,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: CaliuColors.red.withValues(alpha: 0.08),
@@ -264,7 +293,10 @@ class _LoginError extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.error_outline, color: CaliuColors.red),
+          Icon(
+            blocked ? Icons.block : Icons.error_outline,
+            color: CaliuColors.red,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

@@ -32,6 +32,7 @@ App mòbil **Flutter** de **Caliu**: mapa i agenda d’esdeveniments culturals a
 - **Cerca i filtres** (text, categories/chips, radi).
 - Parla amb el backend **només** per HTTP/JSON; contracte: OpenAPI del repo backend.
 - **Veure al mapa** des de la fitxa centra el mapa de Caliu en l’esdeveniment i obre la previsualització del marcador quan hi ha coordenades.
+- **Avís de medalles** (H.U #18): si un check-in nou desbloqueja medalles, la fitxa ho avisa amb un diàleg que permet obrir els Assoliments. El backend no diu quines medalles desbloqueja el check-in, així que l'app compara `GET /achievements` d'abans i de després. Si alguna consulta falla, el check-in funciona igual però sense avís.
 - **Afegir al calendari** obre un esborrany a Google Calendar amb el lloc i l’enllaç oficial, si estan disponibles. Si l’agenda només indica el dia, l’esborrany és de dia sencer. Si hi ha hora d’inici però falta la de fi, proposa una durada de 2 hores. Si l’interval dura 14 dies o més, proposa avui quan ja està en curs (segons el dia de Madrid), o el primer dia si encara no ha començat. En els intervals amb hora manté l’hora d’inici i proposa 2 hores, sense superar el final real de l’activitat. Les activitats llargues ja finalitzades no mostren el botó. S’utilitza `/calendar/render` per obrir l’esborrany a Android.
 
 El selector de radi de la cerca permet aplicar entre 1 i 50 km, d'1 en 1, des de la
@@ -82,6 +83,10 @@ MAPS_API_KEY=la_teva_clau_aqui
 
 3. Activa **Maps SDK for Android** a Google Cloud Console.
 4. `android/local.properties` està al `.gitignore`. No posis mai la clau al `AndroidManifest.xml`.
+
+## Login amb Google
+
+El botó «Continua amb Google» només surt si l'app es compila amb el client web de Google Cloud (`GOOGLE_WEB_CLIENT_ID`, el mateix del backend). Com configurar-lo per a web, Android i iOS: [`docs/google-login.md`](docs/google-login.md).
 
 ## Backend local
 
@@ -145,6 +150,8 @@ L'app final és **només Android**, però també es compila per a web perquè la
 - Fa servir l'API de Render (`https://caliu-api.onrender.com`).
 - Si no veus l'últim canvi: **Ctrl + Shift + R** (el navegador guarda la versió anterior uns minuts).
 
+**Panell d'administració:** https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/ (només comptes amb rol d'administrador; vegeu [docs/deploy-web.md](docs/deploy-web.md#5-panell-dadministració-web-hu-237)).
+
 ### En local
 
 Des de l'arrel del repo:
@@ -207,6 +214,7 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - El perfil es consulta i modifica amb `GET /users/me` i `PATCH /users/me` (només username). No s'utilitza cap ruta `/profile`.
 - Les preferències es consulten i substitueixen amb `GET`/`PUT /users/me/preferences`; el selector obté el catàleg de `GET /events/categories`.
 - Els preferits, les alertes, les preferències i el radi només es desen al backend (H.U #27). Al dispositiu només es guarden el token de sessió, l'idioma de l'app, si ja s'ha demanat el permís d'ubicació i si l'usuari vol usar la ubicació (`use_location`, a `shared_preferences`). Les implementacions simulades de preferits i alertes són a `test/support/favorites_mocks.dart` i només les fan servir els tests.
+- **Hi aniré** (H.U #17) es desa al backend (tasca #241): el botó de la fitxa fa `PUT`/`DELETE /events/{id}/going` i la pestanya del perfil llegeix `GET /users/me/going`. Si l'acte ja ha acabat o s'ha arxivat (409), el botó torna a l'estat anterior i ho explica. La versió simulada és a `test/support/going_mocks.dart`, només per als tests.
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
 - **Eliminar el compte** (H.U #33) demana dues confirmacions; a la segona cal escriure la contrasenya, que s'envia a `DELETE /users/me` com a `{ "password" }` (tasca #306 del backend; amb una contrasenya incorrecta respon 403 i es pot tornar a provar). Si el servidor respon 204, s'esborra el token i les dades del compte del dispositiu i l'app torna a Inici. Si falla, la sessió es manté i es mostra l'error.
 - Totes les peticions autenticades envien `Authorization: Bearer <token>`. Per ús públic, configura una URL HTTPS.
@@ -219,11 +227,14 @@ La graella mensual marca tots els dies de cada activitat; tocar un dia en
 mostra la llista i tocar un esdeveniment n'obre la fitxa. Els mesos, els dies
 i els estats buits segueixen l'idioma de l'app (ca/es/en).
 
-> **Avís:** de moment el calendari només mostra els **Preferits**. El «Hi aniré» encara fa servir `MockGoingApi` (en memòria) fins a la #241 i no arriba al backend; els textos diuen «Preferits i Hi aniré», però els «Hi aniré» no es guarden al servidor.
-
 El repositori consulta `GET /users/me/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD`
 amb el JWT de la sessió actual. El rang inclou `from` i exclou `to`, en
-`Europe/Madrid`, i la resposta és `{ items: [{ _id, title, startDate, endDate }] }`.
+`Europe/Madrid`, i la resposta és
+`{ items: [{ _id, title, startDate, endDate, sources? }] }`.
+El subtítol de cada acte indica **Preferits**, **Hi aniré** o tots dos segons
+`sources` (`favorite`, `going`). S'ignoren els valors desconeguts; si el camp
+falta, no és una llista o no conté cap origen reconegut, es manté el text
+genèric «Preferits i «Hi aniré»» per compatibilitat amb el backend antic.
 Els actes que travessen diversos dies es retallen al mes visible i es mostren
 un sol cop per dia. La fitxa consulta `GET /events/{id}` per carregar les dades
 completes. Si falta sessió es demana iniciar-la; els altres errors mostren una

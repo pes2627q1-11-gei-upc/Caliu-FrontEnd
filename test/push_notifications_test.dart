@@ -425,9 +425,7 @@ void main() {
       expect(setup.messaging.deletions, 1);
     });
 
-    test('of() conserva el servei de push injectat', () {
-      final setup = _Setup();
-      expect(UserDataSync.of(push: setup.service).push, same(setup.service));
+    test('of() només registra el dispositiu amb la instància de l\'app', () {
       expect(UserDataSync.of().push, same(PushNotificationService.shared));
     });
   });
