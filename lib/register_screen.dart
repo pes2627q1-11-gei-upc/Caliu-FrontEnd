@@ -1,16 +1,13 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
-import 'data/terms_url.dart';
 import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
-import 'widgets/terms_acceptance_field.dart';
+import 'widgets/terms_loading.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({
@@ -40,9 +37,9 @@ class RegisterScreen extends StatefulWidget {
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _RegisterScreenState extends State<RegisterScreen>
+    with TermsLoading<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _termsKey = GlobalKey<FormFieldState<bool>>();
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -56,67 +53,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscureConfirmation = true;
   String? _errorMessage;
 
-  /// Termes vigents (`GET /auth/terms`). Mentre no n'hi ha, no es poden
-  /// acceptar.
-  TermsInfo? _terms;
-  bool _termsFailed = false;
+  @override
+  AuthApi get termsApi => _authApi;
 
-  /// Versió que es va acceptar en marcar la casella; és la que s'envia.
-  String? _acceptedTermsVersion;
+  @override
+  Future<bool> Function(Uri url)? get termsUrlOpener => widget.openUrl;
 
   @override
   void initState() {
     super.initState();
-    _loadTerms();
-  }
-
-  Future<void> _loadTerms() async {
-    TermsInfo? terms;
-    try {
-      terms = await _authApi.fetchTerms();
-    } on AuthApiException {
-      terms = null;
-    }
-    if (!mounted) return;
-    setState(() {
-      _terms = terms;
-      _termsFailed = terms == null;
-      // Una versió diferent de l'acceptada s'ha de tornar a acceptar.
-      if (terms?.version != _acceptedTermsVersion) _rejectTerms();
-    });
-  }
-
-  void _retryTerms() {
-    setState(() => _termsFailed = false);
-    _loadTerms();
-  }
-
-  void _rejectTerms() {
-    _acceptedTermsVersion = null;
-    _termsKey.currentState?.didChange(false);
-  }
-
-  Future<void> _openTerms() async {
-    final terms = _terms;
-    // La pàgina en l'idioma de l'app: termes, terminos o terms (tasca #298).
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final page = terms == null
-        ? null
-        : localizedTermsUrl(terms.url, languageCode);
-    try {
-      final open =
-          widget.openUrl ??
-          (url) => launchUrl(url, mode: LaunchMode.externalApplication);
-      if (page != null && await open(page)) return;
-    } on PlatformException {
-      // El dispositiu no ha pogut obrir l'enllaç.
-    }
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context).registerTermsOpenError),
-      ),
-    );
+    loadTerms();
   }
 
   @override
@@ -131,7 +77,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _register() async {
     if (_isSubmitting) return;
     if (!_formKey.currentState!.validate()) return;
-    final acceptedTermsVersion = _acceptedTermsVersion;
+    final acceptedTermsVersion = this.acceptedTermsVersion;
     if (acceptedTermsVersion == null) {
       setState(() => _errorMessage = 'i18n.registerTermsRequired');
       return;
@@ -156,8 +102,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       if (error.code == termsVersionMismatchCode) {
         // Hi ha una versió nova: es carrega i s'ha de tornar a acceptar.
-        _rejectTerms();
-        _loadTerms();
+        rejectTerms();
+        loadTerms();
       }
       setState(() {
         _errorMessage = error.message;
@@ -299,31 +245,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          // Obligatòria (RGPD, H.U #29): sense acceptar-la, el formulari no
-          // valida i no es crea el compte (tasca #297).
           // Només es poden acceptar uns termes carregats: es desa quina versió.
-          TermsAcceptanceField(
-            key: _termsKey,
-            enabled: !_isSubmitting && _terms != null,
-            onChanged: (accepted) =>
-                _acceptedTermsVersion = accepted ? _terms?.version : null,
-            onOpenTerms: widget.onOpenTerms ?? _openTerms,
+          termsSection(
+            enabled: !_isSubmitting,
+            onOpenTerms: widget.onOpenTerms,
           ),
-          if (_termsFailed)
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    AppLocalizations.of(context).registerTermsUnavailable,
-                    style: const TextStyle(color: CaliuColors.red),
-                  ),
-                ),
-                TextButton(
-                  onPressed: _retryTerms,
-                  child: Text(AppLocalizations.of(context).registerTermsRetry),
-                ),
-              ],
-            ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),
             _RegistrationError(message: message),
