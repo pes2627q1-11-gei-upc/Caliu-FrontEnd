@@ -4,6 +4,7 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'data/avatar_controller.dart';
 import 'data/date_range_filter.dart';
 import 'data/event.dart';
 import 'data/event_count_preview.dart';
@@ -25,6 +26,7 @@ class SearchScreen extends StatefulWidget {
     this.api,
     this.localeController,
     this.favorites,
+    this.avatar,
     this.homeHeader,
     this.onOpenProfile,
     this.initialLocation,
@@ -41,6 +43,9 @@ class SearchScreen extends StatefulWidget {
 
   /// Per defecte, [FavoritesController.shared].
   final FavoritesController? favorites;
+
+  /// Foto de perfil. Per defecte, [AvatarController.shared].
+  final AvatarController? avatar;
 
   /// Contingut propi de la pàgina d'Inici (p. ex. les recomanacions) que es
   /// mostra damunt dels resultats. Només el passa la pestanya Inici: la cerca
@@ -60,6 +65,8 @@ class _SearchScreenState extends State<SearchScreen> {
   static const _selectorMinKm = 1.0;
   static const _selectorMaxKm = 50.0;
   late final EventsApi _api = widget.api ?? EventsApi();
+  late final AvatarController _avatar =
+      widget.avatar ?? AvatarController.shared;
   late final LocaleController _locales =
       widget.localeController ?? LocaleController.shared;
   late final SearchRadius _radius = widget.radius ?? SearchRadius();
@@ -1039,18 +1046,34 @@ class _SearchScreenState extends State<SearchScreen> {
       actions: [
         Padding(
           padding: const EdgeInsets.only(right: 20),
-          child: IconButton(
-            key: const ValueKey('home-profile-button'),
-            tooltip: strings.homeOpenProfile,
-            onPressed: widget.onOpenProfile,
-            style: IconButton.styleFrom(
-              fixedSize: const Size(48, 48),
-              backgroundColor: CaliuColors.red,
-              foregroundColor: CaliuColors.amber,
-              side: const BorderSide(color: CaliuColors.redSoft, width: 2),
-              shape: const CircleBorder(),
-            ),
-            icon: const Icon(Icons.person_outline),
+          child: ListenableBuilder(
+            listenable: _avatar,
+            builder: (context, _) {
+              final bytes = _avatar.bytes;
+              return IconButton(
+                key: const ValueKey('home-profile-button'),
+                tooltip: strings.homeOpenProfile,
+                onPressed: widget.onOpenProfile,
+                style: IconButton.styleFrom(
+                  fixedSize: const Size(48, 48),
+                  padding: bytes != null ? const EdgeInsets.all(2) : null,
+                  backgroundColor: CaliuColors.red,
+                  foregroundColor: CaliuColors.amber,
+                  side: const BorderSide(color: CaliuColors.redSoft, width: 2),
+                  shape: const CircleBorder(),
+                ),
+                icon: bytes != null
+                    ? ClipOval(
+                        child: Image.memory(
+                          bytes,
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : const Icon(Icons.person_outline),
+              );
+            },
           ),
         ),
       ],
