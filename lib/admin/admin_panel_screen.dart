@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../theme/caliu_colors.dart';
 import '../widgets/centered_message.dart';
 import 'admin_scope.dart';
+import 'admin_users_section.dart';
 
 /// Seccions del panell d'administració (H.U #237).
 enum AdminSection { summary, users, history }
@@ -37,6 +38,7 @@ class AdminPanelScreen extends StatefulWidget {
 /// Contingut per defecte de cada secció.
 Widget buildAdminSection(BuildContext context, AdminSection section) {
   return switch (section) {
+    AdminSection.users => const AdminUsersSection(),
     _ => _ComingSoon(section: section),
   };
 }

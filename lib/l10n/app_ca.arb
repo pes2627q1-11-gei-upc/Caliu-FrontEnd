@@ -2881,5 +2881,189 @@
         "type": "String"
       }
     }
+  },
+  "adminUsersSearchHint": "Cerca per nom d'usuari o correu",
+  "@adminUsersSearchHint": {
+    "description": "Panell d'administració, usuaris: pista del camp de cerca."
+  },
+  "adminUsersFilterAll": "Tots",
+  "@adminUsersFilterAll": {
+    "description": "Panell d'administració, usuaris: filtre sense estat."
+  },
+  "adminUsersFilterActive": "Actius",
+  "@adminUsersFilterActive": {
+    "description": "Panell d'administració, usuaris: filtre de comptes actius."
+  },
+  "adminUsersFilterBlocked": "Bloquejats",
+  "@adminUsersFilterBlocked": {
+    "description": "Panell d'administració, usuaris: filtre de comptes bloquejats."
+  },
+  "adminUsersTotal": "Resultats: {count}",
+  "@adminUsersTotal": {
+    "description": "Panell d'administració, usuaris: nombre de resultats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersEmpty": "Cap usuari coincideix amb la cerca.",
+  "@adminUsersEmpty": {
+    "description": "Panell d'administració, usuaris: cap resultat."
+  },
+  "adminUsersLoadError": "No s'han pogut carregar els usuaris.",
+  "@adminUsersLoadError": {
+    "description": "Panell d'administració, usuaris: error de càrrega."
+  },
+  "adminLoadMore": "Carrega'n més",
+  "@adminLoadMore": {
+    "description": "Panell d'administració: carregar la pàgina següent d'un llistat."
+  },
+  "adminUserStatusActive": "Actiu",
+  "@adminUserStatusActive": {
+    "description": "Panell d'administració: estat d'un compte actiu."
+  },
+  "adminUserStatusBlocked": "Bloquejat",
+  "@adminUserStatusBlocked": {
+    "description": "Panell d'administració: estat d'un compte bloquejat."
+  },
+  "adminUserRoleAdmin": "Administrador",
+  "@adminUserRoleAdmin": {
+    "description": "Panell d'administració: etiqueta d'un compte d'administrador."
+  },
+  "adminUserUnnamed": "Sense nom d'usuari",
+  "@adminUserUnnamed": {
+    "description": "Panell d'administració: compte sense nom d'usuari."
+  },
+  "adminUserBlockedReason": "Motiu: {reason}",
+  "@adminUserBlockedReason": {
+    "description": "Panell d'administració: motiu del bloqueig d'un compte.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserActions": "Accions",
+  "@adminUserActions": {
+    "description": "Panell d'administració: menú d'accions d'un usuari."
+  },
+  "adminActionWarn": "Envia un avís",
+  "@adminActionWarn": {
+    "description": "Panell d'administració: enviar un avís a un usuari."
+  },
+  "adminActionBlock": "Bloqueja",
+  "@adminActionBlock": {
+    "description": "Panell d'administració: bloquejar un usuari."
+  },
+  "adminActionUnblock": "Desbloqueja",
+  "@adminActionUnblock": {
+    "description": "Panell d'administració: desbloquejar un usuari."
+  },
+  "adminBlockTitle": "Vols bloquejar {user}?",
+  "@adminBlockTitle": {
+    "description": "Confirmació de bloqueig: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBlockMessage": "No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.",
+  "@adminBlockMessage": {
+    "description": "Confirmació de bloqueig: conseqüències."
+  },
+  "adminUnblockTitle": "Vols desbloquejar {user}?",
+  "@adminUnblockTitle": {
+    "description": "Desbloqueig: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockMessage": "Podrà tornar a iniciar sessió.",
+  "@adminUnblockMessage": {
+    "description": "Desbloqueig: explicació."
+  },
+  "adminWarnTitle": "Avís per a {user}",
+  "@adminWarnTitle": {
+    "description": "Enviar un avís: títol amb el nom de l'usuari.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarnMessage": "L'usuari el veurà la propera vegada que obri l'app.",
+  "@adminWarnMessage": {
+    "description": "Enviar un avís: explicació."
+  },
+  "adminReasonLabel": "Motiu",
+  "@adminReasonLabel": {
+    "description": "Bloqueig o desbloqueig: camp del motiu (obligatori)."
+  },
+  "adminWarningTextLabel": "Text de l'avís",
+  "@adminWarningTextLabel": {
+    "description": "Enviar un avís: camp del text."
+  },
+  "adminFieldRequired": "Aquest camp és obligatori.",
+  "@adminFieldRequired": {
+    "description": "Panell d'administració: camp obligatori buit."
+  },
+  "adminCancel": "Cancel·la",
+  "@adminCancel": {
+    "description": "Panell d'administració: cancel·lar una acció."
+  },
+  "adminSend": "Envia",
+  "@adminSend": {
+    "description": "Enviar un avís: botó de confirmació."
+  },
+  "adminBlockedDone": "S'ha bloquejat {user}.",
+  "@adminBlockedDone": {
+    "description": "Bloqueig fet.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockedDone": "S'ha desbloquejat {user}.",
+  "@adminUnblockedDone": {
+    "description": "Desbloqueig fet.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarningSent": "S'ha enviat l'avís a {user}.",
+  "@adminWarningSent": {
+    "description": "Avís enviat.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionError": "No s'ha pogut completar l'acció. Torna-ho a provar.",
+  "@adminActionError": {
+    "description": "Panell d'administració: error genèric d'una acció."
+  },
+  "adminAlreadyBlocked": "Aquest usuari ja estava bloquejat.",
+  "@adminAlreadyBlocked": {
+    "description": "Bloqueig: el compte ja estava bloquejat (409)."
+  },
+  "adminNotBlocked": "Aquest usuari ja no estava bloquejat.",
+  "@adminNotBlocked": {
+    "description": "Desbloqueig: el compte no estava bloquejat (409)."
+  },
+  "adminCannotBlockAdmin": "No es pot bloquejar un administrador.",
+  "@adminCannotBlockAdmin": {
+    "description": "Bloqueig: no es pot bloquejar un administrador (409)."
+  },
+  "adminUserNotFound": "Aquest usuari ja no existeix.",
+  "@adminUserNotFound": {
+    "description": "Panell d'administració: l'usuari ja no existeix (404)."
   }
 }

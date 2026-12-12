@@ -2362,4 +2362,132 @@ class AppLocalizationsEs extends AppLocalizations {
   String adminSignedInAs(String username) {
     return 'Sesión de $username';
   }
+
+  @override
+  String get adminUsersSearchHint => 'Busca por nombre de usuario o correo';
+
+  @override
+  String get adminUsersFilterAll => 'Todos';
+
+  @override
+  String get adminUsersFilterActive => 'Activos';
+
+  @override
+  String get adminUsersFilterBlocked => 'Bloqueados';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Resultados: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'Ningún usuario coincide con la búsqueda.';
+
+  @override
+  String get adminUsersLoadError => 'No se han podido cargar los usuarios.';
+
+  @override
+  String get adminLoadMore => 'Cargar más';
+
+  @override
+  String get adminUserStatusActive => 'Activo';
+
+  @override
+  String get adminUserStatusBlocked => 'Bloqueado';
+
+  @override
+  String get adminUserRoleAdmin => 'Administrador';
+
+  @override
+  String get adminUserUnnamed => 'Sin nombre de usuario';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Acciones';
+
+  @override
+  String get adminActionWarn => 'Enviar un aviso';
+
+  @override
+  String get adminActionBlock => 'Bloquear';
+
+  @override
+  String get adminActionUnblock => 'Desbloquear';
+
+  @override
+  String adminBlockTitle(String user) {
+    return '¿Quieres bloquear a $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'No podrá iniciar sesión y se cerrarán todas sus sesiones. Podrás desbloquearlo más adelante.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return '¿Quieres desbloquear a $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'Podrá volver a iniciar sesión.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Aviso para $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'El usuario lo verá la próxima vez que abra la app.';
+
+  @override
+  String get adminReasonLabel => 'Motivo';
+
+  @override
+  String get adminWarningTextLabel => 'Texto del aviso';
+
+  @override
+  String get adminFieldRequired => 'Este campo es obligatorio.';
+
+  @override
+  String get adminCancel => 'Cancelar';
+
+  @override
+  String get adminSend => 'Enviar';
+
+  @override
+  String adminBlockedDone(String user) {
+    return 'Se ha bloqueado a $user.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return 'Se ha desbloqueado a $user.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'Se ha enviado el aviso a $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'No se ha podido completar la acción. Vuelve a intentarlo.';
+
+  @override
+  String get adminAlreadyBlocked => 'Este usuario ya estaba bloqueado.';
+
+  @override
+  String get adminNotBlocked => 'Este usuario ya no estaba bloqueado.';
+
+  @override
+  String get adminCannotBlockAdmin =>
+      'No se puede bloquear a un administrador.';
+
+  @override
+  String get adminUserNotFound => 'Este usuario ya no existe.';
 }

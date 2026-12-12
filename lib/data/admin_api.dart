@@ -1,0 +1,301 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../config.dart';
+import 'auth_session.dart';
+
+/// Mida de pàgina dels llistats del panell (el backend n'admet fins a 50).
+const adminPageSize = 20;
+
+/// Error d'un endpoint d'administració.
+///
+/// [statusCode] és null si no s'ha arribat a tenir resposta (xarxa, temps
+/// d'espera) o si la resposta no té el format esperat. [code] és el codi
+/// d'error del backend (p. ex. `USER_ALREADY_BLOCKED`).
+class AdminApiException implements Exception {
+  const AdminApiException({this.statusCode, this.code});
+
+  final int? statusCode;
+  final String? code;
+
+  /// La sessió ja no és vàlida (401) o el compte ha deixat de ser
+  /// administrador (403): cal tornar a comprovar l'accés al panell.
+  bool get accessLost => statusCode == 401 || statusCode == 403;
+
+  @override
+  String toString() => 'AdminApiException($statusCode, $code)';
+}
+
+/// Una pàgina d'un llistat del panell (`{ items, page, limit, total }`).
+class AdminPage<T> {
+  const AdminPage({
+    required this.items,
+    required this.page,
+    required this.limit,
+    required this.total,
+  });
+
+  final List<T> items;
+  final int page;
+  final int limit;
+  final int total;
+
+  /// Si queden elements per carregar després d'aquesta pàgina.
+  bool get hasMore => page * limit < total;
+}
+
+enum AdminUserStatus { active, blocked }
+
+/// Usuari al llistat del panell (`GET /admin/users`, tasca #332 del backend).
+class AdminUser {
+  const AdminUser({
+    required this.id,
+    required this.email,
+    this.username,
+    this.isAdmin = false,
+    this.status = AdminUserStatus.active,
+    this.blockReason,
+    this.blockedAt,
+    this.createdAt,
+  });
+
+  final String id;
+  final String email;
+
+  /// Null si el compte encara no ha triat nom d'usuari.
+  final String? username;
+  final bool isAdmin;
+  final AdminUserStatus status;
+  final String? blockReason;
+  final DateTime? blockedAt;
+  final DateTime? createdAt;
+
+  bool get isBlocked => status == AdminUserStatus.blocked;
+
+  /// Com s'anomena l'usuari al panell: `@username` o, si no en té, el correu.
+  String get displayName => username == null ? email : '@$username';
+
+  AdminUser blocked({required String reason, DateTime? at}) => AdminUser(
+    id: id,
+    email: email,
+    username: username,
+    isAdmin: isAdmin,
+    status: AdminUserStatus.blocked,
+    blockReason: reason,
+    blockedAt: at ?? DateTime.now(),
+    createdAt: createdAt,
+  );
+
+  AdminUser unblocked() => AdminUser(
+    id: id,
+    email: email,
+    username: username,
+    isAdmin: isAdmin,
+    createdAt: createdAt,
+  );
+
+  /// Null si falta l'id o el correu: aquest usuari no es pot mostrar.
+  static AdminUser? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final id = json['id'];
+    final email = json['email'];
+    if (id is! String || id.isEmpty || email is! String) return null;
+    final username = json['username'];
+    final block = json['block'];
+    final blocked =
+        json['status'] == 'blocked' || block is Map<String, dynamic>;
+    return AdminUser(
+      id: id,
+      email: email,
+      username: username is String && username.isNotEmpty ? username : null,
+      isAdmin: json['role'] == 'admin',
+      status: blocked ? AdminUserStatus.blocked : AdminUserStatus.active,
+      blockReason: block is Map<String, dynamic> && block['reason'] is String
+          ? block['reason'] as String
+          : null,
+      blockedAt: block is Map<String, dynamic>
+          ? parseAdminDate(block['at'])
+          : null,
+      createdAt: parseAdminDate(json['createdAt']),
+    );
+  }
+}
+
+/// Data ISO del backend en hora local; null si no n'és una.
+DateTime? parseAdminDate(Object? value) =>
+    value is String ? DateTime.tryParse(value)?.toLocal() : null;
+
+/// Endpoints del panell d'administració (H.U #237). Tots exigeixen sessió
+/// d'un compte d'administrador: sense, responen 401 o 403.
+abstract interface class AdminApi {
+  /// Usuaris dels més nous als més antics, amb cerca parcial per nom o correu
+  /// i filtre per estat (`GET /admin/users`).
+  Future<AdminPage<AdminUser>> fetchUsers({
+    String? query,
+    AdminUserStatus? status,
+    int page = 1,
+    int limit = adminPageSize,
+  });
+
+  /// `POST /admin/users/{id}/block` amb el motiu (obligatori, fins a 500).
+  Future<void> blockUser(String userId, {required String reason});
+
+  /// `POST /admin/users/{id}/unblock` amb el motiu (obligatori, fins a 500).
+  Future<void> unblockUser(String userId, {required String reason});
+
+  /// `POST /users/{id}/warnings`: avís que l'usuari veurà en obrir l'app.
+  Future<void> sendWarning(String userId, {required String text});
+}
+
+/// Instància que fa servir l'app: els endpoints reals del backend.
+AdminApi createAdminApi({AuthSessionStore? session}) =>
+    HttpAdminApi(session: session);
+
+/// Longitud màxima del motiu d'un bloqueig o desbloqueig (backend #322).
+const adminReasonMaxLength = 500;
+
+/// Longitud màxima del text d'un avís (backend #323).
+const adminWarningMaxLength = 1000;
+
+class HttpAdminApi implements AdminApi {
+  HttpAdminApi({
+    http.Client? client,
+    String? baseUrl,
+    AuthSessionStore? session,
+  }) : _client = client ?? http.Client(),
+       _baseUrl = baseUrl ?? apiBaseUrl,
+       _session = session ?? AuthSession();
+
+  final http.Client _client;
+  final String _baseUrl;
+  final AuthSessionStore _session;
+
+  static const _timeout = Duration(seconds: 15);
+
+  @override
+  Future<AdminPage<AdminUser>> fetchUsers({
+    String? query,
+    AdminUserStatus? status,
+    int page = 1,
+    int limit = adminPageSize,
+  }) async {
+    final q = query?.trim() ?? '';
+    final json = await getJson('/admin/users', {
+      if (q.isNotEmpty) 'q': q,
+      if (status != null) 'status': status.name,
+      'page': '$page',
+      'limit': '$limit',
+    });
+    return parsePage(json, AdminUser.fromJson, page: page, limit: limit);
+  }
+
+  @override
+  Future<void> blockUser(String userId, {required String reason}) => _moderate(
+    '/admin/users/${Uri.encodeComponent(userId)}/block',
+    {'reason': reason.trim()},
+  );
+
+  @override
+  Future<void> unblockUser(String userId, {required String reason}) =>
+      _moderate('/admin/users/${Uri.encodeComponent(userId)}/unblock', {
+        'reason': reason.trim(),
+      });
+
+  @override
+  Future<void> sendWarning(String userId, {required String text}) async {
+    final response = await send(
+      'POST',
+      '/users/${Uri.encodeComponent(userId)}/warnings',
+      body: {'text': text.trim()},
+    );
+    // El backend respon 404 sense cos si l'usuari no existeix.
+    if (response.statusCode == 404) {
+      throw const AdminApiException(statusCode: 404, code: 'USER_NOT_FOUND');
+    }
+    requireStatus(response, 201);
+  }
+
+  Future<void> _moderate(String path, Map<String, String> body) async {
+    final response = await send('POST', path, body: body);
+    requireStatus(response, 200);
+  }
+
+  /// `GET` d'un endpoint d'administració que respon un objecte JSON.
+  Future<Map<String, dynamic>> getJson(
+    String path,
+    Map<String, String> query,
+  ) async {
+    final uri = Uri(path: path, queryParameters: query.isEmpty ? null : query);
+    final response = await send('GET', uri.toString());
+    requireStatus(response, 200);
+    try {
+      final decoded = jsonDecode(response.body);
+      if (decoded is Map<String, dynamic>) return decoded;
+    } on FormatException {
+      // Es tracta com qualsevol altre format inesperat.
+    }
+    throw const AdminApiException();
+  }
+
+  /// Petició autenticada amb el token desat. Sense token, es comporta com un
+  /// 401 del backend.
+  Future<http.Response> send(String method, String path, {Object? body}) async {
+    final String? token;
+    try {
+      token = await _session.readToken();
+    } on Exception {
+      throw const AdminApiException(statusCode: 401);
+    }
+    if (token == null) throw const AdminApiException(statusCode: 401);
+    final uri = Uri.parse('$_baseUrl$path');
+    final headers = {
+      'authorization': 'Bearer $token',
+      if (body != null) 'content-type': 'application/json',
+    };
+    try {
+      final request = method == 'GET'
+          ? _client.get(uri, headers: headers)
+          : _client.post(uri, headers: headers, body: jsonEncode(body));
+      return await request.timeout(_timeout);
+    } on Exception {
+      throw const AdminApiException();
+    }
+  }
+
+  void requireStatus(http.Response response, int expected) {
+    if (response.statusCode == expected) return;
+    String? code;
+    try {
+      final decoded = jsonDecode(response.body);
+      if (decoded is Map<String, dynamic> && decoded['code'] is String) {
+        code = decoded['code'] as String;
+      }
+    } on FormatException {
+      code = null;
+    }
+    throw AdminApiException(statusCode: response.statusCode, code: code);
+  }
+}
+
+/// Converteix `{ items, page, limit, total }`; els elements que no tenen el
+/// format esperat es descarten.
+AdminPage<T> parsePage<T>(
+  Map<String, dynamic> json,
+  T? Function(Object? item) parse, {
+  required int page,
+  required int limit,
+}) {
+  final items = json['items'];
+  final total = json['total'];
+  if (items is! List || total is! num) throw const AdminApiException();
+  final pageValue = json['page'];
+  final limitValue = json['limit'];
+  return AdminPage(
+    items: List.unmodifiable(items.map(parse).whereType<T>()),
+    page: pageValue is num ? pageValue.toInt() : page,
+    limit: limitValue is num ? limitValue.toInt() : limit,
+    total: total.toInt(),
+  );
+}

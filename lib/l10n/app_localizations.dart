@@ -3918,6 +3918,222 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Sessió de {username}'**
   String adminSignedInAs(String username);
+
+  /// Panell d'administració, usuaris: pista del camp de cerca.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca per nom d\'usuari o correu'**
+  String get adminUsersSearchHint;
+
+  /// Panell d'administració, usuaris: filtre sense estat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tots'**
+  String get adminUsersFilterAll;
+
+  /// Panell d'administració, usuaris: filtre de comptes actius.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actius'**
+  String get adminUsersFilterActive;
+
+  /// Panell d'administració, usuaris: filtre de comptes bloquejats.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejats'**
+  String get adminUsersFilterBlocked;
+
+  /// Panell d'administració, usuaris: nombre de resultats.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resultats: {count}'**
+  String adminUsersTotal(int count);
+
+  /// Panell d'administració, usuaris: cap resultat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cap usuari coincideix amb la cerca.'**
+  String get adminUsersEmpty;
+
+  /// Panell d'administració, usuaris: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar els usuaris.'**
+  String get adminUsersLoadError;
+
+  /// Panell d'administració: carregar la pàgina següent d'un llistat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Carrega\'n més'**
+  String get adminLoadMore;
+
+  /// Panell d'administració: estat d'un compte actiu.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actiu'**
+  String get adminUserStatusActive;
+
+  /// Panell d'administració: estat d'un compte bloquejat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloquejat'**
+  String get adminUserStatusBlocked;
+
+  /// Panell d'administració: etiqueta d'un compte d'administrador.
+  ///
+  /// In ca, this message translates to:
+  /// **'Administrador'**
+  String get adminUserRoleAdmin;
+
+  /// Panell d'administració: compte sense nom d'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sense nom d\'usuari'**
+  String get adminUserUnnamed;
+
+  /// Panell d'administració: motiu del bloqueig d'un compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Motiu: {reason}'**
+  String adminUserBlockedReason(String reason);
+
+  /// Panell d'administració: menú d'accions d'un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accions'**
+  String get adminUserActions;
+
+  /// Panell d'administració: enviar un avís a un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia un avís'**
+  String get adminActionWarn;
+
+  /// Panell d'administració: bloquejar un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Bloqueja'**
+  String get adminActionBlock;
+
+  /// Panell d'administració: desbloquejar un usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desbloqueja'**
+  String get adminActionUnblock;
+
+  /// Confirmació de bloqueig: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols bloquejar {user}?'**
+  String adminBlockTitle(String user);
+
+  /// Confirmació de bloqueig: conseqüències.
+  ///
+  /// In ca, this message translates to:
+  /// **'No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.'**
+  String get adminBlockMessage;
+
+  /// Desbloqueig: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols desbloquejar {user}?'**
+  String adminUnblockTitle(String user);
+
+  /// Desbloqueig: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Podrà tornar a iniciar sessió.'**
+  String get adminUnblockMessage;
+
+  /// Enviar un avís: títol amb el nom de l'usuari.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avís per a {user}'**
+  String adminWarnTitle(String user);
+
+  /// Enviar un avís: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'usuari el veurà la propera vegada que obri l\'app.'**
+  String get adminWarnMessage;
+
+  /// Bloqueig o desbloqueig: camp del motiu (obligatori).
+  ///
+  /// In ca, this message translates to:
+  /// **'Motiu'**
+  String get adminReasonLabel;
+
+  /// Enviar un avís: camp del text.
+  ///
+  /// In ca, this message translates to:
+  /// **'Text de l\'avís'**
+  String get adminWarningTextLabel;
+
+  /// Panell d'administració: camp obligatori buit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest camp és obligatori.'**
+  String get adminFieldRequired;
+
+  /// Panell d'administració: cancel·lar una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·la'**
+  String get adminCancel;
+
+  /// Enviar un avís: botó de confirmació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia'**
+  String get adminSend;
+
+  /// Bloqueig fet.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha bloquejat {user}.'**
+  String adminBlockedDone(String user);
+
+  /// Desbloqueig fet.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha desbloquejat {user}.'**
+  String adminUnblockedDone(String user);
+
+  /// Avís enviat.
+  ///
+  /// In ca, this message translates to:
+  /// **'S\'ha enviat l\'avís a {user}.'**
+  String adminWarningSent(String user);
+
+  /// Panell d'administració: error genèric d'una acció.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut completar l\'acció. Torna-ho a provar.'**
+  String get adminActionError;
+
+  /// Bloqueig: el compte ja estava bloquejat (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja estava bloquejat.'**
+  String get adminAlreadyBlocked;
+
+  /// Desbloqueig: el compte no estava bloquejat (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja no estava bloquejat.'**
+  String get adminNotBlocked;
+
+  /// Bloqueig: no es pot bloquejar un administrador (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'No es pot bloquejar un administrador.'**
+  String get adminCannotBlockAdmin;
+
+  /// Panell d'administració: l'usuari ja no existeix (404).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest usuari ja no existeix.'**
+  String get adminUserNotFound;
 }
 
 class _AppLocalizationsDelegate

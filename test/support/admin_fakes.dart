@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:caliu/data/admin_api.dart';
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:http/http.dart' as http;
@@ -46,3 +47,81 @@ AuthApi fakeAuthApi(http.Response Function() me, {List<String>? calls}) =>
         return me();
       }),
     );
+
+/// [AdminApi] en memòria: filtra [users] com el backend i registra les crides.
+class FakeAdminApi implements AdminApi {
+  FakeAdminApi({List<AdminUser>? users}) : users = [...?users];
+
+  List<AdminUser> users;
+  final calls = <String>[];
+
+  /// Error que llançarà la propera crida (i després s'esborra).
+  AdminApiException? nextError;
+
+  void _maybeFail() {
+    final error = nextError;
+    if (error == null) return;
+    nextError = null;
+    throw error;
+  }
+
+  @override
+  Future<AdminPage<AdminUser>> fetchUsers({
+    String? query,
+    AdminUserStatus? status,
+    int page = 1,
+    int limit = adminPageSize,
+  }) async {
+    calls.add('users q=${query ?? ''} status=${status?.name} page=$page');
+    _maybeFail();
+    final q = (query ?? '').trim().toLowerCase();
+    final matching = users
+        .where(
+          (u) =>
+              q.isEmpty ||
+              (u.username ?? '').toLowerCase().contains(q) ||
+              u.email.toLowerCase().contains(q),
+        )
+        .where((u) => status == null || u.status == status)
+        .toList();
+    return AdminPage(
+      items: matching.skip((page - 1) * limit).take(limit).toList(),
+      page: page,
+      limit: limit,
+      total: matching.length,
+    );
+  }
+
+  @override
+  Future<void> blockUser(String userId, {required String reason}) async {
+    calls.add('block $userId $reason');
+    _maybeFail();
+  }
+
+  @override
+  Future<void> unblockUser(String userId, {required String reason}) async {
+    calls.add('unblock $userId $reason');
+    _maybeFail();
+  }
+
+  @override
+  Future<void> sendWarning(String userId, {required String text}) async {
+    calls.add('warn $userId $text');
+    _maybeFail();
+  }
+}
+
+/// Usuari de prova per al llistat del panell.
+AdminUser adminUser(
+  String username, {
+  bool blocked = false,
+  bool isAdmin = false,
+  String? reason,
+}) => AdminUser(
+  id: 'id-$username',
+  username: username,
+  email: '$username@caliu.cat',
+  isAdmin: isAdmin,
+  status: blocked ? AdminUserStatus.blocked : AdminUserStatus.active,
+  blockReason: reason,
+);

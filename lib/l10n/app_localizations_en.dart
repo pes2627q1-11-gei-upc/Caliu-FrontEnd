@@ -2328,4 +2328,131 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminSignedInAs(String username) {
     return 'Signed in as $username';
   }
+
+  @override
+  String get adminUsersSearchHint => 'Search by username or email';
+
+  @override
+  String get adminUsersFilterAll => 'All';
+
+  @override
+  String get adminUsersFilterActive => 'Active';
+
+  @override
+  String get adminUsersFilterBlocked => 'Blocked';
+
+  @override
+  String adminUsersTotal(int count) {
+    return 'Results: $count';
+  }
+
+  @override
+  String get adminUsersEmpty => 'No users match your search.';
+
+  @override
+  String get adminUsersLoadError => 'Couldn\'t load the users.';
+
+  @override
+  String get adminLoadMore => 'Load more';
+
+  @override
+  String get adminUserStatusActive => 'Active';
+
+  @override
+  String get adminUserStatusBlocked => 'Blocked';
+
+  @override
+  String get adminUserRoleAdmin => 'Admin';
+
+  @override
+  String get adminUserUnnamed => 'No username';
+
+  @override
+  String adminUserBlockedReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get adminUserActions => 'Actions';
+
+  @override
+  String get adminActionWarn => 'Send a warning';
+
+  @override
+  String get adminActionBlock => 'Block';
+
+  @override
+  String get adminActionUnblock => 'Unblock';
+
+  @override
+  String adminBlockTitle(String user) {
+    return 'Block $user?';
+  }
+
+  @override
+  String get adminBlockMessage =>
+      'They won\'t be able to sign in and all their sessions will be closed. You can unblock them later.';
+
+  @override
+  String adminUnblockTitle(String user) {
+    return 'Unblock $user?';
+  }
+
+  @override
+  String get adminUnblockMessage => 'They\'ll be able to sign in again.';
+
+  @override
+  String adminWarnTitle(String user) {
+    return 'Warning for $user';
+  }
+
+  @override
+  String get adminWarnMessage =>
+      'They\'ll see it the next time they open the app.';
+
+  @override
+  String get adminReasonLabel => 'Reason';
+
+  @override
+  String get adminWarningTextLabel => 'Warning text';
+
+  @override
+  String get adminFieldRequired => 'This field is required.';
+
+  @override
+  String get adminCancel => 'Cancel';
+
+  @override
+  String get adminSend => 'Send';
+
+  @override
+  String adminBlockedDone(String user) {
+    return '$user has been blocked.';
+  }
+
+  @override
+  String adminUnblockedDone(String user) {
+    return '$user has been unblocked.';
+  }
+
+  @override
+  String adminWarningSent(String user) {
+    return 'Warning sent to $user.';
+  }
+
+  @override
+  String get adminActionError =>
+      'Couldn\'t complete the action. Please try again.';
+
+  @override
+  String get adminAlreadyBlocked => 'This user was already blocked.';
+
+  @override
+  String get adminNotBlocked => 'This user wasn\'t blocked anymore.';
+
+  @override
+  String get adminCannotBlockAdmin => 'Admins can\'t be blocked.';
+
+  @override
+  String get adminUserNotFound => 'This user no longer exists.';
 }
