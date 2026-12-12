@@ -448,6 +448,7 @@ void main() {
 
       expect(find.text('o'), findsOneWidget);
       await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continua amb Google'));
       await tester.pumpAndSettle();
 
@@ -464,6 +465,7 @@ void main() {
       );
 
       await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continua amb Google'));
       await tester.pumpAndSettle();
 
