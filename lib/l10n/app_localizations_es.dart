@@ -10,6 +10,15 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get homeSearchHint => 'Busca eventos, lugares';
+
+  @override
+  String get homeOpenProfile => 'Abrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Borrar la búsqueda';
+
+  @override
   String get notificationSettingsTitle => 'Notificaciones';
 
   @override
@@ -491,6 +500,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventFree => 'Gratis';
+
+  @override
+  String get eventFinished => 'Finalizado';
+
+  @override
+  String get eventFinishedNotice => 'Este evento ya ha terminado.';
 
   @override
   String get eventLoadError => 'Error al cargar el evento';
@@ -1996,6 +2011,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goingLoadError => 'No se han podido cargar tus planes';
 
   @override
+  String get goingNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get goingEventNotFound => 'Este evento ya no existe';
+
+  @override
+  String get goingEventEnded => 'Este evento ya ha terminado o se ha archivado';
+
+  @override
   String get goingEmptyTitle => 'Todavía no tienes ningún plan';
 
   @override
@@ -2076,6 +2101,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checkInConfirmed => '¡Asistencia confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¡Has conseguido $count medallas!',
+      one: '¡Has conseguido una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Ver logros';
+
+  @override
+  String get achievementUnlockedClose => 'Cerrar';
 
   @override
   String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
@@ -2256,6 +2298,81 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opciones del mensaje';
+
+  @override
+  String get pendingWarningTitle => 'Aviso del equipo de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviado el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entendido';
+
+  @override
+  String get loginIdentifier => 'Nombre de usuario o correo';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nombre de usuario o correo es obligatorio.';
+
+  @override
+  String get authIncorrectCredentials => 'Credenciales incorrectas';
+
+  @override
+  String get googleUsernameTitle => 'Elige tu nombre de usuario';
+
+  @override
+  String get googleUsernameIntro =>
+      'Es la primera vez que entras con Google. Elige el nombre con el que te verán los demás usuarios y acepta los términos.';
+
+  @override
+  String get googleUsernameSubmit => 'Crear la cuenta';
+
+  @override
+  String get googleLinkTitle => 'Ya tienes una cuenta con este correo';
+
+  @override
+  String get googleLinkBody =>
+      'Escribe la contraseña de tu cuenta de Caliu para vincularla con Google. Después podrás entrar de las dos maneras.';
+
+  @override
+  String get googleLinkSubmit => 'Vincular';
+
+  @override
+  String get googleSignInFailed =>
+      'No se ha podido iniciar sesión con Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleTokenRejected =>
+      'No se ha podido confirmar la cuenta de Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleUnavailable =>
+      'El acceso con Google no está disponible ahora mismo.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contraseña no es correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Elige un nombre de usuario para crear la cuenta.';
+
+  @override
+  String get authAccountBlocked =>
+      'Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.';
+
+  @override
+  String get googleContinue => 'Continuar con Google';
+
+  @override
+  String get loginOr => 'o';
 
   @override
   String get mobilityTitle => 'CÓMO LLEGAR';

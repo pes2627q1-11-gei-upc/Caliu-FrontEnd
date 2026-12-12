@@ -10,6 +10,15 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String get homeSearchHint => 'Cerca esdeveniments, llocs';
+
+  @override
+  String get homeOpenProfile => 'Obrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Esborrar la cerca';
+
+  @override
   String get notificationSettingsTitle => 'Notificacions';
 
   @override
@@ -490,6 +499,12 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventFree => 'Gratuït';
+
+  @override
+  String get eventFinished => 'Finalitzat';
+
+  @override
+  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
 
   @override
   String get eventLoadError => 'Error carregant l\'esdeveniment';
@@ -2006,6 +2021,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get goingLoadError => 'No s\'han pogut carregar els teus plans';
 
   @override
+  String get goingNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get goingEventNotFound => 'Aquest esdeveniment ja no existeix';
+
+  @override
+  String get goingEventEnded =>
+      'Aquest esdeveniment ja ha acabat o s\'ha arxivat';
+
+  @override
   String get goingEmptyTitle => 'Encara no tens cap pla';
 
   @override
@@ -2085,6 +2111,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has aconseguit $count medalles!',
+      one: 'Has aconseguit una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Veure assoliments';
+
+  @override
+  String get achievementUnlockedClose => 'Tancar';
 
   @override
   String get checkInAlreadyConfirmed =>
@@ -2266,6 +2309,81 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opcions del missatge';
+
+  @override
+  String get pendingWarningTitle => 'Avís de l\'equip de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviat el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entesos';
+
+  @override
+  String get loginIdentifier => 'Nom d’usuari o correu';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nom d’usuari o correu és obligatori.';
+
+  @override
+  String get authIncorrectCredentials => 'Credencials incorrectes';
+
+  @override
+  String get googleUsernameTitle => 'Tria el teu nom d\'usuari';
+
+  @override
+  String get googleUsernameIntro =>
+      'És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.';
+
+  @override
+  String get googleUsernameSubmit => 'Crea el compte';
+
+  @override
+  String get googleLinkTitle => 'Ja tens un compte amb aquest correu';
+
+  @override
+  String get googleLinkBody =>
+      'Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.';
+
+  @override
+  String get googleLinkSubmit => 'Vincula';
+
+  @override
+  String get googleSignInFailed =>
+      'No s\'ha pogut iniciar sessió amb Google. Torna-ho a provar.';
+
+  @override
+  String get googleTokenRejected =>
+      'No s\'ha pogut confirmar el compte de Google. Torna-ho a provar.';
+
+  @override
+  String get googleUnavailable =>
+      'L\'accés amb Google no està disponible ara mateix.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contrasenya no és correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Tria un nom d\'usuari per crear el compte.';
+
+  @override
+  String get authAccountBlocked =>
+      'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.';
+
+  @override
+  String get googleContinue => 'Continua amb Google';
+
+  @override
+  String get loginOr => 'o';
 
   @override
   String get mobilityTitle => 'COM ARRIBAR-HI';

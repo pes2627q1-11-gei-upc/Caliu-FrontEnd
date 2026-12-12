@@ -6,6 +6,7 @@ import 'package:caliu/data/calendar_api.dart';
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/profile_screen.dart';
+import 'package:caliu/widgets/event_list_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -57,6 +58,31 @@ Finder _marker(int day) => find.byKey(
 );
 
 void main() {
+  testWidgets(
+    'manté el placeholder dels actes sense images o amb images buit',
+    (tester) async {
+      await _pump(
+        tester,
+        _api(
+          (_) async => calendarResponse([
+            calendarConcert,
+            {...calendarExhibition, 'images': <String>[]},
+          ]),
+        ),
+      );
+      final tiles = find.byType(EventListTile);
+      expect(tiles, findsNWidgets(2));
+      expect(
+        find.descendant(of: tiles, matching: find.byIcon(Icons.event)),
+        findsNWidgets(2),
+      );
+      expect(
+        find.descendant(of: tiles, matching: find.byType(Image)),
+        findsNothing,
+      );
+    },
+  );
+
   testWidgets('#329: marca els dies, inclosos actes de diversos dies', (
     tester,
   ) async {

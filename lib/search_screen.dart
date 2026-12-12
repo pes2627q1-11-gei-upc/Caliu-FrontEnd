@@ -2,6 +2,7 @@ import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/localized_formats.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'data/date_range_filter.dart';
 import 'data/event.dart';
@@ -13,6 +14,7 @@ import 'data/locale_controller.dart';
 import 'data/search_radius.dart';
 import 'event_detail_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/caliu_search_field.dart';
 import 'widgets/event_list_tile.dart';
 import 'widgets/favorite_button.dart';
 
@@ -24,6 +26,7 @@ class SearchScreen extends StatefulWidget {
     this.localeController,
     this.favorites,
     this.homeHeader,
+    this.onOpenProfile,
     this.initialLocation,
   });
 
@@ -44,6 +47,9 @@ class SearchScreen extends StatefulWidget {
   /// que s'obre des del mapa no en té. S'amaga quan hi ha una cerca aplicada
   /// (text o filtres) per deixar tot l'espai als resultats.
   final Widget? homeHeader;
+
+  /// Obre la pestanya de perfil existent des de la capçalera d'Inici.
+  final VoidCallback? onOpenProfile;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -938,8 +944,7 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildSearchBar({bool home = false}) {
     final activeFilters =
         _selectedCategories.length +
         (_comarcaController.text.trim().isEmpty ? 0 : 1) +
@@ -947,50 +952,145 @@ class _SearchScreenState extends State<SearchScreen> {
         (_radius.radiusKm == null ? 0 : 1) +
         (_radius.price == null ? 0 : 1);
 
-    return Scaffold(
-      backgroundColor: CaliuColors.beige,
-      appBar: AppBar(
-        backgroundColor: CaliuColors.maroon,
-        foregroundColor: Colors.white,
-        title: Text(AppLocalizations.of(context).searchTitle),
+    return SearchBar(
+      controller: _searchController,
+      hintText: home
+          ? AppLocalizations.of(context).homeSearchHint
+          : AppLocalizations.of(context).searchHint,
+      backgroundColor: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.backgroundColor)
+          : null,
+      elevation: home ? const WidgetStatePropertyAll(0) : null,
+      shape: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.shape)
+          : null,
+      side: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.borderSide)
+          : null,
+      textStyle: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.textStyle)
+          : null,
+      hintStyle: home
+          ? WidgetStatePropertyAll(CaliuSearchFieldStyle.hintStyle)
+          : null,
+      leading: home ? CaliuSearchFieldStyle.leading : const Icon(Icons.search),
+      trailing: [
+        if (_searchController.text.isNotEmpty)
+          IconButton(
+            color: home ? CaliuSearchFieldStyle.foregroundColor : null,
+            tooltip: home ? AppLocalizations.of(context).homeClearSearch : null,
+            icon: const Icon(Icons.clear),
+            onPressed: () {
+              _searchController.clear();
+              setState(() {});
+              _runSearch();
+            },
+          ),
+        IconButton(
+          color: home ? CaliuSearchFieldStyle.foregroundColor : null,
+          tooltip: AppLocalizations.of(context).searchFilters,
+          onPressed: _openFilters,
+          icon: Badge(
+            isLabelVisible: activeFilters > 0,
+            label: Text(
+              localizedNumber(activeFilters, AppLocalizations.of(context)),
+            ),
+            child: const Icon(Icons.tune),
+          ),
+        ),
+      ],
+      onChanged: (_) => setState(() {}),
+      onSubmitted: (_) => _runSearch(),
+    );
+  }
+
+  PreferredSizeWidget _buildHomeAppBar() {
+    final strings = AppLocalizations.of(context);
+    // AppBar posa la SafeArea dins del fons, que també cobreix la status bar.
+    return AppBar(
+      backgroundColor: CaliuColors.maroonDeep,
+      foregroundColor: CaliuColors.beige,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
       ),
-      body: Column(
+      automaticallyImplyLeading: false,
+      toolbarHeight: 80,
+      titleSpacing: 20,
+      title: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: SearchBar(
-              controller: _searchController,
-              hintText: AppLocalizations.of(context).searchHint,
-              leading: const Icon(Icons.search),
-              trailing: [
-                if (_searchController.text.isNotEmpty)
-                  IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() {});
-                      _runSearch();
-                    },
-                  ),
-                IconButton(
-                  tooltip: AppLocalizations.of(context).searchFilters,
-                  onPressed: _openFilters,
-                  icon: Badge(
-                    isLabelVisible: activeFilters > 0,
-                    label: Text(
-                      localizedNumber(
-                        activeFilters,
-                        AppLocalizations.of(context),
-                      ),
-                    ),
-                    child: const Icon(Icons.tune),
-                  ),
-                ),
-              ],
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (_) => _runSearch(),
+          Image.asset(
+            'assets/logo-mark.png',
+            width: 28,
+            height: 40,
+            excludeFromSemantics: true,
+          ),
+          const SizedBox(width: 14),
+          Flexible(
+            child: Text(
+              strings.appTitle,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
             ),
           ),
+        ],
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 20),
+          child: IconButton(
+            key: const ValueKey('home-profile-button'),
+            tooltip: strings.homeOpenProfile,
+            onPressed: widget.onOpenProfile,
+            style: IconButton.styleFrom(
+              fixedSize: const Size(48, 48),
+              backgroundColor: CaliuColors.red,
+              foregroundColor: CaliuColors.amber,
+              side: const BorderSide(color: CaliuColors.redSoft, width: 2),
+              shape: const CircleBorder(),
+            ),
+            icon: const Icon(Icons.person_outline),
+          ),
+        ),
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(80),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: _buildSearchBar(home: true),
+            ),
+            const SizedBox(
+              height: 4,
+              width: double.infinity,
+              child: ColoredBox(color: CaliuColors.red),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: CaliuColors.beige,
+      appBar: widget.homeHeader != null
+          ? _buildHomeAppBar()
+          : AppBar(
+              backgroundColor: CaliuColors.maroon,
+              foregroundColor: Colors.white,
+              title: Text(AppLocalizations.of(context).searchTitle),
+            ),
+      body: Column(
+        children: [
+          if (widget.homeHeader == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: _buildSearchBar(),
+            ),
           _buildDateChips(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

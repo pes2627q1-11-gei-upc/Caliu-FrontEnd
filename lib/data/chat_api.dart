@@ -190,8 +190,12 @@ class ChatApi {
   }
 
   /// Missatges desats d'una conversa (`GET /chat/sessions/{id}/messages`,
-  /// tasca #164), en ordre cronològic. El backend només desa el text: les
-  /// targetes, els filtres i els itineraris no es recuperen.
+  /// tasca #164), en ordre cronològic.
+  ///
+  /// Les respostes de l'assistent poden portar els mateixos camps opcionals
+  /// que `POST /chat/messages` (`type`, `events`, `filters` i `plan`), perquè
+  /// la conversa reoberta mostri les targetes i l'itinerari (issue #385).
+  /// Si el backend no els envia, només es recupera el text.
   Future<List<ChatMessage>> fetchMessages({
     required String token,
     required String sessionId,
@@ -216,7 +220,19 @@ class ChatApi {
       };
       if (id is! String || content is! String || role == null) continue;
       if (content.trim().isEmpty) continue;
-      messages.add(ChatMessage(id: 'h$id', role: role, text: content.trim()));
+      final isAssistant = role == ChatRole.assistant;
+      messages.add(
+        ChatMessage(
+          id: 'h$id',
+          role: role,
+          text: content.trim(),
+          events: isAssistant ? _parseEvents(item['events']) : const [],
+          filters: isAssistant ? ChatFilters.fromJson(item['filters']) : null,
+          plan: isAssistant && item['type'] == 'plan'
+              ? ChatPlan.fromJson(item['plan'])
+              : null,
+        ),
+      );
     }
     return messages;
   }

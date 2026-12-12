@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -99,6 +96,24 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
   ];
+
+  /// Placeholder del cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca esdeveniments, llocs'**
+  String get homeSearchHint;
+
+  /// Tooltip del botó de perfil de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir el perfil'**
+  String get homeOpenProfile;
+
+  /// Tooltip per esborrar el cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar la cerca'**
+  String get homeClearSearch;
 
   /// Títol de la secció de preferències de notificació del perfil
   ///
@@ -969,6 +984,18 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Gratuït'**
   String get eventFree;
+
+  /// Etiqueta dels esdeveniments que ja han acabat (preferits, activitat, historial i fitxa).
+  ///
+  /// In ca, this message translates to:
+  /// **'Finalitzat'**
+  String get eventFinished;
+
+  /// Avís de la fitxa d'un esdeveniment que ja ha acabat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat.'**
+  String get eventFinishedNotice;
 
   /// Text de la interfície: eventLoadError.
   ///
@@ -3316,6 +3343,24 @@ abstract class AppLocalizations {
   /// **'No s\'han pogut carregar els teus plans'**
   String get goingLoadError;
 
+  /// Text de la interfície: goingNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get goingNetworkError;
+
+  /// Text de la interfície: goingEventNotFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja no existeix'**
+  String get goingEventNotFound;
+
+  /// Text de la interfície: goingEventEnded.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat o s\'ha arxivat'**
+  String get goingEventEnded;
+
   /// Text de la interfície: goingEmptyTitle.
   ///
   /// In ca, this message translates to:
@@ -3447,6 +3492,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Assistència confirmada!'**
   String get checkInConfirmed;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}'**
+  String achievementUnlockedTitle(int count);
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure assoliments'**
+  String get achievementUnlockedView;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar'**
+  String get achievementUnlockedClose;
 
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
@@ -3747,6 +3810,132 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'opcions del missatge'**
   String get eventChatMessageOptions;
+
+  /// Diàleg d'avisos de moderació pendents en obrir l'app (#327): títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avís de l\'equip de Caliu'**
+  String get pendingWarningTitle;
+
+  /// Diàleg d'avisos (#327): posició quan n'hi ha més d'un.
+  ///
+  /// In ca, this message translates to:
+  /// **'{position} de {total}'**
+  String pendingWarningCounter(int position, int total);
+
+  /// Diàleg d'avisos (#327): data de l'avís.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviat el {date}'**
+  String pendingWarningSentOn(String date);
+
+  /// Diàleg d'avisos (#327): botó que el marca com a llegit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Entesos'**
+  String get pendingWarningAccept;
+
+  /// Etiqueta del camp d'identitat del login.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari o correu'**
+  String get loginIdentifier;
+
+  /// Validació del camp buit al login.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari o correu és obligatori.'**
+  String get authIdentifierRequired;
+
+  /// Error del login per als estats HTTP 400 i 401.
+  ///
+  /// In ca, this message translates to:
+  /// **'Credencials incorrectes'**
+  String get authIncorrectCredentials;
+
+  /// Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria el teu nom d\'usuari'**
+  String get googleUsernameTitle;
+
+  /// Accés amb Google (H.U #233, #316/#317): text de la pantalla del primer accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.'**
+  String get googleUsernameIntro;
+
+  /// Accés amb Google (H.U #233, #316/#317): botó que crea el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Crea el compte'**
+  String get googleUsernameSubmit;
+
+  /// Accés amb Google (H.U #233, #316/#317): títol del diàleg per vincular un compte existent.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja tens un compte amb aquest correu'**
+  String get googleLinkTitle;
+
+  /// Accés amb Google (H.U #233, #316/#317): text del diàleg per vincular.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.'**
+  String get googleLinkBody;
+
+  /// Accés amb Google (H.U #233, #316/#317): botó del diàleg per vincular.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vincula'**
+  String get googleLinkSubmit;
+
+  /// Accés amb Google (H.U #233, #316/#317): error de Google en triar el compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut iniciar sessió amb Google. Torna-ho a provar.'**
+  String get googleSignInFailed;
+
+  /// Accés amb Google (H.U #233, #316/#317): el backend no accepta el token (401).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut confirmar el compte de Google. Torna-ho a provar.'**
+  String get googleTokenRejected;
+
+  /// Accés amb Google (H.U #233, #316/#317): el backend no té Google configurat (503).
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'accés amb Google no està disponible ara mateix.'**
+  String get googleUnavailable;
+
+  /// Accés amb Google (H.U #233, #316/#317): contrasenya incorrecta en vincular (403).
+  ///
+  /// In ca, this message translates to:
+  /// **'La contrasenya no és correcta.'**
+  String get googleLinkWrongPassword;
+
+  /// Accés amb Google (H.U #233, #316/#317): primer accés: cal triar el nom d'usuari (409).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria un nom d\'usuari per crear el compte.'**
+  String get googleRegistrationRequired;
+
+  /// Inici de sessió (amb contrasenya o amb Google) d'un compte bloquejat per un administrador (H.U #235, tasca #325).
+  ///
+  /// In ca, this message translates to:
+  /// **'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.'**
+  String get authAccountBlocked;
+
+  /// Botó d'entrar amb Google a la pantalla de login (H.U #233, tasca #315).
+  ///
+  /// In ca, this message translates to:
+  /// **'Continua amb Google'**
+  String get googleContinue;
+
+  /// Separador entre el login amb contrasenya i el de Google (tasca #315).
+  ///
+  /// In ca, this message translates to:
+  /// **'o'**
+  String get loginOr;
 
   /// Text de la interfície: mobilityTitle.
   ///

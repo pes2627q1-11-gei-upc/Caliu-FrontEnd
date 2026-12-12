@@ -10,6 +10,15 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get homeSearchHint => 'Search events, places';
+
+  @override
+  String get homeOpenProfile => 'Open profile';
+
+  @override
+  String get homeClearSearch => 'Clear search';
+
+  @override
   String get notificationSettingsTitle => 'Notifications';
 
   @override
@@ -486,6 +495,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventFree => 'Free';
+
+  @override
+  String get eventFinished => 'Finished';
+
+  @override
+  String get eventFinishedNotice => 'This event has already ended.';
 
   @override
   String get eventLoadError => 'Could not load the event';
@@ -1967,6 +1982,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goingLoadError => 'Could not load your plans';
 
   @override
+  String get goingNetworkError =>
+      'Could not connect to the server. Check your connection and try again.';
+
+  @override
+  String get goingEventNotFound => 'This event no longer exists';
+
+  @override
+  String get goingEventEnded => 'This event has already ended or been archived';
+
+  @override
   String get goingEmptyTitle => 'You don\'t have any plans yet';
 
   @override
@@ -2046,6 +2071,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkInConfirmed => 'Attendance confirmed!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You earned $count medals!',
+      one: 'You earned a medal!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'View achievements';
+
+  @override
+  String get achievementUnlockedClose => 'Close';
 
   @override
   String get checkInAlreadyConfirmed =>
@@ -2223,6 +2265,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'message options';
+
+  @override
+  String get pendingWarningTitle => 'Notice from the Caliu team';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Sent on $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Got it';
+
+  @override
+  String get loginIdentifier => 'Username or email';
+
+  @override
+  String get authIdentifierRequired => 'Enter your username or email.';
+
+  @override
+  String get authIncorrectCredentials => 'Incorrect credentials';
+
+  @override
+  String get googleUsernameTitle => 'Choose your username';
+
+  @override
+  String get googleUsernameIntro =>
+      'This is your first time signing in with Google. Choose the name other users will see and accept the terms.';
+
+  @override
+  String get googleUsernameSubmit => 'Create account';
+
+  @override
+  String get googleLinkTitle => 'You already have an account with this email';
+
+  @override
+  String get googleLinkBody =>
+      'Enter your Caliu password to link it with Google. You\'ll then be able to sign in either way.';
+
+  @override
+  String get googleLinkSubmit => 'Link';
+
+  @override
+  String get googleSignInFailed =>
+      'Couldn\'t sign in with Google. Please try again.';
+
+  @override
+  String get googleTokenRejected =>
+      'Your Google account couldn\'t be confirmed. Please try again.';
+
+  @override
+  String get googleUnavailable =>
+      'Signing in with Google isn\'t available right now.';
+
+  @override
+  String get googleLinkWrongPassword => 'The password is incorrect.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Choose a username to create your account.';
+
+  @override
+  String get authAccountBlocked =>
+      'Your account has been blocked. If you think this is a mistake, please contact the Caliu team.';
+
+  @override
+  String get googleContinue => 'Continue with Google';
+
+  @override
+  String get loginOr => 'or';
 
   @override
   String get mobilityTitle => 'GETTING THERE';

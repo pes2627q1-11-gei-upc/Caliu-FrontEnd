@@ -6,6 +6,7 @@ import '../config.dart';
 import 'auth_session.dart';
 import 'event.dart';
 import 'users_api.dart';
+import 'warnings_api.dart';
 
 /// Perfil públic, seguir i llistes de seguidors contra el backend real
 /// (substitueix [MockUsersApi]).
@@ -19,10 +20,12 @@ import 'users_api.dart';
 /// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pendent del backend)
 /// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
 ///   avatarUrl }], page, limit, total }`
+/// - `GET /users/me/warnings` i `PUT /users/me/warnings/{id}/read`: avisos de
+///   moderació pendents ([WarningsApi], tasca #326)
 ///
 /// El backend no té `/users/me/followers`: per al compte propi
 /// ([ownProfileId]) es busca primer l'id real amb `GET /users/me`.
-class HttpUsersApi implements UsersApi {
+class HttpUsersApi implements UsersApi, WarningsApi {
   HttpUsersApi({
     http.Client? client,
     String? baseUrl,
@@ -200,6 +203,41 @@ class HttpUsersApi implements UsersApi {
     }
   }
 
+  @override
+  Future<List<UserWarning>> fetchPendingWarnings() async {
+    final response = await _send(
+      'GET',
+      '/users/me/warnings',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
+    );
+    _requireStatus(response, 200, 'i18n.publicApiLoadError');
+    final items = _decodeMap(
+      response,
+      'i18n.publicProfileFormatError',
+    )['items'];
+    if (items is! List) {
+      throw const UsersApiException('i18n.publicProfileFormatError');
+    }
+    // El servidor els envia del més recent al més antic; es mostren en
+    // l'ordre en què van arribar.
+    return List.unmodifiable([
+      for (final item in items.reversed.whereType<Map<String, dynamic>>())
+        ?UserWarning.fromJson(item),
+    ]);
+  }
+
+  @override
+  Future<void> markWarningRead(String warningId) async {
+    final response = await _send(
+      'PUT',
+      '/users/me/warnings/${Uri.encodeComponent(warningId)}/read',
+      unauthorizedMessage: 'i18n.publicSessionRequired',
+    );
+    // 404: ja no existeix o no és d'aquest compte; no cal tornar-lo a mostrar.
+    if (response.statusCode == 404) return;
+    _requireStatus(response, 204, 'i18n.publicApiLoadError');
+  }
+
   /// Id real del compte autenticat (`GET /users/me`), desat per al token.
   Future<String> _resolveOwnId() async {
     final token = await _readToken();
@@ -257,6 +295,7 @@ class HttpUsersApi implements UsersApi {
       response = await switch (method) {
         'GET' => _client.get(uri, headers: headers),
         'POST' => _client.post(uri, headers: headers),
+        'PUT' => _client.put(uri, headers: headers),
         'DELETE' => _client.delete(uri, headers: headers),
         _ => throw StateError('Mètode HTTP no admès: $method'),
       }.timeout(_timeout);

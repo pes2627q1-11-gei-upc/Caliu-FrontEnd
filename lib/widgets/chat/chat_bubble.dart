@@ -7,10 +7,12 @@ import '../../theme/caliu_colors.dart';
 import 'chat_event_card.dart';
 import 'chat_filters_row.dart';
 import 'chat_itinerary_card.dart';
+import 'chat_markdown.dart';
 
-/// Bombolla d'un missatge. Les respostes de l'assistent poden portar a sota
-/// els filtres interpretats (tasca #138), un itinerari (tasca #141) i
-/// targetes d'esdeveniment (tasca #134).
+/// Bombolla d'un missatge. Les respostes de l'assistent es mostren amb
+/// format Markdown (issue #385) i poden portar a sota els filtres
+/// interpretats (tasca #138), un itinerari (tasca #141) i targetes
+/// d'esdeveniment (tasca #134). Els missatges de l'usuari són text pla.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
     super.key,
@@ -18,6 +20,7 @@ class ChatBubble extends StatelessWidget {
     required this.onOpenEvent,
     this.onRetry,
     this.onOpenRoute,
+    this.onOpenLink,
     this.now,
   });
 
@@ -27,6 +30,9 @@ class ChatBubble extends StatelessWidget {
 
   /// Com obrir la ruta d'un itinerari. Per defecte, Google Maps.
   final Future<void> Function(Uri uri)? onOpenRoute;
+
+  /// Com obrir un enllaç de la resposta. Per defecte, fora de l'app.
+  final Future<void> Function(Uri uri)? onOpenLink;
   final DateTime? now;
 
   /// Amb itinerari, el widget ja mostra els passos: de la resposta només
@@ -56,14 +62,20 @@ class ChatBubble extends StatelessWidget {
             ? null
             : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
       ),
-      child: SelectableText(
-        _text,
-        style: TextStyle(
-          color: isUser ? Colors.white : CaliuColors.maroonDeep,
-          fontSize: 15,
-          height: 1.35,
-        ),
-      ),
+      child: isUser
+          ? SelectableText(
+              _text,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                height: 1.35,
+              ),
+            )
+          : ChatMarkdown(
+              _text,
+              key: ValueKey('chat-markdown-${message.id}'),
+              onOpenLink: onOpenLink,
+            ),
     );
 
     return Padding(

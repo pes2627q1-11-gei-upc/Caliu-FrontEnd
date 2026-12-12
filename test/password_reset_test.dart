@@ -59,7 +59,7 @@ void main() {
     ) async {
       await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
       expect(find.text('He oblidat la contrasenya'), findsNothing);
-      expect(find.text('Correu electrònic'), findsOneWidget);
+      expect(find.text('Nom d’usuari o correu'), findsOneWidget);
     });
   });
 
@@ -242,7 +242,7 @@ void main() {
     );
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Correu electrònic'),
+      find.widgetWithText(TextFormField, 'Nom d’usuari o correu'),
       'prova@example.cat',
     );
     await tester.tap(find.text('He oblidat la contrasenya'));

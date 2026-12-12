@@ -45,6 +45,28 @@ void main() {
     expect(events.first.endDate, DateTime.utc(2026, 12, 4, 20));
   });
 
+  test('conserva images i admet actes sense imatge amb un sol GET', () async {
+    var calls = 0;
+    final api = apiWith((request) async {
+      calls++;
+      expect(request.method, 'GET');
+      expect(request.url.path, '/users/me/calendar');
+      return calendarResponse([
+        {
+          ...calendarConcert,
+          'images': ['https://example.test/concert.jpg'],
+        },
+        calendarExhibition,
+        {...calendarExhibition, '_id': 'empty-images', 'images': <String>[]},
+      ]);
+    });
+    final events = await api.fetchEvents(from: from, to: to);
+    expect(calls, 1);
+    expect(events.first.id, calendarConcert['_id']);
+    expect(events.first.imageUrl, 'https://example.test/concert.jpg');
+    expect(events.skip(1).map((event) => event.imageUrl), [null, null]);
+  });
+
   test('llista buida i acte sense data de fi són respostes vàlides', () async {
     var calls = 0;
     final api = apiWith(

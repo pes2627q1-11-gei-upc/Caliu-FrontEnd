@@ -20,6 +20,7 @@ import 'package:caliu/l10n/app_messages.dart';
 
 import 'search_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/caliu_search_field.dart';
 import 'widgets/map_event_preview.dart';
 
 /// Amaga POIs i etiquetes de llocs de Google (feedback demo: sense info externa).
@@ -1132,102 +1133,106 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     final catalog = _localities;
     return Material(
       key: const ValueKey('map-manual-place-search'),
-      color: CaliuColors.beige,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Autocomplete<LocalityOption>(
-              displayStringForOption: (option) => option.label,
-              optionsBuilder: (value) {
-                if (catalog == null) {
-                  return const Iterable<LocalityOption>.empty();
-                }
-                return catalog.suggest(value.text);
-              },
-              onSelected: (option) {
-                FocusManager.instance.primaryFocus?.unfocus();
-                unawaited(_onLocalitySelected(option));
-              },
-              fieldViewBuilder: (context, controller, focusNode, onSubmitted) {
-                final l10n = AppLocalizations.of(context);
-                return TextField(
-                  key: const ValueKey('map-locality-field'),
-                  controller: controller,
-                  focusNode: focusNode,
-                  style: const TextStyle(
-                    color: CaliuColors.maroonDeep,
-                    fontSize: 14,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: l10n.mapLocalityHint,
-                    isDense: true,
-                    filled: true,
-                    fillColor: Colors.white,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    suffixIcon: ListenableBuilder(
-                      listenable: controller,
-                      builder: (context, _) {
-                        if (controller.text.isEmpty) {
-                          return const SizedBox.shrink();
-                        }
-                        return IconButton(
-                          tooltip: l10n.searchClear,
-                          onPressed: () {
-                            controller.clear();
-                            unawaited(_clearPlaceFilter());
+      color: CaliuColors.maroonDeep,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(bottom: CaliuSearchFieldStyle.borderSide),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LayoutBuilder(
+                builder: (context, constraints) => Autocomplete<LocalityOption>(
+                  displayStringForOption: (option) => option.label,
+                  optionsBuilder: (value) {
+                    if (catalog == null) {
+                      return const Iterable<LocalityOption>.empty();
+                    }
+                    return catalog.suggest(value.text);
+                  },
+                  onSelected: (option) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    unawaited(_onLocalitySelected(option));
+                  },
+                  optionsViewBuilder: (context, onSelected, options) =>
+                      CaliuSearchSuggestions<LocalityOption>(
+                        width: constraints.maxWidth,
+                        options: options,
+                        displayStringForOption: (option) => option.label,
+                        onSelected: onSelected,
+                      ),
+                  fieldViewBuilder:
+                      (context, controller, focusNode, onSubmitted) {
+                        final l10n = AppLocalizations.of(context);
+                        return TextField(
+                          key: const ValueKey('map-locality-field'),
+                          controller: controller,
+                          focusNode: focusNode,
+                          style: CaliuSearchFieldStyle.textStyle,
+                          cursorColor: CaliuSearchFieldStyle.foregroundColor,
+                          decoration: CaliuSearchFieldStyle.decoration(
+                            hintText: l10n.mapLocalityHint,
+                            suffixIcon: ListenableBuilder(
+                              listenable: controller,
+                              builder: (context, _) {
+                                if (controller.text.isEmpty) {
+                                  return const SizedBox.shrink();
+                                }
+                                return IconButton(
+                                  color: CaliuSearchFieldStyle.foregroundColor,
+                                  tooltip: l10n.searchClear,
+                                  onPressed: () {
+                                    controller.clear();
+                                    unawaited(_clearPlaceFilter());
+                                  },
+                                  icon: const Icon(Icons.close, size: 18),
+                                );
+                              },
+                            ),
+                          ),
+                          onChanged: (text) {
+                            final selected = _selectedLocality;
+                            if (selected != null && text != selected.label) {
+                              unawaited(_clearPlaceFilter());
+                            }
                           },
-                          icon: const Icon(Icons.close, size: 18),
+                          onSubmitted: (_) => onSubmitted(),
                         );
                       },
+                ),
+              ),
+              if (_localitiesError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    localizeMessage(
+                      AppLocalizations.of(context),
+                      _localitiesError!,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: CaliuColors.beige,
                     ),
                   ),
-                  onChanged: (text) {
-                    final selected = _selectedLocality;
-                    if (selected != null && text != selected.label) {
-                      unawaited(_clearPlaceFilter());
-                    }
-                  },
-                  onSubmitted: (_) => onSubmitted(),
-                );
-              },
-            ),
-            if (_localitiesError != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  localizeMessage(
-                    AppLocalizations.of(context),
-                    _localitiesError!,
-                  ),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: CaliuColors.maroonDeep,
+                ),
+              if (_placeHasNoEvents || _placeHasNoCoordinates)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    _placeHasNoCoordinates
+                        ? AppLocalizations.of(context).mapNoCoordinatesForPlace
+                        : AppLocalizations.of(context).mapNoEventsForPlace,
+                    key: const ValueKey('map-locality-empty'),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: CaliuColors.beige,
+                    ),
                   ),
                 ),
-              ),
-            if (_placeHasNoEvents || _placeHasNoCoordinates)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  _placeHasNoCoordinates
-                      ? AppLocalizations.of(context).mapNoCoordinatesForPlace
-                      : AppLocalizations.of(context).mapNoEventsForPlace,
-                  key: const ValueKey('map-locality-empty'),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: CaliuColors.maroonDeep,
-                  ),
-                ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -62,6 +62,7 @@ import 'package:caliu/widgets/event_mobility_section.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/favorite_button.dart';
 import 'package:caliu/widgets/favorites_login_prompt.dart';
+import 'package:caliu/widgets/finished_badge.dart';
 import 'package:caliu/widgets/going_button.dart';
 import 'package:caliu/widgets/login_prompt.dart';
 import 'package:caliu/data/going_api.dart';
@@ -83,6 +84,7 @@ import 'package:caliu/widgets/chat/chat_bubble.dart';
 import 'package:caliu/widgets/chat/chat_event_card.dart';
 import 'package:caliu/widgets/chat/chat_filters_row.dart';
 import 'package:caliu/widgets/chat/chat_itinerary_card.dart';
+import 'package:caliu/widgets/chat/chat_markdown.dart';
 import 'package:caliu/widgets/chat/typing_indicator.dart';
 import 'package:caliu/widgets/profile_avatar.dart';
 import 'package:caliu/widgets/recommendation_card.dart';
@@ -95,6 +97,7 @@ import 'package:caliu/widgets/event_chat/event_chat_message_tile.dart';
 import 'package:caliu/data/event_chat_socket.dart';
 import 'package:caliu/data/realtime/realtime_channel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:caliu/data/going_http_api.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
@@ -158,7 +161,8 @@ void main() {
     expect(requestLogin, isA<Function>());
     expect(GoingButton, isNotNull);
     expect(GoingController, isNotNull);
-    expect(MockGoingApi, isNotNull);
+    expect(createGoingApi, isA<Function>());
+    expect(HttpGoingApi, isNotNull);
     expect(FavoritesList, isNotNull);
     expect(GoingList, isNotNull);
     expect(ActivityList, isNotNull);
@@ -168,6 +172,9 @@ void main() {
     expect(HttpActivityApi, isNotNull);
     expect(CenteredMessage, isNotNull);
     expect(EventListTile, isNotNull);
+    expect(FinishedBadge, isNotNull);
+    expect(finishedGreyscale, isNotNull);
+    expect(upcomingFirst, isA<Function>());
     expect(EventDetailScreen, isNotNull);
     expect(LoginScreen, isNotNull);
     expect(MyApp, isNotNull);
@@ -202,5 +209,6 @@ void main() {
     expect(appChatLocale, isA<Function>());
     expect(ChatFiltersRow, isNotNull);
     expect(ChatItineraryCard, isNotNull);
+    expect(ChatMarkdown, isNotNull);
   });
 }
