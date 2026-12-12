@@ -3936,6 +3936,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'o'**
   String get loginOr;
+
+  /// Accés amb Google (H.U #233, tasca #317): avís quan l'usuari cancel·la el flux.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has cancel·lat l\'accés amb Google. Pots tornar-ho a provar quan vulguis.'**
+  String get googleSignInCancelled;
 }
 
 class _AppLocalizationsDelegate

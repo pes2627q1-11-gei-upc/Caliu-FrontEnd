@@ -2339,4 +2339,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginOr => 'or';
+
+  @override
+  String get googleSignInCancelled =>
+      'You cancelled signing in with Google. You can try again whenever you like.';
 }

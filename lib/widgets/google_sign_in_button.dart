@@ -26,6 +26,7 @@ class GoogleSignInButton extends StatefulWidget {
     super.key,
     required this.onSignedIn,
     required this.onError,
+    this.onCancelled,
     this.enabled = true,
     this.identity,
     this.authApi,
@@ -41,6 +42,10 @@ class GoogleSignInButton extends StatefulWidget {
 
   /// Missatge d'error per a `localizeMessage`.
   final ValueChanged<String> onError;
+
+  /// L'usuari ha cancel·lat el flux sense entrar: ha tancat el selector o ha
+  /// tornat enrere al nom d'usuari o a la contrasenya (tasca #317).
+  final VoidCallback? onCancelled;
 
   final bool enabled;
 
@@ -105,7 +110,12 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
         authSession: widget.authSession,
         userData: widget.userData,
       );
-      if (signedIn && mounted) widget.onSignedIn();
+      if (!mounted) return;
+      if (signedIn) {
+        widget.onSignedIn();
+      } else {
+        widget.onCancelled?.call();
+      }
     } on AuthApiException catch (error) {
       if (mounted) widget.onError(error.message);
     } finally {

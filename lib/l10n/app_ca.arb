@@ -2888,5 +2888,9 @@
   "loginOr": "o",
   "@loginOr": {
     "description": "Separador entre el login amb contrasenya i el de Google (tasca #315)."
+  },
+  "googleSignInCancelled": "Has cancel·lat l'accés amb Google. Pots tornar-ho a provar quan vulguis.",
+  "@googleSignInCancelled": {
+    "description": "Accés amb Google (H.U #233, tasca #317): avís quan l'usuari cancel·la el flux."
   }
 }

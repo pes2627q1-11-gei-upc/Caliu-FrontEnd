@@ -639,5 +639,6 @@
   "googleRegistrationRequired": "Elige un nombre de usuario para crear la cuenta.",
   "authAccountBlocked": "Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.",
   "googleContinue": "Continuar con Google",
-  "loginOr": "o"
+  "loginOr": "o",
+  "googleSignInCancelled": "Has cancelado el acceso con Google. Puedes volver a intentarlo cuando quieras."
 }
