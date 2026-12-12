@@ -85,7 +85,7 @@ class EventListTile extends StatelessWidget {
             BoxShadow(
               color: CaliuColors.maroonDeep.withValues(alpha: 0.08),
               blurRadius: 10,
-              offset: const Offset(0, 3),
+              offset: Offset.zero,
             ),
         ],
       ),

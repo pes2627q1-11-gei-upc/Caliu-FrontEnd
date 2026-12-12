@@ -2012,6 +2012,17 @@ class AppLocalizationsCa extends AppLocalizations {
   String get goingLoadError => 'No s\'han pogut carregar els teus plans';
 
   @override
+  String get goingNetworkError =>
+      'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get goingEventNotFound => 'Aquest esdeveniment ja no existeix';
+
+  @override
+  String get goingEventEnded =>
+      'Aquest esdeveniment ja ha acabat o s\'ha arxivat';
+
+  @override
   String get goingEmptyTitle => 'Encara no tens cap pla';
 
   @override
@@ -2091,6 +2102,23 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get checkInConfirmed => 'Assistència confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has aconseguit $count medalles!',
+      one: 'Has aconseguit una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Veure assoliments';
+
+  @override
+  String get achievementUnlockedClose => 'Tancar';
 
   @override
   String get checkInAlreadyConfirmed =>
@@ -2272,4 +2300,30 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opcions del missatge';
+
+  @override
+  String get pendingWarningTitle => 'Avís de l\'equip de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviat el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entesos';
+
+  @override
+  String get loginIdentifier => 'Nom d’usuari o correu';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nom d’usuari o correu és obligatori.';
+
+  @override
+  String get authIncorrectCredentials => 'Credencials incorrectes';
 }

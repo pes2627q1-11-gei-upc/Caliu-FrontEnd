@@ -145,13 +145,21 @@ class AuthApi {
   }
 
   Future<AuthResult> login({
-    required String email,
+    required String identifier,
     required String password,
   }) async {
+    final trimmedIdentifier = identifier.trim();
     final response = await _sendCredentials('/auth/login', {
-      'email': email.trim(),
+      trimmedIdentifier.contains('@') ? 'email' : 'identifier':
+          trimmedIdentifier,
       'password': password,
     });
+    if (response.statusCode == 400 || response.statusCode == 401) {
+      throw AuthApiException(
+        'i18n.authIncorrectCredentials',
+        statusCode: response.statusCode,
+      );
+    }
     return _parseAuthResponse(response, expectedStatus: 200);
   }
 

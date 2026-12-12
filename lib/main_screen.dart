@@ -5,17 +5,23 @@ import 'chat_screen.dart';
 import 'map_view.dart';
 import 'data/preferred_radius.dart';
 import 'data/search_radius.dart';
+import 'data/warnings_controller.dart';
 import 'profile_screen.dart';
 import 'recommendations_screen.dart';
 import 'search_screen.dart';
 import 'widgets/home_recommendations.dart';
+import 'widgets/pending_warnings.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key, this.preferredRadius});
+  const MainScreen({super.key, this.preferredRadius, this.warnings});
 
   /// Radi de les preferències que fan servir per defecte el mapa i la cerca
   /// (H.U #9, tasca #125). Per defecte, [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
+
+  /// Avisos de moderació pendents (tasca #327). Per defecte,
+  /// [WarningsController.shared].
+  final WarningsController? warnings;
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -99,72 +105,75 @@ class _MainScreenState extends State<MainScreen> {
       l10n.navChat,
     ];
 
-    return Scaffold(
-      body: IndexedStack(index: _selectedIndex, children: _screens),
-      bottomNavigationBar: Container(
-        color: _barColor,
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 5, 8, 3),
-            child: Row(
-              children: List<Widget>.generate(labels.length, (index) {
-                final selected = index == _selectedIndex;
-                final color = selected ? _selectedColor : _inactiveColor;
+    return PendingWarnings(
+      controller: widget.warnings,
+      child: Scaffold(
+        body: IndexedStack(index: _selectedIndex, children: _screens),
+        bottomNavigationBar: Container(
+          color: _barColor,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 5, 8, 3),
+              child: Row(
+                children: List<Widget>.generate(labels.length, (index) {
+                  final selected = index == _selectedIndex;
+                  final color = selected ? _selectedColor : _inactiveColor;
 
-                return Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: selected,
-                    label: labels[index],
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () => setState(() => _selectedIndex = index),
-                      child: SizedBox(
-                        height: 52,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 32,
-                              height: 25,
-                              decoration: BoxDecoration(
-                                color: selected
-                                    ? _indicatorColor
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Icon(
-                                selected
-                                    ? _selectedIcons[index]
-                                    : _outlinedIcons[index],
-                                size: 19,
-                                color: color.withValues(
-                                  alpha: selected ? 1 : 0.88,
+                  return Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: selected,
+                      label: labels[index],
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () => setState(() => _selectedIndex = index),
+                        child: SizedBox(
+                          height: 52,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 32,
+                                height: 25,
+                                decoration: BoxDecoration(
+                                  color: selected
+                                      ? _indicatorColor
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Icon(
+                                  selected
+                                      ? _selectedIcons[index]
+                                      : _outlinedIcons[index],
+                                  size: 19,
+                                  color: color.withValues(
+                                    alpha: selected ? 1 : 0.88,
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              labels[index],
-                              style: TextStyle(
-                                color: color.withValues(
-                                  alpha: selected ? 1 : 0.88,
+                              const SizedBox(height: 2),
+                              Text(
+                                labels[index],
+                                style: TextStyle(
+                                  color: color.withValues(
+                                    alpha: selected ? 1 : 0.88,
+                                  ),
+                                  fontSize: 10,
+                                  fontWeight: selected
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  height: 1.2,
                                 ),
-                                fontSize: 10,
-                                fontWeight: selected
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                                height: 1.2,
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                }),
+              ),
             ),
           ),
         ),

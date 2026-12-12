@@ -538,6 +538,9 @@
   "goingRemoveTooltip": "Ya no iré",
   "goingRestoreError": "No se ha podido volver a marcar «Iré»",
   "goingLoadError": "No se han podido cargar tus planes",
+  "goingNetworkError": "No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.",
+  "goingEventNotFound": "Este evento ya no existe",
+  "goingEventEnded": "Este evento ya ha terminado o se ha archivado",
   "goingEmptyTitle": "Todavía no tienes ningún plan",
   "goingEmptyBody": "Toca «Iré» en la ficha de un evento y lo encontrarás aquí para tener tus planes a mano.",
   "registerTermsRequired": "Debes aceptar los términos de uso y la política de privacidad para crear la cuenta.",
@@ -560,6 +563,9 @@
   "checkInButton": "Hacer check-in",
   "checkInLoading": "Verificando asistencia…",
   "checkInConfirmed": "¡Asistencia confirmada!",
+  "achievementUnlockedTitle": "{count, plural, one{¡Has conseguido una medalla!} other{¡Has conseguido {count} medallas!}}",
+  "achievementUnlockedView": "Ver logros",
+  "achievementUnlockedClose": "Cerrar",
   "checkInAlreadyConfirmed": "Tu asistencia ya estaba confirmada.",
   "checkInTooFar": "Estás demasiado lejos. Acércate a menos de 200 m del evento e inténtalo de nuevo.",
   "checkInOutsideTimeWindow": "El check-in solo está disponible durante el evento, con 30 minutos de margen antes y después.",
@@ -609,5 +615,12 @@
   "eventChatDeleteBody": "Todo el mundo verá «Mensaje retirado por el autor» en su lugar. No se puede deshacer.",
   "eventChatDeleteConfirm": "Borrar",
   "eventChatCancel": "Cancelar",
-  "eventChatMessageOptions": "opciones del mensaje"
+  "eventChatMessageOptions": "opciones del mensaje",
+  "pendingWarningTitle": "Aviso del equipo de Caliu",
+  "pendingWarningCounter": "{position} de {total}",
+  "pendingWarningSentOn": "Enviado el {date}",
+  "pendingWarningAccept": "Entendido",
+  "loginIdentifier": "Nombre de usuario o correo",
+  "authIdentifierRequired": "El nombre de usuario o correo es obligatorio.",
+  "authIncorrectCredentials": "Credenciales incorrectas"
 }

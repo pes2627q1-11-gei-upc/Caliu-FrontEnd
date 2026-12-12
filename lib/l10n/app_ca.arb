@@ -2440,6 +2440,18 @@
   "@goingLoadError": {
     "description": "Text de la interfície: goingLoadError."
   },
+  "goingNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@goingNetworkError": {
+    "description": "Text de la interfície: goingNetworkError."
+  },
+  "goingEventNotFound": "Aquest esdeveniment ja no existeix",
+  "@goingEventNotFound": {
+    "description": "Text de la interfície: goingEventNotFound."
+  },
+  "goingEventEnded": "Aquest esdeveniment ja ha acabat o s'ha arxivat",
+  "@goingEventEnded": {
+    "description": "Text de la interfície: goingEventEnded."
+  },
   "goingEmptyTitle": "Encara no tens cap pla",
   "@goingEmptyTitle": {
     "description": "Text de la interfície: goingEmptyTitle."
@@ -2532,6 +2544,23 @@
   "checkInConfirmed": "Assistència confirmada!",
   "@checkInConfirmed": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
+  },
+  "achievementUnlockedTitle": "{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}",
+  "@achievementUnlockedTitle": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementUnlockedView": "Veure assoliments",
+  "@achievementUnlockedView": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250)."
+  },
+  "achievementUnlockedClose": "Tancar",
+  "@achievementUnlockedClose": {
+    "description": "Avís de medalles desbloquejades després del check-in (#250)."
   },
   "checkInAlreadyConfirmed": "La teva assistència ja estava confirmada.",
   "@checkInAlreadyConfirmed": {
@@ -2750,5 +2779,46 @@
   "eventChatMessageOptions": "opcions del missatge",
   "@eventChatMessageOptions": {
     "description": "Xat de l’esdeveniment: esborrar un missatge propi (#268)."
+  },
+  "pendingWarningTitle": "Avís de l'equip de Caliu",
+  "@pendingWarningTitle": {
+    "description": "Diàleg d'avisos de moderació pendents en obrir l'app (#327): títol."
+  },
+  "pendingWarningCounter": "{position} de {total}",
+  "@pendingWarningCounter": {
+    "description": "Diàleg d'avisos (#327): posició quan n'hi ha més d'un.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingWarningSentOn": "Enviat el {date}",
+  "@pendingWarningSentOn": {
+    "description": "Diàleg d'avisos (#327): data de l'avís.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingWarningAccept": "Entesos",
+  "@pendingWarningAccept": {
+    "description": "Diàleg d'avisos (#327): botó que el marca com a llegit."
+  },
+  "loginIdentifier": "Nom d’usuari o correu",
+  "@loginIdentifier": {
+    "description": "Etiqueta del camp d'identitat del login."
+  },
+  "authIdentifierRequired": "El nom d’usuari o correu és obligatori.",
+  "@authIdentifierRequired": {
+    "description": "Validació del camp buit al login."
+  },
+  "authIncorrectCredentials": "Credencials incorrectes",
+  "@authIncorrectCredentials": {
+    "description": "Error del login per als estats HTTP 400 i 401."
   }
 }

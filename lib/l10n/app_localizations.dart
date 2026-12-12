@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3328,6 +3325,24 @@ abstract class AppLocalizations {
   /// **'No s\'han pogut carregar els teus plans'**
   String get goingLoadError;
 
+  /// Text de la interfície: goingNetworkError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.'**
+  String get goingNetworkError;
+
+  /// Text de la interfície: goingEventNotFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja no existeix'**
+  String get goingEventNotFound;
+
+  /// Text de la interfície: goingEventEnded.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest esdeveniment ja ha acabat o s\'ha arxivat'**
+  String get goingEventEnded;
+
   /// Text de la interfície: goingEmptyTitle.
   ///
   /// In ca, this message translates to:
@@ -3459,6 +3474,24 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Assistència confirmada!'**
   String get checkInConfirmed;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}'**
+  String achievementUnlockedTitle(int count);
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Veure assoliments'**
+  String get achievementUnlockedView;
+
+  /// Avís de medalles desbloquejades després del check-in (#250).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tancar'**
+  String get achievementUnlockedClose;
 
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
@@ -3759,6 +3792,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'opcions del missatge'**
   String get eventChatMessageOptions;
+
+  /// Diàleg d'avisos de moderació pendents en obrir l'app (#327): títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avís de l\'equip de Caliu'**
+  String get pendingWarningTitle;
+
+  /// Diàleg d'avisos (#327): posició quan n'hi ha més d'un.
+  ///
+  /// In ca, this message translates to:
+  /// **'{position} de {total}'**
+  String pendingWarningCounter(int position, int total);
+
+  /// Diàleg d'avisos (#327): data de l'avís.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviat el {date}'**
+  String pendingWarningSentOn(String date);
+
+  /// Diàleg d'avisos (#327): botó que el marca com a llegit.
+  ///
+  /// In ca, this message translates to:
+  /// **'Entesos'**
+  String get pendingWarningAccept;
+
+  /// Etiqueta del camp d'identitat del login.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nom d’usuari o correu'**
+  String get loginIdentifier;
+
+  /// Validació del camp buit al login.
+  ///
+  /// In ca, this message translates to:
+  /// **'El nom d’usuari o correu és obligatori.'**
+  String get authIdentifierRequired;
+
+  /// Error del login per als estats HTTP 400 i 401.
+  ///
+  /// In ca, this message translates to:
+  /// **'Credencials incorrectes'**
+  String get authIncorrectCredentials;
 }
 
 class _AppLocalizationsDelegate

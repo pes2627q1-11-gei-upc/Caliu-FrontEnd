@@ -2002,6 +2002,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goingLoadError => 'No se han podido cargar tus planes';
 
   @override
+  String get goingNetworkError =>
+      'No se ha podido conectar con el servidor. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get goingEventNotFound => 'Este evento ya no existe';
+
+  @override
+  String get goingEventEnded => 'Este evento ya ha terminado o se ha archivado';
+
+  @override
   String get goingEmptyTitle => 'Todavía no tienes ningún plan';
 
   @override
@@ -2082,6 +2092,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get checkInConfirmed => '¡Asistencia confirmada!';
+
+  @override
+  String achievementUnlockedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¡Has conseguido $count medallas!',
+      one: '¡Has conseguido una medalla!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementUnlockedView => 'Ver logros';
+
+  @override
+  String get achievementUnlockedClose => 'Cerrar';
 
   @override
   String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
@@ -2262,4 +2289,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventChatMessageOptions => 'opciones del mensaje';
+
+  @override
+  String get pendingWarningTitle => 'Aviso del equipo de Caliu';
+
+  @override
+  String pendingWarningCounter(int position, int total) {
+    return '$position de $total';
+  }
+
+  @override
+  String pendingWarningSentOn(String date) {
+    return 'Enviado el $date';
+  }
+
+  @override
+  String get pendingWarningAccept => 'Entendido';
+
+  @override
+  String get loginIdentifier => 'Nombre de usuario o correo';
+
+  @override
+  String get authIdentifierRequired =>
+      'El nombre de usuario o correo es obligatorio.';
+
+  @override
+  String get authIncorrectCredentials => 'Credenciales incorrectas';
 }

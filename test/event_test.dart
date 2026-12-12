@@ -95,7 +95,7 @@ void main() {
       final api = AuthApi(client: client, baseUrl: 'http://localhost:3000');
 
       final result = await api.login(
-        email: ' marc@example.com ',
+        identifier: ' marc@example.com ',
         password: 'contrasenya-segura',
       );
 
@@ -114,7 +114,10 @@ void main() {
           baseUrl: 'http://localhost:3000',
         );
         await expectLater(
-          api.login(email: 'marc@example.com', password: 'contrasenya-segura'),
+          api.login(
+            identifier: 'marc@example.com',
+            password: 'contrasenya-segura',
+          ),
           throwsA(isA<AuthApiException>()),
         );
       }
@@ -129,7 +132,10 @@ void main() {
           baseUrl: 'http://localhost:3000',
         );
         await expectLater(
-          api.login(email: 'marc@example.com', password: 'contrasenya-segura'),
+          api.login(
+            identifier: 'marc@example.com',
+            password: 'contrasenya-segura',
+          ),
           throwsA(
             isA<AuthApiException>().having(
               (error) => error.statusCode,
@@ -221,7 +227,10 @@ void main() {
         baseUrl: 'http://localhost:3000',
       );
       await expectLater(
-        api.login(email: 'marc@example.com', password: 'contrasenya-segura'),
+        api.login(
+          identifier: 'marc@example.com',
+          password: 'contrasenya-segura',
+        ),
         throwsA(
           isA<AuthApiException>().having(
             (error) => displayedMessage(error.message),

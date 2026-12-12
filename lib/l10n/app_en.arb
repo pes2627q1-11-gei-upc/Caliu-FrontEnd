@@ -538,6 +538,9 @@
   "goingRemoveTooltip": "I'm not going anymore",
   "goingRestoreError": "Could not mark “I'm going” again",
   "goingLoadError": "Could not load your plans",
+  "goingNetworkError": "Could not connect to the server. Check your connection and try again.",
+  "goingEventNotFound": "This event no longer exists",
+  "goingEventEnded": "This event has already ended or been archived",
   "goingEmptyTitle": "You don't have any plans yet",
   "goingEmptyBody": "Tap “I'm going” on an event and you'll find it here, with all your plans at hand.",
   "registerTermsRequired": "You must accept the terms of use and the privacy policy to create the account.",
@@ -560,6 +563,9 @@
   "checkInButton": "Check in",
   "checkInLoading": "Verifying attendance…",
   "checkInConfirmed": "Attendance confirmed!",
+  "achievementUnlockedTitle": "{count, plural, one{You earned a medal!} other{You earned {count} medals!}}",
+  "achievementUnlockedView": "View achievements",
+  "achievementUnlockedClose": "Close",
   "checkInAlreadyConfirmed": "Your attendance was already confirmed.",
   "checkInTooFar": "You are too far away. Move within 200 m of the event and try again.",
   "checkInOutsideTimeWindow": "Check-in is only available during the event, with a 30-minute margin before and after.",
@@ -609,5 +615,12 @@
   "eventChatDeleteBody": "Everyone will see “Message removed by the author” instead. This can't be undone.",
   "eventChatDeleteConfirm": "Delete",
   "eventChatCancel": "Cancel",
-  "eventChatMessageOptions": "message options"
+  "eventChatMessageOptions": "message options",
+  "pendingWarningTitle": "Notice from the Caliu team",
+  "pendingWarningCounter": "{position} of {total}",
+  "pendingWarningSentOn": "Sent on {date}",
+  "pendingWarningAccept": "Got it",
+  "loginIdentifier": "Username or email",
+  "authIdentifierRequired": "Enter your username or email.",
+  "authIncorrectCredentials": "Incorrect credentials"
 }
