@@ -2549,4 +2549,68 @@ class AppLocalizationsCa extends AppLocalizations {
   String adminUserHistoryTitle(String user) {
     return 'Historial de $user';
   }
+
+  @override
+  String get homeSearchHint => 'Cerca esdeveniments, llocs';
+
+  @override
+  String get homeOpenProfile => 'Obrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Esborrar la cerca';
+
+  @override
+  String get eventFinished => 'Finalitzat';
+
+  @override
+  String get eventFinishedNotice => 'Aquest esdeveniment ja ha acabat.';
+
+  @override
+  String get googleUsernameTitle => 'Tria el teu nom d\'usuari';
+
+  @override
+  String get googleUsernameIntro =>
+      'És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.';
+
+  @override
+  String get googleUsernameSubmit => 'Crea el compte';
+
+  @override
+  String get googleLinkTitle => 'Ja tens un compte amb aquest correu';
+
+  @override
+  String get googleLinkBody =>
+      'Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.';
+
+  @override
+  String get googleLinkSubmit => 'Vincula';
+
+  @override
+  String get googleSignInFailed =>
+      'No s\'ha pogut iniciar sessió amb Google. Torna-ho a provar.';
+
+  @override
+  String get googleTokenRejected =>
+      'No s\'ha pogut confirmar el compte de Google. Torna-ho a provar.';
+
+  @override
+  String get googleUnavailable =>
+      'L\'accés amb Google no està disponible ara mateix.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contrasenya no és correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Tria un nom d\'usuari per crear el compte.';
+
+  @override
+  String get authAccountBlocked =>
+      'El teu compte està bloquejat. Si creus que és un error, posa\'t en contacte amb l\'equip de Caliu.';
+
+  @override
+  String get googleContinue => 'Continua amb Google';
+
+  @override
+  String get loginOr => 'o';
 }

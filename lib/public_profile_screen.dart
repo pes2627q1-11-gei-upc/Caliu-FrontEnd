@@ -386,7 +386,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (favorites.isEmpty) return [_mutedText(strings.publicFavoritesEmpty)];
     final now = DateTime.now();
     return [
-      for (final event in favorites)
+      for (final event in upcomingFirst(favorites, now))
         Padding(
           key: ValueKey('public-favorite-${event.id}'),
           padding: const EdgeInsets.only(bottom: 10),
@@ -396,6 +396,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
               previewWhen(event, now, strings: strings),
               if (event.shortPlace.isNotEmpty) event.shortPlace,
             ].join(' · '),
+            finished: eventHasEnded(event, now),
             onTap: () => _openEvent(event),
           ),
         ),

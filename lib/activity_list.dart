@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 
 import 'data/activity_api.dart';
 import 'data/event.dart';
+import 'data/event_when.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/finished_badge.dart';
 import 'widgets/reload_on_locale_change.dart';
 
 /// Historial d'assistència de l'usuari, per a la pestanya Activitat del
@@ -174,6 +176,7 @@ class _ActivityListState extends State<ActivityList>
       child: _ActivityTile(
         key: ValueKey(entry.id),
         entry: entry,
+        finished: eventHasEnded(entry.event, now),
         when: activityWhen(
           entry.at,
           now,
@@ -255,18 +258,23 @@ class _ActivityTile extends StatelessWidget {
     required this.entry,
     required this.when,
     required this.onTap,
+    this.finished = false,
   });
 
   final ActivityEntry entry;
   final String when;
   final VoidCallback onTap;
 
+  /// L'esdeveniment ja ha acabat: s'apaga i porta l'etiqueta (#288).
+  final bool finished;
+
   @override
   Widget build(BuildContext context) {
     final place = entry.event.shortPlace;
+    final accent = finished ? CaliuColors.textMuted : CaliuColors.red;
 
     return Material(
-      color: Colors.white,
+      color: finished ? CaliuColors.beigeCard : Colors.white,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -276,8 +284,8 @@ class _ActivityTile extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: CaliuColors.red.withValues(alpha: 0.12),
-                foregroundColor: CaliuColors.red,
+                backgroundColor: accent.withValues(alpha: 0.12),
+                foregroundColor: accent,
                 child: const Icon(Icons.check_circle, size: 20),
               ),
               const SizedBox(width: 12),
@@ -300,10 +308,12 @@ class _ActivityTile extends StatelessWidget {
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
-                        color: CaliuColors.maroonDeep,
+                        color: finished
+                            ? CaliuColors.textMuted
+                            : CaliuColors.maroonDeep,
                       ),
                     ),
                     if (place.isNotEmpty)
@@ -315,6 +325,11 @@ class _ActivityTile extends StatelessWidget {
                           color: CaliuColors.textMuted,
                           fontSize: 13,
                         ),
+                      ),
+                    if (finished)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 6),
+                        child: FinishedBadge(),
                       ),
                   ],
                 ),

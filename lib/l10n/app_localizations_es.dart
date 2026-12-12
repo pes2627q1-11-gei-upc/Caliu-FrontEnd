@@ -2539,4 +2539,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String adminUserHistoryTitle(String user) {
     return 'Historial de $user';
   }
+
+  @override
+  String get homeSearchHint => 'Busca eventos, lugares';
+
+  @override
+  String get homeOpenProfile => 'Abrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Borrar la búsqueda';
+
+  @override
+  String get eventFinished => 'Finalizado';
+
+  @override
+  String get eventFinishedNotice => 'Este evento ya ha terminado.';
+
+  @override
+  String get googleUsernameTitle => 'Elige tu nombre de usuario';
+
+  @override
+  String get googleUsernameIntro =>
+      'Es la primera vez que entras con Google. Elige el nombre con el que te verán los demás usuarios y acepta los términos.';
+
+  @override
+  String get googleUsernameSubmit => 'Crear la cuenta';
+
+  @override
+  String get googleLinkTitle => 'Ya tienes una cuenta con este correo';
+
+  @override
+  String get googleLinkBody =>
+      'Escribe la contraseña de tu cuenta de Caliu para vincularla con Google. Después podrás entrar de las dos maneras.';
+
+  @override
+  String get googleLinkSubmit => 'Vincular';
+
+  @override
+  String get googleSignInFailed =>
+      'No se ha podido iniciar sesión con Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleTokenRejected =>
+      'No se ha podido confirmar la cuenta de Google. Vuelve a intentarlo.';
+
+  @override
+  String get googleUnavailable =>
+      'El acceso con Google no está disponible ahora mismo.';
+
+  @override
+  String get googleLinkWrongPassword => 'La contraseña no es correcta.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Elige un nombre de usuario para crear la cuenta.';
+
+  @override
+  String get authAccountBlocked =>
+      'Tu cuenta está bloqueada. Si crees que es un error, ponte en contacto con el equipo de Caliu.';
+
+  @override
+  String get googleContinue => 'Continuar con Google';
+
+  @override
+  String get loginOr => 'o';
 }
