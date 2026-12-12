@@ -2709,4 +2709,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String mobilityChargerDetails(int available, int total) {
     return '$available of $total connectors free';
   }
+
+  @override
+  String get googleSignInCancelled =>
+      'You cancelled signing in with Google. You can try again whenever you like.';
 }

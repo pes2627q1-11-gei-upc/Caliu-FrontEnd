@@ -733,5 +733,6 @@
   "mobilityNearbyPoints": "{count, plural, one{1 punto de movilidad sostenible en la zona} other{{count} puntos de movilidad sostenible en la zona}}",
   "mobilityDistance": "a {meters} m",
   "mobilityBikeDetails": "{electric} eléctricas · {mechanical} mecánicas · {slots} anclajes",
-  "mobilityChargerDetails": "{available} de {total} conectores libres"
+  "mobilityChargerDetails": "{available} de {total} conectores libres",
+  "googleSignInCancelled": "Has cancelado el acceso con Google. Puedes volver a intentarlo cuando quieras."
 }

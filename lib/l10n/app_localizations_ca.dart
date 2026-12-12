@@ -2755,4 +2755,8 @@ class AppLocalizationsCa extends AppLocalizations {
   String mobilityChargerDetails(int available, int total) {
     return '$available de $total connectors lliures';
   }
+
+  @override
+  String get googleSignInCancelled =>
+      'Has cancel·lat l\'accés amb Google. Pots tornar-ho a provar quan vulguis.';
 }

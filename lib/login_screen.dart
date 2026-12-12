@@ -259,6 +259,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onSignedIn: () => Navigator.of(context).pop(true),
                         onError: (message) =>
                             setState(() => _errorMessage = message),
+                        onCancelled: () => setState(() => _errorMessage = null),
                       ),
                     ],
                   ),

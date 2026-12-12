@@ -98,11 +98,17 @@ GoogleSignInIdentity _identity(
 class _FakeGoogle implements GoogleIdentity {
   _FakeGoogle({this.token = 'google-id-token'});
 
-  final String? token;
+  String? token;
   int signOuts = 0;
 
+  /// Si n'hi ha, [signIn] l'espera abans de respondre.
+  Completer<void>? gate;
+
   @override
-  Future<String?> signIn() async => token;
+  Future<String?> signIn() async {
+    await gate?.future;
+    return token;
+  }
 
   @override
   Future<void> signOut() async => signOuts++;
@@ -164,6 +170,9 @@ AuthApi _registerApi(http.Response response, [List<String>? paths]) => AuthApi(
     return response;
   }),
 );
+
+/// Avís de cancel·lació sota el botó de Google (tasca #317).
+const _cancelledNotice = ValueKey('google-sign-in-cancelled');
 
 void main() {
   group('GoogleSignInIdentity (tasca #315)', () {
@@ -361,7 +370,7 @@ void main() {
       );
     });
 
-    testWidgets('tancar el selector no mostra cap error', (tester) async {
+    testWidgets('cancel·lar mostra un avís, no un error', (tester) async {
       final google = _FakeGoogle(token: null);
       await pumpLogin(tester, google: google);
 
@@ -370,8 +379,65 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.error_outline), findsNothing);
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+      expect(find.textContaining('Has cancel·lat'), findsOneWidget);
       expect(find.text('Continua amb Google'), findsOneWidget);
       expect(google.signOuts, 1);
+    });
+
+    testWidgets('un error amaga l’avís de cancel·lació', (tester) async {
+      final google = _FakeGoogle(token: null);
+      await pumpLogin(tester, google: google, api: _api(_json({}, 401)));
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+
+      google.token = 'google-id-token';
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(_cancelledNotice), findsNothing);
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+    });
+
+    testWidgets('cancel·lar amaga l’error anterior', (tester) async {
+      final google = _FakeGoogle();
+      await pumpLogin(tester, google: google, api: _api(_json({}, 401)));
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+
+      google.token = null;
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.error_outline), findsNothing);
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+    });
+
+    testWidgets('un altre intent amaga l’avís', (tester) async {
+      final google = _FakeGoogle(token: null);
+      await pumpLogin(tester, google: google);
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+
+      final gate = google.gate = Completer<void>();
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pump();
+      expect(find.byKey(_cancelledNotice), findsNothing);
+
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
     });
   });
 
@@ -453,6 +519,24 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('Obre el registre'), findsNothing);
+    });
+
+    testWidgets('cancel·lar també avisa al registre', (tester) async {
+      final paths = <String>[];
+      await pumpRegister(
+        tester,
+        google: _FakeGoogle(token: null),
+        api: _registerApi(_session, paths),
+      );
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(paths, isEmpty);
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
       expect(find.text('Obre el registre'), findsNothing);
     });
   });

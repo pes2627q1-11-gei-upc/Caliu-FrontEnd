@@ -2745,4 +2745,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String mobilityChargerDetails(int available, int total) {
     return '$available de $total conectores libres';
   }
+
+  @override
+  String get googleSignInCancelled =>
+      'Has cancelado el acceso con Google. Puedes volver a intentarlo cuando quieras.';
 }
