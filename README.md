@@ -146,6 +146,8 @@ L'app final és **només Android**, però també es compila per a web perquè la
 - Fa servir l'API de Render (`https://caliu-api.onrender.com`).
 - Si no veus l'últim canvi: **Ctrl + Shift + R** (el navegador guarda la versió anterior uns minuts).
 
+**Panell d'administració:** https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/ (només comptes amb rol d'administrador; vegeu [docs/deploy-web.md](docs/deploy-web.md#5-panell-dadministració-web-hu-237)).
+
 ### En local
 
 Des de l'arrel del repo:
