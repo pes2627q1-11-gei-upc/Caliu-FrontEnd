@@ -3822,6 +3822,102 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Credencials incorrectes'**
   String get authIncorrectCredentials;
+
+  /// Panell d'administració (H.U #237): títol i botó del perfil per obrir-lo.
+  ///
+  /// In ca, this message translates to:
+  /// **'Panell d\'administració'**
+  String get adminPanelTitle;
+
+  /// Panell d'administració: secció de resum del sistema.
+  ///
+  /// In ca, this message translates to:
+  /// **'Resum'**
+  String get adminSectionSummary;
+
+  /// Panell d'administració: secció d'usuaris.
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuaris'**
+  String get adminSectionUsers;
+
+  /// Panell d'administració: secció de l'historial de moderació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial'**
+  String get adminSectionHistory;
+
+  /// Panell d'administració: secció encara sense contingut.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquesta secció encara no està disponible.'**
+  String get adminComingSoon;
+
+  /// Panell d'administració sense sessió: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accés d\'administració'**
+  String get adminSignInTitle;
+
+  /// Panell d'administració sense sessió: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió amb un compte d\'administrador per gestionar Caliu.'**
+  String get adminSignInMessage;
+
+  /// Panell d'administració sense sessió: botó per iniciar-la.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió'**
+  String get adminSignInAction;
+
+  /// Panell d'administració amb un compte sense rol d'administrador: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Accés restringit'**
+  String get adminForbiddenTitle;
+
+  /// Panell d'administració amb un compte sense rol d'administrador: explicació.
+  ///
+  /// In ca, this message translates to:
+  /// **'Aquest compte no té permisos d\'administrador.'**
+  String get adminForbiddenMessage;
+
+  /// Panell d'administració: tancar la sessió i entrar amb un altre compte.
+  ///
+  /// In ca, this message translates to:
+  /// **'Canvia de compte'**
+  String get adminSwitchAccount;
+
+  /// Panell d'administració: tornar a la pantalla anterior.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna'**
+  String get adminBack;
+
+  /// Panell d'administració web: tancar la sessió.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tanca la sessió'**
+  String get adminSignOut;
+
+  /// Panell d'administració: error en comprovar l'accés.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut comprovar l\'accés. Torna-ho a provar.'**
+  String get adminAccessCheckError;
+
+  /// Panell d'administració: tornar a provar una càrrega fallida.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna-ho a provar'**
+  String get adminRetry;
+
+  /// Panell d'administració: compte amb què s'ha entrat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Sessió de {username}'**
+  String adminSignedInAs(String username);
 }
 
 class _AppLocalizationsDelegate

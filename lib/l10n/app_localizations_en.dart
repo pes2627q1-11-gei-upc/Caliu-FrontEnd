@@ -2275,4 +2275,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIncorrectCredentials => 'Incorrect credentials';
+
+  @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get adminSectionSummary => 'Overview';
+
+  @override
+  String get adminSectionUsers => 'Users';
+
+  @override
+  String get adminSectionHistory => 'History';
+
+  @override
+  String get adminComingSoon => 'This section isn\'t available yet.';
+
+  @override
+  String get adminSignInTitle => 'Admin access';
+
+  @override
+  String get adminSignInMessage =>
+      'Sign in with an admin account to manage Caliu.';
+
+  @override
+  String get adminSignInAction => 'Sign in';
+
+  @override
+  String get adminForbiddenTitle => 'Restricted access';
+
+  @override
+  String get adminForbiddenMessage =>
+      'This account doesn\'t have admin permissions.';
+
+  @override
+  String get adminSwitchAccount => 'Switch account';
+
+  @override
+  String get adminBack => 'Back';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminAccessCheckError =>
+      'Couldn\'t check your access. Please try again.';
+
+  @override
+  String get adminRetry => 'Try again';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Signed in as $username';
+  }
 }

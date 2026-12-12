@@ -2309,4 +2309,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authIncorrectCredentials => 'Credenciales incorrectas';
+
+  @override
+  String get adminPanelTitle => 'Panel de administración';
+
+  @override
+  String get adminSectionSummary => 'Resumen';
+
+  @override
+  String get adminSectionUsers => 'Usuarios';
+
+  @override
+  String get adminSectionHistory => 'Historial';
+
+  @override
+  String get adminComingSoon => 'Esta sección todavía no está disponible.';
+
+  @override
+  String get adminSignInTitle => 'Acceso de administración';
+
+  @override
+  String get adminSignInMessage =>
+      'Inicia sesión con una cuenta de administrador para gestionar Caliu.';
+
+  @override
+  String get adminSignInAction => 'Iniciar sesión';
+
+  @override
+  String get adminForbiddenTitle => 'Acceso restringido';
+
+  @override
+  String get adminForbiddenMessage =>
+      'Esta cuenta no tiene permisos de administrador.';
+
+  @override
+  String get adminSwitchAccount => 'Cambiar de cuenta';
+
+  @override
+  String get adminBack => 'Volver';
+
+  @override
+  String get adminSignOut => 'Cerrar sesión';
+
+  @override
+  String get adminAccessCheckError =>
+      'No se ha podido comprobar el acceso. Vuelve a intentarlo.';
+
+  @override
+  String get adminRetry => 'Reintentar';
+
+  @override
+  String adminSignedInAs(String username) {
+    return 'Sesión de $username';
+  }
 }

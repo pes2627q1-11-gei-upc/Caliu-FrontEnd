@@ -620,5 +620,21 @@
   "pendingWarningAccept": "Entendido",
   "loginIdentifier": "Nombre de usuario o correo",
   "authIdentifierRequired": "El nombre de usuario o correo es obligatorio.",
-  "authIncorrectCredentials": "Credenciales incorrectas"
+  "authIncorrectCredentials": "Credenciales incorrectas",
+  "adminPanelTitle": "Panel de administración",
+  "adminSectionSummary": "Resumen",
+  "adminSectionUsers": "Usuarios",
+  "adminSectionHistory": "Historial",
+  "adminComingSoon": "Esta sección todavía no está disponible.",
+  "adminSignInTitle": "Acceso de administración",
+  "adminSignInMessage": "Inicia sesión con una cuenta de administrador para gestionar Caliu.",
+  "adminSignInAction": "Iniciar sesión",
+  "adminForbiddenTitle": "Acceso restringido",
+  "adminForbiddenMessage": "Esta cuenta no tiene permisos de administrador.",
+  "adminSwitchAccount": "Cambiar de cuenta",
+  "adminBack": "Volver",
+  "adminSignOut": "Cerrar sesión",
+  "adminAccessCheckError": "No se ha podido comprobar el acceso. Vuelve a intentarlo.",
+  "adminRetry": "Reintentar",
+  "adminSignedInAs": "Sesión de {username}"
 }

@@ -2812,5 +2812,74 @@
   "authIncorrectCredentials": "Credencials incorrectes",
   "@authIncorrectCredentials": {
     "description": "Error del login per als estats HTTP 400 i 401."
+  },
+  "adminPanelTitle": "Panell d'administració",
+  "@adminPanelTitle": {
+    "description": "Panell d'administració (H.U #237): títol i botó del perfil per obrir-lo."
+  },
+  "adminSectionSummary": "Resum",
+  "@adminSectionSummary": {
+    "description": "Panell d'administració: secció de resum del sistema."
+  },
+  "adminSectionUsers": "Usuaris",
+  "@adminSectionUsers": {
+    "description": "Panell d'administració: secció d'usuaris."
+  },
+  "adminSectionHistory": "Historial",
+  "@adminSectionHistory": {
+    "description": "Panell d'administració: secció de l'historial de moderació."
+  },
+  "adminComingSoon": "Aquesta secció encara no està disponible.",
+  "@adminComingSoon": {
+    "description": "Panell d'administració: secció encara sense contingut."
+  },
+  "adminSignInTitle": "Accés d'administració",
+  "@adminSignInTitle": {
+    "description": "Panell d'administració sense sessió: títol."
+  },
+  "adminSignInMessage": "Inicia sessió amb un compte d'administrador per gestionar Caliu.",
+  "@adminSignInMessage": {
+    "description": "Panell d'administració sense sessió: explicació."
+  },
+  "adminSignInAction": "Inicia sessió",
+  "@adminSignInAction": {
+    "description": "Panell d'administració sense sessió: botó per iniciar-la."
+  },
+  "adminForbiddenTitle": "Accés restringit",
+  "@adminForbiddenTitle": {
+    "description": "Panell d'administració amb un compte sense rol d'administrador: títol."
+  },
+  "adminForbiddenMessage": "Aquest compte no té permisos d'administrador.",
+  "@adminForbiddenMessage": {
+    "description": "Panell d'administració amb un compte sense rol d'administrador: explicació."
+  },
+  "adminSwitchAccount": "Canvia de compte",
+  "@adminSwitchAccount": {
+    "description": "Panell d'administració: tancar la sessió i entrar amb un altre compte."
+  },
+  "adminBack": "Torna",
+  "@adminBack": {
+    "description": "Panell d'administració: tornar a la pantalla anterior."
+  },
+  "adminSignOut": "Tanca la sessió",
+  "@adminSignOut": {
+    "description": "Panell d'administració web: tancar la sessió."
+  },
+  "adminAccessCheckError": "No s'ha pogut comprovar l'accés. Torna-ho a provar.",
+  "@adminAccessCheckError": {
+    "description": "Panell d'administració: error en comprovar l'accés."
+  },
+  "adminRetry": "Torna-ho a provar",
+  "@adminRetry": {
+    "description": "Panell d'administració: tornar a provar una càrrega fallida."
+  },
+  "adminSignedInAs": "Sessió de {username}",
+  "@adminSignedInAs": {
+    "description": "Panell d'administració: compte amb què s'ha entrat.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
   }
 }

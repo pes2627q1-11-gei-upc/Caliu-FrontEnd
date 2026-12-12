@@ -1,6 +1,9 @@
 // Carrega tot lib/ perquè `flutter test --coverage` compti també fitxers
 // sense tests (p. ex. map_view). Sense això lcov només té el que els tests toquen.
 import 'package:caliu/achievements_screen.dart';
+import 'package:caliu/admin/admin_gate.dart';
+import 'package:caliu/admin/admin_panel_screen.dart';
+import 'package:caliu/admin/admin_scope.dart';
 import 'package:caliu/activity_list.dart';
 import 'package:caliu/attended_list.dart';
 import 'package:caliu/config.dart';
@@ -38,6 +41,7 @@ import 'package:caliu/follow_lists_screen.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
 import 'package:caliu/main.dart';
+import 'package:caliu/main_admin.dart' as admin_entry;
 import 'package:caliu/main_screen.dart';
 import 'package:caliu/new_password_screen.dart';
 import 'package:caliu/map_view.dart';
@@ -100,6 +104,10 @@ void main() {
   test('inclou tot lib/ a la cobertura', () {
     // Referències mínimes perquè l'analitzador no elimini els imports.
     expect(apiBaseUrl, isA<String>());
+    expect(AdminGate, isNotNull);
+    expect(AdminPanelScreen, isNotNull);
+    expect(AdminScope, isNotNull);
+    expect(admin_entry.main, isA<Function>());
     expect(connectRealtimeChannel, isNotNull);
     expect(EventChatSocket, isNotNull);
     expect(EventChatMessageTile, isNotNull);

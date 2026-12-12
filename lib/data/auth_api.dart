@@ -29,6 +29,7 @@ class AuthenticatedProfile {
     required this.username,
     required this.email,
     required this.preferences,
+    this.role = 'user',
   });
 
   final String id;
@@ -38,13 +39,21 @@ class AuthenticatedProfile {
   final String email;
   final List<String> preferences;
 
+  /// Rol del compte (`user` o `admin`, tasca #321 del backend). Els comptes
+  /// antics no l'envien i compten com a usuaris normals.
+  final String role;
+
+  /// Només `admin` exacte dona accés al panell d'administració (H.U #237).
+  bool get isAdmin => role == 'admin';
+
   factory AuthenticatedProfile.fromJson(dynamic decoded) {
     if (decoded is! Map<String, dynamic> ||
         decoded['id'] is! String ||
         decoded['email'] is! String ||
         decoded['preferences'] is! List ||
         (decoded['preferences'] as List).any((value) => value is! String) ||
-        (decoded['username'] != null && decoded['username'] is! String)) {
+        (decoded['username'] != null && decoded['username'] is! String) ||
+        (decoded['role'] != null && decoded['role'] is! String)) {
       throw const AuthApiException('i18n.authProfileFormatError');
     }
 
@@ -53,6 +62,7 @@ class AuthenticatedProfile {
       username: decoded['username'] as String?,
       email: decoded['email'] as String,
       preferences: List<String>.from(decoded['preferences'] as List),
+      role: decoded['role'] == 'admin' ? 'admin' : 'user',
     );
   }
 }

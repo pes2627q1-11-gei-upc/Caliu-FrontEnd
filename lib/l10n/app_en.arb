@@ -620,5 +620,21 @@
   "pendingWarningAccept": "Got it",
   "loginIdentifier": "Username or email",
   "authIdentifierRequired": "Enter your username or email.",
-  "authIncorrectCredentials": "Incorrect credentials"
+  "authIncorrectCredentials": "Incorrect credentials",
+  "adminPanelTitle": "Admin panel",
+  "adminSectionSummary": "Overview",
+  "adminSectionUsers": "Users",
+  "adminSectionHistory": "History",
+  "adminComingSoon": "This section isn't available yet.",
+  "adminSignInTitle": "Admin access",
+  "adminSignInMessage": "Sign in with an admin account to manage Caliu.",
+  "adminSignInAction": "Sign in",
+  "adminForbiddenTitle": "Restricted access",
+  "adminForbiddenMessage": "This account doesn't have admin permissions.",
+  "adminSwitchAccount": "Switch account",
+  "adminBack": "Back",
+  "adminSignOut": "Sign out",
+  "adminAccessCheckError": "Couldn't check your access. Please try again.",
+  "adminRetry": "Try again",
+  "adminSignedInAs": "Signed in as {username}"
 }
