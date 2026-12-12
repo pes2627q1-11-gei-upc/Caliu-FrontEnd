@@ -2290,4 +2290,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIncorrectCredentials => 'Incorrect credentials';
+
+  @override
+  String get googleUsernameTitle => 'Choose your username';
+
+  @override
+  String get googleUsernameIntro =>
+      'This is your first time signing in with Google. Choose the name other users will see and accept the terms.';
+
+  @override
+  String get googleUsernameSubmit => 'Create account';
+
+  @override
+  String get googleLinkTitle => 'You already have an account with this email';
+
+  @override
+  String get googleLinkBody =>
+      'Enter your Caliu password to link it with Google. You\'ll then be able to sign in either way.';
+
+  @override
+  String get googleLinkSubmit => 'Link';
+
+  @override
+  String get googleSignInFailed =>
+      'Couldn\'t sign in with Google. Please try again.';
+
+  @override
+  String get googleTokenRejected =>
+      'Your Google account couldn\'t be confirmed. Please try again.';
+
+  @override
+  String get googleUnavailable =>
+      'Signing in with Google isn\'t available right now.';
+
+  @override
+  String get googleLinkWrongPassword => 'The password is incorrect.';
+
+  @override
+  String get googleRegistrationRequired =>
+      'Choose a username to create your account.';
+
+  @override
+  String get authAccountBlocked =>
+      'Your account has been blocked. If you think this is a mistake, please contact the Caliu team.';
+
+  @override
+  String get googleContinue => 'Continue with Google';
+
+  @override
+  String get loginOr => 'or';
 }

@@ -2832,5 +2832,61 @@
   "authIncorrectCredentials": "Credencials incorrectes",
   "@authIncorrectCredentials": {
     "description": "Error del login per als estats HTTP 400 i 401."
+  },
+  "googleUsernameTitle": "Tria el teu nom d'usuari",
+  "@googleUsernameTitle": {
+    "description": "Accés amb Google (H.U #233, #316/#317): títol de la pantalla del primer accés."
+  },
+  "googleUsernameIntro": "És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.",
+  "@googleUsernameIntro": {
+    "description": "Accés amb Google (H.U #233, #316/#317): text de la pantalla del primer accés."
+  },
+  "googleUsernameSubmit": "Crea el compte",
+  "@googleUsernameSubmit": {
+    "description": "Accés amb Google (H.U #233, #316/#317): botó que crea el compte."
+  },
+  "googleLinkTitle": "Ja tens un compte amb aquest correu",
+  "@googleLinkTitle": {
+    "description": "Accés amb Google (H.U #233, #316/#317): títol del diàleg per vincular un compte existent."
+  },
+  "googleLinkBody": "Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.",
+  "@googleLinkBody": {
+    "description": "Accés amb Google (H.U #233, #316/#317): text del diàleg per vincular."
+  },
+  "googleLinkSubmit": "Vincula",
+  "@googleLinkSubmit": {
+    "description": "Accés amb Google (H.U #233, #316/#317): botó del diàleg per vincular."
+  },
+  "googleSignInFailed": "No s'ha pogut iniciar sessió amb Google. Torna-ho a provar.",
+  "@googleSignInFailed": {
+    "description": "Accés amb Google (H.U #233, #316/#317): error de Google en triar el compte."
+  },
+  "googleTokenRejected": "No s'ha pogut confirmar el compte de Google. Torna-ho a provar.",
+  "@googleTokenRejected": {
+    "description": "Accés amb Google (H.U #233, #316/#317): el backend no accepta el token (401)."
+  },
+  "googleUnavailable": "L'accés amb Google no està disponible ara mateix.",
+  "@googleUnavailable": {
+    "description": "Accés amb Google (H.U #233, #316/#317): el backend no té Google configurat (503)."
+  },
+  "googleLinkWrongPassword": "La contrasenya no és correcta.",
+  "@googleLinkWrongPassword": {
+    "description": "Accés amb Google (H.U #233, #316/#317): contrasenya incorrecta en vincular (403)."
+  },
+  "googleRegistrationRequired": "Tria un nom d'usuari per crear el compte.",
+  "@googleRegistrationRequired": {
+    "description": "Accés amb Google (H.U #233, #316/#317): primer accés: cal triar el nom d'usuari (409)."
+  },
+  "authAccountBlocked": "El teu compte està bloquejat. Si creus que és un error, posa't en contacte amb l'equip de Caliu.",
+  "@authAccountBlocked": {
+    "description": "Inici de sessió (amb contrasenya o amb Google) d'un compte bloquejat per un administrador (H.U #235, tasca #325)."
+  },
+  "googleContinue": "Continua amb Google",
+  "@googleContinue": {
+    "description": "Botó d'entrar amb Google a la pantalla de login (H.U #233, tasca #315)."
+  },
+  "loginOr": "o",
+  "@loginOr": {
+    "description": "Separador entre el login amb contrasenya i el de Google (tasca #315)."
   }
 }

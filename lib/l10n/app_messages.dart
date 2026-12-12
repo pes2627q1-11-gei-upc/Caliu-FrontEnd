@@ -83,6 +83,12 @@ String localizeMessage(AppLocalizations strings, String message) {
       'i18n.authCreateAccountError' => strings.authCreateAccountError,
       'i18n.authAccountConflict' => strings.authAccountConflict,
       'i18n.authNetworkError' => strings.authNetworkError,
+      'i18n.authAccountBlocked' => strings.authAccountBlocked,
+      'i18n.googleSignInFailed' => strings.googleSignInFailed,
+      'i18n.googleTokenRejected' => strings.googleTokenRejected,
+      'i18n.googleUnavailable' => strings.googleUnavailable,
+      'i18n.googleLinkWrongPassword' => strings.googleLinkWrongPassword,
+      'i18n.googleRegistrationRequired' => strings.googleRegistrationRequired,
       'i18n.authSignInError' => strings.authSignInError,
       'i18n.authUnexpectedStatus' => strings.authUnexpectedStatus(
         arguments['status'] as int,
