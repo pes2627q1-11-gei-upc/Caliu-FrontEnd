@@ -24,10 +24,20 @@ class _MemorySession implements AuthSessionStore {
 
 /// FCM fals: cap crida arriba a Firebase.
 class _FakeMessaging implements PushMessaging {
-  _FakeMessaging({this.configured = true, this.granted = true, this.token});
+  _FakeMessaging({
+    this.configured = true,
+    this.granted = true,
+    this.alreadyGranted = true,
+    this.token,
+  });
 
   bool configured;
+
+  /// Resposta de l'usuari al diàleg del permís.
   bool granted;
+
+  /// Si el permís ja s'havia donat abans (no cal diàleg).
+  bool alreadyGranted;
   String? token;
 
   /// Si no és null, el diàleg de permís no respon fins que es completa.
@@ -55,10 +65,15 @@ class _FakeMessaging implements PushMessaging {
   }
 
   @override
-  Future<bool> requestPermission() {
+  Future<bool> requestPermission() async {
     permissionRequests++;
-    return permissionDialog?.future ?? Future.value(granted);
+    final answer = await (permissionDialog?.future ?? Future.value(granted));
+    alreadyGranted = answer;
+    return answer;
   }
+
+  @override
+  Future<bool> hasPermission() async => alreadyGranted;
 
   @override
   Future<String?> getToken() async {
@@ -117,12 +132,14 @@ class _Setup {
     String? session = 'jwt-anna',
     bool configured = true,
     bool granted = true,
+    bool alreadyGranted = true,
     String? token = 'fcm-1',
     DevicePlatform? platform = DevicePlatform.android,
   }) : session = _MemorySession(session),
        messaging = _FakeMessaging(
          configured: configured,
          granted: granted,
+         alreadyGranted: alreadyGranted,
          token: token,
        ) {
     service = PushNotificationService(
@@ -145,12 +162,12 @@ class _Setup {
 
 void main() {
   group('PushNotificationService.load', () {
-    test('amb sessió demana permís i registra el token FCM', () async {
+    test('amb el permís ja donat registra el token sense preguntar', () async {
       final setup = _Setup();
 
       await setup.service.load();
 
-      expect(setup.messaging.permissionRequests, 1);
+      expect(setup.messaging.permissionRequests, 0);
       expect(setup.api.registrations, hasLength(1));
       final registration = setup.api.registrations.single;
       expect(registration.authToken, 'jwt-anna');
@@ -191,12 +208,12 @@ void main() {
       },
     );
 
-    test('si es denega el permís no obté ni registra el token', () async {
-      final setup = _Setup(granted: false);
+    test('sense permís no mostra el diàleg ni registra res', () async {
+      final setup = _Setup(alreadyGranted: false);
 
       await setup.service.load();
 
-      expect(setup.messaging.permissionRequests, 1);
+      expect(setup.messaging.permissionRequests, 0);
       expect(setup.messaging.tokenRequests, 0);
       expect(setup.api.registrations, isEmpty);
     });
@@ -256,14 +273,40 @@ void main() {
 
       expect(setup.sentTokens, ['fcm-1', 'fcm-1', 'fcm-2']);
     });
+  });
 
-    test('dues càrregues amb el diàleg obert comparteixen el permís', () async {
-      final setup = _Setup();
+  group('PushNotificationService.enable (en marcar «Hi aniré»)', () {
+    test('demana el permís i registra el token', () async {
+      final setup = _Setup(alreadyGranted: false);
+
+      await setup.service.enable();
+
+      expect(setup.messaging.permissionRequests, 1);
+      expect(setup.sentTokens, ['fcm-1']);
+
+      // A partir d'ara, en obrir l'app es registra sense tornar a preguntar.
+      await setup.service.load();
+      expect(setup.messaging.permissionRequests, 1);
+      expect(setup.sentTokens, ['fcm-1', 'fcm-1']);
+    });
+
+    test('si es denega el permís no obté ni registra el token', () async {
+      final setup = _Setup(alreadyGranted: false, granted: false);
+
+      await setup.service.enable();
+
+      expect(setup.messaging.permissionRequests, 1);
+      expect(setup.messaging.tokenRequests, 0);
+      expect(setup.api.registrations, isEmpty);
+    });
+
+    test('dues crides amb el diàleg obert comparteixen el permís', () async {
+      final setup = _Setup(alreadyGranted: false);
       final dialog = setup.messaging.permissionDialog = Completer<bool>();
 
-      final first = setup.service.load();
+      final first = setup.service.enable();
       await pumpEventQueue();
-      final second = setup.service.load();
+      final second = setup.service.enable();
       await pumpEventQueue();
       dialog.complete(true);
       await Future.wait([first, second]);
@@ -275,10 +318,10 @@ void main() {
 
   group('PushNotificationService.clear', () {
     test('si es tanca la sessió amb el diàleg obert, no registra', () async {
-      final setup = _Setup();
+      final setup = _Setup(alreadyGranted: false);
       final dialog = setup.messaging.permissionDialog = Completer<bool>();
 
-      final loading = setup.service.load();
+      final loading = setup.service.enable();
       await pumpEventQueue();
       setup.service.clear();
       dialog.complete(true);
@@ -436,22 +479,26 @@ void main() {
   });
 
   group('UserDataSync', () {
-    test(
-      'en carregar registra el dispositiu sense esperar el permís',
-      () async {
-        final setup = _Setup();
-        final dialog = setup.messaging.permissionDialog = Completer<bool>();
-        final sync = UserDataSync(push: setup.service);
+    test('en carregar registra el dispositiu si ja hi ha permís', () async {
+      final setup = _Setup();
+      final sync = UserDataSync(push: setup.service);
 
-        // La càrrega de dades acaba encara que el diàleg segueixi obert.
-        await sync.load();
-        expect(setup.api.registrations, isEmpty);
+      await sync.load();
+      await pumpEventQueue();
 
-        dialog.complete(true);
-        await pumpEventQueue();
-        expect(setup.sentTokens, ['fcm-1']);
-      },
-    );
+      expect(setup.sentTokens, ['fcm-1']);
+    });
+
+    test('en obrir l\'app no surt el diàleg del permís', () async {
+      final setup = _Setup(alreadyGranted: false);
+      final sync = UserDataSync(push: setup.service);
+
+      await sync.load();
+      await pumpEventQueue();
+
+      expect(setup.messaging.permissionRequests, 0);
+      expect(setup.api.registrations, isEmpty);
+    });
 
     test('reload() torna a registrar-lo amb el compte nou', () async {
       final setup = _Setup();

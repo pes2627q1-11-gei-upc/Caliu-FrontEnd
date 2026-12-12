@@ -175,6 +175,27 @@ void main() {
       api.pending!.complete();
       expect(await first, isTrue);
     });
+
+    test('avisa quan es confirma un «Hi aniré» nou (permís de push)', () async {
+      final api = _ManualGoingApi();
+      var marked = 0;
+      final controller = GoingController(api, onMarkedGoing: () => marked++);
+
+      final mark = controller.toggle(_concert);
+      expect(marked, 0, reason: 'encara no l\'ha confirmat el servidor');
+      api.pending!.complete();
+      await mark;
+      expect(marked, 1);
+
+      // Desmarcar o una petició que falla no ho tornen a demanar.
+      final unmark = controller.toggle(_concert);
+      api.pending!.complete();
+      await unmark;
+      final failed = controller.toggle(_concert);
+      api.pending!.completeError(Exception('error'));
+      await expectLater(failed, throwsException);
+      expect(marked, 1);
+    });
   });
 
   group('GoingButton (tasca #242)', () {

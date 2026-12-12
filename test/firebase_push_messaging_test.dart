@@ -83,6 +83,17 @@ void main() {
       await messaging.initialize();
       expect(await messaging.requestPermission(), granted);
     });
+
+    test('sense diàleg, el permís amb estat $status és $granted', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      answers['Messaging#getNotificationSettings'] = {
+        'authorizationStatus': status,
+      };
+      final messaging = FirebasePushMessaging();
+      await messaging.initialize();
+      expect(await messaging.hasPermission(), granted);
+      expect(methods(), isNot(contains('Messaging#requestPermission')));
+    });
   }
 
   test('obté, renova i invalida el token de registre', () async {

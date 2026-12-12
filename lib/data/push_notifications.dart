@@ -16,6 +16,9 @@ abstract interface class PushMessaging {
   /// notificar.
   Future<bool> requestPermission();
 
+  /// `true` si ja es pot notificar, sense mostrar cap diàleg.
+  Future<bool> hasPermission();
+
   Future<String?> getToken();
 
   Stream<String> get onTokenRefresh;
@@ -65,7 +68,9 @@ DevicePlatform? currentDevicePlatform() {
 /// Mai escriu el token FCM ni el de sessió als logs.
 ///
 /// [UserDataSync] el crida en obrir l'app i en entrar ([load]) i en tancar o
-/// caducar la sessió ([clear]).
+/// caducar la sessió ([clear]). El diàleg del permís no surt en obrir l'app,
+/// sinó quan l'usuari marca «Hi aniré» ([enable]), que és el que activa els
+/// recordatoris.
 class PushNotificationService {
   PushNotificationService({
     required this._messaging,
@@ -102,10 +107,17 @@ class PushNotificationService {
   PushNotificationHandler? _openedHandler;
   StreamSubscription<Map<String, String>>? _openedSubscription;
 
-  /// Registra aquest dispositiu per a la sessió desada, si n'hi ha. Les
+  /// Registra aquest dispositiu per a la sessió desada, si n'hi ha i si
+  /// l'usuari ja havia donat permís: aquí no es mostra mai el diàleg. Les
   /// crides repetides (arrencada, login, registre) són segures: el `PUT` és
   /// idempotent i l'última crida guanya.
-  Future<void> load() async {
+  Future<void> load() => _register(askPermission: false);
+
+  /// Com [load], però demana el permís si encara no se n'ha donat. Es crida
+  /// quan l'usuari marca «Hi aniré» (vegeu `GoingController.onMarkedGoing`).
+  Future<void> enable() => _register(askPermission: true);
+
+  Future<void> _register({required bool askPermission}) async {
     final generation = ++_generation;
     try {
       if (!await _isReady() || _isStale(generation)) return;
@@ -113,9 +125,10 @@ class PushNotificationService {
       if (authToken == null || authToken.isEmpty || _isStale(generation)) {
         return;
       }
-      if (!await _requestPermission() || _isStale(generation)) {
-        return;
-      }
+      final allowed = askPermission
+          ? await _requestPermission()
+          : await _messaging.hasPermission();
+      if (!allowed || _isStale(generation)) return;
       // Abans del token: si encara no n'hi ha (p. ex. a iOS fins que arriba
       // el d'APNs), el registrarà quan FCM l'emeti.
       _refreshSubscription ??= _messaging.onTokenRefresh.listen(
