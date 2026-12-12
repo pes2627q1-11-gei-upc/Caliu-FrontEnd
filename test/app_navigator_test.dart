@@ -28,6 +28,9 @@ class _TappedNotifications implements PushMessaging {
   Future<bool> requestPermission() async => false;
 
   @override
+  Future<bool> hasPermission() async => false;
+
+  @override
   Future<String?> getToken() async => null;
 
   @override
