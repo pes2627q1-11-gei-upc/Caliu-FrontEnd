@@ -1,5 +1,17 @@
 {
   "@@locale": "ca",
+  "homeSearchHint": "Cerca esdeveniments, llocs",
+  "@homeSearchHint": {
+    "description": "Placeholder del cercador de la capçalera d'Inici"
+  },
+  "homeOpenProfile": "Obrir el perfil",
+  "@homeOpenProfile": {
+    "description": "Tooltip del botó de perfil de la capçalera d'Inici"
+  },
+  "homeClearSearch": "Esborrar la cerca",
+  "@homeClearSearch": {
+    "description": "Tooltip per esborrar el cercador de la capçalera d'Inici"
+  },
   "notificationSettingsTitle": "Notificacions",
   "@notificationSettingsTitle": {
     "description": "Títol de la secció de preferències de notificació del perfil"
