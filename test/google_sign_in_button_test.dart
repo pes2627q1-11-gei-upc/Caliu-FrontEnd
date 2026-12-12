@@ -101,8 +101,14 @@ class _FakeGoogle implements GoogleIdentity {
   String? token;
   int signOuts = 0;
 
+  /// Si n'hi ha, [signIn] l'espera abans de respondre.
+  Completer<void>? gate;
+
   @override
-  Future<String?> signIn() async => token;
+  Future<String?> signIn() async {
+    await gate?.future;
+    return token;
+  }
 
   @override
   Future<void> signOut() async => signOuts++;
@@ -394,6 +400,44 @@ void main() {
 
       expect(find.byKey(_cancelledNotice), findsNothing);
       expect(find.byIcon(Icons.error_outline), findsOneWidget);
+    });
+
+    testWidgets('cancel·lar amaga l’error anterior', (tester) async {
+      final google = _FakeGoogle();
+      await pumpLogin(tester, google: google, api: _api(_json({}, 401)));
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+
+      google.token = null;
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.error_outline), findsNothing);
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+    });
+
+    testWidgets('un altre intent amaga l’avís', (tester) async {
+      final google = _FakeGoogle(token: null);
+      await pumpLogin(tester, google: google);
+
+      await tester.ensureVisible(find.text('Continua amb Google'));
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
+
+      final gate = google.gate = Completer<void>();
+      await tester.tap(find.text('Continua amb Google'));
+      await tester.pump();
+      expect(find.byKey(_cancelledNotice), findsNothing);
+
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_cancelledNotice), findsOneWidget);
     });
   });
 

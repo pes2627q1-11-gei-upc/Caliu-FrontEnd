@@ -289,6 +289,7 @@ class _RegisterScreenState extends State<RegisterScreen>
             userData: widget.userData,
             onSignedIn: () => Navigator.of(context).pop(true),
             onError: (message) => setState(() => _errorMessage = message),
+            onCancelled: () => setState(() => _errorMessage = null),
           ),
         ],
       ),

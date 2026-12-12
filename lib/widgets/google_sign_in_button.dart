@@ -27,6 +27,7 @@ class GoogleSignInButton extends StatefulWidget {
     required this.onSignedIn,
     required this.onError,
     this.onCancelled,
+    this.onStarted,
     this.enabled = true,
     this.identity,
     this.authApi,
@@ -46,6 +47,9 @@ class GoogleSignInButton extends StatefulWidget {
   /// L'usuari ha cancel·lat el flux sense entrar: ha tancat el selector o ha
   /// tornat enrere al nom d'usuari o a la contrasenya (tasca #317).
   final VoidCallback? onCancelled;
+
+  /// Comença un intent d'entrar amb Google.
+  final VoidCallback? onStarted;
 
   final bool enabled;
 
@@ -101,6 +105,7 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
 
   Future<void> _run(GoogleIdentity google) async {
     if (_busy || !widget.enabled) return;
+    widget.onStarted?.call();
     setState(() => _busy = true);
     try {
       final signedIn = await signInWithGoogle(

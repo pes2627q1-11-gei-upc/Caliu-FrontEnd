@@ -13,9 +13,10 @@ import 'google_sign_in_button.dart';
 /// registre (H.U #233, tasca #315). No es mostra res si l'app no té el client
 /// de Google.
 ///
-/// Si l'usuari cancel·la el flux, mostra un avís sota el botó (tasca #317).
-/// L'avís desapareix quan hi ha un error o quan la pantalla envia el
-/// formulari ([enabled] passa a `false`).
+/// Si l'usuari cancel·la el flux, mostra un avís sota el botó (tasca #317) i
+/// ho diu a la pantalla ([onCancelled]) perquè n'amagui l'error. L'avís
+/// desapareix quan comença un altre intent, quan hi ha un error o quan la
+/// pantalla envia el formulari ([enabled] passa a `false`).
 class GoogleSignInSection extends StatefulWidget {
   const GoogleSignInSection({
     super.key,
@@ -26,6 +27,7 @@ class GoogleSignInSection extends StatefulWidget {
     required this.userData,
     required this.onSignedIn,
     required this.onError,
+    required this.onCancelled,
   });
 
   final GoogleIdentity? identity;
@@ -35,6 +37,7 @@ class GoogleSignInSection extends StatefulWidget {
   final UserDataSync? userData;
   final VoidCallback onSignedIn;
   final ValueChanged<String> onError;
+  final VoidCallback onCancelled;
 
   @override
   State<GoogleSignInSection> createState() => _GoogleSignInSectionState();
@@ -52,6 +55,11 @@ class _GoogleSignInSectionState extends State<GoogleSignInSection> {
   void _onError(String message) {
     setState(() => _cancelled = false);
     widget.onError(message);
+  }
+
+  void _onCancelled() {
+    setState(() => _cancelled = true);
+    widget.onCancelled();
   }
 
   @override
@@ -87,7 +95,8 @@ class _GoogleSignInSectionState extends State<GoogleSignInSection> {
             userData: widget.userData,
             onSignedIn: widget.onSignedIn,
             onError: _onError,
-            onCancelled: () => setState(() => _cancelled = true),
+            onCancelled: _onCancelled,
+            onStarted: () => setState(() => _cancelled = false),
           ),
           if (_cancelled) ...[
             const SizedBox(height: 12),
