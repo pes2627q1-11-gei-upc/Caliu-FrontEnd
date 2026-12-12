@@ -166,7 +166,8 @@ void main() {
       session: session,
       calls: calls,
       me: () => jsonResponse(profileJson()),
-      panelBuilder: (_) => const AdminPanelScreen(),
+      panelBuilder: (_) =>
+          AdminPanelScreen(sectionBuilder: (_, _) => const SizedBox()),
     );
 
     await tester.tap(find.byKey(const Key('admin-sign-out')));
@@ -191,5 +192,31 @@ void main() {
 
     expect(session.token, isNull);
     expect(find.text('login'), findsOneWidget);
+  });
+
+  testWidgets('si el rol continua sent admin, no torna a obrir el panell', (
+    tester,
+  ) async {
+    late AdminScope scope;
+    var built = 0;
+    await _pump(
+      tester,
+      session: AdminMemorySession(),
+      me: () => jsonResponse(profileJson()),
+      panelBuilder: (context) {
+        built++;
+        scope = AdminScope.maybeOf(context)!;
+        return const Text('panell');
+      },
+    );
+
+    scope.onAccessLost();
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('admin-gate-error')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('admin-retry')));
+    await tester.pumpAndSettle();
+    expect(find.text('panell'), findsOneWidget);
+    expect(built, greaterThanOrEqualTo(2));
   });
 }

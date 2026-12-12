@@ -192,6 +192,110 @@ class ModerationAction {
   }
 }
 
+/// Resultat de l'última sincronització amb l'Agenda Cultural (backend #280).
+/// Els comptadors poden ser null si el backend encara no els desa.
+class AdminSyncState {
+  const AdminSyncState({
+    this.status,
+    this.at,
+    this.attempts,
+    this.nextRetryAt,
+    this.error,
+    this.read,
+    this.inserted,
+    this.updated,
+    this.errors,
+    this.durationMs,
+  });
+
+  /// `success`, `retry_scheduled`, `failed` o `gave_up`.
+  final String? status;
+
+  /// Quan es va fer l'últim intent.
+  final DateTime? at;
+  final int? attempts;
+
+  /// Quan es tornarà a provar (només amb `retry_scheduled`).
+  final DateTime? nextRetryAt;
+  final String? error;
+  final int? read;
+  final int? inserted;
+  final int? updated;
+  final int? errors;
+  final int? durationMs;
+
+  bool get succeeded => status == 'success';
+
+  static AdminSyncState? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final summary = json['summary'];
+    final counts = summary is Map<String, dynamic> ? summary : const {};
+    int? count(Object? value) => value is num ? value.toInt() : null;
+    final status = json['status'];
+    final error = json['error'];
+    return AdminSyncState(
+      status: status is String ? status : null,
+      at: parseAdminDate(json['at']),
+      attempts: count(json['attempts']),
+      nextRetryAt: parseAdminDate(json['nextRetryAt']),
+      error: error is String && error.isNotEmpty ? error : null,
+      read: count(counts['read']),
+      inserted: count(counts['inserted']),
+      updated: count(counts['updated']),
+      errors: count(counts['errors']),
+      durationMs: count(counts['durationMs']),
+    );
+  }
+}
+
+/// Dades bàsiques del resum del panell (`GET /admin/stats`, backend #334).
+class AdminStats {
+  const AdminStats({
+    required this.users,
+    required this.admins,
+    required this.blockedUsers,
+    required this.catalogEvents,
+    required this.archivedEvents,
+    this.lastSync,
+    this.generatedAt,
+  });
+
+  final int users;
+  final int admins;
+  final int blockedUsers;
+
+  /// Esdeveniments que l'app mostra (no arxivats).
+  final int catalogEvents;
+  final int archivedEvents;
+
+  /// Null si la sincronització no s'ha executat mai.
+  final AdminSyncState? lastSync;
+  final DateTime? generatedAt;
+
+  static AdminStats fromJson(Map<String, dynamic> json) {
+    final users = json['users'];
+    final events = json['events'];
+    if (users is! Map<String, dynamic> || events is! Map<String, dynamic>) {
+      throw const AdminApiException();
+    }
+    int count(Map<String, dynamic> map, String key) {
+      final value = map[key];
+      if (value is! num) throw const AdminApiException();
+      return value.toInt();
+    }
+
+    return AdminStats(
+      users: count(users, 'total'),
+      admins: count(users, 'admins'),
+      blockedUsers: count(users, 'blocked'),
+      catalogEvents: count(events, 'catalog'),
+      archivedEvents: count(events, 'archived'),
+      lastSync: AdminSyncState.fromJson(json['lastSync']),
+      generatedAt: parseAdminDate(json['generatedAt']),
+    );
+  }
+}
+
 /// Data ISO del backend en hora local; null si no n'és una.
 DateTime? parseAdminDate(Object? value) =>
     value is String ? DateTime.tryParse(value)?.toLocal() : null;
@@ -216,6 +320,10 @@ abstract interface class AdminApi {
 
   /// `POST /users/{id}/warnings`: avís que l'usuari veurà en obrir l'app.
   Future<void> sendWarning(String userId, {required String text});
+
+  /// Resum del sistema: usuaris, catàleg i última sincronització
+  /// (`GET /admin/stats`).
+  Future<AdminStats> fetchStats();
 
   /// Registre de moderació, del més recent al més antic, opcionalment d'un
   /// sol usuari i d'un tipus d'acció (`GET /admin/moderation-actions`).
@@ -294,6 +402,10 @@ class HttpAdminApi implements AdminApi {
     }
     requireStatus(response, 201);
   }
+
+  @override
+  Future<AdminStats> fetchStats() async =>
+      AdminStats.fromJson(await getJson('/admin/stats', const {}));
 
   @override
   Future<AdminPage<ModerationAction>> fetchModerationActions({

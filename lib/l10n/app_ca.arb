@@ -2829,10 +2829,6 @@
   "@adminSectionHistory": {
     "description": "Panell d'administració: secció de l'historial de moderació."
   },
-  "adminComingSoon": "Aquesta secció encara no està disponible.",
-  "@adminComingSoon": {
-    "description": "Panell d'administració: secció encara sense contingut."
-  },
   "adminSignInTitle": "Accés d'administració",
   "@adminSignInTitle": {
     "description": "Panell d'administració sense sessió: títol."
@@ -3151,6 +3147,107 @@
     "description": "Fitxa d'un usuari: títol amb el seu nom.",
     "placeholders": {
       "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSummaryTitle": "Estat del sistema",
+  "@adminSummaryTitle": {
+    "description": "Resum del panell: títol."
+  },
+  "adminSummaryRefresh": "Actualitza",
+  "@adminSummaryRefresh": {
+    "description": "Resum del panell: tornar a carregar les dades."
+  },
+  "adminSummaryLoadError": "No s'han pogut carregar les dades del sistema.",
+  "@adminSummaryLoadError": {
+    "description": "Resum del panell: error de càrrega."
+  },
+  "adminSummaryGeneratedAt": "Dades de les {time}",
+  "@adminSummaryGeneratedAt": {
+    "description": "Resum del panell: hora de les dades.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatUsers": "Usuaris registrats",
+  "@adminStatUsers": {
+    "description": "Resum del panell: nombre total d'usuaris."
+  },
+  "adminStatUsersDetail": "{admins} administradors · {blocked} bloquejats",
+  "@adminStatUsersDetail": {
+    "description": "Resum del panell: administradors i comptes bloquejats.",
+    "placeholders": {
+      "admins": {
+        "type": "String"
+      },
+      "blocked": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatEvents": "Esdeveniments al catàleg",
+  "@adminStatEvents": {
+    "description": "Resum del panell: esdeveniments al catàleg (no arxivats)."
+  },
+  "adminStatEventsDetail": "{archived} arxivats",
+  "@adminStatEventsDetail": {
+    "description": "Resum del panell: esdeveniments arxivats.",
+    "placeholders": {
+      "archived": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncTitle": "Última sincronització de l'Agenda Cultural",
+  "@adminSyncTitle": {
+    "description": "Resum del panell: última sincronització de l'Agenda Cultural."
+  },
+  "adminSyncNever": "Encara no s'ha fet cap sincronització.",
+  "@adminSyncNever": {
+    "description": "Resum del panell: la sincronització no s'ha executat mai."
+  },
+  "adminSyncSuccess": "Correcta",
+  "@adminSyncSuccess": {
+    "description": "Resultat de la sincronització: correcta."
+  },
+  "adminSyncRetryScheduled": "Pendent de reintent",
+  "@adminSyncRetryScheduled": {
+    "description": "Resultat de la sincronització: ha fallat i es tornarà a provar."
+  },
+  "adminSyncFailed": "Ha fallat",
+  "@adminSyncFailed": {
+    "description": "Resultat de la sincronització: ha fallat."
+  },
+  "adminSyncUnknown": "Estat desconegut",
+  "@adminSyncUnknown": {
+    "description": "Resultat de la sincronització: estat desconegut."
+  },
+  "adminSyncNextRetry": "Proper intent: {date}",
+  "@adminSyncNextRetry": {
+    "description": "Sincronització: quan es tornarà a provar.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncCounts": "{read} llegits · {inserted} nous · {updated} actualitzats · {errors} errors",
+  "@adminSyncCounts": {
+    "description": "Sincronització: comptadors de l'última execució.",
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "inserted": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      },
+      "errors": {
         "type": "String"
       }
     }

@@ -55,17 +55,4 @@ void main() {
     expect(built.toSet(), {AdminSection.summary, AdminSection.users});
     expect(find.text('secció history', skipOffstage: false), findsNothing);
   });
-
-  testWidgets('les seccions sense contingut ho indiquen', (tester) async {
-    tester.view.physicalSize = const Size(400, 800);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(const LocalizedTestApp(home: AdminPanelScreen()));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.text('Aquesta secció encara no està disponible.'),
-      findsOneWidget,
-    );
-  });
 }

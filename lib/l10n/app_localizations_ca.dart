@@ -2334,9 +2334,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get adminSectionHistory => 'Historial';
 
   @override
-  String get adminComingSoon => 'Aquesta secció encara no està disponible.';
-
-  @override
   String get adminSignInTitle => 'Accés d\'administració';
 
   @override
@@ -2548,5 +2545,69 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String adminUserHistoryTitle(String user) {
     return 'Historial de $user';
+  }
+
+  @override
+  String get adminSummaryTitle => 'Estat del sistema';
+
+  @override
+  String get adminSummaryRefresh => 'Actualitza';
+
+  @override
+  String get adminSummaryLoadError =>
+      'No s\'han pogut carregar les dades del sistema.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Dades de les $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Usuaris registrats';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins administradors · $blocked bloquejats';
+  }
+
+  @override
+  String get adminStatEvents => 'Esdeveniments al catàleg';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived arxivats';
+  }
+
+  @override
+  String get adminSyncTitle => 'Última sincronització de l\'Agenda Cultural';
+
+  @override
+  String get adminSyncNever => 'Encara no s\'ha fet cap sincronització.';
+
+  @override
+  String get adminSyncSuccess => 'Correcta';
+
+  @override
+  String get adminSyncRetryScheduled => 'Pendent de reintent';
+
+  @override
+  String get adminSyncFailed => 'Ha fallat';
+
+  @override
+  String get adminSyncUnknown => 'Estat desconegut';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Proper intent: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read llegits · $inserted nous · $updated actualitzats · $errors errors';
   }
 }

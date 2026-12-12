@@ -5,6 +5,7 @@ import 'package:caliu/admin/admin_gate.dart';
 import 'package:caliu/admin/admin_history_section.dart';
 import 'package:caliu/admin/admin_panel_screen.dart';
 import 'package:caliu/admin/admin_scope.dart';
+import 'package:caliu/admin/admin_summary_section.dart';
 import 'package:caliu/admin/admin_text_dialog.dart';
 import 'package:caliu/admin/admin_users_section.dart';
 import 'package:caliu/activity_list.dart';
@@ -114,6 +115,7 @@ void main() {
     expect(showAdminTextDialog, isA<Function>());
     expect(AdminUsersSection, isNotNull);
     expect(AdminHistorySection, isNotNull);
+    expect(AdminSummarySection, isNotNull);
     expect(createAdminApi, isA<Function>());
     expect(admin_entry.main, isA<Function>());
     expect(connectRealtimeChannel, isNotNull);

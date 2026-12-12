@@ -56,6 +56,15 @@ class FakeAdminApi implements AdminApi {
 
   List<AdminUser> users;
   List<ModerationAction> actions;
+
+  /// Resposta de [fetchStats].
+  AdminStats stats = const AdminStats(
+    users: 1234,
+    admins: 3,
+    blockedUsers: 7,
+    catalogEvents: 5821,
+    archivedEvents: 140,
+  );
   final calls = <String>[];
 
   /// Error que llançarà la propera crida (i després s'esborra).
@@ -111,6 +120,13 @@ class FakeAdminApi implements AdminApi {
   Future<void> sendWarning(String userId, {required String text}) async {
     calls.add('warn $userId $text');
     _maybeFail();
+  }
+
+  @override
+  Future<AdminStats> fetchStats() async {
+    calls.add('stats');
+    _maybeFail();
+    return stats;
   }
 
   @override

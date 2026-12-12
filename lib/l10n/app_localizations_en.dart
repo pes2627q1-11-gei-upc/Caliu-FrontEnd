@@ -2289,9 +2289,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSectionHistory => 'History';
 
   @override
-  String get adminComingSoon => 'This section isn\'t available yet.';
-
-  @override
   String get adminSignInTitle => 'Admin access';
 
   @override
@@ -2503,5 +2500,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String adminUserHistoryTitle(String user) {
     return '$user\'s history';
+  }
+
+  @override
+  String get adminSummaryTitle => 'System status';
+
+  @override
+  String get adminSummaryRefresh => 'Refresh';
+
+  @override
+  String get adminSummaryLoadError => 'Couldn\'t load the system data.';
+
+  @override
+  String adminSummaryGeneratedAt(String time) {
+    return 'Data as of $time';
+  }
+
+  @override
+  String get adminStatUsers => 'Registered users';
+
+  @override
+  String adminStatUsersDetail(String admins, String blocked) {
+    return '$admins admins · $blocked blocked';
+  }
+
+  @override
+  String get adminStatEvents => 'Events in the catalog';
+
+  @override
+  String adminStatEventsDetail(String archived) {
+    return '$archived archived';
+  }
+
+  @override
+  String get adminSyncTitle => 'Last Agenda Cultural sync';
+
+  @override
+  String get adminSyncNever => 'No sync has run yet.';
+
+  @override
+  String get adminSyncSuccess => 'Succeeded';
+
+  @override
+  String get adminSyncRetryScheduled => 'Retry scheduled';
+
+  @override
+  String get adminSyncFailed => 'Failed';
+
+  @override
+  String get adminSyncUnknown => 'Unknown status';
+
+  @override
+  String adminSyncNextRetry(String date) {
+    return 'Next attempt: $date';
+  }
+
+  @override
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  ) {
+    return '$read read · $inserted new · $updated updated · $errors errors';
   }
 }

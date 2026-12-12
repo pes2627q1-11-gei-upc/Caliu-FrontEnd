@@ -3847,12 +3847,6 @@ abstract class AppLocalizations {
   /// **'Historial'**
   String get adminSectionHistory;
 
-  /// Panell d'administració: secció encara sense contingut.
-  ///
-  /// In ca, this message translates to:
-  /// **'Aquesta secció encara no està disponible.'**
-  String get adminComingSoon;
-
   /// Panell d'administració sense sessió: títol.
   ///
   /// In ca, this message translates to:
@@ -4212,6 +4206,107 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Historial de {user}'**
   String adminUserHistoryTitle(String user);
+
+  /// Resum del panell: títol.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estat del sistema'**
+  String get adminSummaryTitle;
+
+  /// Resum del panell: tornar a carregar les dades.
+  ///
+  /// In ca, this message translates to:
+  /// **'Actualitza'**
+  String get adminSummaryRefresh;
+
+  /// Resum del panell: error de càrrega.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les dades del sistema.'**
+  String get adminSummaryLoadError;
+
+  /// Resum del panell: hora de les dades.
+  ///
+  /// In ca, this message translates to:
+  /// **'Dades de les {time}'**
+  String adminSummaryGeneratedAt(String time);
+
+  /// Resum del panell: nombre total d'usuaris.
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuaris registrats'**
+  String get adminStatUsers;
+
+  /// Resum del panell: administradors i comptes bloquejats.
+  ///
+  /// In ca, this message translates to:
+  /// **'{admins} administradors · {blocked} bloquejats'**
+  String adminStatUsersDetail(String admins, String blocked);
+
+  /// Resum del panell: esdeveniments al catàleg (no arxivats).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments al catàleg'**
+  String get adminStatEvents;
+
+  /// Resum del panell: esdeveniments arxivats.
+  ///
+  /// In ca, this message translates to:
+  /// **'{archived} arxivats'**
+  String adminStatEventsDetail(String archived);
+
+  /// Resum del panell: última sincronització de l'Agenda Cultural.
+  ///
+  /// In ca, this message translates to:
+  /// **'Última sincronització de l\'Agenda Cultural'**
+  String get adminSyncTitle;
+
+  /// Resum del panell: la sincronització no s'ha executat mai.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no s\'ha fet cap sincronització.'**
+  String get adminSyncNever;
+
+  /// Resultat de la sincronització: correcta.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correcta'**
+  String get adminSyncSuccess;
+
+  /// Resultat de la sincronització: ha fallat i es tornarà a provar.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pendent de reintent'**
+  String get adminSyncRetryScheduled;
+
+  /// Resultat de la sincronització: ha fallat.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ha fallat'**
+  String get adminSyncFailed;
+
+  /// Resultat de la sincronització: estat desconegut.
+  ///
+  /// In ca, this message translates to:
+  /// **'Estat desconegut'**
+  String get adminSyncUnknown;
+
+  /// Sincronització: quan es tornarà a provar.
+  ///
+  /// In ca, this message translates to:
+  /// **'Proper intent: {date}'**
+  String adminSyncNextRetry(String date);
+
+  /// Sincronització: comptadors de l'última execució.
+  ///
+  /// In ca, this message translates to:
+  /// **'{read} llegits · {inserted} nous · {updated} actualitzats · {errors} errors'**
+  String adminSyncCounts(
+    String read,
+    String inserted,
+    String updated,
+    String errors,
+  );
 }
 
 class _AppLocalizationsDelegate

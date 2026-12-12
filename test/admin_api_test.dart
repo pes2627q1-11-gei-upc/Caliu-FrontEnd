@@ -241,6 +241,75 @@ void main() {
     });
   });
 
+  group('GET /admin/stats', () {
+    test('llegeix els recomptes i l’última sincronització', () async {
+      final (api, requests) = _api(
+        (_) => jsonResponse({
+          'users': {'total': 120, 'admins': 2, 'blocked': 5},
+          'events': {'catalog': 4300, 'archived': 80},
+          'lastSync': {
+            'status': 'retry_scheduled',
+            'at': '2026-12-12T05:00:00.000Z',
+            'day': '2026-12-12',
+            'attempts': 2,
+            'nextRetryAt': '2026-12-12T06:00:00.000Z',
+            'error': 'Timeout',
+            'summary': {
+              'read': 4400,
+              'inserted': 12,
+              'updated': 30,
+              'errors': null,
+              'durationMs': 5000,
+            },
+          },
+          'generatedAt': '2026-12-12T10:00:00.000Z',
+        }),
+      );
+
+      final stats = await api.fetchStats();
+
+      expect(requests.single.url.path, '/admin/stats');
+      expect(requests.single.url.query, isEmpty);
+      expect(stats.users, 120);
+      expect(stats.admins, 2);
+      expect(stats.blockedUsers, 5);
+      expect(stats.catalogEvents, 4300);
+      expect(stats.archivedEvents, 80);
+      final sync = stats.lastSync!;
+      expect(sync.status, 'retry_scheduled');
+      expect(sync.succeeded, isFalse);
+      expect(sync.attempts, 2);
+      expect(sync.nextRetryAt, DateTime.utc(2026, 12, 12, 6).toLocal());
+      expect(sync.error, 'Timeout');
+      expect(sync.read, 4400);
+      expect(sync.errors, isNull);
+      expect(stats.generatedAt, isNotNull);
+    });
+
+    test('sense sincronitzacions, lastSync és null', () async {
+      final (api, _) = _api(
+        (_) => jsonResponse({
+          'users': {'total': 1, 'admins': 1, 'blocked': 0},
+          'events': {'catalog': 0, 'archived': 0},
+          'lastSync': null,
+        }),
+      );
+      final stats = await api.fetchStats();
+      expect(stats.lastSync, isNull);
+      expect(stats.generatedAt, isNull);
+    });
+
+    test('sense recomptes és un format inesperat', () async {
+      final (api, _) = _api(
+        (_) => jsonResponse({
+          'users': {'total': 'molts'},
+          'events': {},
+        }),
+      );
+      await expectLater(api.fetchStats(), _adminError());
+    });
+  });
+
   test('l’usuari bloquejat i desbloquejat conserva les dades', () {
     final user = adminUser('laia');
     final blocked = user.blocked(reason: 'Spam');

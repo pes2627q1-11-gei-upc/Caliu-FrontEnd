@@ -2,9 +2,9 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
-import '../widgets/centered_message.dart';
 import 'admin_history_section.dart';
 import 'admin_scope.dart';
+import 'admin_summary_section.dart';
 import 'admin_users_section.dart';
 
 /// Seccions del panell d'administració (H.U #237).
@@ -39,9 +39,9 @@ class AdminPanelScreen extends StatefulWidget {
 /// Contingut per defecte de cada secció.
 Widget buildAdminSection(BuildContext context, AdminSection section) {
   return switch (section) {
+    AdminSection.summary => const AdminSummarySection(),
     AdminSection.users => const AdminUsersSection(),
     AdminSection.history => const AdminHistorySection(),
-    _ => _ComingSoon(section: section),
   };
 }
 
@@ -181,21 +181,4 @@ String _label(AppLocalizations strings, AdminSection section) {
     AdminSection.users => strings.adminSectionUsers,
     AdminSection.history => strings.adminSectionHistory,
   };
-}
-
-/// Secció que encara no té contingut.
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon({required this.section});
-
-  final AdminSection section;
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
-    return CenteredMessage(
-      icon: Icons.construction_outlined,
-      title: _label(strings, section),
-      subtitle: strings.adminComingSoon,
-    );
-  }
 }

@@ -51,9 +51,19 @@ class _AdminGateState extends State<AdminGate> {
   String? _error;
   int _requestId = 0;
 
+  /// Si la comprovació en curs ve d'un 401/403 d'un endpoint d'administració.
+  bool _afterAccessLost = false;
+
   @override
   void initState() {
     super.initState();
+    _check();
+  }
+
+  /// Un endpoint d'administració ha respost 401 o 403.
+  void _onAccessLost() {
+    if (_state != _GateState.granted) return;
+    _afterAccessLost = true;
     _check();
   }
 
@@ -74,6 +84,13 @@ class _AdminGateState extends State<AdminGate> {
       if (!mounted || requestId != _requestId) return;
       _token = token;
       _admin = profile;
+      if (profile.isAdmin && _afterAccessLost) {
+        // `/users/me` diu que és administrador però un endpoint d'admin l'ha
+        // rebutjat: es mostra l'error en lloc de tornar a obrir el panell, que
+        // repetiria la mateixa petició sense fi.
+        _show(_GateState.error);
+        return;
+      }
       _show(profile.isAdmin ? _GateState.granted : _GateState.forbidden);
     } on AuthApiException catch (error) {
       if (!mounted || requestId != _requestId) return;
@@ -92,6 +109,7 @@ class _AdminGateState extends State<AdminGate> {
   }
 
   void _show(_GateState state) {
+    _afterAccessLost = false;
     setState(() {
       _state = state;
       if (state != _GateState.granted && state != _GateState.forbidden) {
@@ -146,7 +164,7 @@ class _AdminGateState extends State<AdminGate> {
     if (_state == _GateState.granted) {
       return AdminScope(
         admin: _admin!,
-        onAccessLost: _check,
+        onAccessLost: _onAccessLost,
         // Des de l'app, la sessió es gestiona a la pestanya Perfil.
         onSignOut: canPop ? null : _signOut,
         child: Builder(
