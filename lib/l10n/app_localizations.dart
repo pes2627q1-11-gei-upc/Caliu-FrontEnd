@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -99,6 +96,24 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
   ];
+
+  /// Placeholder del cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca esdeveniments, llocs, persones'**
+  String get homeSearchHint;
+
+  /// Tooltip del botó de perfil de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Obrir el perfil'**
+  String get homeOpenProfile;
+
+  /// Tooltip per esborrar el cercador de la capçalera d'Inici
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar la cerca'**
+  String get homeClearSearch;
 
   /// Títol de la secció de preferències de notificació del perfil
   ///

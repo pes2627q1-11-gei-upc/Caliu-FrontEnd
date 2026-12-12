@@ -1,5 +1,8 @@
 {
   "@@locale": "en",
+  "homeSearchHint": "Search events, places, people",
+  "homeOpenProfile": "Open profile",
+  "homeClearSearch": "Clear search",
   "notificationSettingsTitle": "Notifications",
   "notificationSettingsNearbyEvents": "Nearby events",
   "notificationSettingsChatMessages": "Chat messages",

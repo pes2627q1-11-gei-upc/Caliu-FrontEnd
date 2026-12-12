@@ -10,6 +10,15 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
+  String get homeSearchHint => 'Cerca esdeveniments, llocs, persones';
+
+  @override
+  String get homeOpenProfile => 'Obrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Esborrar la cerca';
+
+  @override
   String get notificationSettingsTitle => 'Notificacions';
 
   @override

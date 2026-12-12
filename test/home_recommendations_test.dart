@@ -9,6 +9,7 @@ import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/recommendations_api.dart';
 import 'package:caliu/search_screen.dart';
+import 'package:caliu/theme/caliu_colors.dart';
 import 'package:caliu/widgets/home_recommendations.dart';
 import 'package:caliu/widgets/recommendation_card.dart';
 import 'package:flutter/material.dart';
@@ -323,8 +324,9 @@ void main() {
   });
 
   group('SearchScreen amb capçalera d\'Inici', () {
-    EventsApi eventsApi() => EventsApi(
+    EventsApi eventsApi({void Function(http.Request)? onRequest}) => EventsApi(
       client: MockClient((request) async {
+        onRequest?.call(request);
         if (request.url.path.endsWith('/categories')) {
           return http.Response(jsonEncode({'categories': <String>[]}), 200);
         }
@@ -340,13 +342,89 @@ void main() {
       }),
     );
 
+    for (final entry in {
+      'ca': ['Cerca esdeveniments, llocs, persones', 'Obrir el perfil'],
+      'es': ['Busca eventos, lugares, personas', 'Abrir el perfil'],
+      'en': ['Search events, places, people', 'Open profile'],
+    }.entries) {
+      testWidgets('capçalera d\'Inici accessible en ${entry.key}', (
+        tester,
+      ) async {
+        // Simula un mòbil amb status bar: el fons la cobreix i el contingut
+        // queda dins de la zona segura que proporciona AppBar.
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        tester.view.padding = const FakeViewPadding(top: 24);
+        addTearDown(tester.view.reset);
+        final semantics = tester.ensureSemantics();
+        try {
+          var profileOpened = false;
+          await tester.pumpWidget(
+            LocalizedTestApp(
+              locale: Locale(entry.key),
+              home: SearchScreen(
+                api: eventsApi(),
+                onOpenProfile: () => profileOpened = true,
+                homeHeader: const Text('CAPÇALERA'),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(find.text('Caliu'), findsOneWidget);
+          expect(find.byType(SearchBar), findsOneWidget);
+          expect(find.text(entry.value[0]), findsOneWidget);
+          final profile = find.byTooltip(entry.value[1]);
+          expect(profile, findsOneWidget);
+          expect(
+            tester.getSemantics(profile),
+            matchesSemantics(
+              tooltip: entry.value[1],
+              isButton: true,
+              hasEnabledState: true,
+              isEnabled: true,
+              isFocusable: true,
+              hasTapAction: true,
+              hasFocusAction: true,
+            ),
+          );
+          expect(tester.getSize(profile), const Size(48, 48));
+          expect(tester.getTopLeft(find.text('Caliu')).dy, greaterThan(24));
+          expect(tester.getTopLeft(find.byType(AppBar)).dy, 0);
+          final appBar = tester.widget<AppBar>(find.byType(AppBar));
+          expect(appBar.backgroundColor, CaliuColors.maroonDeep);
+          expect(
+            appBar.systemOverlayStyle?.statusBarIconBrightness,
+            Brightness.light,
+          );
+          expect(
+            appBar.systemOverlayStyle?.statusBarBrightness,
+            Brightness.dark,
+          );
+          expect(tester.takeException(), isNull);
+
+          await tester.tap(profile);
+          expect(profileOpened, isTrue);
+        } finally {
+          semantics.dispose();
+        }
+      });
+    }
+
     testWidgets('s\'amaga en cercar i torna en esborrar la cerca', (
       tester,
     ) async {
+      final queries = <String?>[];
       await tester.pumpWidget(
         LocalizedTestApp(
           home: SearchScreen(
-            api: eventsApi(),
+            api: eventsApi(
+              onRequest: (request) {
+                if (!request.url.path.endsWith('/categories')) {
+                  queries.add(request.url.queryParameters['q']);
+                }
+              },
+            ),
             homeHeader: const Text('CAPÇALERA'),
           ),
         ),
@@ -357,14 +435,16 @@ void main() {
 
       await tester.enterText(find.byType(TextField).first, 'teatre');
       await tester.pump();
-      await tester.tap(find.text('Cercar'));
+      await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(find.text('CAPÇALERA'), findsNothing);
       expect(find.text('Resultat'), findsOneWidget);
+      expect(queries.last, 'teatre');
 
       await tester.tap(find.byIcon(Icons.clear));
       await tester.pumpAndSettle();
       expect(find.text('CAPÇALERA'), findsOneWidget);
+      expect(queries.last, isNull);
     });
 
     testWidgets('un filtre de data també l\'amaga', (tester) async {
@@ -391,6 +471,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('search-home-body')), findsNothing);
+      expect(find.text('Caliu'), findsNothing);
+      expect(find.byKey(const ValueKey('home-profile-button')), findsNothing);
+      expect(find.text('Cerca esdeveniments, llocs…'), findsOneWidget);
       expect(find.text('Resultat'), findsOneWidget);
     });
   });

@@ -10,6 +10,15 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get homeSearchHint => 'Busca eventos, lugares, personas';
+
+  @override
+  String get homeOpenProfile => 'Abrir el perfil';
+
+  @override
+  String get homeClearSearch => 'Borrar la búsqueda';
+
+  @override
   String get notificationSettingsTitle => 'Notificaciones';
 
   @override

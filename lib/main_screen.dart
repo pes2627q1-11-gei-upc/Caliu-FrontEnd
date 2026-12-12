@@ -54,6 +54,7 @@ class _MainScreenState extends State<MainScreen> {
     // cerca que s'obre des del mapa). «Veure tot» porta a «Per a tu».
     SearchScreen(
       radius: _radius,
+      onOpenProfile: () => setState(() => _selectedIndex = 3),
       homeHeader: HomeRecommendations(
         isActive: _selectedIndex == 0,
         onSeeAll: () => setState(() => _selectedIndex = 1),
