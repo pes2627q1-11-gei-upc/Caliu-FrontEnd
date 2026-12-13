@@ -130,10 +130,21 @@ jobs:
         run: |
           if [ -z "$MAPS_API_KEY" ]; then echo "::warning::Falta el secret MAPS_API_KEY: el mapa no es carregarà"; fi
           printf 'window.MAPS_API_KEY = "%s";\n' "$MAPS_API_KEY" > web/maps_config.js
-      - run: >
-          flutter build web --release
-          --base-href /Caliu-FrontEnd/
-          --dart-define=API_BASE_URL=https://caliu-api.onrender.com
+      - name: Build the public app
+        env:
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+          PASSWORD_RESET: ${{ vars.PASSWORD_RESET == 'true' }}
+          FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS == 'true' }}
+        run: |
+          if [ -z "$GOOGLE_WEB_CLIENT_ID" ]; then
+            echo "::warning::Google sign-in disabled. Set GOOGLE_WEB_CLIENT_ID in repository variables."
+          fi
+          flutter build web --release \
+            --base-href /Caliu-FrontEnd/ \
+            --dart-define=API_BASE_URL=https://caliu-api.onrender.com \
+            --dart-define="GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID" \
+            --dart-define="PASSWORD_RESET=$PASSWORD_RESET" \
+            --dart-define="FAVORITE_ALERTS=$FAVORITE_ALERTS"
       - name: Versiona els fitxers web per evitar codi antic en cache
         run: node scripts/version-web-build.mjs build/web
       # Panell d'administració (H.U #237, tasca #340): mateix codi i API, amb el punt d'entrada
