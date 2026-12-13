@@ -464,4 +464,38 @@ void main() {
       expect(health.error, isNotNull);
     });
   });
+
+  group('EventsApi.fetchChatbotHealth', () {
+    test('consulta /health/chatbot de l\'API', () async {
+      final client = MockClient((request) async {
+        expect(request.url.host, '127.0.0.1');
+        expect(request.url.path, '/health/chatbot');
+        return http.Response(
+          '{"status":"ok","service":"python-service"}',
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+      final api = EventsApi(client: client, baseUrl: 'http://127.0.0.1:3000');
+      final health = await api.fetchChatbotHealth();
+      expect(health.ok, isTrue);
+      expect(health.service, 'python-service');
+      expect(health.status, 'ok');
+      expect(health.baseUrl, 'http://127.0.0.1:3000/health/chatbot');
+    });
+
+    test('no ok si l\'API diu que el xatbot no respon (503)', () async {
+      final client = MockClient(
+        (request) async => http.Response(
+          '{"status":"unavailable","service":"python-service",'
+          '"code":"CHATBOT_UNAVAILABLE"}',
+          503,
+        ),
+      );
+      final api = EventsApi(client: client, baseUrl: 'http://127.0.0.1:3000');
+      final health = await api.fetchChatbotHealth();
+      expect(health.ok, isFalse);
+      expect(health.error, isNotNull);
+    });
+  });
 }

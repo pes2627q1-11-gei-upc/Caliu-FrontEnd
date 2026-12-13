@@ -150,10 +150,12 @@ class _ProfileScreenState extends State<ProfileScreen>
   late final MapLocationService _location =
       widget.locationService ?? MapLocationService();
   ApiHealth? _health;
+  ApiHealth? _chatbotHealth;
   AuthenticatedProfile? _profile;
   String? _token;
   String? _profileError;
   bool _loading = true;
+  bool _chatbotLoading = true;
   bool _profileLoading = true;
   bool _loggingOut = false;
   bool _logoutDialogOpen = false;
@@ -680,13 +682,34 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
   }
 
-  Future<void> _check() async {
+  Future<void>? _apiCheck;
+  Future<void>? _chatbotCheck;
+
+  /// Comprova l'API i el xatbot alhora. Les dues comprovacions són
+  /// independents: si el xatbot encara no ha respost (a Render pot trigar a
+  /// despertar-se), "Tornar a comprovar" només torna a provar l'API.
+  Future<void> _check() => Future.wait([
+    _apiCheck ??= _checkApi().whenComplete(() => _apiCheck = null),
+    _chatbotCheck ??= _checkChatbot().whenComplete(() => _chatbotCheck = null),
+  ]);
+
+  Future<void> _checkApi() async {
     setState(() => _loading = true);
     final health = await _api.fetchHealth();
     if (!mounted) return;
     setState(() {
       _health = health;
       _loading = false;
+    });
+  }
+
+  Future<void> _checkChatbot() async {
+    setState(() => _chatbotLoading = true);
+    final health = await _api.fetchChatbotHealth();
+    if (!mounted) return;
+    setState(() {
+      _chatbotHealth = health;
+      _chatbotLoading = false;
     });
   }
 
@@ -853,9 +876,23 @@ class _ProfileScreenState extends State<ProfileScreen>
             )
           else
             _HealthCard(health: _health!),
+          const SizedBox(height: 16),
+          Text(
+            AppLocalizations.of(context)
+                .profileChatbotServerInstructions(_api.chatbotHealthUrl),
+            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+          ),
+          const SizedBox(height: 16),
+          if (_chatbotLoading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else
+            _HealthCard(health: _chatbotHealth!),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: _loading ? null : _check,
+            onPressed: _loading && _chatbotLoading ? null : _check,
             icon: const Icon(Icons.refresh),
             label: Text(AppLocalizations.of(context).profileCheckAgain),
           ),

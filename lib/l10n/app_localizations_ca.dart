@@ -164,6 +164,11 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
+  String profileChatbotServerInstructions(String url) {
+    return 'Comprova, a través de l’API, que el xatbot respon ($url). Si el servei estava adormit, pot trigar uns segons.';
+  }
+
+  @override
   String get profileCheckAgain => 'Tornar a comprovar';
 
   @override

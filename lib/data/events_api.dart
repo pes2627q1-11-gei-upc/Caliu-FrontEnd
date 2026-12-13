@@ -112,17 +112,38 @@ class EventsApi {
         .toList();
   }
 
+  /// URL que l'API fa servir per comprovar el xatbot.
+  String get chatbotHealthUrl => '$_baseUrl/health/chatbot';
+
   /// GET /health — útil per veure si el mòbil arriba a l’API.
-  Future<ApiHealth> fetchHealth() async {
-    final uri = Uri.parse('$_baseUrl/health');
+  Future<ApiHealth> fetchHealth() => _fetchHealthAt(
+    Uri.parse('$_baseUrl/health'),
+    baseUrl: _baseUrl,
+    timeout: const Duration(seconds: 8),
+  );
+
+  /// GET /health/chatbot — l'API comprova el servei de Python i en retorna
+  /// l'estat. L'app no parla mai directament amb Python.
+  ///
+  /// El timeout és més llarg perquè a Render el servei de Python pot estar
+  /// adormit i trigar a despertar-se.
+  Future<ApiHealth> fetchChatbotHealth() => _fetchHealthAt(
+    Uri.parse(chatbotHealthUrl),
+    baseUrl: chatbotHealthUrl,
+    timeout: const Duration(seconds: 30),
+  );
+
+  Future<ApiHealth> _fetchHealthAt(
+    Uri uri, {
+    required String baseUrl,
+    required Duration timeout,
+  }) async {
     try {
-      final response = await _client
-          .get(uri)
-          .timeout(const Duration(seconds: 8));
+      final response = await _client.get(uri).timeout(timeout);
       if (response.statusCode != 200) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
+          baseUrl: baseUrl,
           error: localMessageCode('eventsHttpStatus', {
             'status': response.statusCode,
           }),
@@ -132,18 +153,18 @@ class EventsApi {
       if (decoded is! Map<String, dynamic>) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
+          baseUrl: baseUrl,
           error: 'i18n.eventsUnexpectedResponse',
         );
       }
       return ApiHealth(
         ok: true,
-        baseUrl: _baseUrl,
+        baseUrl: baseUrl,
         status: decoded['status']?.toString(),
         service: decoded['service']?.toString(),
       );
     } on Exception catch (e) {
-      return ApiHealth(ok: false, baseUrl: _baseUrl, error: e.toString());
+      return ApiHealth(ok: false, baseUrl: baseUrl, error: e.toString());
     }
   }
 

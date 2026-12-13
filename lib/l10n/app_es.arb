@@ -46,6 +46,7 @@
   "profileHistoryTab": "Historial",
   "profileServerTitle": "Estado del servidor",
   "profileServerInstructions": "Comprueba que el móvil puede acceder a la API ({url}). Desliza hacia abajo para volver a comprobarlo.",
+  "profileChatbotServerInstructions": "Comprueba, a través de la API, que el chatbot responde ({url}). Si el servicio estaba dormido, puede tardar unos segundos.",
   "profileCheckAgain": "Volver a comprobar",
   "profileUnnamedUser": "Sin nombre de usuario",
   "profileEditUsername": "Editar el nombre de usuario",

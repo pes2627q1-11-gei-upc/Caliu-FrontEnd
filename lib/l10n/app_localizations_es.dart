@@ -164,6 +164,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String profileChatbotServerInstructions(String url) {
+    return 'Comprueba, a través de la API, que el chatbot responde ($url). Si el servicio estaba dormido, puede tardar unos segundos.';
+  }
+
+  @override
   String get profileCheckAgain => 'Volver a comprobar';
 
   @override

@@ -41,6 +41,8 @@ class _ProfileFixture {
     switch (request.url.path) {
       case '/health':
         return http.Response('{"status":"ok","service":"test"}', 200);
+      case '/health/chatbot':
+        return http.Response('{"status":"ok","service":"python-service"}', 200);
       case '/users/me':
         return http.Response(
           '{"id":"u1","username":"Nuria_42","email":"nuria@example.cat",'

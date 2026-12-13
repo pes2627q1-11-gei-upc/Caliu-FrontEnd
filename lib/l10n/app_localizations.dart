@@ -373,6 +373,12 @@ abstract class AppLocalizations {
   /// **'Comprova que el mòbil arriba a l’API ({url}). Estira cap avall per tornar a provar.'**
   String profileServerInstructions(String url);
 
+  /// Text de la interfície: profileChatbotServerInstructions.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comprova, a través de l’API, que el xatbot respon ({url}). Si el servei estava adormit, pot trigar uns segons.'**
+  String profileChatbotServerInstructions(String url);
+
   /// Text de la interfície: profileCheckAgain.
   ///
   /// In ca, this message translates to:

@@ -189,6 +189,15 @@
       }
     }
   },
+  "profileChatbotServerInstructions": "Comprova, a través de l’API, que el xatbot respon ({url}). Si el servei estava adormit, pot trigar uns segons.",
+  "@profileChatbotServerInstructions": {
+    "description": "Text de la interfície: profileChatbotServerInstructions.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "profileCheckAgain": "Tornar a comprovar",
   "@profileCheckAgain": {
     "description": "Text de la interfície: profileCheckAgain."
