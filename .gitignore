@@ -87,3 +87,7 @@ $RECYCLE.BIN/
 # Widget Preview related
 .widget_preview/
 .flutter-plugins-dependencies
+
+# Configuració de Firebase (notificacions push, #272): cadascú la baixa de la consola
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

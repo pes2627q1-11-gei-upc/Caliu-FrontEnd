@@ -1,9 +1,56 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { versionWebBuild } from './version-web-build.mjs';
+
+const scriptPath = fileURLToPath(new URL('./version-web-build.mjs', import.meta.url));
+
+test('la CLI rebutja directoris externs sense modificar-los', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'caliu-web-cli-'));
+  const project = join(dir, 'project');
+  const outside = join(dir, 'project-other');
+  try {
+    await mkdir(project);
+    await mkdir(outside);
+    await writeFile(join(outside, 'index.html'), 'sense canvis');
+    for (const target of ['..', '../project-other', outside]) {
+      const result = spawnSync(process.execPath, [scriptPath, target], {
+        cwd: project, encoding: 'utf8',
+      });
+      assert.equal(result.error, undefined);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /El directori del build ha de ser dins del directori del projecte/);
+    }
+    assert.equal(await readFile(join(outside, 'index.html'), 'utf8'), 'sense canvis');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('la CLI accepta el directori build/web dins del projecte', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'caliu-web-cli-'));
+  const build = join(dir, 'build', 'web');
+  try {
+    await mkdir(build, { recursive: true });
+    await Promise.all(Object.entries({
+      'index.html': '<script src="maps_config.js"></script><script src="flutter_bootstrap.js"></script>',
+      'flutter_bootstrap.js': '_flutter.buildConfig={"mainJsPath":"main.dart.js"};',
+      'main.dart.js': 'console.log("test");',
+      'maps_config.js': 'window.MAPS_API_KEY="test-only";',
+    }).map(([name, content]) => writeFile(join(build, name), content)));
+    const result = spawnSync(process.execPath, [scriptPath], { cwd: dir, encoding: 'utf8' });
+    assert.equal(result.error, undefined);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Build web versionada/);
+    assert.match(await readFile(join(build, 'index.html'), 'utf8'), /flutter_bootstrap\.[a-f0-9]{16}\.js/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 
 test('cada canvi de codi actualitza les URLs i conserva la sessió i el worker de retirada', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'caliu-web-'));

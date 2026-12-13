@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/resolve_app_locale.dart';
 
+import 'app_navigator.dart';
 import 'data/locale_controller.dart';
+import 'data/push_notifications.dart';
 import 'deep_links.dart';
 import 'data/user_data_sync.dart';
 import 'main_screen.dart';
@@ -19,11 +21,17 @@ Future<void> main() async {
   }
   // Preferits, alertes, radi (H.U #9) i foto del compte desat (H.U #27).
   UserDataSync.shared.load();
-  runApp(const MyApp());
+  runApp(MyApp(push: PushNotificationService.shared));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.localeController, this.home});
+class MyApp extends StatefulWidget {
+  const MyApp({
+    super.key,
+    this.localeController,
+    this.home,
+    this.push,
+    this.eventScreen,
+  });
 
   /// Pantalla inicial injectada als tests per evitar serveis de plataforma.
   final Widget? home;
@@ -31,13 +39,44 @@ class MyApp extends StatelessWidget {
   /// Per als tests; per defecte, [LocaleController.shared].
   final LocaleController? localeController;
 
+  /// Notificacions push: tocar un recordatori obre la fitxa (tasca #273).
+  /// Als tests és null, perquè no s'inicialitzi Firebase.
+  final PushNotificationService? push;
+
+  /// Fitxa que obre una notificació; els tests n'injecten una sense xarxa.
+  final EventScreenBuilder? eventScreen;
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Després del primer frame, perquè el navegador ja hi sigui si la
+    // notificació és la que ha obert l'app.
+    final push = widget.push;
+    if (push != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => push.setOpenedHandler(
+          (data) => openNotification(
+            data,
+            builder: widget.eventScreen ?? eventDetailScreen,
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final locales = localeController ?? LocaleController.shared;
+    final locales = widget.localeController ?? LocaleController.shared;
     return ListenableBuilder(
       listenable: locales,
       builder: (context, _) {
         return MaterialApp(
+          navigatorKey: appNavigatorKey,
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -48,7 +87,7 @@ class MyApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
             useMaterial3: true,
           ),
-          home: home ?? const MainScreen(),
+          home: widget.home ?? const MainScreen(),
           // Enllaços compartits oberts amb l'app instal·lada (#346).
           onGenerateRoute: deepLinkRoute,
         );
