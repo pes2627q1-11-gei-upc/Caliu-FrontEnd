@@ -19,6 +19,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationSettingsChatMessages => 'Mensajes del chat';
 
   @override
+  String get notificationSettingsEventReminders => 'Recordatorios de «Iré»';
+
+  @override
   String get notificationSettingsLoadError =>
       'No se han podido cargar las preferencias de notificación. Vuelve a intentarlo.';
 
@@ -2876,7 +2879,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'No se ha podido cargar el plan. Comprueba la conexión y vuelve a intentarlo.';
-
-  @override
-  String get notificationSettingsEventReminders => 'Recordatorios de «Iré»';
 }

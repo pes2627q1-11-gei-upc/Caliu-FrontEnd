@@ -19,6 +19,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationSettingsChatMessages => 'Chat messages';
 
   @override
+  String get notificationSettingsEventReminders =>
+      'Reminders for events I’m going to';
+
+  @override
   String get notificationSettingsLoadError =>
       'Notification preferences could not be loaded. Please try again.';
 
@@ -2839,8 +2843,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'Could not load the plan. Check your connection and try again.';
-
-  @override
-  String get notificationSettingsEventReminders =>
-      'Reminders for events I’m going to';
 }

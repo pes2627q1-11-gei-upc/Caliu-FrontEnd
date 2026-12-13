@@ -115,7 +115,10 @@ abstract class AppLocalizations {
   /// **'Missatges del xat'**
   String get notificationSettingsChatMessages;
 
-  /// Recordatoris de «Hi aniré»
+  /// Interruptor dels recordatoris abans dels actes marcats
+  ///
+  /// In ca, this message translates to:
+  /// **'Recordatoris de «Hi aniré»'**
   String get notificationSettingsEventReminders;
 
   /// Error en carregar les preferències de notificació
