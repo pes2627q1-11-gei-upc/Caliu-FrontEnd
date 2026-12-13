@@ -370,7 +370,7 @@ abstract class AppLocalizations {
   /// Text de la interfície: profileChatbotServerInstructions.
   ///
   /// In ca, this message translates to:
-  /// **'Comprova que el mòbil arriba al xatbot ({url}). Si el servei estava adormit, pot trigar uns segons a respondre.'**
+  /// **'Comprova, a través de l’API, que el xatbot respon ({url}). Si el servei estava adormit, pot trigar uns segons.'**
   String profileChatbotServerInstructions(String url);
 
   /// Text de la interfície: profileCheckAgain.

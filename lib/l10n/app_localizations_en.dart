@@ -160,7 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String profileChatbotServerInstructions(String url) {
-    return 'Check that your phone can reach the chatbot ($url). If the service was asleep, it may take a few seconds to respond.';
+    return 'Checks, through the API, that the chatbot is responding ($url). If the service was asleep, it may take a few seconds.';
   }
 
   @override

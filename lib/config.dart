@@ -11,12 +11,3 @@ const String apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
   defaultValue: 'http://10.0.2.2:3000',
 );
-
-/// Base URL del servei del xatbot (python-service).
-///
-/// Només s'usa per mostrar-ne l'estat (GET /health) a la pestanya de perfil.
-/// Es pot canviar amb `--dart-define=CHATBOT_BASE_URL=...` o al `.env`.
-const String chatbotBaseUrl = String.fromEnvironment(
-  'CHATBOT_BASE_URL',
-  defaultValue: 'https://caliu-chatbot.onrender.com',
-);

@@ -45,7 +45,7 @@
   "profileHistoryTab": "History",
   "profileServerTitle": "Server status",
   "profileServerInstructions": "Check that your phone can reach the API ({url}). Pull down to check again.",
-  "profileChatbotServerInstructions": "Check that your phone can reach the chatbot ({url}). If the service was asleep, it may take a few seconds to respond.",
+  "profileChatbotServerInstructions": "Checks, through the API, that the chatbot is responding ({url}). If the service was asleep, it may take a few seconds.",
   "profileCheckAgain": "Check again",
   "profileUnnamedUser": "No username",
   "profileEditUsername": "Edit username",

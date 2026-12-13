@@ -673,17 +673,21 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
   }
 
-  /// Comprova l'API i el xatbot alhora; cada targeta s'actualitza quan
-  /// arriba la seva resposta (el xatbot pot trigar més a Render).
-  Future<void> _check() async {
-    setState(() {
-      _loading = true;
-      _chatbotLoading = true;
-    });
-    await Future.wait([_checkApi(), _checkChatbot()]);
-  }
+  Future<void>? _apiCheck;
+  Future<void>? _chatbotCheck;
+
+  /// Comprova l'API i el xatbot alhora. Les dues comprovacions són
+  /// independents: si el xatbot encara no ha respost (a Render pot trigar a
+  /// despertar-se), "Tornar a comprovar" només torna a provar l'API.
+  Future<void> _check() => Future.wait([
+    _apiCheck ??= _checkApi().whenComplete(() => _apiCheck = null),
+    _chatbotCheck ??= _checkChatbot().whenComplete(
+      () => _chatbotCheck = null,
+    ),
+  ]);
 
   Future<void> _checkApi() async {
+    setState(() => _loading = true);
     final health = await _api.fetchHealth();
     if (!mounted) return;
     setState(() {
@@ -693,6 +697,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   Future<void> _checkChatbot() async {
+    setState(() => _chatbotLoading = true);
     final health = await _api.fetchChatbotHealth();
     if (!mounted) return;
     setState(() {
@@ -867,7 +872,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           const SizedBox(height: 16),
           Text(
             AppLocalizations.of(context)
-                .profileChatbotServerInstructions(_api.chatbotBaseUrl),
+                .profileChatbotServerInstructions(_api.chatbotHealthUrl),
             style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           const SizedBox(height: 16),
@@ -880,7 +885,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             _HealthCard(health: _chatbotHealth!),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: _loading || _chatbotLoading ? null : _check,
+            onPressed: _loading && _chatbotLoading ? null : _check,
             icon: const Icon(Icons.refresh),
             label: Text(AppLocalizations.of(context).profileCheckAgain),
           ),

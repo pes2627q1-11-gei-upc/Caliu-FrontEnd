@@ -8,7 +8,6 @@ import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
-import '../config.dart' as config show chatbotBaseUrl;
 import 'event.dart';
 import 'event_query.dart';
 import 'locale_controller.dart';
@@ -79,16 +78,13 @@ class EventsApi {
   EventsApi({
     http.Client? client,
     String? baseUrl,
-    String? chatbotBaseUrl,
     String Function()? languageCode,
   }) : _client = client ?? http.Client(),
        _baseUrl = baseUrl ?? apiBaseUrl,
-       _chatbotBaseUrl = chatbotBaseUrl ?? config.chatbotBaseUrl,
        _languageCode = languageCode ?? defaultEventsLanguageCode;
 
   final http.Client _client;
   final String _baseUrl;
-  final String _chatbotBaseUrl;
   final String Function() _languageCode;
 
   String get baseUrl => _baseUrl;
@@ -116,21 +112,32 @@ class EventsApi {
         .toList();
   }
 
-  String get chatbotBaseUrl => _chatbotBaseUrl;
+  /// URL que l'API fa servir per comprovar el xatbot.
+  String get chatbotHealthUrl => '$_baseUrl/health/chatbot';
 
   /// GET /health — útil per veure si el mòbil arriba a l’API.
-  Future<ApiHealth> fetchHealth() =>
-      _fetchHealthAt(_baseUrl, const Duration(seconds: 8));
+  Future<ApiHealth> fetchHealth() => _fetchHealthAt(
+    Uri.parse('$_baseUrl/health'),
+    baseUrl: _baseUrl,
+    timeout: const Duration(seconds: 8),
+  );
 
-  /// GET /health del servei del xatbot.
+  /// GET /health/chatbot — l'API comprova el servei de Python i en retorna
+  /// l'estat. L'app no parla mai directament amb Python.
   ///
-  /// El timeout és més llarg perquè a Render el servei pot estar adormit i
-  /// trigar a despertar-se.
-  Future<ApiHealth> fetchChatbotHealth() =>
-      _fetchHealthAt(_chatbotBaseUrl, const Duration(seconds: 30));
+  /// El timeout és més llarg perquè a Render el servei de Python pot estar
+  /// adormit i trigar a despertar-se.
+  Future<ApiHealth> fetchChatbotHealth() => _fetchHealthAt(
+    Uri.parse(chatbotHealthUrl),
+    baseUrl: chatbotHealthUrl,
+    timeout: const Duration(seconds: 30),
+  );
 
-  Future<ApiHealth> _fetchHealthAt(String baseUrl, Duration timeout) async {
-    final uri = Uri.parse('$baseUrl/health');
+  Future<ApiHealth> _fetchHealthAt(
+    Uri uri, {
+    required String baseUrl,
+    required Duration timeout,
+  }) async {
     try {
       final response = await _client.get(uri).timeout(timeout);
       if (response.statusCode != 200) {
