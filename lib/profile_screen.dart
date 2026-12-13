@@ -681,9 +681,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   /// despertar-se), "Tornar a comprovar" només torna a provar l'API.
   Future<void> _check() => Future.wait([
     _apiCheck ??= _checkApi().whenComplete(() => _apiCheck = null),
-    _chatbotCheck ??= _checkChatbot().whenComplete(
-      () => _chatbotCheck = null,
-    ),
+    _chatbotCheck ??= _checkChatbot().whenComplete(() => _chatbotCheck = null),
   ]);
 
   Future<void> _checkApi() async {
