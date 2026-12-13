@@ -39,6 +39,33 @@ AuthApi _authApi(Future<http.Response> Function(http.Request) handler) =>
 
 void main() {
   group('AuthApi.deleteAccount', () {
+    test(
+      'Google deletion uses the current session and a separate ID token',
+      () async {
+        await _authApi((request) async {
+          expect(request.method, 'DELETE');
+          expect(request.url.path, '/users/me');
+          expect(request.headers['authorization'], 'Bearer jwt-token');
+          expect(jsonDecode(request.body), {'idToken': 'fresh-token'});
+          return http.Response('', 204);
+        }).deleteAccount('jwt-token', idToken: 'fresh-token');
+      },
+    );
+
+    test('Google reauthentication failure is not a password error', () async {
+      await expectLater(
+        _authApi((_) async => http.Response('', 403))
+            .deleteAccount('jwt-token', idToken: 'wrong-token'),
+        throwsA(
+          isA<AuthApiException>().having(
+            (e) => e.message,
+            'message',
+            'i18n.googleTokenRejected',
+          ),
+        ),
+      );
+    });
+
     for (final status in [204, 200]) {
       test('envia DELETE /users/me amb el token i accepta $status', () async {
         http.Request? sent;

@@ -27,6 +27,7 @@ class GoogleSignInButton extends StatefulWidget {
     required this.onSignedIn,
     required this.onError,
     this.onCancelled,
+    this.onReauthenticate,
     this.onStarted,
     this.enabled = true,
     this.identity,
@@ -40,6 +41,9 @@ class GoogleSignInButton extends StatefulWidget {
 
   /// Hi ha sessió (compte existent, nou o vinculat).
   final VoidCallback onSignedIn;
+
+  /// Return the credential only. Never log in or link an account in this mode.
+  final ValueChanged<String>? onReauthenticate;
 
   /// Missatge d'error per a `localizeMessage`.
   final ValueChanged<String> onError;
@@ -108,6 +112,14 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
     widget.onStarted?.call();
     setState(() => _busy = true);
     try {
+      final reauthenticate = widget.onReauthenticate;
+      if (reauthenticate != null) {
+        final token = await google.signIn();
+        if (mounted && widget.enabled && token != null && token.isNotEmpty) {
+          reauthenticate(token);
+        }
+        return;
+      }
       final signedIn = await signInWithGoogle(
         context,
         google: google,
@@ -121,6 +133,8 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
       } else {
         widget.onCancelled?.call();
       }
+    } on GoogleIdentityException catch (error) {
+      if (mounted) widget.onError(error.message);
     } on AuthApiException catch (error) {
       if (mounted) widget.onError(error.message);
     } finally {

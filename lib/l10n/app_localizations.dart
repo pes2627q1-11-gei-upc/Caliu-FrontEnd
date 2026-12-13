@@ -445,6 +445,9 @@ abstract class AppLocalizations {
   /// **'Vols eliminar el compte?'**
   String get profileDeleteAccountTitle;
 
+  /// Confirma la identitat amb la contrasenya o amb el compte de Google vinculat. Prem el botó d’eliminació per esborrar definitivament el compte i les dades.
+  String get deleteAccountWithGoogle;
+
   /// Text de la primera confirmació per eliminar el compte.
   ///
   /// In ca, this message translates to:
