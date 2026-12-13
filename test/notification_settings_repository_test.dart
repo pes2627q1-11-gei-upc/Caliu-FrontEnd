@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 const _settingsBody =
-    '{"language":"ca","nearbyEvents":true,"chatMessages":false}';
+    '{"language":"ca","nearbyEvents":true,"chatMessages":false,"eventReminders":false}';
 
 HttpNotificationSettingsRepository _repository(
   Future<http.Response> Function(http.Request) handler,
@@ -20,7 +20,7 @@ HttpNotificationSettingsRepository _repository(
 }
 
 void main() {
-  test('GET consulta els dos tipus amb el JWT i ignora l’idioma', () async {
+  test('GET consulta els tres tipus amb el JWT i ignora l’idioma', () async {
     final repository = _repository((request) async {
       expect(request.method, 'GET');
       expect(request.url.toString(), 'http://localhost:3000/users/me/settings');
@@ -31,6 +31,7 @@ void main() {
     final settings = await repository.fetch('jwt-prova');
     expect(settings.nearbyEvents, isTrue);
     expect(settings.chatMessages, isFalse);
+    expect(settings.eventReminders, isFalse);
   });
 
   for (final type in NotificationType.values) {

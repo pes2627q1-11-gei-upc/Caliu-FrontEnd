@@ -2876,4 +2876,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'No se ha podido cargar el plan. Comprueba la conexión y vuelve a intentarlo.';
+
+  @override
+  String get notificationSettingsEventReminders => 'Recordatorios de «Iré»';
 }

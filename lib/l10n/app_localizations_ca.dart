@@ -2888,4 +2888,7 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get notificationSettingsEventReminders => 'Recordatoris de «Hi aniré»';
 }

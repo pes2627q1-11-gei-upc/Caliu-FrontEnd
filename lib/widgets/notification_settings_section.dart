@@ -145,6 +145,8 @@ class _NotificationSettingsSectionState
                     l10n.notificationSettingsNearbyEvents,
                   NotificationType.chatMessages =>
                     l10n.notificationSettingsChatMessages,
+                  NotificationType.eventReminders =>
+                    l10n.notificationSettingsEventReminders,
                 }),
                 value: settings.enabled(type),
                 onChanged: _sessionExpired || _saving.contains(type)

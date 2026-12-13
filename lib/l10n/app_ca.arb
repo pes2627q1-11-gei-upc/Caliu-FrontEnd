@@ -12,6 +12,10 @@
   "@notificationSettingsChatMessages": {
     "description": "Interruptor de notificacions de missatges del xat"
   },
+  "notificationSettingsEventReminders": "Recordatoris de «Hi aniré»",
+  "@notificationSettingsEventReminders": {
+    "description": "Interruptor dels recordatoris abans dels actes marcats"
+  },
   "notificationSettingsLoadError": "No s’han pogut carregar les preferències de notificació. Torna-ho a provar.",
   "@notificationSettingsLoadError": {
     "description": "Error en carregar les preferències de notificació"

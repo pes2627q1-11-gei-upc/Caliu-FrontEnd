@@ -2839,4 +2839,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'Could not load the plan. Check your connection and try again.';
+
+  @override
+  String get notificationSettingsEventReminders =>
+      'Reminders for events I’m going to';
 }
