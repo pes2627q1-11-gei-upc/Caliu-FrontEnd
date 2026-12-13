@@ -14,6 +14,7 @@ import 'data/activity_api.dart';
 import 'data/attended_api.dart';
 import 'data/auth_api.dart';
 import 'data/google_sign_in_identity.dart';
+import 'data/google_identity.dart';
 import 'widgets/google_sign_in_button.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
@@ -47,6 +48,7 @@ class ProfileScreen extends StatefulWidget {
     super.key,
     this.usersApi,
     this.authApi,
+    this.googleIdentity,
     this.authSession,
     this.eventsApi,
     this.favorites,
@@ -87,6 +89,7 @@ class ProfileScreen extends StatefulWidget {
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
+  final GoogleIdentity? googleIdentity;
   final AuthSessionStore? authSession;
   final EventsApi? eventsApi;
 
@@ -615,6 +618,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         context: context,
         barrierDismissible: false,
         builder: (_) => _DeleteAccountDialog(
+          googleIdentity: widget.googleIdentity,
           onDelete: (password, idToken) => _authApi.deleteAccount(
             token,
             password: password,
@@ -1076,7 +1080,8 @@ enum _LogoutFailureChoice { cancel, retry, local }
 enum _DeleteOutcome { deleted, sessionExpired }
 
 class _DeleteAccountDialog extends StatefulWidget {
-  const _DeleteAccountDialog({required this.onDelete});
+  const _DeleteAccountDialog({required this.onDelete, this.googleIdentity});
+  final GoogleIdentity? googleIdentity;
 
   final Future<void> Function(String? password, String? idToken) onDelete;
 
@@ -1086,6 +1091,8 @@ class _DeleteAccountDialog extends StatefulWidget {
 
 class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   final _password = TextEditingController();
+  bool get canUseGoogle =>
+      widget.googleIdentity != null || googleSignInConfigured;
   String? _idToken;
   bool _deleting = false;
   bool _obscure = true;
@@ -1138,12 +1145,13 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            googleSignInConfigured
+            canUseGoogle
                 ? l10n.deleteAccountWithGoogle
                 : l10n.profileDeleteAccountConfirmBody,
           ),
-          if (googleSignInConfigured && _idToken == null)
+          if (canUseGoogle && _idToken == null)
             GoogleSignInButton(
+              identity: widget.googleIdentity,
               enabled: !_deleting,
               onSignedIn: () {},
               onError: (message) => setState(() => _errorMessage = message),
@@ -1158,7 +1166,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
             TextField(
               key: const Key('delete-account-password'),
               controller: _password,
-              autofocus: !googleSignInConfigured,
+              autofocus: !canUseGoogle,
               enabled: !_deleting,
               obscureText: _obscure,
               autofillHints: const [AutofillHints.password],
