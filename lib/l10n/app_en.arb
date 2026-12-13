@@ -62,6 +62,7 @@
   "profileDeleteAccountBody": "Your profile, favourites, plans and all your history will be deleted. This cannot be undone.",
   "profileDeleteAccountContinue": "Continue",
   "profileDeleteAccountConfirmTitle": "Are you sure?",
+  "deleteAccountWithGoogle": "Confirm your identity with your password or linked Google account. Press the delete button to permanently delete your account and data.",
   "profileDeleteAccountConfirmBody": "This is the last confirmation. Enter your password to delete your account. Once deleted, you won’t be able to recover your account or your data.",
   "profileDeleteAccountConfirm": "Delete permanently",
   "profileAccountDeleted": "Your account has been deleted",

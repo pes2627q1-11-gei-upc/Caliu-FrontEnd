@@ -467,22 +467,27 @@ class AuthApi {
     }
   }
 
-  /// Elimina el compte i totes les seves dades (`DELETE /users/me`, H.U #33,
-  /// tasca #306 del backend). El backend demana tornar a confirmar la
-  /// identitat amb la contrasenya (`{ "password" }`): si no és correcta,
-  /// respon 403. Un 401 vol dir que la sessió ja no és vàlida i el compte no
-  /// s'ha tocat.
-  Future<void> deleteAccount(String token, {required String password}) async {
+  /// Reauthenticate without replacing the current Caliu session.
+  Future<void> deleteAccount(
+    String token, {
+    String? password,
+    String? idToken,
+  }) async {
+    if ((password == null) == (idToken == null)) {
+      throw ArgumentError('Provide exactly one credential');
+    }
     final response = await _send(
       'DELETE',
       '/users/me',
       token: token,
-      body: {'password': password},
+      body: idToken == null ? {'password': password!} : {'idToken': idToken},
     );
     if (response.statusCode == 200) return;
     if (response.statusCode == 403) {
-      throw const AuthApiException(
-        'i18n.authDeleteAccountWrongPassword',
+      throw AuthApiException(
+        idToken == null
+            ? 'i18n.authDeleteAccountWrongPassword'
+            : 'i18n.googleTokenRejected',
         statusCode: 403,
       );
     }

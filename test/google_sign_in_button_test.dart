@@ -175,6 +175,31 @@ AuthApi _registerApi(http.Response response, [List<String>? paths]) => AuthApi(
 const _cancelledNotice = ValueKey('google-sign-in-cancelled');
 
 void main() {
+  testWidgets('reauthentication returns the token without starting a session', (
+    tester,
+  ) async {
+    String? credential;
+    final sent = <String>[];
+    await tester.pumpWidget(
+      LocalizedTestApp(
+        home: Scaffold(
+          body: GoogleSignInButton(
+            identity: _FakeGoogle(),
+            isWeb: false,
+            authApi: _api(_session, sent),
+            onSignedIn: () => fail('Unexpected login'),
+            onError: fail,
+            onReauthenticate: (value) => credential = value,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('google-sign-in')));
+    await tester.pumpAndSettle();
+    expect(credential, 'google-id-token');
+    expect(sent, isEmpty);
+  });
+
   group('GoogleSignInIdentity (tasca #315)', () {
     test('Android: el client web és l’audiència del token', () async {
       final platform = _FakePlatform();

@@ -62,6 +62,7 @@
   "profileDeleteAccountBody": "Se borrarán tu perfil, tus favoritos, tus planes y todo tu historial. Esta acción no se puede deshacer.",
   "profileDeleteAccountContinue": "Continuar",
   "profileDeleteAccountConfirmTitle": "¿Estás seguro?",
+  "deleteAccountWithGoogle": "Confirma tu identidad con la contraseña o la cuenta de Google vinculada. Pulsa el botón de eliminación para borrar definitivamente la cuenta y los datos.",
   "profileDeleteAccountConfirmBody": "Es la última confirmación. Escribe tu contraseña para eliminar la cuenta. Una vez eliminada, no podrás recuperar la cuenta ni los datos.",
   "profileDeleteAccountConfirm": "Eliminar definitivamente",
   "profileAccountDeleted": "Se ha eliminado la cuenta",

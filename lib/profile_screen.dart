@@ -13,6 +13,9 @@ import 'config.dart';
 import 'data/activity_api.dart';
 import 'data/attended_api.dart';
 import 'data/auth_api.dart';
+import 'data/google_sign_in_identity.dart';
+import 'data/google_identity.dart';
+import 'widgets/google_sign_in_button.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
 import 'data/calendar_api.dart';
@@ -45,6 +48,7 @@ class ProfileScreen extends StatefulWidget {
     super.key,
     this.usersApi,
     this.authApi,
+    this.googleIdentity,
     this.authSession,
     this.eventsApi,
     this.favorites,
@@ -85,6 +89,7 @@ class ProfileScreen extends StatefulWidget {
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
+  final GoogleIdentity? googleIdentity;
   final AuthSessionStore? authSession;
   final EventsApi? eventsApi;
 
@@ -613,8 +618,12 @@ class _ProfileScreenState extends State<ProfileScreen>
         context: context,
         barrierDismissible: false,
         builder: (_) => _DeleteAccountDialog(
-          onDelete: (password) =>
-              _authApi.deleteAccount(token, password: password),
+          googleIdentity: widget.googleIdentity,
+          onDelete: (password, idToken) => _authApi.deleteAccount(
+            token,
+            password: password,
+            idToken: idToken,
+          ),
         ),
       );
       if (!mounted) return;
@@ -1070,13 +1079,11 @@ enum _LogoutFailureChoice { cancel, retry, local }
 
 enum _DeleteOutcome { deleted, sessionExpired }
 
-/// Segona confirmació per eliminar el compte (tasca #308): demana la
-/// contrasenya i fa la petició. Si la contrasenya no és correcta o falla la
-/// xarxa, el diàleg es queda obert amb l'error per tornar-ho a provar.
 class _DeleteAccountDialog extends StatefulWidget {
-  const _DeleteAccountDialog({required this.onDelete});
+  const _DeleteAccountDialog({required this.onDelete, this.googleIdentity});
+  final GoogleIdentity? googleIdentity;
 
-  final Future<void> Function(String password) onDelete;
+  final Future<void> Function(String? password, String? idToken) onDelete;
 
   @override
   State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
@@ -1084,6 +1091,9 @@ class _DeleteAccountDialog extends StatefulWidget {
 
 class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   final _password = TextEditingController();
+  bool get canUseGoogle =>
+      widget.googleIdentity != null || googleSignInConfigured;
+  String? _idToken;
   bool _deleting = false;
   bool _obscure = true;
   String? _errorMessage;
@@ -1095,13 +1105,13 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   }
 
   Future<void> _delete() async {
-    if (_deleting || _password.text.isEmpty) return;
+    if (_deleting || (_idToken == null && _password.text.isEmpty)) return;
     setState(() {
       _deleting = true;
       _errorMessage = null;
     });
     try {
-      await widget.onDelete(_password.text);
+      await widget.onDelete(_idToken == null ? _password.text : null, _idToken);
       if (mounted) Navigator.pop(context, _DeleteOutcome.deleted);
     } on AuthApiException catch (error) {
       if (!mounted) return;
@@ -1111,12 +1121,14 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
       }
       setState(() {
         _deleting = false;
+        _idToken = null;
         _errorMessage = error.message;
       });
     } on Exception {
       if (!mounted) return;
       setState(() {
         _deleting = false;
+        _idToken = null;
         _errorMessage = 'i18n.authDeleteAccountError';
       });
     }
@@ -1126,39 +1138,57 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.profileDeleteAccountConfirmTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.profileDeleteAccountConfirmBody),
+          Text(
+            canUseGoogle
+                ? l10n.deleteAccountWithGoogle
+                : l10n.profileDeleteAccountConfirmBody,
+          ),
+          if (canUseGoogle && _idToken == null)
+            GoogleSignInButton(
+              identity: widget.googleIdentity,
+              enabled: !_deleting,
+              onSignedIn: () {},
+              onError: (message) => setState(() => _errorMessage = message),
+              onReauthenticate: (token) => setState(() {
+                _password.clear();
+                _idToken = token;
+                _errorMessage = null;
+              }),
+            ),
           const SizedBox(height: 16),
-          TextField(
-            key: const Key('delete-account-password'),
-            controller: _password,
-            autofocus: true,
-            enabled: !_deleting,
-            obscureText: _obscure,
-            autofillHints: const [AutofillHints.password],
-            textInputAction: TextInputAction.done,
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _delete(),
-            decoration: InputDecoration(
-              labelText: l10n.loginPassword,
-              border: const OutlineInputBorder(),
-              suffixIcon: IconButton(
-                tooltip: _obscure
-                    ? l10n.loginShowPassword
-                    : l10n.loginHidePassword,
-                onPressed: () => setState(() => _obscure = !_obscure),
-                icon: Icon(
-                  _obscure
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+          if (_idToken == null)
+            TextField(
+              key: const Key('delete-account-password'),
+              controller: _password,
+              autofocus: !canUseGoogle,
+              enabled: !_deleting,
+              obscureText: _obscure,
+              autofillHints: const [AutofillHints.password],
+              textInputAction: TextInputAction.done,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _delete(),
+              decoration: InputDecoration(
+                labelText: l10n.loginPassword,
+                border: const OutlineInputBorder(),
+                suffixIcon: IconButton(
+                  tooltip: _obscure
+                      ? l10n.loginShowPassword
+                      : l10n.loginHidePassword,
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                  icon: Icon(
+                    _obscure
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                  ),
                 ),
               ),
             ),
-          ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 8),
             Text(
@@ -1179,7 +1209,9 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
             backgroundColor: CaliuColors.red,
             foregroundColor: Colors.white,
           ),
-          onPressed: _deleting || _password.text.isEmpty ? null : _delete,
+          onPressed: _deleting || (_idToken == null && _password.text.isEmpty)
+              ? null
+              : _delete,
           child: Text(
             _deleting
                 ? l10n.profileDeletingAccount

@@ -215,6 +215,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get profileDeleteAccountConfirmTitle => 'N’estàs segur?';
 
   @override
+  String get deleteAccountWithGoogle =>
+      'Confirma la identitat amb la contrasenya o amb el compte de Google vinculat. Prem el botó d’eliminació per esborrar definitivament el compte i les dades.';
+
+  @override
   String get profileDeleteAccountConfirmBody =>
       'És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.';
 

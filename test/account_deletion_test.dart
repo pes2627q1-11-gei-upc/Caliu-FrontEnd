@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:caliu/data/auth_api.dart';
+import 'package:caliu/data/google_identity.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
@@ -18,6 +19,20 @@ import 'support/favorites_mocks.dart';
 import 'support/localized_test_app.dart';
 
 const _baseUrl = 'http://localhost:3000';
+
+class _Google implements GoogleIdentity {
+  int attempts = 0;
+  @override
+  Future<String?> signIn() async {
+    attempts++;
+    if (attempts == 1) return null;
+    if (attempts == 2) throw const GoogleIdentityException();
+    return 'token-$attempts';
+  }
+
+  @override
+  Future<void> signOut() async {}
+}
 
 class _MemorySession implements AuthSessionStore {
   _MemorySession(this.token);
@@ -39,6 +54,33 @@ AuthApi _authApi(Future<http.Response> Function(http.Request) handler) =>
 
 void main() {
   group('AuthApi.deleteAccount', () {
+    test(
+      'Google deletion uses the current session and a separate ID token',
+      () async {
+        await _authApi((request) async {
+          expect(request.method, 'DELETE');
+          expect(request.url.path, '/users/me');
+          expect(request.headers['authorization'], 'Bearer jwt-token');
+          expect(jsonDecode(request.body), {'idToken': 'fresh-token'});
+          return http.Response('', 204);
+        }).deleteAccount('jwt-token', idToken: 'fresh-token');
+      },
+    );
+
+    test('Google reauthentication failure is not a password error', () async {
+      await expectLater(
+        _authApi((_) async => http.Response('', 403))
+            .deleteAccount('jwt-token', idToken: 'wrong-token'),
+        throwsA(
+          isA<AuthApiException>().having(
+            (e) => e.message,
+            'message',
+            'i18n.googleTokenRejected',
+          ),
+        ),
+      );
+    });
+
     for (final status in [204, 200]) {
       test('envia DELETE /users/me amb el token i accepta $status', () async {
         http.Request? sent;
@@ -147,6 +189,7 @@ void main() {
       List<int> deleteStatuses = const [204],
       String locale = 'ca',
       Future<void>? deleteGate,
+      GoogleIdentity? googleIdentity,
     }) async {
       session = _MemorySession('token-a');
       deletes = [];
@@ -187,6 +230,7 @@ void main() {
         LocalizedTestApp(
           locale: Locale(locale),
           home: ProfileScreen(
+            googleIdentity: googleIdentity,
             authApi: authApi,
             authSession: session,
             eventsApi: eventsApi,
@@ -230,6 +274,38 @@ void main() {
       await openPasswordStep(tester);
       await submitPassword(tester);
     }
+
+    testWidgets('Google deletion requires explicit confirmation after retry', (
+      tester,
+    ) async {
+      await pumpProfile(
+        tester,
+        googleIdentity: _Google(),
+        deleteStatuses: [403, 204],
+      );
+      await openPasswordStep(tester);
+      final google = find.byKey(const ValueKey('google-sign-in'));
+      final confirm = find.byKey(const Key('delete-account-confirm'));
+      for (var attempt = 1; attempt <= 4; attempt++) {
+        await tester.tap(google);
+        await tester.pumpAndSettle();
+        expect(deletes, hasLength(attempt == 4 ? 1 : 0));
+        if (attempt <= 2) {
+          expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+          continue;
+        }
+        expect(google, findsNothing);
+        await tester.tap(confirm);
+        await tester.pumpAndSettle();
+        expect(jsonDecode(deletes.last.body), {'idToken': 'token-$attempt'});
+        if (attempt == 3) {
+          expect(deletedCallbacks, 0);
+          expect(session.token, 'token-a');
+        }
+      }
+      expect(deletedCallbacks, 1);
+      expect(session.token, isNull);
+    });
 
     testWidgets(
       'amb les dues confirmacions elimina el compte i torna a Inici',
