@@ -145,10 +145,12 @@ class _ProfileScreenState extends State<ProfileScreen>
   late final MapLocationService _location =
       widget.locationService ?? MapLocationService();
   ApiHealth? _health;
+  ApiHealth? _chatbotHealth;
   AuthenticatedProfile? _profile;
   String? _token;
   String? _profileError;
   bool _loading = true;
+  bool _chatbotLoading = true;
   bool _profileLoading = true;
   bool _loggingOut = false;
   bool _logoutDialogOpen = false;
@@ -671,13 +673,31 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
   }
 
+  /// Comprova l'API i el xatbot alhora; cada targeta s'actualitza quan
+  /// arriba la seva resposta (el xatbot pot trigar més a Render).
   Future<void> _check() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _chatbotLoading = true;
+    });
+    await Future.wait([_checkApi(), _checkChatbot()]);
+  }
+
+  Future<void> _checkApi() async {
     final health = await _api.fetchHealth();
     if (!mounted) return;
     setState(() {
       _health = health;
       _loading = false;
+    });
+  }
+
+  Future<void> _checkChatbot() async {
+    final health = await _api.fetchChatbotHealth();
+    if (!mounted) return;
+    setState(() {
+      _chatbotHealth = health;
+      _chatbotLoading = false;
     });
   }
 
@@ -844,9 +864,23 @@ class _ProfileScreenState extends State<ProfileScreen>
             )
           else
             _HealthCard(health: _health!),
+          const SizedBox(height: 16),
+          Text(
+            AppLocalizations.of(context)
+                .profileChatbotServerInstructions(_api.chatbotBaseUrl),
+            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+          ),
+          const SizedBox(height: 16),
+          if (_chatbotLoading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else
+            _HealthCard(health: _chatbotHealth!),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: _loading ? null : _check,
+            onPressed: _loading || _chatbotLoading ? null : _check,
             icon: const Icon(Icons.refresh),
             label: Text(AppLocalizations.of(context).profileCheckAgain),
           ),

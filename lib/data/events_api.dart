@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../config.dart' as config show chatbotBaseUrl;
 import 'event.dart';
 import 'event_query.dart';
 import 'locale_controller.dart';
@@ -78,13 +79,16 @@ class EventsApi {
   EventsApi({
     http.Client? client,
     String? baseUrl,
+    String? chatbotBaseUrl,
     String Function()? languageCode,
   }) : _client = client ?? http.Client(),
        _baseUrl = baseUrl ?? apiBaseUrl,
+       _chatbotBaseUrl = chatbotBaseUrl ?? config.chatbotBaseUrl,
        _languageCode = languageCode ?? defaultEventsLanguageCode;
 
   final http.Client _client;
   final String _baseUrl;
+  final String _chatbotBaseUrl;
   final String Function() _languageCode;
 
   String get baseUrl => _baseUrl;
@@ -112,17 +116,27 @@ class EventsApi {
         .toList();
   }
 
+  String get chatbotBaseUrl => _chatbotBaseUrl;
+
   /// GET /health — útil per veure si el mòbil arriba a l’API.
-  Future<ApiHealth> fetchHealth() async {
-    final uri = Uri.parse('$_baseUrl/health');
+  Future<ApiHealth> fetchHealth() =>
+      _fetchHealthAt(_baseUrl, const Duration(seconds: 8));
+
+  /// GET /health del servei del xatbot.
+  ///
+  /// El timeout és més llarg perquè a Render el servei pot estar adormit i
+  /// trigar a despertar-se.
+  Future<ApiHealth> fetchChatbotHealth() =>
+      _fetchHealthAt(_chatbotBaseUrl, const Duration(seconds: 30));
+
+  Future<ApiHealth> _fetchHealthAt(String baseUrl, Duration timeout) async {
+    final uri = Uri.parse('$baseUrl/health');
     try {
-      final response = await _client
-          .get(uri)
-          .timeout(const Duration(seconds: 8));
+      final response = await _client.get(uri).timeout(timeout);
       if (response.statusCode != 200) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
+          baseUrl: baseUrl,
           error: localMessageCode('eventsHttpStatus', {
             'status': response.statusCode,
           }),
@@ -132,18 +146,18 @@ class EventsApi {
       if (decoded is! Map<String, dynamic>) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
+          baseUrl: baseUrl,
           error: 'i18n.eventsUnexpectedResponse',
         );
       }
       return ApiHealth(
         ok: true,
-        baseUrl: _baseUrl,
+        baseUrl: baseUrl,
         status: decoded['status']?.toString(),
         service: decoded['service']?.toString(),
       );
     } on Exception catch (e) {
-      return ApiHealth(ok: false, baseUrl: _baseUrl, error: e.toString());
+      return ApiHealth(ok: false, baseUrl: baseUrl, error: e.toString());
     }
   }
 

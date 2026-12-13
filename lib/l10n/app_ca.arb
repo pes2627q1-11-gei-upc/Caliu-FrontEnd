@@ -185,6 +185,15 @@
       }
     }
   },
+  "profileChatbotServerInstructions": "Comprova que el mòbil arriba al xatbot ({url}). Si el servei estava adormit, pot trigar uns segons a respondre.",
+  "@profileChatbotServerInstructions": {
+    "description": "Text de la interfície: profileChatbotServerInstructions.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "profileCheckAgain": "Tornar a comprovar",
   "@profileCheckAgain": {
     "description": "Text de la interfície: profileCheckAgain."
