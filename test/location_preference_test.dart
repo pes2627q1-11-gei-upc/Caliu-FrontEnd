@@ -119,6 +119,9 @@ Future<void> _pumpProfile(
     if (request.url.path == '/health') {
       return http.Response('{"status":"ok","service":"test"}', 200);
     }
+    if (request.url.path == '/health/chatbot') {
+      return http.Response('{"status":"ok","service":"python-service"}', 200);
+    }
     throw StateError('Crida inesperada: ${request.url}');
   });
   final favorites = FavoritesController(
