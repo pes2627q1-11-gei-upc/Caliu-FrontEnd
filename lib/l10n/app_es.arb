@@ -752,5 +752,12 @@
   "shareLinkRateLimited": "Has creado demasiados enlaces en poco tiempo. Espera un minuto e inténtalo de nuevo.",
   "shareLinkUnavailable": "Ahora mismo no se puede crear el enlace. Inténtalo de nuevo.",
   "shareLinkNetworkError": "No se ha podido conectar para crear el enlace. Revisa la conexión e inténtalo de nuevo.",
-  "shareLinkError": "No se ha podido crear el enlace. Inténtalo de nuevo."
+  "shareLinkError": "No se ha podido crear el enlace. Inténtalo de nuevo.",
+  "sharedPlanTitle": "Plan compartido",
+  "sharedPlanCount": "{count, plural, one{1 evento} other{{count} eventos}}",
+  "sharedPlanMissing": "{count, plural, one{1 evento ya no existe.} other{{count} eventos ya no existen.}}",
+  "sharedPlanNotFound": "Este enlace no existe",
+  "sharedPlanNotFoundBody": "Comprueba que el enlace esté completo o pide uno nuevo.",
+  "sharedPlanEmpty": "Este plan ya no está disponible",
+  "sharedPlanError": "No se ha podido cargar el plan. Comprueba la conexión y vuelve a intentarlo."
 }

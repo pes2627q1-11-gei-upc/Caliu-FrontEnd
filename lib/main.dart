@@ -5,6 +5,7 @@ import 'package:caliu/l10n/resolve_app_locale.dart';
 import 'app_navigator.dart';
 import 'data/locale_controller.dart';
 import 'data/push_notifications.dart';
+import 'deep_links.dart';
 import 'data/user_data_sync.dart';
 import 'main_screen.dart';
 
@@ -87,6 +88,8 @@ class _MyAppState extends State<MyApp> {
             useMaterial3: true,
           ),
           home: widget.home ?? const MainScreen(),
+          // Enllaços compartits oberts amb l'app instal·lada (#346).
+          onGenerateRoute: deepLinkRoute,
         );
       },
     );

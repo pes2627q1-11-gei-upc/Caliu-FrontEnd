@@ -19,6 +19,8 @@ val localProperties = Properties().apply {
     }
 }
 val mapsApiKey: String = localProperties.getProperty("MAPS_API_KEY") ?: ""
+// Domini dels enllaços compartits /s/{code} (#346): el de l'API desplegada.
+val shareLinkHost: String = localProperties.getProperty("SHARE_LINK_HOST") ?: "caliu-api.onrender.com"
 
 android {
     namespace = "com.example.caliu"
@@ -44,6 +46,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        manifestPlaceholders["SHARE_LINK_HOST"] = shareLinkHost
     }
 
     buildTypes {

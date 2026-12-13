@@ -2849,4 +2849,43 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get shareLinkError =>
       'No s’ha pogut crear l’enllaç. Torna-ho a provar.';
+
+  @override
+  String get sharedPlanTitle => 'Pla compartit';
+
+  @override
+  String sharedPlanCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esdeveniments',
+      one: '1 esdeveniment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedPlanMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esdeveniments ja no existeixen.',
+      one: '1 esdeveniment ja no existeix.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedPlanNotFound => 'Aquest enllaç no existeix';
+
+  @override
+  String get sharedPlanNotFoundBody =>
+      'Comprova que l’enllaç estigui sencer o demana’n un de nou.';
+
+  @override
+  String get sharedPlanEmpty => 'Aquest pla ja no està disponible';
+
+  @override
+  String get sharedPlanError =>
+      'No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.';
 }

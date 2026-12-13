@@ -2800,4 +2800,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareLinkError => 'Could not create the link. Please try again.';
+
+  @override
+  String get sharedPlanTitle => 'Shared plan';
+
+  @override
+  String sharedPlanCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedPlanMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events no longer exist.',
+      one: '1 event no longer exists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sharedPlanNotFound => 'This link does not exist';
+
+  @override
+  String get sharedPlanNotFoundBody =>
+      'Check that the link is complete or ask for a new one.';
+
+  @override
+  String get sharedPlanEmpty => 'This plan is no longer available';
+
+  @override
+  String get sharedPlanError =>
+      'Could not load the plan. Check your connection and try again.';
 }
