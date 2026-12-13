@@ -4511,6 +4511,114 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Has cancel·lat l\'accés amb Google. Pots tornar-ho a provar quan vulguis.'**
   String get googleSignInCancelled;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Selecciona'**
+  String get favoritesSelect;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, =0{Cap seleccionat} one{1 seleccionat} other{{count} seleccionats}}'**
+  String favoritesSelectedCount(int count);
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Selecciona-ho tot'**
+  String get favoritesSelectAll;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cancel·la la selecció'**
+  String get favoritesCancelSelection;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Comparteix'**
+  String get favoritesShareSelected;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Pots compartir fins a {max} esdeveniments en un enllaç.'**
+  String favoritesSelectionLimit(int max);
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Creant l’enllaç…'**
+  String get shareLinkCreating;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{Mira aquest esdeveniment a Caliu: {url}} other{Mira aquests {count} esdeveniments a Caliu: {url}}}'**
+  String shareLinkText(int count, String url);
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'{count, plural, one{1 esdeveniment ja no existeix i no s’ha inclòs a l’enllaç.} other{{count} esdeveniments ja no existeixen i no s’han inclòs a l’enllaç.}}'**
+  String shareLinkDropped(int count);
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Comparteix els teus plans'**
+  String get shareLinkLoginTitle;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicia sessió per crear un enllaç amb els esdeveniments que triïs.'**
+  String get shareLinkLoginBody;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'La sessió ha caducat. Torna a iniciar sessió per compartir.'**
+  String get shareLinkSessionExpired;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut crear l’enllaç amb aquesta selecció. Revisa-la i torna-ho a provar.'**
+  String get shareLinkInvalidEvents;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Els esdeveniments triats ja no existeixen.'**
+  String get shareLinkEventsNotFound;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Has creat massa enllaços en poc temps. Espera un minut i torna-ho a provar.'**
+  String get shareLinkRateLimited;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ara mateix no es pot crear l’enllaç. Torna-ho a provar.'**
+  String get shareLinkUnavailable;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut connectar per crear l’enllaç. Revisa la connexió i torna-ho a provar.'**
+  String get shareLinkNetworkError;
+
+  /// Selecció múltiple i enllaç compartit (#345, HU #238).
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha pogut crear l’enllaç. Torna-ho a provar.'**
+  String get shareLinkError;
 }
 
 class _AppLocalizationsDelegate

@@ -42,6 +42,7 @@ import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/favorites_http_api.dart';
 import 'package:caliu/data/firebase_push_messaging.dart';
 import 'package:caliu/data/push_notifications.dart';
+import 'package:caliu/data/share_links_api.dart';
 import 'package:caliu/data/map_event_markers.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/favorites_list.dart';
@@ -157,6 +158,8 @@ void main() {
     expect(detailWhen, isA<Function>());
     expect(formatEventShareText, isA<Function>());
     expect(shareEventText, isA<Function>());
+    expect(ShareLinksApi, isNotNull);
+    expect(shareLinkErrorMessage, isA<Function>());
     expect(EventsApi, isNotNull);
     expect(EventMobilityApi, isNotNull);
     expect(EventMobilitySection, isNotNull);

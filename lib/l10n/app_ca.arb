@@ -3437,5 +3437,100 @@
   "googleSignInCancelled": "Has cancel·lat l'accés amb Google. Pots tornar-ho a provar quan vulguis.",
   "@googleSignInCancelled": {
     "description": "Accés amb Google (H.U #233, tasca #317): avís quan l'usuari cancel·la el flux."
+  },
+  "favoritesSelect": "Selecciona",
+  "@favoritesSelect": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "favoritesSelectedCount": "{count, plural, =0{Cap seleccionat} one{1 seleccionat} other{{count} seleccionats}}",
+  "@favoritesSelectedCount": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesSelectAll": "Selecciona-ho tot",
+  "@favoritesSelectAll": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "favoritesCancelSelection": "Cancel·la la selecció",
+  "@favoritesCancelSelection": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "favoritesShareSelected": "Comparteix",
+  "@favoritesShareSelected": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "favoritesSelectionLimit": "Pots compartir fins a {max} esdeveniments en un enllaç.",
+  "@favoritesSelectionLimit": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shareLinkCreating": "Creant l’enllaç…",
+  "@shareLinkCreating": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkText": "{count, plural, one{Mira aquest esdeveniment a Caliu: {url}} other{Mira aquests {count} esdeveniments a Caliu: {url}}}",
+  "@shareLinkText": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareLinkDropped": "{count, plural, one{1 esdeveniment ja no existeix i no s’ha inclòs a l’enllaç.} other{{count} esdeveniments ja no existeixen i no s’han inclòs a l’enllaç.}}",
+  "@shareLinkDropped": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareLinkLoginTitle": "Comparteix els teus plans",
+  "@shareLinkLoginTitle": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkLoginBody": "Inicia sessió per crear un enllaç amb els esdeveniments que triïs.",
+  "@shareLinkLoginBody": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkSessionExpired": "La sessió ha caducat. Torna a iniciar sessió per compartir.",
+  "@shareLinkSessionExpired": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkInvalidEvents": "No s’ha pogut crear l’enllaç amb aquesta selecció. Revisa-la i torna-ho a provar.",
+  "@shareLinkInvalidEvents": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkEventsNotFound": "Els esdeveniments triats ja no existeixen.",
+  "@shareLinkEventsNotFound": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkRateLimited": "Has creat massa enllaços en poc temps. Espera un minut i torna-ho a provar.",
+  "@shareLinkRateLimited": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkUnavailable": "Ara mateix no es pot crear l’enllaç. Torna-ho a provar.",
+  "@shareLinkUnavailable": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkNetworkError": "No s’ha pogut connectar per crear l’enllaç. Revisa la connexió i torna-ho a provar.",
+  "@shareLinkNetworkError": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
+  },
+  "shareLinkError": "No s’ha pogut crear l’enllaç. Torna-ho a provar.",
+  "@shareLinkError": {
+    "description": "Selecció múltiple i enllaç compartit (#345, HU #238)."
   }
 }

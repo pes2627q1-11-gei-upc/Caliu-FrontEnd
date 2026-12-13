@@ -2713,4 +2713,91 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleSignInCancelled =>
       'You cancelled signing in with Google. You can try again whenever you like.';
+
+  @override
+  String get favoritesSelect => 'Select';
+
+  @override
+  String favoritesSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get favoritesSelectAll => 'Select all';
+
+  @override
+  String get favoritesCancelSelection => 'Cancel selection';
+
+  @override
+  String get favoritesShareSelected => 'Share';
+
+  @override
+  String favoritesSelectionLimit(int max) {
+    return 'You can share up to $max events in one link.';
+  }
+
+  @override
+  String get shareLinkCreating => 'Creating the link…';
+
+  @override
+  String shareLinkText(int count, String url) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Check out these $count events on Caliu: $url',
+      one: 'Check out this event on Caliu: $url',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareLinkDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events no longer exist and were left out of the link.',
+      one: '1 event no longer exists and was left out of the link.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareLinkLoginTitle => 'Share your plans';
+
+  @override
+  String get shareLinkLoginBody =>
+      'Sign in to create a link with the events you choose.';
+
+  @override
+  String get shareLinkSessionExpired =>
+      'Your session has expired. Sign in again to share.';
+
+  @override
+  String get shareLinkInvalidEvents =>
+      'Could not create a link with this selection. Check it and try again.';
+
+  @override
+  String get shareLinkEventsNotFound => 'The chosen events no longer exist.';
+
+  @override
+  String get shareLinkRateLimited =>
+      'You have created too many links in a short time. Wait a minute and try again.';
+
+  @override
+  String get shareLinkUnavailable =>
+      'The link cannot be created right now. Please try again.';
+
+  @override
+  String get shareLinkNetworkError =>
+      'Could not connect to create the link. Check your connection and try again.';
+
+  @override
+  String get shareLinkError => 'Could not create the link. Please try again.';
 }
