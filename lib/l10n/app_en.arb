@@ -3,6 +3,7 @@
   "notificationSettingsTitle": "Notifications",
   "notificationSettingsNearbyEvents": "Nearby events",
   "notificationSettingsChatMessages": "Chat messages",
+  "notificationSettingsEventReminders": "Reminders for events I’m going to",
   "notificationSettingsLoadError": "Notification preferences could not be loaded. Please try again.",
   "notificationSettingsSaveError": "The notification preference could not be saved. The change has been undone. Please try again.",
   "appTitle": "Caliu",

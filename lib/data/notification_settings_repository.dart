@@ -4,20 +4,23 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 
-enum NotificationType { nearbyEvents, chatMessages }
+enum NotificationType { nearbyEvents, chatMessages, eventReminders }
 
 class NotificationSettings {
   const NotificationSettings({
     required this.nearbyEvents,
     required this.chatMessages,
+    this.eventReminders = true,
   });
 
   final bool nearbyEvents;
   final bool chatMessages;
+  final bool eventReminders;
 
   bool enabled(NotificationType type) => switch (type) {
     NotificationType.nearbyEvents => nearbyEvents,
     NotificationType.chatMessages => chatMessages,
+    NotificationType.eventReminders => eventReminders,
   };
 
   NotificationSettings withEnabled(NotificationType type, bool enabled) =>
@@ -28,6 +31,9 @@ class NotificationSettings {
         chatMessages: type == NotificationType.chatMessages
             ? enabled
             : chatMessages,
+        eventReminders: type == NotificationType.eventReminders
+            ? enabled
+            : eventReminders,
       );
 }
 
@@ -88,12 +94,15 @@ class HttpNotificationSettingsRepository
       final decoded = jsonDecode(response.body);
       if (decoded is! Map<String, dynamic> ||
           decoded['nearbyEvents'] is! bool ||
-          decoded['chatMessages'] is! bool) {
+          decoded['chatMessages'] is! bool ||
+          (decoded.containsKey('eventReminders') &&
+              decoded['eventReminders'] is! bool)) {
         throw const NotificationSettingsException();
       }
       return NotificationSettings(
         nearbyEvents: decoded['nearbyEvents'] as bool,
         chatMessages: decoded['chatMessages'] as bool,
+        eventReminders: decoded['eventReminders'] as bool? ?? true,
       );
     } on NotificationSettingsException {
       rethrow;

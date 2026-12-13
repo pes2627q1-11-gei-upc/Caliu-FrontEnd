@@ -189,7 +189,7 @@ void main() {
     repository.loads.last.result.complete(_bothEnabled);
     await tester.pumpAndSettle();
     expect(repository.loads, hasLength(2));
-    expect(find.byType(SwitchListTile), findsNWidgets(2));
+    expect(find.byType(SwitchListTile), findsNWidgets(3));
   });
 
   testWidgets('401 del GET avisa el perfil i no ofereix canvis ni reintents', (
@@ -242,7 +242,11 @@ void main() {
     await tester.pumpWidget(_app(repository, token: 'altre-compte'));
     expect(repository.loads.last.token, 'altre-compte');
     repository.loads.last.result.complete(
-      const NotificationSettings(nearbyEvents: false, chatMessages: false),
+      const NotificationSettings(
+        nearbyEvents: false,
+        chatMessages: false,
+        eventReminders: false,
+      ),
     );
     await tester.pumpAndSettle();
     repository.loads.first.result.complete(_bothEnabled);
@@ -263,7 +267,11 @@ void main() {
         _app(repository, token: 'altre-compte', onSessionExpired: expired.add),
       );
       repository.loads.last.result.complete(
-        const NotificationSettings(nearbyEvents: false, chatMessages: false),
+        const NotificationSettings(
+          nearbyEvents: false,
+          chatMessages: false,
+          eventReminders: false,
+        ),
       );
       await tester.pumpAndSettle();
       repository.updates.single.result.completeError(

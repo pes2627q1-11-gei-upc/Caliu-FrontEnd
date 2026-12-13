@@ -19,6 +19,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationSettingsChatMessages => 'Chat messages';
 
   @override
+  String get notificationSettingsEventReminders =>
+      'Reminders for events I’m going to';
+
+  @override
   String get notificationSettingsLoadError =>
       'Notification preferences could not be loaded. Please try again.';
 
