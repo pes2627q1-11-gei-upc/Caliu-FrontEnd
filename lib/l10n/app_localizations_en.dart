@@ -212,6 +212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountWithGoogle =>
       'Confirm your identity with your password or linked Google account. Press the delete button to permanently delete your account and data.';
+
   @override
   String get profileDeleteAccountConfirmBody =>
       'This is the last confirmation. Enter your password to delete your account. Once deleted, you won’t be able to recover your account or your data.';

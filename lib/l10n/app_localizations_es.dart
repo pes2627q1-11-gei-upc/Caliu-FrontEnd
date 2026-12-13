@@ -215,6 +215,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get deleteAccountWithGoogle =>
       'Confirma tu identidad con la contraseña o la cuenta de Google vinculada. Pulsa el botón de eliminación para borrar definitivamente la cuenta y los datos.';
+
   @override
   String get profileDeleteAccountConfirmBody =>
       'Es la última confirmación. Escribe tu contraseña para eliminar la cuenta. Una vez eliminada, no podrás recuperar la cuenta ni los datos.';
