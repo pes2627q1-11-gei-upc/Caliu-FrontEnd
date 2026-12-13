@@ -32,7 +32,7 @@ class LocalityCatalog {
     final raw = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(raw);
     if (decoded is! Map<String, dynamic>) {
-      throw FormatException('i18n.mapLocationsLoadError');
+      throw const FormatException('i18n.mapLocationsLoadError');
     }
     final catalog = LocalityCatalog.parse(decoded);
     _cached = catalog;
@@ -42,7 +42,7 @@ class LocalityCatalog {
   static LocalityCatalog parse(Map<String, dynamic> json) {
     final rows = json['municipalities'];
     if (rows is! List) {
-      throw FormatException('i18n.mapLocationsLoadError');
+      throw const FormatException('i18n.mapLocationsLoadError');
     }
     final municipalities = <Municipality>[];
     for (final row in rows) {

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // Dona URLs diferents al codi de cada versió sense esborrar dades del navegador.
@@ -39,6 +39,11 @@ export async function versionWebBuild(directory) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await versionWebBuild(resolve(process.argv[2] ?? 'build/web'));
+  const directory = resolve(process.argv[2] ?? 'build/web');
+  const projectPath = relative(process.cwd(), directory);
+  if (projectPath === '..' || projectPath.startsWith(`..${sep}`) || isAbsolute(projectPath)) {
+    throw new Error('El directori del build ha de ser dins del directori del projecte.');
+  }
+  await versionWebBuild(directory);
   console.log('Build web versionada.');
 }
