@@ -3557,4 +3557,135 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get helpFaqSlowAnswer =>
       'Cuando hace rato que nadie la usa, el servidor de Caliu se duerme y la primera carga puede tardar hasta un minuto. Espera unos segundos y vuelve a probar.';
+
+  @override
+  String get helpGlossaryTitle => 'Glosario';
+
+  @override
+  String get helpGlossarySearchHint => 'Busca términos';
+
+  @override
+  String get helpGlossaryEmpty => 'No se ha encontrado ningún término';
+
+  @override
+  String get helpTermGoingName => 'Iré';
+
+  @override
+  String get helpTermGoingDefinition =>
+      'Botón para decir que piensas ir a un evento. Activa los recordatorios y te da acceso a su chat.';
+
+  @override
+  String get helpTermCheckInName => 'Check-in';
+
+  @override
+  String helpTermCheckInDefinition(int meters) {
+    return 'Confirmación de que estás en el evento, hecha con tu ubicación: hay que estar a menos de $meters m del lugar.';
+  }
+
+  @override
+  String get helpTermAchievementName => 'Logro';
+
+  @override
+  String get helpTermAchievementDefinition =>
+      'Insignia que ganas al llegar a un objetivo, como ir a varios eventos o seguir a otras personas.';
+
+  @override
+  String get helpTermSavedName => 'Guardados';
+
+  @override
+  String get helpTermSavedDefinition =>
+      'Tu lista de eventos guardados, en Perfil. Desde aquí puedes compartir varios a la vez.';
+
+  @override
+  String get helpTermSharedLinkName => 'Enlace compartido';
+
+  @override
+  String get helpTermSharedLinkDefinition =>
+      'Dirección con uno o varios eventos que puedes enviar a cualquier persona, tenga Caliu o no.';
+
+  @override
+  String get helpTermEventChatName => 'Chat del evento';
+
+  @override
+  String get helpTermEventChatDefinition =>
+      'Conversación entre las personas que irán o que han hecho check-in.';
+
+  @override
+  String get helpTermAssistantName => 'Asistente de planes';
+
+  @override
+  String get helpTermAssistantDefinition =>
+      'Chat con inteligencia artificial, en la pestaña Chat, que te propone eventos a partir de lo que le pides.';
+
+  @override
+  String get helpTermForYouName => 'Para ti';
+
+  @override
+  String get helpTermForYouDefinition =>
+      'Recomendaciones de eventos según tus gustos y tu actividad.';
+
+  @override
+  String get helpTermReminderName => 'Recordatorio';
+
+  @override
+  String helpTermReminderDefinition(int minutes) {
+    return 'Notificación que recibes el día antes y $minutes minutos antes de un evento marcado con «Iré».';
+  }
+
+  @override
+  String get helpTermCalendarName => 'Calendario';
+
+  @override
+  String get helpTermCalendarDefinition =>
+      'Vista por días de tus planes dentro de Caliu, en Perfil › Cuenta › Calendario.';
+
+  @override
+  String get helpTermFollowName => 'Seguir';
+
+  @override
+  String get helpTermFollowDefinition =>
+      'Añadir a alguien a las personas que sigues para encontrarlo fácilmente y ver qué eventos tenéis en común.';
+
+  @override
+  String get helpTermGettingThereName => 'Cómo llegar';
+
+  @override
+  String helpTermGettingThereDefinition(String area) {
+    return 'Sección de la ficha con las estaciones de bici y los puntos de recarga cercanos. De momento, solo para los eventos de $area.';
+  }
+
+  @override
+  String get helpTermFinishedName => 'Finalizado';
+
+  @override
+  String get helpTermFinishedDefinition =>
+      'Etiqueta de los eventos que ya han terminado.';
+
+  @override
+  String get helpTermAgendaName => 'Agenda Cultural';
+
+  @override
+  String get helpTermAgendaDefinition =>
+      'Catálogo de datos abiertos de la Generalitat de Catalunya del que salen los eventos de Caliu. Se actualiza cada día.';
+
+  @override
+  String get helpTermMapName => 'Mapa';
+
+  @override
+  String get helpTermMapDefinition =>
+      'Pestaña con los eventos situados alrededor de tu ubicación.';
+
+  @override
+  String get helpTermFiltersName => 'Filtros';
+
+  @override
+  String get helpTermFiltersDefinition =>
+      'Opciones para acotar la búsqueda por fecha, categoría o municipio.';
+
+  @override
+  String get helpTermHistoryName => 'Historial';
+
+  @override
+  String get helpTermHistoryDefinition =>
+      'Pestaña del perfil con los eventos en los que has hecho check-in.';
 }

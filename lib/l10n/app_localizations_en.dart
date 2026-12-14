@@ -3519,4 +3519,135 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpFaqSlowAnswer =>
       'When nobody has used it for a while, Caliu\'s server goes to sleep and the first load can take up to a minute. Wait a few seconds and try again.';
+
+  @override
+  String get helpGlossaryTitle => 'Glossary';
+
+  @override
+  String get helpGlossarySearchHint => 'Search terms';
+
+  @override
+  String get helpGlossaryEmpty => 'No terms found';
+
+  @override
+  String get helpTermGoingName => 'I\'m going';
+
+  @override
+  String get helpTermGoingDefinition =>
+      'Button to say you plan to attend an event. It turns on reminders and gives you access to its chat.';
+
+  @override
+  String get helpTermCheckInName => 'Check-in';
+
+  @override
+  String helpTermCheckInDefinition(int meters) {
+    return 'Confirmation that you are at the event, using your location: you must be less than $meters m away.';
+  }
+
+  @override
+  String get helpTermAchievementName => 'Achievement';
+
+  @override
+  String get helpTermAchievementDefinition =>
+      'Badge you earn by reaching a goal, like going to several events or following other people.';
+
+  @override
+  String get helpTermSavedName => 'Saved';
+
+  @override
+  String get helpTermSavedDefinition =>
+      'Your list of saved events, in Profile. From here you can share several at once.';
+
+  @override
+  String get helpTermSharedLinkName => 'Shared link';
+
+  @override
+  String get helpTermSharedLinkDefinition =>
+      'Link with one or more events that you can send to anyone, whether or not they have Caliu.';
+
+  @override
+  String get helpTermEventChatName => 'Event chat';
+
+  @override
+  String get helpTermEventChatDefinition =>
+      'Conversation between the people who are going or who checked in.';
+
+  @override
+  String get helpTermAssistantName => 'Plan assistant';
+
+  @override
+  String get helpTermAssistantDefinition =>
+      'AI chat in the Chat tab that suggests events based on what you ask.';
+
+  @override
+  String get helpTermForYouName => 'For you';
+
+  @override
+  String get helpTermForYouDefinition =>
+      'Event recommendations based on your tastes and activity.';
+
+  @override
+  String get helpTermReminderName => 'Reminder';
+
+  @override
+  String helpTermReminderDefinition(int minutes) {
+    return 'Notification you get the day before and $minutes minutes before an event marked «I\'m going».';
+  }
+
+  @override
+  String get helpTermCalendarName => 'Calendar';
+
+  @override
+  String get helpTermCalendarDefinition =>
+      'Day-by-day view of your plans in Caliu, in Profile › Account › Calendar.';
+
+  @override
+  String get helpTermFollowName => 'Follow';
+
+  @override
+  String get helpTermFollowDefinition =>
+      'Add someone to the people you follow to find them easily and see which events you share.';
+
+  @override
+  String get helpTermGettingThereName => 'Getting there';
+
+  @override
+  String helpTermGettingThereDefinition(String area) {
+    return 'Section of the event page with nearby bike stations and charging points. For now, only for events in $area.';
+  }
+
+  @override
+  String get helpTermFinishedName => 'Finished';
+
+  @override
+  String get helpTermFinishedDefinition =>
+      'Label for events that are already over.';
+
+  @override
+  String get helpTermAgendaName => 'Cultural Agenda';
+
+  @override
+  String get helpTermAgendaDefinition =>
+      'Open data catalogue from the Government of Catalonia that Caliu\'s events come from. It is updated every day.';
+
+  @override
+  String get helpTermMapName => 'Map';
+
+  @override
+  String get helpTermMapDefinition =>
+      'Tab showing the events around your location.';
+
+  @override
+  String get helpTermFiltersName => 'Filters';
+
+  @override
+  String get helpTermFiltersDefinition =>
+      'Options to narrow your search by date, category or town.';
+
+  @override
+  String get helpTermHistoryName => 'History';
+
+  @override
+  String get helpTermHistoryDefinition =>
+      'Profile tab with the events where you checked in.';
 }
