@@ -84,6 +84,17 @@ void main() {
         expect(find.text(number), findsOneWidget);
       }
 
+      // El número està centrat amb el pas sencer, no amb el títol.
+      final number = tester.getCenter(find.text('1')).dy;
+      final row = find.ancestor(of: find.text('1'), matching: find.byType(Row));
+      expect(number, closeTo(tester.getCenter(row.first).dy, 0.5));
+      expect(
+        number,
+        greaterThan(
+          tester.getCenter(find.text(strings.helpGuideFindStep1Title)).dy,
+        ),
+      );
+
       await tester.ensureVisible(find.text(strings.helpGuideAssistantTitle));
       await tester.tap(find.text(strings.helpGuideAssistantTitle));
       await tester.pumpAndSettle();
