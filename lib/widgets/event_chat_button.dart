@@ -32,6 +32,7 @@ class EventChatButton extends StatefulWidget {
     this.api,
     this.loginBuilder,
     this.openChat,
+    this.autoOpen = false,
   });
 
   final Event event;
@@ -45,6 +46,10 @@ class EventChatButton extends StatefulWidget {
   /// Per als tests; per defecte, obre [EventChatScreen].
   final OpenEventChat? openChat;
 
+  /// Entra al xat en mostrar-se, com si s'hagués tocat el botó (#401): amb la
+  /// mateixa comprovació d'accés, login i avís si no és membre.
+  final bool autoOpen;
+
   @override
   State<EventChatButton> createState() => _EventChatButtonState();
 }
@@ -52,6 +57,16 @@ class EventChatButton extends StatefulWidget {
 class _EventChatButtonState extends State<EventChatButton> {
   late final EventChatApi _api = widget.api ?? createEventChatApi();
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.autoOpen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onPressed();
+      });
+    }
+  }
 
   Future<void> _onPressed() => _enter(allowLogin: true);
 
