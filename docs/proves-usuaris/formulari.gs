@@ -45,16 +45,18 @@ function crearFormulari() {
     'Cada mes',
     'Poques vegades',
   ]);
+  choice('Com has fet la prova?', ['Sessió guiada', 'A distància, sense observador']);
   choice('On has provat l’app?', ['Mòbil Android', 'iPhone', 'Ordinador']);
 
   form
     .addPageBreakItem()
     .setTitle('Prova l’app')
     .setHelpText(
-      'Obre ' + APP_URL + ' (millor al mòbil) i fes aquestes tasques una a una, ' +
-        'sense ajuda. Per guardar preferits cal crear un compte: pots fer-ne un ' +
-        'de prova. Mira el rellotge quan comencis cada tasca. Si en una tasca ' +
-        'passes de 3 minuts, deixa-la i passa a la següent.'
+      'Obre ' + APP_URL + ' (millor al mòbil). Abans de començar, crea un compte ' +
+        '(pot ser de prova): sense compte no es poden guardar preferits. Després fes ' +
+        'aquestes tasques una a una, sense ajuda, i mira el rellotge quan comencis ' +
+        'cada tasca. Si en una tasca passes de 3 minuts, deixa-la i passa a la ' +
+        'següent. Els codis (T1, T2…) són els del guió de les sessions guiades.'
     );
   const tasca = (title, help) => {
     form.addSectionHeaderItem().setTitle(title).setHelpText(help);
@@ -74,8 +76,13 @@ function crearFormulari() {
   choice('Quants tocs has fet a la T1, aproximadament?', ['3 o menys', 'Entre 4 i 6', 'Més de 6']);
   tasca('T2', 'Posa l’app en castellà o en anglès. Després torna-la al català.');
   tasca('T3', 'Mira al mapa quins plans hi ha a prop d’on ets ara.');
-  tasca('T4', 'Envia a algú un enllaç amb dos dels teus preferits (no cal que l’enviïs de debò).');
-  tasca('T5', 'Demana al xat un pla per a aquest dissabte a la tarda.');
+  tasca(
+    'T6',
+    'Abans de començar a cronometrar, guarda un altre esdeveniment com a preferit ' +
+      '(així en tindràs dos). Després, envia a algú un enllaç amb aquests dos ' +
+      'preferits (no cal que l’enviïs de debò).'
+  );
+  tasca('T7', 'Demana al xat un pla per a aquest dissabte a la tarda.');
 
   form.addPageBreakItem().setTitle('La teva opinió');
 

@@ -92,7 +92,9 @@ Per a la T1 i la T3 es comprova directament l'RNF:
 
 ## Prova a distància
 
-Si no es pot quedar amb la persona, se li envien dos enllaços: el de la versió web de l'app (<https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/>) i el del formulari. La secció «Prova l'app» del formulari li explica les tasques i recull si les ha aconseguit i quant ha trigat. A distància no es poden mesurar els tocs exactes ni el temps del mapa (RNF-01), ni provar la lletra gran (T8) ni les notificacions: aquestes dades surten només de les sessions guiades. Es pot fer servir el mateix formulari a les dues modalitats; la pregunta «On has provat l'app?» permet separar-les.
+Si no es pot quedar amb la persona, se li envien dos enllaços: el de la versió web de l'app (<https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/>) i el del formulari. La secció «Prova l'app» del formulari li explica les tasques i recull si les ha aconseguit i quant ha trigat. A distància no es poden mesurar els tocs exactes ni el temps del mapa (RNF-01), ni provar la lletra gran (T8) ni les notificacions: aquestes dades surten només de les sessions guiades. Es pot fer servir el mateix formulari a les dues modalitats; la pregunta «Com has fet la prova?» permet separar-les.
+
+Si el formulari es crea amb un compte de la UPC, per defecte només el poden respondre usuaris de la UPC. Cal canviar-ho a **Publicat › Enquestats › Gestiona › Visualització d'enquestat: Tothom que tingui l'enllaç**.
 
 ## Formulari
 
@@ -108,31 +110,32 @@ El formulari és anònim (no recull correus) i té aquestes preguntes (a la sess
 1. Franja d'edat (18–25, 26–45, 46–65, més de 65).
 2. Amb quina freqüència fas servir apps al mòbil? (cada dia, alguns cops per setmana, poc).
 3. Amb quina freqüència vas a activitats culturals? (cada setmana, cada mes, poques vegades).
-4. On has provat l'app? (mòbil Android, iPhone, ordinador).
+4. Com has fet la prova? (sessió guiada, a distància sense observador).
+5. On has provat l'app? (mòbil Android, iPhone, ordinador).
 
 **Prova l'app** (secció pròpia, amb l'enllaç a la versió web)
-Per a cada tasca T1–T5 (concert del cap de setmana a preferits; canviar l'idioma i tornar al català; mapa a prop; enllaç amb dos preferits; xat per dissabte a la tarda): si ho ha aconseguit (sense problemes, li ha costat, no) i quant ha trigat (< 30 s, 30–60 s, 1–2 min, > 2 min). A la T1 també els tocs aproximats (≤ 3, 4–6, > 6).
+Una selecció de les tasques del guió, amb els mateixos codis: T1 (concert del cap de setmana a preferits), T2 (canviar l'idioma i tornar al català), T3 (mapa a prop), T6 (enllaç amb dos preferits; abans en guarda un segon) i T7 (xat per dissabte a la tarda). Per a cadascuna: si ho ha aconseguit (sense problemes, li ha costat, no) i quant ha trigat (< 30 s, 30–60 s, 1–2 min, > 2 min). A la T1 també els tocs aproximats (≤ 3, 4–6, > 6). El compte es crea abans de començar a cronometrar.
 
 **Facilitat d'ús (RNF-05)** — escala 1 (gens d'acord) a 5 (molt d'acord)
-5. He trobat fàcilment un esdeveniment que m'interessava.
-6. Guardar un esdeveniment com a preferit ha estat ràpid.
-7. Sabia en tot moment on era dins l'app i com tornar enrere.
-8. Quina tasca t'ha costat més? (resposta oberta)
+6. He trobat fàcilment un esdeveniment que m'interessava.
+7. Guardar un esdeveniment com a preferit ha estat ràpid.
+8. Sabia en tot moment on era dins l'app i com tornar enrere.
+9. Quina tasca t'ha costat més? (resposta oberta)
 
 **Idioma (RNF-04)**
-9. Canviar l'idioma ha estat fàcil (1–5).
-10. Has vist algun text sense traduir o mal traduït? (sí/no i on)
+10. Canviar l'idioma ha estat fàcil (1–5).
+11. Has vist algun text sense traduir o mal traduït? (sí/no i on)
 
 **Aparença i accessibilitat (RNF-06, RNF-07)**
-11. L'app té un aspecte agradable (1–5).
-12. Totes les pantalles semblen de la mateixa app (1–5).
-13. Els textos es llegeixen bé (mida i contrast) (1–5).
-14. Fas servir lletra gran o el lector de pantalla al mòbil? (sí/no)
+12. L'app té un aspecte agradable (1–5).
+13. Totes les pantalles semblen de la mateixa app (1–5).
+14. Els textos es llegeixen bé (mida i contrast) (1–5).
+15. Fas servir lletra gran o el lector de pantalla al mòbil? (sí/no)
 
 **Valoració general**
-15. Recomanaries Caliu a un amic? (0–10)
-16. Què és el que més t'ha agradat?
-17. Què canviaries o t'ha molestat?
+16. Recomanaries Caliu a un amic? (0–10)
+17. Què és el que més t'ha agradat?
+18. Què canviaries o t'ha molestat?
 
 ## Després de les sessions (tasca #320)
 
