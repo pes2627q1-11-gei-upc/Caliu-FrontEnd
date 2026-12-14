@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:caliu/l10n/app_messages.dart';
 
 import 'achievements_screen.dart';
@@ -980,8 +981,12 @@ class _ProfileScreenState extends State<ProfileScreen>
               Text(
                 profile.preferences.isEmpty
                     ? AppLocalizations.of(context).profileNoPreferences
-                    : AppLocalizations.of(context)
-                          .profilePreferences(profile.preferences.join(', ')),
+                    : AppLocalizations.of(context).profilePreferences(
+                        eventLabels(
+                          profile.preferences,
+                          AppLocalizations.of(context),
+                        ).join(', '),
+                      ),
                 style: const TextStyle(color: CaliuColors.textMuted),
               ),
               const SizedBox(height: 12),

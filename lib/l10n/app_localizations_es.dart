@@ -2989,4 +2989,127 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get eventLabelMusic => 'Música';
+
+  @override
+  String get eventLabelTheater => 'Teatro';
+
+  @override
+  String get eventLabelGastronomy => 'Gastronomía';
+
+  @override
+  String get eventLabelArts => 'Artes';
+
+  @override
+  String get eventLabelSports => 'Deportes';
+
+  @override
+  String get eventLabelFoodAndDrink => 'Comida y bebida';
+
+  @override
+  String get eventLabelNightlife => 'Noche';
+
+  @override
+  String get eventLabelWorkshops => 'Talleres';
+
+  @override
+  String get eventLabelComedy => 'Comedia';
+
+  @override
+  String get eventLabelOutdoors => 'Al aire libre';
+
+  @override
+  String get eventLabelKids => 'Infantil';
+
+  @override
+  String get eventLabelConcerts => 'Conciertos';
+
+  @override
+  String get eventLabelExhibitions => 'Exposiciones';
+
+  @override
+  String get eventLabelChristmas => 'Navidad';
+
+  @override
+  String get eventLabelCommemorations => 'Conmemoraciones';
+
+  @override
+  String get eventLabelToursAndVisits => 'Rutas y visitas';
+
+  @override
+  String get eventLabelDance => 'Danza';
+
+  @override
+  String get eventLabelFestivals => 'Festivales y muestras';
+
+  @override
+  String get eventLabelTalks => 'Conferencias';
+
+  @override
+  String get eventLabelFairsAndMarkets => 'Ferias y mercados';
+
+  @override
+  String get eventLabelCircus => 'Circo';
+
+  @override
+  String get eventLabelGaudiYear => 'Año Gaudí';
+
+  @override
+  String get eventLabelFestivities => 'Fiestas';
+
+  @override
+  String get eventLabelSeries => 'Ciclos';
+
+  @override
+  String get eventLabelOpera => 'Ópera';
+
+  @override
+  String get eventLabelCourses => 'Cursos';
+
+  @override
+  String get eventLabelDigitalCulture => 'Cultura digital';
+
+  @override
+  String get eventLabelMagic => 'Magia';
+
+  @override
+  String get eventLabelGiants => 'Gigantes';
+
+  @override
+  String get eventLabelSardanas => 'Sardanas';
+
+  @override
+  String get eventLabelVirtualActivities => 'Actividades virtuales';
+
+  @override
+  String get eventLabelClassicalMusic => 'Música clásica';
+
+  @override
+  String get eventLabelJazz => 'Jazz';
+
+  @override
+  String get eventLabelCinema => 'Cine';
+
+  @override
+  String get eventLabelPopularFestivals => 'Fiestas populares';
+
+  @override
+  String get eventLabelFamily => 'Familia';
+
+  @override
+  String get eventLabelFolkCulture => 'Cultura popular';
+
+  @override
+  String get eventLabelLiterature => 'Literatura';
+
+  @override
+  String get eventLabelFairs => 'Ferias';
+
+  @override
+  String get eventLabelShows => 'Espectáculos';
+
+  @override
+  String get eventLabelOutreach => 'Divulgación';
 }

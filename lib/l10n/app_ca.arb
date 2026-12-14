@@ -3682,5 +3682,169 @@
         "type": "int"
       }
     }
+  },
+  "eventLabelMusic": "Música",
+  "@eventLabelMusic": {
+    "description": "Categoria o etiqueta d’esdeveniment «Música» (el backend l’envia en català)."
+  },
+  "eventLabelTheater": "Teatre",
+  "@eventLabelTheater": {
+    "description": "Categoria o etiqueta d’esdeveniment «Teatre» (el backend l’envia en català)."
+  },
+  "eventLabelGastronomy": "Gastronomia",
+  "@eventLabelGastronomy": {
+    "description": "Categoria o etiqueta d’esdeveniment «Gastronomia» (el backend l’envia en català)."
+  },
+  "eventLabelArts": "Arts",
+  "@eventLabelArts": {
+    "description": "Categoria o etiqueta d’esdeveniment «Arts» (el backend l’envia en català)."
+  },
+  "eventLabelSports": "Esports",
+  "@eventLabelSports": {
+    "description": "Categoria o etiqueta d’esdeveniment «Esports» (el backend l’envia en català)."
+  },
+  "eventLabelFoodAndDrink": "Menjar i beguda",
+  "@eventLabelFoodAndDrink": {
+    "description": "Categoria o etiqueta d’esdeveniment «Menjar i beguda» (el backend l’envia en català)."
+  },
+  "eventLabelNightlife": "Nit",
+  "@eventLabelNightlife": {
+    "description": "Categoria o etiqueta d’esdeveniment «Nit» (el backend l’envia en català)."
+  },
+  "eventLabelWorkshops": "Tallers",
+  "@eventLabelWorkshops": {
+    "description": "Categoria o etiqueta d’esdeveniment «Tallers» (el backend l’envia en català)."
+  },
+  "eventLabelComedy": "Comèdia",
+  "@eventLabelComedy": {
+    "description": "Categoria o etiqueta d’esdeveniment «Comèdia» (el backend l’envia en català)."
+  },
+  "eventLabelOutdoors": "A l’aire lliure",
+  "@eventLabelOutdoors": {
+    "description": "Categoria o etiqueta d’esdeveniment «A l’aire lliure» (el backend l’envia en català)."
+  },
+  "eventLabelKids": "Infantil",
+  "@eventLabelKids": {
+    "description": "Categoria o etiqueta d’esdeveniment «Infantil» (el backend l’envia en català)."
+  },
+  "eventLabelConcerts": "Concerts",
+  "@eventLabelConcerts": {
+    "description": "Categoria o etiqueta d’esdeveniment «Concerts» (el backend l’envia en català)."
+  },
+  "eventLabelExhibitions": "Exposicions",
+  "@eventLabelExhibitions": {
+    "description": "Categoria o etiqueta d’esdeveniment «Exposicions» (el backend l’envia en català)."
+  },
+  "eventLabelChristmas": "Nadal",
+  "@eventLabelChristmas": {
+    "description": "Categoria o etiqueta d’esdeveniment «Nadal» (el backend l’envia en català)."
+  },
+  "eventLabelCommemorations": "Commemoracions",
+  "@eventLabelCommemorations": {
+    "description": "Categoria o etiqueta d’esdeveniment «Commemoracions» (el backend l’envia en català)."
+  },
+  "eventLabelToursAndVisits": "Rutes i visites",
+  "@eventLabelToursAndVisits": {
+    "description": "Categoria o etiqueta d’esdeveniment «Rutes i visites» (el backend l’envia en català)."
+  },
+  "eventLabelDance": "Dansa",
+  "@eventLabelDance": {
+    "description": "Categoria o etiqueta d’esdeveniment «Dansa» (el backend l’envia en català)."
+  },
+  "eventLabelFestivals": "Festivals i mostres",
+  "@eventLabelFestivals": {
+    "description": "Categoria o etiqueta d’esdeveniment «Festivals i mostres» (el backend l’envia en català)."
+  },
+  "eventLabelTalks": "Conferències",
+  "@eventLabelTalks": {
+    "description": "Categoria o etiqueta d’esdeveniment «Conferències» (el backend l’envia en català)."
+  },
+  "eventLabelFairsAndMarkets": "Fires i mercats",
+  "@eventLabelFairsAndMarkets": {
+    "description": "Categoria o etiqueta d’esdeveniment «Fires i mercats» (el backend l’envia en català)."
+  },
+  "eventLabelCircus": "Circ",
+  "@eventLabelCircus": {
+    "description": "Categoria o etiqueta d’esdeveniment «Circ» (el backend l’envia en català)."
+  },
+  "eventLabelGaudiYear": "Any Gaudí",
+  "@eventLabelGaudiYear": {
+    "description": "Categoria o etiqueta d’esdeveniment «Any Gaudí» (el backend l’envia en català)."
+  },
+  "eventLabelFestivities": "Festes",
+  "@eventLabelFestivities": {
+    "description": "Categoria o etiqueta d’esdeveniment «Festes» (el backend l’envia en català)."
+  },
+  "eventLabelSeries": "Cicles",
+  "@eventLabelSeries": {
+    "description": "Categoria o etiqueta d’esdeveniment «Cicles» (el backend l’envia en català)."
+  },
+  "eventLabelOpera": "Òpera",
+  "@eventLabelOpera": {
+    "description": "Categoria o etiqueta d’esdeveniment «Òpera» (el backend l’envia en català)."
+  },
+  "eventLabelCourses": "Cursos",
+  "@eventLabelCourses": {
+    "description": "Categoria o etiqueta d’esdeveniment «Cursos» (el backend l’envia en català)."
+  },
+  "eventLabelDigitalCulture": "Cultura digital",
+  "@eventLabelDigitalCulture": {
+    "description": "Categoria o etiqueta d’esdeveniment «Cultura digital» (el backend l’envia en català)."
+  },
+  "eventLabelMagic": "Màgia",
+  "@eventLabelMagic": {
+    "description": "Categoria o etiqueta d’esdeveniment «Màgia» (el backend l’envia en català)."
+  },
+  "eventLabelGiants": "Gegants",
+  "@eventLabelGiants": {
+    "description": "Categoria o etiqueta d’esdeveniment «Gegants» (el backend l’envia en català)."
+  },
+  "eventLabelSardanas": "Sardanes",
+  "@eventLabelSardanas": {
+    "description": "Categoria o etiqueta d’esdeveniment «Sardanes» (el backend l’envia en català)."
+  },
+  "eventLabelVirtualActivities": "Activitats virtuals",
+  "@eventLabelVirtualActivities": {
+    "description": "Categoria o etiqueta d’esdeveniment «Activitats virtuals» (el backend l’envia en català)."
+  },
+  "eventLabelClassicalMusic": "Música clàssica",
+  "@eventLabelClassicalMusic": {
+    "description": "Categoria o etiqueta d’esdeveniment «Música clàssica» (el backend l’envia en català)."
+  },
+  "eventLabelJazz": "Jazz",
+  "@eventLabelJazz": {
+    "description": "Categoria o etiqueta d’esdeveniment «Jazz» (el backend l’envia en català)."
+  },
+  "eventLabelCinema": "Cinema",
+  "@eventLabelCinema": {
+    "description": "Categoria o etiqueta d’esdeveniment «Cinema» (el backend l’envia en català)."
+  },
+  "eventLabelPopularFestivals": "Festes populars",
+  "@eventLabelPopularFestivals": {
+    "description": "Categoria o etiqueta d’esdeveniment «Festes populars» (el backend l’envia en català)."
+  },
+  "eventLabelFamily": "Família",
+  "@eventLabelFamily": {
+    "description": "Categoria o etiqueta d’esdeveniment «Família» (el backend l’envia en català)."
+  },
+  "eventLabelFolkCulture": "Cultura popular",
+  "@eventLabelFolkCulture": {
+    "description": "Categoria o etiqueta d’esdeveniment «Cultura popular» (el backend l’envia en català)."
+  },
+  "eventLabelLiterature": "Literatura",
+  "@eventLabelLiterature": {
+    "description": "Categoria o etiqueta d’esdeveniment «Literatura» (el backend l’envia en català)."
+  },
+  "eventLabelFairs": "Fires",
+  "@eventLabelFairs": {
+    "description": "Categoria o etiqueta d’esdeveniment «Fires» (el backend l’envia en català)."
+  },
+  "eventLabelShows": "Espectacles",
+  "@eventLabelShows": {
+    "description": "Categoria o etiqueta d’esdeveniment «Espectacles» (el backend l’envia en català)."
+  },
+  "eventLabelOutreach": "Divulgació",
+  "@eventLabelOutreach": {
+    "description": "Categoria o etiqueta d’esdeveniment «Divulgació» (el backend l’envia en català)."
   }
 }

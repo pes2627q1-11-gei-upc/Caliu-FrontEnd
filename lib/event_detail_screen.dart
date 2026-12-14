@@ -1,5 +1,6 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -289,10 +290,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
 
     final event = _event!;
+    final strings = AppLocalizations.of(context);
     final categoryLabel = event.categories.isNotEmpty
-        ? event.categories.join(' | ').toUpperCase()
+        ? eventLabels(event.categories, strings).join(' | ').toUpperCase()
         : null;
-    final chips = <String>{...event.categories, ...event.tags}.toList();
+    final chips = eventLabels([...event.categories, ...event.tags], strings);
     final price = _priceLabel(event);
     final place = event.placeLine;
     final now = widget.now ?? DateTime.now();
