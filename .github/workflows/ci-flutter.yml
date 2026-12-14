@@ -33,6 +33,8 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage
+      - name: Comprova Google sense client web
+        run: flutter test --dart-define=GOOGLE_WEB_CLIENT_ID= test/google_sign_in_button_test.dart --plain-name 'configuració del client web'
       - name: Comprova el mínim de cobertura de línies
         shell: bash
         env:
@@ -134,15 +136,16 @@ jobs:
         env:
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
           PASSWORD_RESET: ${{ vars.PASSWORD_RESET != 'false' }}
-          FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS == 'true' }}
+          FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS != 'false' }}
         run: |
-          if [ -z "$GOOGLE_WEB_CLIENT_ID" ]; then
-            echo "::warning::Google sign-in disabled. Set GOOGLE_WEB_CLIENT_ID in repository variables."
+          google_args=()
+          if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
+            google_args+=(--dart-define="GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID")
           fi
           flutter build web --release \
             --base-href /Caliu-FrontEnd/ \
             --dart-define=API_BASE_URL=https://caliu-api.onrender.com \
-            --dart-define="GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID" \
+            "${google_args[@]}" \
             --dart-define="PASSWORD_RESET=$PASSWORD_RESET" \
             --dart-define="FAVORITE_ALERTS=$FAVORITE_ALERTS"
       - name: Versiona els fitxers web per evitar codi antic en cache

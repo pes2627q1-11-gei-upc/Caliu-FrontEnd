@@ -86,7 +86,9 @@ MAPS_API_KEY=la_teva_clau_aqui
 
 ## Login amb Google
 
-El botó «Continua amb Google» només surt si l'app es compila amb el client web de Google Cloud (`GOOGLE_WEB_CLIENT_ID`, el mateix del backend). Com configurar-lo per a web, Android i iOS: [`docs/google-login.md`](docs/google-login.md).
+El login amb Google està activat per defecte a l'APK i al web amb el client web públic de Caliu (`GOOGLE_WEB_CLIENT_ID`, el mateix del backend), sense haver de passar `--dart-define`. Es pot sobreescriure amb `--dart-define=GOOGLE_WEB_CLIENT_ID=altre-client.apps.googleusercontent.com` o `.env` amb `--dart-define-from-file=.env`. Per desactivar-lo i amagar el botó, passa `--dart-define=GOOGLE_WEB_CLIENT_ID=` (o un valor buit a `.env`). Configuració per a web, Android i iOS: [`docs/google-login.md`](docs/google-login.md).
+
+Les alertes dels preferits també estan activades per defecte: silenciar un preferit desactiva el recordatori «Hi aniré» d'aquell esdeveniment (#270, #271, #272). Per desactivar la campana, compila amb `--dart-define=FAVORITE_ALERTS=false` o posa `FAVORITE_ALERTS=false` a `.env` i passa `--dart-define-from-file=.env`.
 
 ## Backend local
 

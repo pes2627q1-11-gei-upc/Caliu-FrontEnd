@@ -5,9 +5,13 @@ import 'google_identity.dart';
 
 /// Client web del projecte de Google Cloud (el mateix `GOOGLE_WEB_CLIENT_ID`
 /// del backend): és l'audiència de l'ID token que verifica `POST
-/// /auth/google`. No és cap secret. Es passa en compilar:
+/// /auth/google`. No és cap secret. Ja està configurat per defecte i es pot
+/// sobreescriure en compilar (també amb `--dart-define-from-file=.env`):
 ///   flutter run --dart-define=GOOGLE_WEB_CLIENT_ID=xxx.apps.googleusercontent.com
-const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+const googleWebClientId = String.fromEnvironment(
+  'GOOGLE_WEB_CLIENT_ID',
+  defaultValue: '140070008408-miu9e5a62dpjfbm1r4u27bqfunr2rt2t.apps.googleusercontent.com',
+);
 
 /// Client iOS (opcional): si no s'hi passa, el plugin el llegeix de
 /// `GIDClientID` a `ios/Runner/Info.plist`.
