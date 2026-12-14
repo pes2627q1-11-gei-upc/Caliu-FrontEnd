@@ -3850,5 +3850,9 @@
   "eventLabelOutreach": "Divulgació",
   "@eventLabelOutreach": {
     "description": "Categoria o etiqueta d’esdeveniment «Divulgació» (el backend l’envia en català)."
+  },
+  "helpGuidesTitle": "Guies d’ús",
+  "@helpGuidesTitle": {
+    "description": "Títol de la pantalla de guies d’ús de l’Ajuda (#413, HU #412)."
   }
 }

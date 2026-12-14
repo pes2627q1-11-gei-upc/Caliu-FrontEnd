@@ -5036,6 +5036,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Divulgació'**
   String get eventLabelOutreach;
+
+  /// Títol de la pantalla de guies d’ús de l’Ajuda (#413, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Guies d’ús'**
+  String get helpGuidesTitle;
 }
 
 class _AppLocalizationsDelegate

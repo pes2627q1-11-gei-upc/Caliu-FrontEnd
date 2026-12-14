@@ -3128,4 +3128,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get eventLabelOutreach => 'Divulgació';
+
+  @override
+  String get helpGuidesTitle => 'Guies d’ús';
 }
