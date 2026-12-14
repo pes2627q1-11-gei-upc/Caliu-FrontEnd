@@ -39,13 +39,27 @@ typedef PushNotificationHandler = void Function(Map<String, String> data);
 /// Tipus de les notificacions de recordatori «Hi aniré» (backend #271).
 const eventReminderType = 'event_reminder';
 
-/// Id de l'esdeveniment si [data] és d'un recordatori «Hi aniré»
-/// (`{ type: 'event_reminder', eventId }`); si no, null.
-String? eventReminderId(Map<String, String> data) {
-  if (data['type'] != eventReminderType) return null;
+/// Tipus de les notificacions d'un missatge nou al xat d'un esdeveniment
+/// (backend #401).
+const eventChatType = 'event_chat';
+
+/// Id de l'esdeveniment si [data] és una notificació del tipus [type]
+/// (`{ type, eventId }`); si no, null.
+String? _eventIdOf(Map<String, String> data, String type) {
+  if (data['type'] != type) return null;
   final id = data['eventId'];
   return id == null || id.isEmpty ? null : id;
 }
+
+/// Id de l'esdeveniment si [data] és d'un recordatori «Hi aniré»
+/// (`{ type: 'event_reminder', eventId }`); si no, null.
+String? eventReminderId(Map<String, String> data) =>
+    _eventIdOf(data, eventReminderType);
+
+/// Id de l'esdeveniment si [data] és d'un missatge nou al xat
+/// (`{ type: 'event_chat', eventId }`); si no, null.
+String? eventChatId(Map<String, String> data) =>
+    _eventIdOf(data, eventChatType);
 
 /// Plataforma d'aquest dispositiu per al backend, o null si l'app no hi
 /// registra notificacions push. El web queda fora de moment: necessitaria la

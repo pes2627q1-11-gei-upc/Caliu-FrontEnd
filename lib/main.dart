@@ -31,6 +31,7 @@ class MyApp extends StatefulWidget {
     this.home,
     this.push,
     this.eventScreen,
+    this.chatScreen,
   });
 
   /// Pantalla inicial injectada als tests per evitar serveis de plataforma.
@@ -45,6 +46,9 @@ class MyApp extends StatefulWidget {
 
   /// Fitxa que obre una notificació; els tests n'injecten una sense xarxa.
   final EventScreenBuilder? eventScreen;
+
+  /// Xat que obre la notificació d'un missatge nou (#401); per als tests.
+  final EventScreenBuilder? chatScreen;
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -63,6 +67,7 @@ class _MyAppState extends State<MyApp> {
           (data) => openNotification(
             data,
             builder: widget.eventScreen ?? eventDetailScreen,
+            chatBuilder: widget.chatScreen ?? eventChatDetailScreen,
           ),
         ),
       );

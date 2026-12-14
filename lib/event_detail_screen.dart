@@ -41,6 +41,7 @@ class EventDetailScreen extends StatefulWidget {
     this.mobilityApi,
     this.shareEvent = shareEventText,
     this.now,
+    this.openChat = false,
   });
 
   final String eventId;
@@ -76,6 +77,10 @@ class EventDetailScreen extends StatefulWidget {
   /// Per als tests; per defecte, l'hora actual.
   final DateTime? now;
 
+  /// Entrar al xat en obrir la fitxa, com si es toqués «Xat» (#401): ho fa la
+  /// notificació d'un missatge nou.
+  final bool openChat;
+
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
 }
@@ -86,6 +91,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       widget.localeController ?? LocaleController.shared;
 
   late Event? _event = widget.initialEvent;
+
+  /// [EventDetailScreen.openChat] pendent: es fa servir un sol cop, encara que
+  /// la fitxa es torni a carregar.
+  late bool _pendingChat = widget.openChat;
   bool _loading = true;
   String? _error;
   bool _sharing = false;
@@ -229,6 +238,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(errorMessage)));
+  }
+
+  /// Es crida només en construir el botó «Xat», un cop hi ha l'esdeveniment.
+  bool _takePendingChat() {
+    final pending = _pendingChat;
+    _pendingChat = false;
+    return pending;
   }
 
   @override
@@ -441,7 +457,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             now: now,
                           ),
                           if (canCheckIn) CheckInButton(eventId: event.id),
-                          EventChatButton(event: event, api: widget.chatApi),
+                          EventChatButton(
+                            event: event,
+                            api: widget.chatApi,
+                            autoOpen: _takePendingChat(),
+                          ),
                           const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(
