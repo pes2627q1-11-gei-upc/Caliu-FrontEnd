@@ -18,13 +18,13 @@ class PasswordResetException implements Exception {
   String toString() => message;
 }
 
-/// L'enllaç «He oblidat la contrasenya» es va amagar perquè, sense backend,
-/// l'usuari no rebia cap correu i quedava encallat (revisió de la PR #33).
-/// Ara els endpoints existeixen (tasca #232), però el correu només s'envia si
-/// el servidor té configurat el servei (si no, respon 503). Cal que l'equip
-/// confirmi que funciona abans d'activar-lo. Per provar-lo:
-/// `flutter run --dart-define=PASSWORD_RESET=true`.
-const passwordResetAvailable = bool.fromEnvironment('PASSWORD_RESET');
+/// El backend envia el codi de recuperació per Gmail API.
+/// La recuperació està activa per defecte i es pot desactivar amb
+/// `--dart-define=PASSWORD_RESET=false`.
+const passwordResetAvailable = bool.fromEnvironment(
+  'PASSWORD_RESET',
+  defaultValue: true,
+);
 
 /// Recuperació de contrasenya per correu (H.U #57).
 ///
