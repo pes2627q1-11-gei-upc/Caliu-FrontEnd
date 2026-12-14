@@ -38,7 +38,8 @@ bool openEventDetail(
 }
 
 /// Handler de les notificacions que toca l'usuari (H.U #20): els recordatoris
-/// (tasca #273) i els esdeveniments propers (#401) obren la fitxa de
+/// (tasca #273, i el del dia abans, #404) i els esdeveniments propers (#401)
+/// obren la fitxa de
 /// l'esdeveniment, i els missatges nous, el xat (#401). La resta s'ignoren.
 void openNotification(
   Map<String, String> data, {

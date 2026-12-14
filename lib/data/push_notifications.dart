@@ -39,6 +39,9 @@ typedef PushNotificationHandler = void Function(Map<String, String> data);
 /// Tipus de les notificacions de recordatori «Hi aniré» (backend #271).
 const eventReminderType = 'event_reminder';
 
+/// Tipus del recordatori «Hi aniré» del dia abans, a les 18:00 (backend #404).
+const eventReminderDayBeforeType = 'event_reminder_day_before';
+
 /// Tipus de les notificacions d'un missatge nou al xat d'un esdeveniment
 /// (backend #401).
 const eventChatType = 'event_chat';
@@ -54,10 +57,12 @@ String? _eventIdOf(Map<String, String> data, String type) {
   return id == null || id.isEmpty ? null : id;
 }
 
-/// Id de l'esdeveniment si [data] és d'un recordatori «Hi aniré»
-/// (`{ type: 'event_reminder', eventId }`); si no, null.
+/// Id de l'esdeveniment si [data] és d'un recordatori «Hi aniré», el del
+/// mateix dia (`event_reminder`) o el del dia abans
+/// (`event_reminder_day_before`, #404); si no, null.
 String? eventReminderId(Map<String, String> data) =>
-    _eventIdOf(data, eventReminderType);
+    _eventIdOf(data, eventReminderType) ??
+    _eventIdOf(data, eventReminderDayBeforeType);
 
 /// Id de l'esdeveniment si [data] és d'un missatge nou al xat
 /// (`{ type: 'event_chat', eventId }`); si no, null.
