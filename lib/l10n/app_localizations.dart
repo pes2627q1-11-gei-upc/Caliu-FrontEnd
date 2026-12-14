@@ -4784,6 +4784,252 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'{target, plural, one{Segueix {target} persona de la comunitat.} other{Segueix {target} persones de la comunitat.}}'**
   String achievementSocialDescription(int target);
+
+  /// Categoria o etiqueta d’esdeveniment «Música» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Música'**
+  String get eventLabelMusic;
+
+  /// Categoria o etiqueta d’esdeveniment «Teatre» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Teatre'**
+  String get eventLabelTheater;
+
+  /// Categoria o etiqueta d’esdeveniment «Gastronomia» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Gastronomia'**
+  String get eventLabelGastronomy;
+
+  /// Categoria o etiqueta d’esdeveniment «Arts» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Arts'**
+  String get eventLabelArts;
+
+  /// Categoria o etiqueta d’esdeveniment «Esports» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esports'**
+  String get eventLabelSports;
+
+  /// Categoria o etiqueta d’esdeveniment «Menjar i beguda» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Menjar i beguda'**
+  String get eventLabelFoodAndDrink;
+
+  /// Categoria o etiqueta d’esdeveniment «Nit» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Nit'**
+  String get eventLabelNightlife;
+
+  /// Categoria o etiqueta d’esdeveniment «Tallers» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tallers'**
+  String get eventLabelWorkshops;
+
+  /// Categoria o etiqueta d’esdeveniment «Comèdia» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Comèdia'**
+  String get eventLabelComedy;
+
+  /// Categoria o etiqueta d’esdeveniment «A l’aire lliure» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'A l’aire lliure'**
+  String get eventLabelOutdoors;
+
+  /// Categoria o etiqueta d’esdeveniment «Infantil» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Infantil'**
+  String get eventLabelKids;
+
+  /// Categoria o etiqueta d’esdeveniment «Concerts» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Concerts'**
+  String get eventLabelConcerts;
+
+  /// Categoria o etiqueta d’esdeveniment «Exposicions» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Exposicions'**
+  String get eventLabelExhibitions;
+
+  /// Categoria o etiqueta d’esdeveniment «Nadal» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Nadal'**
+  String get eventLabelChristmas;
+
+  /// Categoria o etiqueta d’esdeveniment «Commemoracions» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Commemoracions'**
+  String get eventLabelCommemorations;
+
+  /// Categoria o etiqueta d’esdeveniment «Rutes i visites» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Rutes i visites'**
+  String get eventLabelToursAndVisits;
+
+  /// Categoria o etiqueta d’esdeveniment «Dansa» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Dansa'**
+  String get eventLabelDance;
+
+  /// Categoria o etiqueta d’esdeveniment «Festivals i mostres» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Festivals i mostres'**
+  String get eventLabelFestivals;
+
+  /// Categoria o etiqueta d’esdeveniment «Conferències» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Conferències'**
+  String get eventLabelTalks;
+
+  /// Categoria o etiqueta d’esdeveniment «Fires i mercats» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Fires i mercats'**
+  String get eventLabelFairsAndMarkets;
+
+  /// Categoria o etiqueta d’esdeveniment «Circ» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Circ'**
+  String get eventLabelCircus;
+
+  /// Categoria o etiqueta d’esdeveniment «Any Gaudí» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Any Gaudí'**
+  String get eventLabelGaudiYear;
+
+  /// Categoria o etiqueta d’esdeveniment «Festes» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Festes'**
+  String get eventLabelFestivities;
+
+  /// Categoria o etiqueta d’esdeveniment «Cicles» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cicles'**
+  String get eventLabelSeries;
+
+  /// Categoria o etiqueta d’esdeveniment «Òpera» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Òpera'**
+  String get eventLabelOpera;
+
+  /// Categoria o etiqueta d’esdeveniment «Cursos» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cursos'**
+  String get eventLabelCourses;
+
+  /// Categoria o etiqueta d’esdeveniment «Cultura digital» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cultura digital'**
+  String get eventLabelDigitalCulture;
+
+  /// Categoria o etiqueta d’esdeveniment «Màgia» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Màgia'**
+  String get eventLabelMagic;
+
+  /// Categoria o etiqueta d’esdeveniment «Gegants» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Gegants'**
+  String get eventLabelGiants;
+
+  /// Categoria o etiqueta d’esdeveniment «Sardanes» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Sardanes'**
+  String get eventLabelSardanas;
+
+  /// Categoria o etiqueta d’esdeveniment «Activitats virtuals» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Activitats virtuals'**
+  String get eventLabelVirtualActivities;
+
+  /// Categoria o etiqueta d’esdeveniment «Música clàssica» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Música clàssica'**
+  String get eventLabelClassicalMusic;
+
+  /// Categoria o etiqueta d’esdeveniment «Jazz» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Jazz'**
+  String get eventLabelJazz;
+
+  /// Categoria o etiqueta d’esdeveniment «Cinema» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cinema'**
+  String get eventLabelCinema;
+
+  /// Categoria o etiqueta d’esdeveniment «Festes populars» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Festes populars'**
+  String get eventLabelPopularFestivals;
+
+  /// Categoria o etiqueta d’esdeveniment «Família» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Família'**
+  String get eventLabelFamily;
+
+  /// Categoria o etiqueta d’esdeveniment «Cultura popular» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cultura popular'**
+  String get eventLabelFolkCulture;
+
+  /// Categoria o etiqueta d’esdeveniment «Literatura» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Literatura'**
+  String get eventLabelLiterature;
+
+  /// Categoria o etiqueta d’esdeveniment «Fires» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Fires'**
+  String get eventLabelFairs;
+
+  /// Categoria o etiqueta d’esdeveniment «Espectacles» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Espectacles'**
+  String get eventLabelShows;
+
+  /// Categoria o etiqueta d’esdeveniment «Divulgació» (el backend l’envia en català).
+  ///
+  /// In ca, this message translates to:
+  /// **'Divulgació'**
+  String get eventLabelOutreach;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,8 @@ String eventListSubtitle(Event event, {AppLocalizations? strings}) {
       event.municipality!,
     if (event.distanceMeters != null)
       localizedDistance(event.distanceMeters!, strings),
-    if (event.categories.isNotEmpty) event.categories.first,
+    if (event.categories.isNotEmpty)
+      eventLabel(event.categories.first, strings),
   ];
   return parts.join(' · ');
 }
@@ -60,7 +62,10 @@ class EventListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labels = <String>{...event.categories, ...event.tags}.take(3);
+    final labels = eventLabels([
+      ...event.categories,
+      ...event.tags,
+    ], AppLocalizations.of(context)).take(3);
     final dim = muted ?? finished;
     Widget thumbnail = ClipRRect(
       borderRadius: BorderRadius.circular(10),

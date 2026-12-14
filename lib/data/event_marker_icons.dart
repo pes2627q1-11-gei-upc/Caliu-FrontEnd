@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -22,18 +23,7 @@ const eventMarkerStyles = <String, ({IconData icon, Color color})>{
 
 /// Mateixa categoria encara que canviïn accents, apòstrofs o espais.
 String eventMarkerCategory(String? category) {
-  final normalized = (category ?? '')
-      .toLowerCase()
-      .replaceAll(RegExp('[àáâäãå]'), 'a')
-      .replaceAll(RegExp('[èéêë]'), 'e')
-      .replaceAll(RegExp('[ìíîï]'), 'i')
-      .replaceAll(RegExp('[òóôöõ]'), 'o')
-      .replaceAll(RegExp('[ùúûü]'), 'u')
-      .replaceAll('ç', 'c')
-      .replaceAll(RegExp(r'[\u0300-\u036f]'), '')
-      .replaceAll(RegExp('[’‘ʼ]'), "'")
-      .trim()
-      .replaceAll(RegExp(r'\s+'), ' ');
+  final normalized = normalizeEventLabel(category);
   return eventMarkerStyles.containsKey(normalized) ? normalized : '';
 }
 

@@ -1,5 +1,6 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ class RecommendationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = event.categories.isNotEmpty
-        ? event.categories.first
+        ? eventLabel(event.categories.first, AppLocalizations.of(context))
         : null;
     return DecoratedBox(
       decoration: BoxDecoration(

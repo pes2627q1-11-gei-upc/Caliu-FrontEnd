@@ -1,5 +1,6 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/event.dart';
@@ -24,7 +25,7 @@ class ChatEventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = event.categories.isNotEmpty
-        ? event.categories.first
+        ? eventLabel(event.categories.first, AppLocalizations.of(context))
         : null;
     final details = [
       previewWhen(

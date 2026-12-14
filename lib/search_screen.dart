@@ -1,6 +1,7 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/localized_formats.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -425,7 +426,12 @@ class _SearchScreenState extends State<SearchScreen> {
                                     category,
                                   );
                                   return FilterChip(
-                                    label: Text(category),
+                                    label: Text(
+                                      eventLabel(
+                                        category,
+                                        AppLocalizations.of(context),
+                                      ),
+                                    ),
                                     showCheckmark: false,
                                     avatar: selected
                                         ? const DecoratedBox(
