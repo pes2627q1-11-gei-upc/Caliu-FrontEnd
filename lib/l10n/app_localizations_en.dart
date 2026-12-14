@@ -2675,6 +2675,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobilitySource => 'Mobility data from WayGo';
 
   @override
+  String get mobilityOutOfArea =>
+      'Sustainable mobility options (Bicing, AMBici and charging points) are currently only available for events in Barcelona.';
+
+  @override
   String get mobilityBikeStation => 'Bike station';
 
   @override

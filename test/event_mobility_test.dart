@@ -510,7 +510,11 @@ void main() {
       });
       Widget section(String id) => LocalizedTestApp(
         home: Scaffold(
-          body: EventMobilitySection(eventId: id, api: api),
+          body: EventMobilitySection(
+            eventId: id,
+            municipality: 'Barcelona',
+            api: api,
+          ),
         ),
       );
 
@@ -525,6 +529,122 @@ void main() {
 
       expect(api.requested, ['evt-1', 'evt-2']);
       expect(find.text('Veure mobilitat'), findsNothing);
+    });
+    testWidgets(
+      'fora de Barcelona, explica que no hi ha mobilitat i no la demana',
+      (tester) async {
+        final api = _FakeMobilityApi({
+          'evt-1': EventMobility.fromJson(_mobility())!,
+        });
+
+        await tester.pumpWidget(
+          LocalizedTestApp(
+            home: Scaffold(
+              body: EventMobilitySection(
+                eventId: 'evt-1',
+                municipality: 'Santa Coloma de Gramenet',
+                api: api,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(api.requested, isEmpty);
+        expect(
+          find.byKey(const ValueKey('event-mobility-out-of-area')),
+          findsOneWidget,
+        );
+        expect(find.text('COM ARRIBAR-HI'), findsOneWidget);
+        expect(find.textContaining('només estan disponibles'), findsOneWidget);
+        expect(find.text('Veure mobilitat'), findsNothing);
+      },
+    );
+
+    testWidgets('sense municipi, també ho explica', (tester) async {
+      final api = _FakeMobilityApi({});
+
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: Scaffold(
+            body: EventMobilitySection(eventId: 'evt-1', api: api),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(api.requested, isEmpty);
+      expect(
+        find.byKey(const ValueKey('event-mobility-out-of-area')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('si l’esdeveniment canvia a Barcelona, demana la mobilitat', (
+      tester,
+    ) async {
+      final api = _FakeMobilityApi({
+        'evt-2': EventMobility.fromJson(_mobility())!,
+      });
+      Widget section(String id, String town) => LocalizedTestApp(
+        home: Scaffold(
+          body: EventMobilitySection(eventId: id, municipality: town, api: api),
+        ),
+      );
+
+      await tester.pumpWidget(section('evt-1', 'Girona'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('només estan disponibles'), findsOneWidget);
+
+      await tester.pumpWidget(section('evt-2', 'Barcelona'));
+      await tester.pumpAndSettle();
+
+      expect(api.requested, ['evt-2']);
+      expect(find.textContaining('només estan disponibles'), findsNothing);
+      expect(find.text('Veure mobilitat'), findsOneWidget);
+    });
+
+    testWidgets('a Barcelona, si WayGo no torna res, la secció no surt', (
+      tester,
+    ) async {
+      final api = _FakeMobilityApi({'evt-1': null});
+
+      await tester.pumpWidget(
+        LocalizedTestApp(
+          home: Scaffold(
+            body: EventMobilitySection(
+              eventId: 'evt-1',
+              municipality: 'Barcelona',
+              api: api,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(api.requested, ['evt-1']);
+      expect(
+        find.byKey(const ValueKey('event-mobility-section')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('event-mobility-out-of-area')),
+        findsNothing,
+      );
+    });
+  });
+
+  group('isMobilityArea', () {
+    test('accepta Barcelona sense mirar majúscules ni espais', () {
+      expect(isMobilityArea('Barcelona'), isTrue);
+      expect(isMobilityArea('  BARCELONA '), isTrue);
+    });
+
+    test('rebutja altres municipis i el municipi buit', () {
+      expect(isMobilityArea('Santa Coloma de Gramenet'), isFalse);
+      expect(isMobilityArea('Sant Cugat del Vallès'), isFalse);
+      expect(isMobilityArea(''), isFalse);
+      expect(isMobilityArea(null), isFalse);
     });
   });
 }
