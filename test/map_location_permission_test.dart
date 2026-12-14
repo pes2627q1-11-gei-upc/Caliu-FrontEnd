@@ -21,7 +21,15 @@ class _FakeLocation {
     this.permission = LocationPermission.denied,
     this.requestResult = LocationPermission.whileInUse,
     this.wasAsked = false,
+    this.isWeb = false,
+    this.settingsOpen = true,
   });
+
+  /// Com al navegador: no hi ha configuració del sistema que obrir.
+  final bool isWeb;
+
+  /// El que retorna el sistema en obrir la configuració.
+  final bool settingsOpen;
 
   bool serviceEnabled = true;
   LocationPermission permission;
@@ -56,8 +64,9 @@ class _FakeLocation {
     openAppSettings: () async {
       requestedMethods.add('openAppSettings');
       openSettingsCalls++;
-      return true;
+      return settingsOpen;
     },
+    isWeb: isWeb,
     wasPermissionRequested: () async => wasAsked,
     markPermissionRequested: () async {
       requestedMethods.add('markPermissionRequested');
@@ -366,5 +375,127 @@ void main() {
           ?.text,
       'Garrotxa',
     );
+  });
+
+  group('Configuració de la ubicació des del navegador', () {
+    final help = find.byKey(const ValueKey('location-settings-help'));
+
+    testWidgets('al navegador, el botó del bàner explica com activar-la', (
+      tester,
+    ) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.deniedForever,
+        wasAsked: true,
+        isWeb: true,
+      );
+      await _pumpMap(tester, fake: fake);
+
+      await tester.tap(find.byKey(const ValueKey('map-location-settings')));
+      await tester.pumpAndSettle();
+
+      expect(help, findsOneWidget);
+      expect(find.text(AppLocalizationsCa().locationHelpBody), findsOneWidget);
+      expect(fake.openSettingsCalls, 0);
+
+      await tester.tap(find.text(AppLocalizationsCa().locationHelpOk));
+      await tester.pumpAndSettle();
+      expect(help, findsNothing);
+    });
+
+    testWidgets('si el sistema no obre la configuració, també s\'explica', (
+      tester,
+    ) async {
+      final fake = _FakeLocation(
+        permission: LocationPermission.deniedForever,
+        wasAsked: true,
+        settingsOpen: false,
+      );
+      await _pumpMap(tester, fake: fake);
+
+      await tester.tap(find.byKey(const ValueKey('map-location-settings')));
+      await tester.pumpAndSettle();
+
+      expect(fake.openSettingsCalls, 1);
+      expect(help, findsOneWidget);
+    });
+
+    testWidgets(
+      'al navegador, el botó del mapa no ofereix obrir la configuració',
+      (tester) async {
+        final fake = _FakeLocation(
+          permission: LocationPermission.deniedForever,
+          requestResult: LocationPermission.deniedForever,
+          wasAsked: true,
+          isWeb: true,
+        );
+        await _pumpMap(tester, fake: fake);
+
+        await tester.tap(
+          find.byTooltip(AppLocalizationsCa().mapEnableLocation),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text(AppLocalizationsCa().mapOpenSettingsTitle),
+          findsNothing,
+        );
+        expect(help, findsOneWidget);
+        expect(fake.openSettingsCalls, 0);
+      },
+    );
+
+    testWidgets(
+      'al mòbil, el botó del mapa demana confirmació i obre la configuració',
+      (tester) async {
+        final fake = _FakeLocation(
+          permission: LocationPermission.deniedForever,
+          requestResult: LocationPermission.deniedForever,
+          wasAsked: true,
+        );
+        await _pumpMap(tester, fake: fake);
+
+        await tester.tap(
+          find.byTooltip(AppLocalizationsCa().mapEnableLocation),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(AppLocalizationsCa().mapOpenSettingsTitle),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.text(AppLocalizationsCa().mapOpenSettingsConfirm),
+        );
+        await tester.pumpAndSettle();
+
+        expect(fake.openSettingsCalls, 1);
+        expect(help, findsNothing);
+      },
+    );
+  });
+
+  group('MapLocationService.openAppSettings', () {
+    test('al navegador retorna false sense cridar el sistema', () async {
+      var calls = 0;
+      final service = MapLocationService(
+        isWeb: true,
+        openAppSettings: () async {
+          calls++;
+          return true;
+        },
+      );
+      expect(service.canOpenSettings, isFalse);
+      expect(await service.openAppSettings(), isFalse);
+      expect(calls, 0);
+    });
+
+    test('si el sistema falla retorna false', () async {
+      final service = MapLocationService(
+        isWeb: false,
+        openAppSettings: () async => throw Exception('sense configuració'),
+      );
+      expect(service.canOpenSettings, isTrue);
+      expect(await service.openAppSettings(), isFalse);
+    });
   });
 }

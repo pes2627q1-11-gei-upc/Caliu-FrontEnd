@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -16,7 +17,9 @@ class MapLocationService {
     Future<void> Function()? markPermissionRequested,
     FlutterSecureStorage? storage,
     LocationPreference? preference,
+    bool isWeb = kIsWeb,
   }) : preference = preference ?? LocationPreference.shared,
+       canOpenSettings = !isWeb,
        _isServiceEnabled =
            isServiceEnabled ?? Geolocator.isLocationServiceEnabled,
        _checkPermission = checkPermission ?? Geolocator.checkPermission,
@@ -34,6 +37,10 @@ class MapLocationService {
 
   /// Preferència «usar la meva ubicació» (#301): si és false, no es llegeix GPS.
   final LocationPreference preference;
+
+  /// Des del navegador no es pot obrir la configuració del sistema
+  /// (`geolocator_web` llança una excepció): cal explicar-ho a l'usuari.
+  final bool canOpenSettings;
 
   final Future<bool> Function() _isServiceEnabled;
   final Future<LocationPermission> Function() _checkPermission;
@@ -66,7 +73,15 @@ class MapLocationService {
     return _currentPosition();
   }
 
-  Future<bool> openAppSettings() => _openAppSettings();
+  /// Obre la configuració de l'app. `false` si no s'ha pogut obrir (web o error).
+  Future<bool> openAppSettings() async {
+    if (!canOpenSettings) return false;
+    try {
+      return await _openAppSettings();
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<bool> wasPermissionRequested() => _wasPermissionRequested();
 

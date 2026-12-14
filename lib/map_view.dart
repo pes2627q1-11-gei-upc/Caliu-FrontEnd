@@ -21,6 +21,7 @@ import 'package:caliu/l10n/app_messages.dart';
 import 'search_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/caliu_search_field.dart';
+import 'widgets/location_settings.dart';
 import 'widgets/map_event_preview.dart';
 
 /// Amaga POIs i etiquetes de llocs de Google (feedback demo: sense info externa).
@@ -531,6 +532,11 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
 
   Future<void> _offerOpenSettings() async {
     if (!mounted) return;
+    if (!_location.canOpenSettings) {
+      // Al navegador no hi ha configuració que obrir: s'explica directament.
+      await openLocationSettings(context, _location);
+      return;
+    }
     final open = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -549,8 +555,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         ],
       ),
     );
-    if (open == true) {
-      await _location.openAppSettings();
+    if (open == true && mounted) {
+      await openLocationSettings(context, _location);
     }
   }
 
@@ -1323,7 +1329,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                           : _permissionDeniedForever
                           ? TextButton(
                               key: const ValueKey('map-location-settings'),
-                              onPressed: () => _location.openAppSettings(),
+                              onPressed: () =>
+                                  openLocationSettings(context, _location),
                               child: Text(
                                 AppLocalizations.of(context).mapSettings,
                               ),
