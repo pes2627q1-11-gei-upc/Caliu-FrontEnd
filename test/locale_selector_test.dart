@@ -7,6 +7,7 @@ import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/locale_controller.dart';
+import 'package:caliu/help/help_screen.dart';
 import 'package:caliu/main.dart';
 import 'package:caliu/profile_screen.dart';
 import 'package:flutter/material.dart';
@@ -222,6 +223,26 @@ void main() {
       _expectSelected(tester, 'Català');
     },
   );
+
+  for (final token in [null, 'token-de-prova']) {
+    testWidgets(
+      'el perfil té l’entrada d’Ajuda ${token == null ? 'sense' : 'amb'} sessió',
+      (tester) async {
+        final locales = await _controller();
+        await _pumpProfile(tester, locales, token: token);
+        final entry = find.byKey(const Key('open-help'));
+        await tester.scrollUntilVisible(
+          entry,
+          200,
+          scrollable: _accountScrollable,
+        );
+
+        await tester.tap(entry);
+        await tester.pumpAndSettle();
+        expect(find.byType(HelpMenuScreen), findsOneWidget);
+      },
+    );
+  }
 
   testWidgets('cancel·lar el selector no modifica la preferència', (
     tester,

@@ -38,6 +38,7 @@ import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'help/help_screen.dart';
 import 'user_search_tab.dart';
 import 'widgets/notification_settings_section.dart';
 import 'widgets/profile_avatar.dart';
@@ -857,6 +858,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               token: _token!,
               onSessionExpired: _expireSession,
             ),
+          const HelpEntryTile(),
           const SizedBox(height: 20),
           Text(
             AppLocalizations.of(context).profileServerTitle,

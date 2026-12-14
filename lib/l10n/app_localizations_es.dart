@@ -3112,4 +3112,197 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventLabelOutreach => 'Divulgación';
+
+  @override
+  String get helpTitle => 'Ayuda';
+
+  @override
+  String get helpEntrySubtitle => 'Guías y preguntas';
+
+  @override
+  String get helpFaqsTitle => 'Preguntas frecuentes';
+
+  @override
+  String get helpFaqSearchHint => 'Busca preguntas';
+
+  @override
+  String get helpFaqEmpty => 'No se ha encontrado ninguna pregunta';
+
+  @override
+  String get helpFaqCategoryAll => 'Todas';
+
+  @override
+  String get helpFaqCategoryEvents => 'Eventos';
+
+  @override
+  String get helpFaqCategoryAgenda => 'Agenda y asistencia';
+
+  @override
+  String get helpFaqCategoryCommunity => 'Comunidad';
+
+  @override
+  String get helpFaqCategoryAchievements => 'Check-in y logros';
+
+  @override
+  String get helpFaqCategoryAccount => 'Cuenta y privacidad';
+
+  @override
+  String get helpFaqCategoryTechnical => 'Problemas técnicos';
+
+  @override
+  String get helpFaqFindQuestion => '¿Cómo encuentro planes que me interesen?';
+
+  @override
+  String get helpFaqFindAnswer =>
+      'En Inicio puedes buscar por palabra y filtrar por fecha, lugar o categoría, y en «Para ti» tienes recomendaciones según tus gustos. En Mapa ves los eventos que tienes cerca.';
+
+  @override
+  String get helpFaqMobilityQuestion => '¿Por qué no me aparece «Cómo llegar»?';
+
+  @override
+  String helpFaqMobilityAnswer(String area) {
+    return 'Las opciones de movilidad sostenible (Bicing, AMBici y puntos de recarga) las da el servicio WayGo y de momento solo están disponibles para los eventos de $area. También hace falta que el evento tenga la ubicación exacta.';
+  }
+
+  @override
+  String get helpFaqFinishedQuestion => '¿Qué significa «Finalizado»?';
+
+  @override
+  String get helpFaqFinishedAnswer =>
+      'El evento ya ha terminado. Lo puedes seguir consultando, pero ya no puedes hacer check-in.';
+
+  @override
+  String get helpFaqDataQuestion => '¿De dónde salen los eventos?';
+
+  @override
+  String get helpFaqDataAnswer =>
+      'De la Agenda Cultural de los datos abiertos de la Generalitat de Catalunya. Caliu la actualiza cada día; si un dato no es correcto, consulta la web oficial del evento.';
+
+  @override
+  String get helpFaqSaveQuestion => '¿Cómo guardo un evento?';
+
+  @override
+  String get helpFaqSaveAnswer =>
+      'En la ficha del evento, toca «Guardar». Lo encontrarás en Perfil › Guardados.';
+
+  @override
+  String get helpFaqGoingQuestion => '¿Qué significa «Iré»?';
+
+  @override
+  String get helpFaqGoingAnswer =>
+      'Que piensas ir. El evento aparece en Perfil › Iré, puedes entrar en su chat y recibes los recordatorios antes de que empiece.';
+
+  @override
+  String get helpFaqRemindersQuestion => '¿Cuándo recibiré los recordatorios?';
+
+  @override
+  String helpFaqRemindersAnswer(
+    int dayBeforeHour,
+    int minutes,
+    int allDayHour,
+  ) {
+    return 'Si has marcado «Iré», recibes un aviso el día antes a las $dayBeforeHour:00 y otro $minutes minutos antes de empezar. Si el evento no tiene hora, el segundo aviso llega a las $allDayHour:00 del mismo día.';
+  }
+
+  @override
+  String get helpFaqCalendarQuestion => '¿Cómo añado un evento al calendario?';
+
+  @override
+  String get helpFaqCalendarAnswer =>
+      'En la ficha, toca «Añadir al calendario» para llevarlo al calendario del móvil. En Perfil › Cuenta › Calendario tienes también el calendario de Caliu con tus planes.';
+
+  @override
+  String get helpFaqShareQuestion => '¿Cómo comparto planes con alguien?';
+
+  @override
+  String get helpFaqShareAnswer =>
+      'Un solo evento: botón de compartir de la ficha. Varios: en Perfil › Guardados, toca «Seleccionar», márcalos y toca «Compartir». Quien abra el enlace los verá aunque no tenga Caliu.';
+
+  @override
+  String get helpFaqChatQuestion =>
+      '¿Quién puede escribir en el chat de un evento?';
+
+  @override
+  String get helpFaqChatAnswer =>
+      'Las personas que han marcado «Iré» o que han hecho check-in. Puedes eliminar tus mensajes manteniéndolos pulsados.';
+
+  @override
+  String get helpFaqFollowQuestion => '¿Cómo sigo a otras personas?';
+
+  @override
+  String get helpFaqFollowAnswer =>
+      'En Perfil › Social, busca su nombre de usuario, abre el perfil y toca «Seguir».';
+
+  @override
+  String get helpFaqAssistantQuestion =>
+      '¿Qué es el asistente de la pestaña Chat?';
+
+  @override
+  String get helpFaqAssistantAnswer =>
+      'Es un asistente con inteligencia artificial que te propone eventos de Caliu. Pídele lo que quieras, por ejemplo «un plan para el sábado por la tarde cerca de Girona».';
+
+  @override
+  String get helpFaqCheckInQuestion => '¿Por qué no puedo hacer check-in?';
+
+  @override
+  String helpFaqCheckInAnswer(int meters, int minutes) {
+    return 'El check-in comprueba que estás en el evento. Tienes que estar a menos de $meters m del lugar, desde $minutes minutos antes de que empiece hasta $minutes minutos después de que acabe, y con la ubicación activada y suficientemente precisa. Si estás dentro de un edificio, pruébalo cerca de una ventana o en la entrada.';
+  }
+
+  @override
+  String get helpFaqAchievementsQuestion => '¿Cómo consigo logros?';
+
+  @override
+  String get helpFaqAchievementsAnswer =>
+      'Haciendo check-in en los eventos, guardándolos en favoritos y siguiendo a otras personas. En Perfil › Cuenta › Logros ves el progreso de cada uno.';
+
+  @override
+  String get helpFaqLanguageQuestion => '¿Cómo cambio el idioma?';
+
+  @override
+  String get helpFaqLanguageAnswer =>
+      'En Perfil › Cuenta › Idioma. Puedes elegir catalán, castellano, inglés o el idioma del dispositivo.';
+
+  @override
+  String get helpFaqPasswordQuestion => 'He olvidado mi contraseña';
+
+  @override
+  String get helpFaqPasswordAnswer =>
+      'En la pantalla de inicio de sesión, toca «He olvidado mi contraseña». Recibirás un correo con un código que tienes que pegar en la app antes de 30 minutos para poner una nueva. No lo compartas con nadie.';
+
+  @override
+  String get helpFaqNotificationsQuestion =>
+      '¿Cómo elijo qué notificaciones recibo?';
+
+  @override
+  String get helpFaqNotificationsAnswer =>
+      'Con la sesión iniciada, en Perfil › Cuenta › Notificaciones puedes activar o desactivar cada tipo de aviso.';
+
+  @override
+  String get helpFaqDeleteQuestion => '¿Cómo elimino mi cuenta?';
+
+  @override
+  String get helpFaqDeleteAnswer =>
+      'En Perfil › Cuenta, al final de la tarjeta de la cuenta, toca «Eliminar la cuenta». Se borran el perfil y tus datos, y no se puede deshacer.';
+
+  @override
+  String get helpFaqLocationQuestion => 'La app no encuentra mi ubicación';
+
+  @override
+  String get helpFaqLocationAnswer =>
+      'Comprueba que la ubicación del móvil está activada y que Caliu tiene permiso (también en Perfil › Cuenta › Usar mi ubicación). Desde el navegador, da permiso de ubicación a la página en la configuración del navegador y vuelve a cargarla.';
+
+  @override
+  String get helpFaqPushQuestion => 'No me llegan las notificaciones';
+
+  @override
+  String get helpFaqPushAnswer =>
+      'De momento las notificaciones solo llegan a la app de Android, no a la versión web ni al iPhone. Comprueba que has aceptado el permiso de notificaciones y que no las tienes desactivadas en Perfil › Cuenta › Notificaciones.';
+
+  @override
+  String get helpFaqSlowQuestion => 'La app tarda en cargar';
+
+  @override
+  String get helpFaqSlowAnswer =>
+      'Cuando hace rato que nadie la usa, el servidor de Caliu se duerme y la primera carga puede tardar hasta un minuto. Espera unos segundos y vuelve a probar.';
 }

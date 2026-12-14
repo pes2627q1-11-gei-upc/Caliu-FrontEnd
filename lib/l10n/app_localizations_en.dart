@@ -3076,4 +3076,196 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventLabelOutreach => 'Outreach';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpEntrySubtitle => 'Guides and questions';
+
+  @override
+  String get helpFaqsTitle => 'Frequently asked questions';
+
+  @override
+  String get helpFaqSearchHint => 'Search questions';
+
+  @override
+  String get helpFaqEmpty => 'No questions found';
+
+  @override
+  String get helpFaqCategoryAll => 'All';
+
+  @override
+  String get helpFaqCategoryEvents => 'Events';
+
+  @override
+  String get helpFaqCategoryAgenda => 'Plans and attendance';
+
+  @override
+  String get helpFaqCategoryCommunity => 'Community';
+
+  @override
+  String get helpFaqCategoryAchievements => 'Check-in and achievements';
+
+  @override
+  String get helpFaqCategoryAccount => 'Account and privacy';
+
+  @override
+  String get helpFaqCategoryTechnical => 'Technical issues';
+
+  @override
+  String get helpFaqFindQuestion => 'How do I find plans I like?';
+
+  @override
+  String get helpFaqFindAnswer =>
+      'On Home you can search by keyword and filter by date, place or category, and «For you» has recommendations based on your tastes. Map shows the events near you.';
+
+  @override
+  String get helpFaqMobilityQuestion => 'Why don\'t I see «Getting there»?';
+
+  @override
+  String helpFaqMobilityAnswer(String area) {
+    return 'Sustainable mobility options (Bicing, AMBici and charging points) come from the WayGo service and are currently only available for events in $area. The event also needs an exact location.';
+  }
+
+  @override
+  String get helpFaqFinishedQuestion => 'What does «Finished» mean?';
+
+  @override
+  String get helpFaqFinishedAnswer =>
+      'The event is over. You can still look at it, but you can no longer check in.';
+
+  @override
+  String get helpFaqDataQuestion => 'Where do the events come from?';
+
+  @override
+  String get helpFaqDataAnswer =>
+      'From the Cultural Agenda in the Government of Catalonia\'s open data. Caliu updates it every day; if something looks wrong, check the event\'s official website.';
+
+  @override
+  String get helpFaqSaveQuestion => 'How do I save an event?';
+
+  @override
+  String get helpFaqSaveAnswer =>
+      'On the event page, tap «Save». You will find it in Profile › Saved.';
+
+  @override
+  String get helpFaqGoingQuestion => 'What does «I\'m going» mean?';
+
+  @override
+  String get helpFaqGoingAnswer =>
+      'That you plan to attend. The event appears in Profile › Going, you can join its chat and you get reminders before it starts.';
+
+  @override
+  String get helpFaqRemindersQuestion => 'When will I get reminders?';
+
+  @override
+  String helpFaqRemindersAnswer(
+    int dayBeforeHour,
+    int minutes,
+    int allDayHour,
+  ) {
+    return 'If you marked «I\'m going», you get a notice the day before at $dayBeforeHour:00 and another one $minutes minutes before it starts. If the event has no start time, the second notice arrives at $allDayHour:00 that day.';
+  }
+
+  @override
+  String get helpFaqCalendarQuestion => 'How do I add an event to my calendar?';
+
+  @override
+  String get helpFaqCalendarAnswer =>
+      'On the event page, tap «Add to calendar» to add it to your phone\'s calendar. Profile › Account › Calendar also shows Caliu\'s calendar with your plans.';
+
+  @override
+  String get helpFaqShareQuestion => 'How do I share plans with someone?';
+
+  @override
+  String get helpFaqShareAnswer =>
+      'One event: use the share button on its page. Several: in Profile › Saved, tap «Select», tick them and tap «Share». Anyone who opens the link will see them even without Caliu.';
+
+  @override
+  String get helpFaqChatQuestion => 'Who can write in an event\'s chat?';
+
+  @override
+  String get helpFaqChatAnswer =>
+      'People who marked «I\'m going» or who checked in. You can delete your own messages by long-pressing them.';
+
+  @override
+  String get helpFaqFollowQuestion => 'How do I follow other people?';
+
+  @override
+  String get helpFaqFollowAnswer =>
+      'In Profile › Social, search for their username, open the profile and tap «Follow».';
+
+  @override
+  String get helpFaqAssistantQuestion =>
+      'What is the assistant in the Chat tab?';
+
+  @override
+  String get helpFaqAssistantAnswer =>
+      'It is an AI assistant that suggests Caliu events. Ask it anything, for example «a plan for Saturday afternoon near Girona».';
+
+  @override
+  String get helpFaqCheckInQuestion => 'Why can\'t I check in?';
+
+  @override
+  String helpFaqCheckInAnswer(int meters, int minutes) {
+    return 'Check-in confirms that you are at the event. You must be less than $meters m away, from $minutes minutes before it starts until $minutes minutes after it ends, with location turned on and accurate enough. If you are indoors, try near a window or at the entrance.';
+  }
+
+  @override
+  String get helpFaqAchievementsQuestion => 'How do I earn achievements?';
+
+  @override
+  String get helpFaqAchievementsAnswer =>
+      'By checking in at events, saving them to your favourites and following other people. Profile › Account › Achievements shows your progress on each one.';
+
+  @override
+  String get helpFaqLanguageQuestion => 'How do I change the language?';
+
+  @override
+  String get helpFaqLanguageAnswer =>
+      'In Profile › Account › Language. You can choose Catalan, Spanish, English or the device language.';
+
+  @override
+  String get helpFaqPasswordQuestion => 'I forgot my password';
+
+  @override
+  String get helpFaqPasswordAnswer =>
+      'On the sign-in screen, tap «Forgot password». You will get an email with a code to paste into the app within 30 minutes to set a new one. Don\'t share it with anyone.';
+
+  @override
+  String get helpFaqNotificationsQuestion =>
+      'How do I choose which notifications I get?';
+
+  @override
+  String get helpFaqNotificationsAnswer =>
+      'When signed in, Profile › Account › Notifications lets you turn each kind of notice on or off.';
+
+  @override
+  String get helpFaqDeleteQuestion => 'How do I delete my account?';
+
+  @override
+  String get helpFaqDeleteAnswer =>
+      'In Profile › Account, at the bottom of the account card, tap «Delete account». Your profile and data are erased and it can\'t be undone.';
+
+  @override
+  String get helpFaqLocationQuestion => 'The app can\'t find my location';
+
+  @override
+  String get helpFaqLocationAnswer =>
+      'Check that your phone\'s location is on and that Caliu has permission (also in Profile › Account › Use my location). In a browser, allow location for the page in the browser settings and reload it.';
+
+  @override
+  String get helpFaqPushQuestion => 'I\'m not getting notifications';
+
+  @override
+  String get helpFaqPushAnswer =>
+      'For now notifications only reach the Android app, not the web version or iPhone. Check that you allowed notifications and that they aren\'t turned off in Profile › Account › Notifications.';
+
+  @override
+  String get helpFaqSlowQuestion => 'The app is slow to load';
+
+  @override
+  String get helpFaqSlowAnswer =>
+      'When nobody has used it for a while, Caliu\'s server goes to sleep and the first load can take up to a minute. Wait a few seconds and try again.';
 }

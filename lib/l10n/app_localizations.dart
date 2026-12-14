@@ -5030,6 +5030,330 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Divulgació'**
   String get eventLabelOutreach;
+
+  /// Títol de l'Ajuda i de l'entrada del perfil.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ajuda'**
+  String get helpTitle;
+
+  /// Subtítol de l'entrada «Ajuda» del perfil.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guies i preguntes'**
+  String get helpEntrySubtitle;
+
+  /// Títol de la secció de preguntes freqüents.
+  ///
+  /// In ca, this message translates to:
+  /// **'Preguntes freqüents'**
+  String get helpFaqsTitle;
+
+  /// Text d'ajuda del cercador de preguntes freqüents.
+  ///
+  /// In ca, this message translates to:
+  /// **'Busca preguntes'**
+  String get helpFaqSearchHint;
+
+  /// Preguntes freqüents: cap resultat.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha trobat cap pregunta'**
+  String get helpFaqEmpty;
+
+  /// Categoria de preguntes: totes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Totes'**
+  String get helpFaqCategoryAll;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esdeveniments'**
+  String get helpFaqCategoryEvents;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Agenda i assistència'**
+  String get helpFaqCategoryAgenda;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comunitat'**
+  String get helpFaqCategoryCommunity;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Check-in i assoliments'**
+  String get helpFaqCategoryAchievements;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Compte i privacitat'**
+  String get helpFaqCategoryAccount;
+
+  /// Categoria de preguntes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Problemes tècnics'**
+  String get helpFaqCategoryTechnical;
+
+  /// Ajuda: helpFaqFindQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com trobo plans que m\'interessin?'**
+  String get helpFaqFindQuestion;
+
+  /// Ajuda: helpFaqFindAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.'**
+  String get helpFaqFindAnswer;
+
+  /// Ajuda: helpFaqMobilityQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per què no em surt «Com arribar-hi»?'**
+  String get helpFaqMobilityQuestion;
+
+  /// Ajuda: helpFaqMobilityAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de {area}. També cal que l\'esdeveniment tingui la ubicació exacta.'**
+  String helpFaqMobilityAnswer(String area);
+
+  /// Ajuda: helpFaqFinishedQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què vol dir «Finalitzat»?'**
+  String get helpFaqFinishedQuestion;
+
+  /// Ajuda: helpFaqFinishedAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'esdeveniment ja s\'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.'**
+  String get helpFaqFinishedAnswer;
+
+  /// Ajuda: helpFaqDataQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'D\'on surten els esdeveniments?'**
+  String get helpFaqDataQuestion;
+
+  /// Ajuda: helpFaqDataAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'De l\'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l\'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l\'esdeveniment.'**
+  String get helpFaqDataAnswer;
+
+  /// Ajuda: helpFaqSaveQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com guardo un esdeveniment?'**
+  String get helpFaqSaveQuestion;
+
+  /// Ajuda: helpFaqSaveAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa de l\'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.'**
+  String get helpFaqSaveAnswer;
+
+  /// Ajuda: helpFaqGoingQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què vol dir «Hi aniré»?'**
+  String get helpFaqGoingQuestion;
+
+  /// Ajuda: helpFaqGoingAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Que penses anar-hi. L\'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.'**
+  String get helpFaqGoingAnswer;
+
+  /// Ajuda: helpFaqRemindersQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan rebré els recordatoris?'**
+  String get helpFaqRemindersQuestion;
+
+  /// Ajuda: helpFaqRemindersAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Si has marcat «Hi aniré», reps un avís el dia abans a les {dayBeforeHour}:00 i un altre {minutes} minuts abans de començar. Si l\'esdeveniment no té hora, el segon avís arriba a les {allDayHour}:00 del mateix dia.'**
+  String helpFaqRemindersAnswer(int dayBeforeHour, int minutes, int allDayHour);
+
+  /// Ajuda: helpFaqCalendarQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com afegeixo un esdeveniment al calendari?'**
+  String get helpFaqCalendarQuestion;
+
+  /// Ajuda: helpFaqCalendarAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.'**
+  String get helpFaqCalendarAnswer;
+
+  /// Ajuda: helpFaqShareQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com comparteixo plans amb algú?'**
+  String get helpFaqShareQuestion;
+
+  /// Ajuda: helpFaqShareAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca\'ls i toca «Comparteix». Qui obri l\'enllaç els veurà encara que no tingui Caliu.'**
+  String get helpFaqShareAnswer;
+
+  /// Ajuda: helpFaqChatQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Qui pot escriure al xat d\'un esdeveniment?'**
+  String get helpFaqChatQuestion;
+
+  /// Ajuda: helpFaqChatAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.'**
+  String get helpFaqChatAnswer;
+
+  /// Ajuda: helpFaqFollowQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com segueixo altres persones?'**
+  String get helpFaqFollowQuestion;
+
+  /// Ajuda: helpFaqFollowAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Perfil › Social, busca el seu nom d\'usuari, obre el perfil i toca «Seguir».'**
+  String get helpFaqFollowAnswer;
+
+  /// Ajuda: helpFaqAssistantQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què és l\'assistent de la pestanya Xat?'**
+  String get helpFaqAssistantQuestion;
+
+  /// Ajuda: helpFaqAssistantAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».'**
+  String get helpFaqAssistantAnswer;
+
+  /// Ajuda: helpFaqCheckInQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per què no puc fer check-in?'**
+  String get helpFaqCheckInQuestion;
+
+  /// Ajuda: helpFaqCheckInAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'El check-in comprova que ets a l\'esdeveniment. Has de ser a menys de {meters} m del lloc, des de {minutes} minuts abans que comenci fins a {minutes} minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d\'un edifici, prova-ho a prop d\'una finestra o a l\'entrada.'**
+  String helpFaqCheckInAnswer(int meters, int minutes);
+
+  /// Ajuda: helpFaqAchievementsQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com aconsegueixo assoliments?'**
+  String get helpFaqAchievementsQuestion;
+
+  /// Ajuda: helpFaqAchievementsAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.'**
+  String get helpFaqAchievementsAnswer;
+
+  /// Ajuda: helpFaqLanguageQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com canvio l\'idioma?'**
+  String get helpFaqLanguageQuestion;
+
+  /// Ajuda: helpFaqLanguageAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l\'idioma del dispositiu.'**
+  String get helpFaqLanguageAnswer;
+
+  /// Ajuda: helpFaqPasswordQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'He oblidat la contrasenya'**
+  String get helpFaqPasswordQuestion;
+
+  /// Ajuda: helpFaqPasswordAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la pantalla d\'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d\'enganxar a l\'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.'**
+  String get helpFaqPasswordAnswer;
+
+  /// Ajuda: helpFaqNotificationsQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com trio quines notificacions rebo?'**
+  String get helpFaqNotificationsQuestion;
+
+  /// Ajuda: helpFaqNotificationsAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d\'avís.'**
+  String get helpFaqNotificationsAnswer;
+
+  /// Ajuda: helpFaqDeleteQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com elimino el meu compte?'**
+  String get helpFaqDeleteQuestion;
+
+  /// Ajuda: helpFaqDeleteAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S\'esborren el perfil i les teves dades, i no es pot desfer.'**
+  String get helpFaqDeleteAnswer;
+
+  /// Ajuda: helpFaqLocationQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'app no troba la meva ubicació'**
+  String get helpFaqLocationQuestion;
+
+  /// Ajuda: helpFaqLocationAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d\'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.'**
+  String get helpFaqLocationAnswer;
+
+  /// Ajuda: helpFaqPushQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'No em arriben les notificacions'**
+  String get helpFaqPushQuestion;
+
+  /// Ajuda: helpFaqPushAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'De moment les notificacions només arriben a l\'app d\'Android, no a la versió web ni a l\'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.'**
+  String get helpFaqPushAnswer;
+
+  /// Ajuda: helpFaqSlowQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'app tarda a carregar'**
+  String get helpFaqSlowQuestion;
+
+  /// Ajuda: helpFaqSlowAnswer.
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan fa estona que ningú la fa servir, el servidor de Caliu s\'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.'**
+  String get helpFaqSlowAnswer;
 }
 
 class _AppLocalizationsDelegate
