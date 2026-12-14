@@ -117,13 +117,18 @@ class KlipyGifApi implements GifApi {
       throw const GifApiException('timeout');
     } on http.ClientException {
       throw const GifApiException('network');
+    } catch (_) {
+      // Qualsevol altre error de connexió (p. ex. TLS al mòbil): sense això
+      // el selector es quedaria carregant per sempre.
+      throw const GifApiException('network');
     }
     if (response.statusCode != 200) {
       throw GifApiException('status ${response.statusCode}');
     }
     try {
       return parseGifPage(jsonDecode(utf8.decode(response.bodyBytes)));
-    } on FormatException {
+    } catch (_) {
+      // JSON mal format o amb tipus inesperats.
       throw const GifApiException('format');
     }
   }

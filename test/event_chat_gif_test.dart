@@ -35,6 +35,9 @@ Gif _gif(String id) =>
 /// Cerca simulada: recorda les crides i deixa decidir les respostes.
 class _FakeGifApi implements GifApi {
   final List<String> calls = [];
+
+  /// Error inesperat (no GifApiException) en lloc de resposta.
+  Object? throwOther;
   GifPage trendingPage = GifPage([_gif('t1'), _gif('t2')], next: 'p2');
   GifPage morePage = GifPage([_gif('t3')]);
   GifPage searchPage = GifPage([_gif('s1')]);
@@ -43,6 +46,7 @@ class _FakeGifApi implements GifApi {
   @override
   Future<GifPage> trending({String? pos}) async {
     calls.add('trending:${pos ?? ''}');
+    if (throwOther case final error?) throw error;
     if (fail) throw const GifApiException('network');
     return pos == null ? trendingPage : morePage;
   }
@@ -204,6 +208,14 @@ void main() {
       await expectFailure(
         MockClient((_) async => throw http.ClientException('offline')),
       );
+      // Errors que no són de `http` (p. ex. TLS al mòbil).
+      await expectFailure(
+        MockClient((_) async => throw StateError('handshake')),
+      );
+      // JSON vàlid però amb tipus inesperats.
+      await expectFailure(
+        MockClient((_) async => http.Response('{"results": 1}', 200)),
+      );
       await expectLater(
         KlipyGifApi(
           apiKey: 'k',
@@ -277,6 +289,26 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('gif-picker-retry')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('gif-picker-item-t1')), findsOneWidget);
+    });
+
+    testWidgets('un error inesperat també mostra l’error', (tester) async {
+      final api = _FakeGifApi()..throwOther = StateError('tls');
+      await _pumpPicker(tester, api);
+      expect(find.byKey(const ValueKey('gif-picker-error')), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('un GIF sense descripció s’anuncia com a «GIF»', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final api = _FakeGifApi()
+        ..trendingPage = const GifPage([
+          Gif(id: 'x', previewUrl: _gifUrl, url: _gifUrl),
+        ]);
+      await _pumpPicker(tester, api);
+      expect(find.bySemanticsLabel('GIF'), findsOneWidget);
+      semantics.dispose();
     });
 
     testWidgets('sense resultats ho indica', (tester) async {

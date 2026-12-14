@@ -93,7 +93,9 @@ class _GifPickerState extends State<GifPicker> {
         _loading = false;
       });
       if (_scroll.hasClients) _scroll.jumpTo(0);
-    } on GifApiException {
+    } catch (_) {
+      // KlipyGifApi ja ho converteix tot en GifApiException; es captura
+      // qualsevol error perquè el selector no es quedi mai carregant.
       if (!mounted || generation != _generation) return;
       setState(() {
         _items = const [];
@@ -121,7 +123,7 @@ class _GifPickerState extends State<GifPicker> {
         _next = page.next;
         _loadingMore = false;
       });
-    } on GifApiException {
+    } catch (_) {
       if (!mounted || generation != _generation) return;
       // Es deixa la llista com estava; en tornar a baixar es reintenta.
       setState(() => _loadingMore = false);
@@ -261,7 +263,9 @@ class _GifTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: gif.description.isEmpty ? 'GIF' : gif.description,
+      label: gif.description.isEmpty
+          ? AppLocalizations.of(context).eventChatGifLabel
+          : gif.description,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Material(
