@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import 'data/auth_session.dart';
 import 'data/event.dart';
 import 'data/event_marker_icons.dart';
 import 'data/event_query.dart';
@@ -63,6 +64,8 @@ class MapView extends StatefulWidget {
     this.eventsApi,
     this.locationService,
     this.localeController,
+    this.requestPermissionOnStart = true,
+    this.authSession,
   }) : focusedEvent = null;
 
   const MapView.forEvent({
@@ -73,12 +76,21 @@ class MapView extends StatefulWidget {
        isActive = true,
        radius = null,
        eventsApi = null,
-       locationService = null;
+       locationService = null,
+       authSession = null,
+       requestPermissionOnStart = false;
 
   final Event? focusedEvent;
 
   /// Si la pestanya Mapa és la visible (el mapa continua muntat a l'`IndexedStack`).
   final bool isActive;
+
+  /// Si és false, només es demana automàticament en obrir el mapa sense
+  /// sessió; amb sessió ho coordina InitialPermissions.
+  final bool requestPermissionOnStart;
+
+  /// Injectable als tests; per defecte, la sessió segura de l'app.
+  final AuthSessionStore? authSession;
   final SearchRadius? radius;
 
   /// Injectable per als tests (MockClient); en producció usa l'API per defecte.
@@ -101,6 +113,9 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   late final MapLocationService _location =
       widget.locationService ?? MapLocationService();
   late final SearchRadius _radius;
+  late final AuthSessionStore _authSession =
+      widget.authSession ?? AuthSession();
+  Future<void>? _bootstrapping;
 
   GoogleMapController? mapController;
   Set<Marker> _markers = {};
@@ -227,7 +242,35 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     _radius.addListener(_radiusChanged);
     _location.preference.addListener(_locationPreferenceChanged);
     _locales.addListener(_localeChanged);
-    unawaited(_bootstrap());
+    unawaited(_bootstrapping = _bootstrap());
+  }
+
+  @override
+  void didUpdateWidget(covariant MapView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isActive && widget.isActive && !_showingEventLocation) {
+      unawaited(_onOpened());
+    }
+  }
+
+  Future<bool> _mayRequestPermissionOnOpen() async {
+    if (widget.requestPermissionOnStart) return true;
+    if (!widget.isActive) return false;
+    try {
+      final token = await _authSession.readToken();
+      return mounted && widget.isActive && (token == null || token.isEmpty);
+    } catch (_) {
+      // Si no es pot verificar la sessió, no interferim amb InitialPermissions.
+      return false;
+    }
+  }
+
+  Future<void> _onOpened() async {
+    await _bootstrapping;
+    if (!mounted || !widget.isActive) return;
+    final requestIfNeeded = await _mayRequestPermissionOnOpen();
+    if (!mounted || !widget.isActive) return;
+    await _recheckPermissionOnResume(requestIfNeeded: requestIfNeeded);
   }
 
   void _localeChanged() {
@@ -260,12 +303,14 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }
 
   /// Recomprova el permís sense reiniciar la càmera si continuem sense ubicació.
-  Future<void> _recheckPermissionOnResume() async {
+  Future<void> _recheckPermissionOnResume({
+    bool requestIfNeeded = false,
+  }) async {
     if (_locating) return;
     setState(() => _locating = true);
     try {
       final result = await _resolveFocus(
-        requestIfNeeded: false,
+        requestIfNeeded: requestIfNeeded,
         forceRequestEvenIfAsked: false,
       );
       if (!mounted) return;
@@ -335,9 +380,11 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   }
 
   Future<void> _bootstrap() async {
+    final requestIfNeeded = await _mayRequestPermissionOnOpen();
+    if (!mounted) return;
     // #299: raó + request només el primer cop; si ja denegat → mode sense ubicació.
     await _resolveAndApplyFocus(
-      requestIfNeeded: true,
+      requestIfNeeded: requestIfNeeded,
       forceRequestEvenIfAsked: false,
     );
     if (!mounted) return;

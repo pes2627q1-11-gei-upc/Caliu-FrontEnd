@@ -194,6 +194,15 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 
 ### Compte i preferències
 
+- En arribar a la pantalla principal amb sessió iniciada (login, registre o
+  sessió desada), es demana primer el permís de notificacions i després el
+  d'ubicació. Aquesta seqüència només s'intenta un cop per instal·lació, amb
+  el flag `initial_permissions_requested` a `shared_preferences`. Si s'ha
+  desactivat «usar la meva ubicació», no es demana ubicació. Denegar permisos
+  no bloqueja l'app; els controls de «Hi aniré», mapa i check-in es mantenen.
+  Sense sessió, obrir el mapa demana la ubicació amb l'explicació habitual.
+  Si ja s'ha demanat des del mapa, el login posterior no la torna a demanar.
+
 - A **Perfil → Compte → Notificacions**, amb la sessió iniciada, es poden activar
   o desactivar les notificacions d'**esdeveniments propers** i **missatges del xat**.
   Els valors es carreguen amb `GET /users/me/settings`; cada interruptor envia
@@ -215,7 +224,7 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
 - L'inici de sessió usa `POST /auth/login` amb email i contrasenya. En reiniciar l'app, es recupera el token segur i es consulta `GET /users/me`.
 - El perfil es consulta i modifica amb `GET /users/me` i `PATCH /users/me` (només username). No s'utilitza cap ruta `/profile`.
 - Les preferències es consulten i substitueixen amb `GET`/`PUT /users/me/preferences`; el selector obté el catàleg de `GET /events/categories`.
-- Els preferits, les alertes, les preferències i el radi només es desen al backend (H.U #27). Al dispositiu només es guarden el token de sessió, l'idioma de l'app, si ja s'ha demanat el permís d'ubicació i si l'usuari vol usar la ubicació (`use_location`, a `shared_preferences`). Les implementacions simulades de preferits i alertes són a `test/support/favorites_mocks.dart` i només les fan servir els tests.
+- Els preferits, les alertes, les preferències i el radi només es desen al backend (H.U #27). Al dispositiu només es guarden el token de sessió, l'idioma de l'app, si ja s'ha fet la petició inicial de permisos, si ja s'ha demanat el permís d'ubicació i si l'usuari vol usar la ubicació (`use_location`, a `shared_preferences`). Les implementacions simulades de preferits i alertes són a `test/support/favorites_mocks.dart` i només les fan servir els tests.
 - **Hi aniré** (H.U #17) es desa al backend (tasca #241): el botó de la fitxa fa `PUT`/`DELETE /events/{id}/going` i la pestanya del perfil llegeix `GET /users/me/going`. Si l'acte ja ha acabat o s'ha arxivat (409), el botó torna a l'estat anterior i ho explica. La versió simulada és a `test/support/going_mocks.dart`, només per als tests.
 - El logout envia `POST /auth/logout` amb el token actual i després l'elimina del dispositiu. Si no hi ha connexió, es pot reintentar o tancar només localment; aquesta segona opció no confirma la revocació remota.
 - **Eliminar el compte** (H.U #33) demana dues confirmacions; a la segona cal escriure la contrasenya, que s'envia a `DELETE /users/me` com a `{ "password" }` (tasca #306 del backend; amb una contrasenya incorrecta respon 403 i es pot tornar a provar). Si el servidor respon 204, s'esborra el token i les dades del compte del dispositiu i l'app torna a Inici. Si falla, la sessió es manté i es mostra l'error.

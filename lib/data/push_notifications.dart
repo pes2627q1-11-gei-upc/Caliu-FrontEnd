@@ -68,9 +68,8 @@ DevicePlatform? currentDevicePlatform() {
 /// Mai escriu el token FCM ni el de sessió als logs.
 ///
 /// [UserDataSync] el crida en obrir l'app i en entrar ([load]) i en tancar o
-/// caducar la sessió ([clear]). El diàleg del permís no surt en obrir l'app,
-/// sinó quan l'usuari marca «Hi aniré» ([enable]), que és el que activa els
-/// recordatoris.
+/// caducar la sessió ([clear]). La primera entrada amb sessió demana el
+/// permís amb [enable]; «Hi aniré» conserva també aquest punt d'entrada.
 class PushNotificationService {
   PushNotificationService({
     required this._messaging,
@@ -114,7 +113,8 @@ class PushNotificationService {
   Future<void> load() => _register(askPermission: false);
 
   /// Com [load], però demana el permís si encara no se n'ha donat. Es crida
-  /// quan l'usuari marca «Hi aniré» (vegeu `GoingController.onMarkedGoing`).
+  /// en la primera entrada amb sessió i quan l'usuari marca «Hi aniré»
+  /// (vegeu `GoingController.onMarkedGoing`).
   Future<void> enable() => _register(askPermission: true);
 
   Future<void> _register({required bool askPermission}) async {
@@ -127,7 +127,9 @@ class PushNotificationService {
       }
       final allowed = askPermission
           ? await _requestPermission()
-          : await _messaging.hasPermission();
+          // Una càrrega silenciosa durant el diàleg ha d'esperar la resposta:
+          // és l'última generació i serà qui registri el token.
+          : await (_permissionRequest ?? _messaging.hasPermission());
       if (!allowed || _isStale(generation)) return;
       // Abans del token: si encara no n'hi ha (p. ex. a iOS fins que arriba
       // el d'APNs), el registrarà quan FCM l'emeti.
