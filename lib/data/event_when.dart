@@ -55,6 +55,28 @@ bool eventHasEnded(Event event, DateTime now) {
   return !endsAt.isAfter(now);
 }
 
+/// Marge després de la fi en què el backend encara accepta el check-in
+/// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
+const checkInGrace = Duration(minutes: 30);
+
+/// Fins quan es pot fer check-in (#397), amb el mateix criteri que el backend
+/// (`checkInWindow` de `domain/checkIn.js`): la fi de l'esdeveniment més
+/// [checkInGrace]. Si la fi és a les 00:00 (data sense hora), dura tot aquell
+/// dia. Si no té fi o no és posterior a l'inici, no se sap quant dura i
+/// s'admet fins al final del dia en què comença. Null si no té cap data.
+DateTime? checkInClosesAt(Event event) {
+  final start = (event.startDate ?? event.endDate)?.toLocal();
+  if (start == null) return null;
+  final end = event.endDate?.toLocal();
+  final hasDuration = end != null && end.isAfter(start);
+  final last = hasDuration ? end : start;
+  final dateOnly = last.hour == 0 && last.minute == 0 && last.second == 0;
+  final endsAt = hasDuration && !dateOnly
+      ? last
+      : DateTime(last.year, last.month, last.day + 1);
+  return endsAt.add(checkInGrace);
+}
+
 /// Ordena els esdeveniments posant primer els que encara no han acabat i
 /// després els finalitzats (#288). Dins de cada grup es manté l'ordre
 /// original (als preferits, el darrer guardat primer).
