@@ -49,16 +49,14 @@ Future<void> _fillNewPassword(
 }
 
 void main() {
-  group('Enllaç amagat fins que hi hagi backend (revisió PR #33)', () {
-    test('per defecte, la recuperació no està disponible', () {
-      expect(passwordResetAvailable, isFalse);
+  group('Recuperació de contrasenya activa per defecte', () {
+    test('per defecte, la recuperació està disponible', () {
+      expect(passwordResetAvailable, isTrue);
     });
 
-    testWidgets('el login no mostra «He oblidat la contrasenya»', (
-      tester,
-    ) async {
+    testWidgets('el login mostra «He oblidat la contrasenya»', (tester) async {
       await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
-      expect(find.text('He oblidat la contrasenya'), findsNothing);
+      expect(find.text('He oblidat la contrasenya'), findsOneWidget);
       expect(find.text('Nom d’usuari o correu'), findsOneWidget);
     });
   });

@@ -133,7 +133,7 @@ jobs:
       - name: Build the public app
         env:
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-          PASSWORD_RESET: ${{ vars.PASSWORD_RESET == 'true' }}
+          PASSWORD_RESET: ${{ vars.PASSWORD_RESET != 'false' }}
           FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS == 'true' }}
         run: |
           if [ -z "$GOOGLE_WEB_CLIENT_ID" ]; then

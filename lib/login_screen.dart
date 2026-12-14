@@ -34,8 +34,8 @@ class LoginScreen extends StatefulWidget {
   /// Per a "He oblidat la contrasenya"; per defecte, [createPasswordResetApi].
   final PasswordResetApi? passwordResetApi;
 
-  /// Mostrar l'enllaç «He oblidat la contrasenya». Per defecte, només si el
-  /// backend ja envia el correu ([passwordResetAvailable]).
+  /// Mostrar l'enllaç «He oblidat la contrasenya». Actiu per defecte segons
+  /// [passwordResetAvailable].
   final bool showForgotPassword;
 
   /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
