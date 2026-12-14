@@ -4564,5 +4564,154 @@
   "helpTermHistoryDefinition": "Pestanya del perfil amb els esdeveniments on has fet check-in.",
   "@helpTermHistoryDefinition": {
     "description": "Ajuda, glossari: helpTermHistoryDefinition."
+  },
+  "helpTutorialTitle": "Tutorial ràpid",
+  "@helpTutorialTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialTitle."
+  },
+  "helpTutorialStepCounter": "Pas {current} de {total}",
+  "@helpTutorialStepCounter": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialStepCounter.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialTips": "Consells",
+  "@helpTutorialTips": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialTips."
+  },
+  "helpTutorialPrevious": "Anterior",
+  "@helpTutorialPrevious": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialPrevious."
+  },
+  "helpTutorialNext": "Següent",
+  "@helpTutorialNext": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialNext."
+  },
+  "helpTutorialFinish": "Acaba",
+  "@helpTutorialFinish": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialFinish."
+  },
+  "helpTutorialDoneTitle": "Tutorial completat",
+  "@helpTutorialDoneTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDoneTitle."
+  },
+  "helpTutorialDoneBody": "Ja saps el més important de Caliu. Si tens dubtes, consulta les guies i les preguntes freqüents.",
+  "@helpTutorialDoneBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDoneBody."
+  },
+  "helpTutorialRestart": "Torna a veure'l",
+  "@helpTutorialRestart": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialRestart."
+  },
+  "helpTutorialWelcomeTitle": "Benvingut a Caliu",
+  "@helpTutorialWelcomeTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTitle."
+  },
+  "helpTutorialWelcomeBody": "Caliu t'ajuda a trobar plans culturals arreu de Catalunya, guardar-los i compartir-los.",
+  "@helpTutorialWelcomeBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeBody."
+  },
+  "helpTutorialWelcomeTip1": "Pots fer servir l'app en català, castellà o anglès.",
+  "@helpTutorialWelcomeTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip1."
+  },
+  "helpTutorialWelcomeTip2": "Amb un compte, els teus plans es guarden al núvol.",
+  "@helpTutorialWelcomeTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip2."
+  },
+  "helpTutorialWelcomeTip3": "Pots tornar a aquest tutorial des de Perfil › Ajuda.",
+  "@helpTutorialWelcomeTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip3."
+  },
+  "helpTutorialDiscoverTitle": "Descobreix plans",
+  "@helpTutorialDiscoverTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTitle."
+  },
+  "helpTutorialDiscoverBody": "A Inici busques i filtres esdeveniments, i a Mapa veus els que tens a prop.",
+  "@helpTutorialDiscoverBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverBody."
+  },
+  "helpTutorialDiscoverTip1": "«Per a tu» et recomana plans segons els teus gustos.",
+  "@helpTutorialDiscoverTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip1."
+  },
+  "helpTutorialDiscoverTip2": "Activa la ubicació per veure el que passa al teu voltant.",
+  "@helpTutorialDiscoverTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip2."
+  },
+  "helpTutorialDiscoverTip3": "A la pestanya Xat, l'assistent et proposa plans.",
+  "@helpTutorialDiscoverTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip3."
+  },
+  "helpTutorialSaveTitle": "Guarda i comparteix",
+  "@helpTutorialSaveTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTitle."
+  },
+  "helpTutorialSaveBody": "Desa els esdeveniments que t'agradin i envia'ls a qui vulguis amb un sol enllaç.",
+  "@helpTutorialSaveBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveBody."
+  },
+  "helpTutorialSaveTip1": "Els trobaràs a Perfil › Guardats.",
+  "@helpTutorialSaveTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip1."
+  },
+  "helpTutorialSaveTip2": "Afegeix-los al calendari des de la fitxa.",
+  "@helpTutorialSaveTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip2."
+  },
+  "helpTutorialSaveTip3": "L'enllaç s'obre encara que no tinguin Caliu.",
+  "@helpTutorialSaveTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip3."
+  },
+  "helpTutorialGoingTitle": "Hi aniré i check-in",
+  "@helpTutorialGoingTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTitle."
+  },
+  "helpTutorialGoingBody": "Marca «Hi aniré» per rebre recordatoris i, quan hi siguis, fes check-in.",
+  "@helpTutorialGoingBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingBody."
+  },
+  "helpTutorialGoingTip1": "Amb «Hi aniré» entres al xat de l'esdeveniment.",
+  "@helpTutorialGoingTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip1."
+  },
+  "helpTutorialGoingTip2": "Per fer check-in has de ser a menys de {meters} m.",
+  "@helpTutorialGoingTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip2.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialGoingTip3": "Els check-ins queden al teu historial.",
+  "@helpTutorialGoingTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip3."
+  },
+  "helpTutorialCommunityTitle": "Assoliments i comunitat",
+  "@helpTutorialCommunityTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTitle."
+  },
+  "helpTutorialCommunityBody": "Guanya assoliments amb la teva activitat i segueix altres persones per veure què teniu en comú.",
+  "@helpTutorialCommunityBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityBody."
+  },
+  "helpTutorialCommunityTip1": "Mira el progrés a Perfil › Compte › Assoliments.",
+  "@helpTutorialCommunityTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip1."
+  },
+  "helpTutorialCommunityTip2": "Busca persones a Perfil › Social.",
+  "@helpTutorialCommunityTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip2."
+  },
+  "helpTutorialCommunityTip3": "Tria quines notificacions vols a Perfil › Compte.",
+  "@helpTutorialCommunityTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip3."
   }
 }

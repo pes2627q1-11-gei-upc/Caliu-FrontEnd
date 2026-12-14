@@ -6014,6 +6014,210 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Pestanya del perfil amb els esdeveniments on has fet check-in.'**
   String get helpTermHistoryDefinition;
+
+  /// Ajuda, tutorial ràpid: helpTutorialTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tutorial ràpid'**
+  String get helpTutorialTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialStepCounter.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pas {current} de {total}'**
+  String helpTutorialStepCounter(int current, int total);
+
+  /// Ajuda, tutorial ràpid: helpTutorialTips.
+  ///
+  /// In ca, this message translates to:
+  /// **'Consells'**
+  String get helpTutorialTips;
+
+  /// Ajuda, tutorial ràpid: helpTutorialPrevious.
+  ///
+  /// In ca, this message translates to:
+  /// **'Anterior'**
+  String get helpTutorialPrevious;
+
+  /// Ajuda, tutorial ràpid: helpTutorialNext.
+  ///
+  /// In ca, this message translates to:
+  /// **'Següent'**
+  String get helpTutorialNext;
+
+  /// Ajuda, tutorial ràpid: helpTutorialFinish.
+  ///
+  /// In ca, this message translates to:
+  /// **'Acaba'**
+  String get helpTutorialFinish;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDoneTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tutorial completat'**
+  String get helpTutorialDoneTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDoneBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ja saps el més important de Caliu. Si tens dubtes, consulta les guies i les preguntes freqüents.'**
+  String get helpTutorialDoneBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialRestart.
+  ///
+  /// In ca, this message translates to:
+  /// **'Torna a veure\'l'**
+  String get helpTutorialRestart;
+
+  /// Ajuda, tutorial ràpid: helpTutorialWelcomeTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Benvingut a Caliu'**
+  String get helpTutorialWelcomeTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialWelcomeBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Caliu t\'ajuda a trobar plans culturals arreu de Catalunya, guardar-los i compartir-los.'**
+  String get helpTutorialWelcomeBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialWelcomeTip1.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pots fer servir l\'app en català, castellà o anglès.'**
+  String get helpTutorialWelcomeTip1;
+
+  /// Ajuda, tutorial ràpid: helpTutorialWelcomeTip2.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb un compte, els teus plans es guarden al núvol.'**
+  String get helpTutorialWelcomeTip2;
+
+  /// Ajuda, tutorial ràpid: helpTutorialWelcomeTip3.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pots tornar a aquest tutorial des de Perfil › Ajuda.'**
+  String get helpTutorialWelcomeTip3;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDiscoverTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Descobreix plans'**
+  String get helpTutorialDiscoverTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDiscoverBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Inici busques i filtres esdeveniments, i a Mapa veus els que tens a prop.'**
+  String get helpTutorialDiscoverBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDiscoverTip1.
+  ///
+  /// In ca, this message translates to:
+  /// **'«Per a tu» et recomana plans segons els teus gustos.'**
+  String get helpTutorialDiscoverTip1;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDiscoverTip2.
+  ///
+  /// In ca, this message translates to:
+  /// **'Activa la ubicació per veure el que passa al teu voltant.'**
+  String get helpTutorialDiscoverTip2;
+
+  /// Ajuda, tutorial ràpid: helpTutorialDiscoverTip3.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la pestanya Xat, l\'assistent et proposa plans.'**
+  String get helpTutorialDiscoverTip3;
+
+  /// Ajuda, tutorial ràpid: helpTutorialSaveTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guarda i comparteix'**
+  String get helpTutorialSaveTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialSaveBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa els esdeveniments que t\'agradin i envia\'ls a qui vulguis amb un sol enllaç.'**
+  String get helpTutorialSaveBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialSaveTip1.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els trobaràs a Perfil › Guardats.'**
+  String get helpTutorialSaveTip1;
+
+  /// Ajuda, tutorial ràpid: helpTutorialSaveTip2.
+  ///
+  /// In ca, this message translates to:
+  /// **'Afegeix-los al calendari des de la fitxa.'**
+  String get helpTutorialSaveTip2;
+
+  /// Ajuda, tutorial ràpid: helpTutorialSaveTip3.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'enllaç s\'obre encara que no tinguin Caliu.'**
+  String get helpTutorialSaveTip3;
+
+  /// Ajuda, tutorial ràpid: helpTutorialGoingTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré i check-in'**
+  String get helpTutorialGoingTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialGoingBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré» per rebre recordatoris i, quan hi siguis, fes check-in.'**
+  String get helpTutorialGoingBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialGoingTip1.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb «Hi aniré» entres al xat de l\'esdeveniment.'**
+  String get helpTutorialGoingTip1;
+
+  /// Ajuda, tutorial ràpid: helpTutorialGoingTip2.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per fer check-in has de ser a menys de {meters} m.'**
+  String helpTutorialGoingTip2(int meters);
+
+  /// Ajuda, tutorial ràpid: helpTutorialGoingTip3.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els check-ins queden al teu historial.'**
+  String get helpTutorialGoingTip3;
+
+  /// Ajuda, tutorial ràpid: helpTutorialCommunityTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliments i comunitat'**
+  String get helpTutorialCommunityTitle;
+
+  /// Ajuda, tutorial ràpid: helpTutorialCommunityBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guanya assoliments amb la teva activitat i segueix altres persones per veure què teniu en comú.'**
+  String get helpTutorialCommunityBody;
+
+  /// Ajuda, tutorial ràpid: helpTutorialCommunityTip1.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mira el progrés a Perfil › Compte › Assoliments.'**
+  String get helpTutorialCommunityTip1;
+
+  /// Ajuda, tutorial ràpid: helpTutorialCommunityTip2.
+  ///
+  /// In ca, this message translates to:
+  /// **'Busca persones a Perfil › Social.'**
+  String get helpTutorialCommunityTip2;
+
+  /// Ajuda, tutorial ràpid: helpTutorialCommunityTip3.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria quines notificacions vols a Perfil › Compte.'**
+  String get helpTutorialCommunityTip3;
 }
 
 class _AppLocalizationsDelegate
