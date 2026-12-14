@@ -3,6 +3,8 @@ import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import 'madrid_time.dart';
+
 class Event {
   const Event({
     required this.id,
@@ -117,14 +119,14 @@ class Event {
         date.toIso8601String().split('T').first.replaceAll('-', '');
 
     const maxSpan = Duration(days: 14);
-    final startInMadrid = _madridDateTime(start);
+    final startInMadrid = madridWallClock(start);
     final firstDay = DateTime.utc(
       startInMadrid.year,
       startInMadrid.month,
       startInMadrid.day,
     );
     final referenceNow = now ?? DateTime.now();
-    final todayInMadrid = _madridDateTime(referenceNow);
+    final todayInMadrid = madridWallClock(referenceNow);
     final today = DateTime.utc(
       todayInMadrid.year,
       todayInMadrid.month,
@@ -133,7 +135,7 @@ class Event {
     final String dates;
     // L’agenda representa els dies sense hora d’inici amb la mitjanit local.
     if (startInMadrid == firstDay) {
-      final lastDay = _madridDateTime(end ?? start);
+      final lastDay = madridWallClock(end ?? start);
       final exclusiveEnd = DateTime.utc(
         lastDay.year,
         lastDay.month,
@@ -158,7 +160,7 @@ class Event {
       if (calendarEnd.difference(start) >= maxSpan) {
         if (referenceNow.isAfter(calendarEnd)) return null;
         if (today.isAfter(firstDay)) {
-          eventStart = _utcFromMadrid(
+          eventStart = utcFromMadrid(
             DateTime.utc(
               today.year,
               today.month,
@@ -195,30 +197,6 @@ class Event {
           (officialUrl.isScheme('https') || officialUrl.isScheme('http')))
         'details': officialUrl.toString(),
     });
-  }
-
-  // Mateixa regla que el sincronitzador de l’agenda. Emprem un DateTime UTC
-  // per llegir els components de Madrid sense dependre de la zona del mòbil.
-  static DateTime _madridDateTime(DateTime date) {
-    final utc = date.toUtc();
-    DateTime clockChange(int month) {
-      final lastDay = DateTime.utc(utc.year, month + 1, 0, 1);
-      return lastDay.subtract(Duration(days: lastDay.weekday % 7));
-    }
-
-    final summerTime =
-        !utc.isBefore(clockChange(3)) && utc.isBefore(clockChange(10));
-    return utc.add(Duration(hours: summerTime ? 2 : 1));
-  }
-
-  // Converteix components locals de Madrid sense usar la zona del dispositiu.
-  static DateTime _utcFromMadrid(DateTime local) {
-    for (final offset in [2, 1]) {
-      final utc = local.subtract(Duration(hours: offset));
-      if (_madridDateTime(utc) == local) return utc;
-    }
-    // Al salt de primavera, una hora inexistent es desplaça una hora endavant.
-    return local.subtract(const Duration(hours: 1));
   }
 
   factory Event.fromJson(Map<String, dynamic> json) {

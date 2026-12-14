@@ -3,6 +3,7 @@ import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:caliu/l10n/localized_formats.dart';
 
 import 'event.dart';
+import 'madrid_time.dart';
 
 /// Data i horari de la fitxa i del text compartit, amb el mateix criteri.
 String detailWhen(Event event, AppLocalizations strings) {
@@ -53,6 +54,30 @@ bool eventHasEnded(Event event, DateTime now) {
       ? DateTime(end.year, end.month, end.day + 1)
       : end;
   return !endsAt.isAfter(now);
+}
+
+/// Marge després de la fi en què el backend encara accepta el check-in
+/// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
+const checkInGrace = Duration(minutes: 30);
+
+/// Fins quan es pot fer check-in (#397), amb el mateix criteri que el backend
+/// (`checkInWindow` de `domain/checkIn.js`): la fi de l'esdeveniment més
+/// [checkInGrace]. Si la fi és a les 00:00 (data sense hora), dura tot aquell
+/// dia. Si no té fi o no és posterior a l'inici, no se sap quant dura i
+/// s'admet fins al final del dia en què comença. Com al backend, els dies es
+/// compten en hora de Barcelona, sigui quina sigui la zona del mòbil. Null si
+/// no té cap data.
+DateTime? checkInClosesAt(Event event) {
+  final start = event.startDate ?? event.endDate;
+  if (start == null) return null;
+  final end = event.endDate;
+  final hasDuration = end != null && end.isAfter(start);
+  final last = madridWallClock(hasDuration ? end : start);
+  final dateOnly = last.hour == 0 && last.minute == 0 && last.second == 0;
+  final endsAt = hasDuration && !dateOnly
+      ? end
+      : utcFromMadrid(DateTime.utc(last.year, last.month, last.day + 1));
+  return endsAt.add(checkInGrace);
 }
 
 /// Ordena els esdeveniments posant primer els que encara no han acabat i

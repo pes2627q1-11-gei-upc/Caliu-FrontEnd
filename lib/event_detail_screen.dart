@@ -76,10 +76,6 @@ class EventDetailScreen extends StatefulWidget {
   /// Per als tests; per defecte, l'hora actual.
   final DateTime? now;
 
-  /// Marge després de la fi en què el backend encara accepta el check-in
-  /// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
-  static const checkInGrace = Duration(minutes: 30);
-
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
 }
@@ -287,10 +283,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     // Esdeveniment acabat (#288): s'avisa i s'amaguen les accions que ja no
     // tenen sentit (alertes, afegir al calendari; «Hi aniré» ja s'amaga sol).
     final finished = eventHasEnded(event, now);
-    final canCheckIn = !eventHasEnded(
-      event,
-      now.subtract(EventDetailScreen.checkInGrace),
-    );
+    // Mateixa franja que el backend (#397): sense una fi vàlida, el botó surt
+    // fins al final del dia en què comença.
+    final closesAt = checkInClosesAt(event);
+    final canCheckIn = closesAt == null
+        ? event.archivedAt == null
+        : closesAt.isAfter(now);
     final calendarUri = finished
         ? null
         : event.googleCalendarUri(
