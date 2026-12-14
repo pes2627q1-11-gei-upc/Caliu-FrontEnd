@@ -95,12 +95,12 @@ class _TokenSession implements AuthSessionStore {
 }
 
 void main() {
-  group('Campana amagada fins que hi hagi notificacions (revisió PR #29)', () {
-    test('per defecte, les alertes no estan disponibles', () {
-      expect(favoriteAlertsAvailable, isFalse);
+  group('Campana activa per defecte (#399)', () {
+    test('per defecte, les alertes estan disponibles', () {
+      expect(favoriteAlertsAvailable, isTrue);
     });
 
-    testWidgets('la pestanya Guardats del perfil no mostra la campana', (
+    testWidgets('la pestanya Guardats del perfil mostra la campana', (
       tester,
     ) async {
       final authApi = AuthApi(
@@ -140,7 +140,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Concert al Parc'), findsOneWidget);
-      expect(find.byType(AlertsToggleButton), findsNothing);
+      expect(find.byType(AlertsToggleButton), findsOneWidget);
     });
   });
 

@@ -201,6 +201,23 @@ void main() {
   });
 
   group('GoogleSignInIdentity (tasca #315)', () {
+    test('el client web públic està configurat per defecte', () async {
+      final platform = _FakePlatform();
+      GoogleSignInPlatform.instance = platform;
+      final identity = GoogleSignInIdentity(
+        isWeb: false,
+        platform: TargetPlatform.android,
+      );
+
+      expect(googleSignInConfigured, isTrue);
+      expect(
+        googleWebClientId,
+        '140070008408-miu9e5a62dpjfbm1r4u27bqfunr2rt2t.apps.googleusercontent.com',
+      );
+      await identity.initialize();
+      expect(platform.inits.single.serverClientId, googleWebClientId);
+    });
+
     test('Android: el client web és l’audiència del token', () async {
       final platform = _FakePlatform();
       final identity = _identity(platform);
@@ -349,11 +366,14 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('sense el client de Google no hi ha botó', (tester) async {
+    testWidgets('el botó respecta la configuració del client web', (
+      tester,
+    ) async {
       await pumpLogin(tester);
 
-      expect(find.byKey(const ValueKey('google-sign-in')), findsNothing);
-      expect(find.text('Continua amb Google'), findsNothing);
+      final expected = googleSignInConfigured ? findsOneWidget : findsNothing;
+      expect(find.byKey(const ValueKey('google-sign-in')), expected);
+      expect(find.text('Continua amb Google'), expected);
     });
 
     testWidgets('entra amb Google i tanca el login', (tester) async {
@@ -498,11 +518,14 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('sense el client de Google no hi ha botó', (tester) async {
+    testWidgets('el botó respecta la configuració del client web', (
+      tester,
+    ) async {
       await pumpRegister(tester);
 
-      expect(find.byKey(const ValueKey('google-sign-in')), findsNothing);
-      expect(find.text('Continua amb Google'), findsNothing);
+      final expected = googleSignInConfigured ? findsOneWidget : findsNothing;
+      expect(find.byKey(const ValueKey('google-sign-in')), expected);
+      expect(find.text('Continua amb Google'), expected);
     });
 
     testWidgets('entra amb Google i tanca el registre', (tester) async {
@@ -605,9 +628,10 @@ void main() {
       await webTokens.close();
     });
 
-    testWidgets('al web, sense client de Google tampoc hi ha botó', (
+    testWidgets('al web, el botó respecta la configuració del client web', (
       tester,
     ) async {
+      GoogleSignInPlatform.instance = _FakePlatform();
       await tester.pumpWidget(
         LocalizedTestApp(
           home: Scaffold(
@@ -622,7 +646,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Botó de Google'), findsNothing);
+      expect(
+        find.text('Botó de Google'),
+        googleSignInConfigured ? findsOneWidget : findsNothing,
+      );
     });
   });
 }

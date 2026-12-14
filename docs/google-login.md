@@ -2,11 +2,13 @@
 
 L'app envia l'ID token de Google a `POST /auth/google`. El backend el verifica amb el seu `GOOGLE_WEB_CLIENT_ID`, així que **l'audiència del token ha de ser el client web** del projecte de Google Cloud, a totes les plataformes.
 
-Sense `GOOGLE_WEB_CLIENT_ID` l'app compila igual i el botó «Continua amb Google» no surt.
+El login amb Google està activat per defecte a l'APK i al web, sense `--dart-define`, amb el client web públic de Caliu: `140070008408-miu9e5a62dpjfbm1r4u27bqfunr2rt2t.apps.googleusercontent.com`.
+
+Per desactivar-lo i amagar el botó «Continua amb Google», compila amb `--dart-define=GOOGLE_WEB_CLIENT_ID=` o defineix `GOOGLE_WEB_CLIENT_ID=` a `.env` i passa `--dart-define-from-file=.env`. Un valor explícitament buit anul·la el client per defecte.
 
 ## Client web (totes les plataformes)
 
-El client ID no és cap secret. Es passa en compilar:
+El client ID no és cap secret. Per sobreescriure el valor per defecte, passa'l en compilar:
 
 ```bash
 flutter run --dart-define=GOOGLE_WEB_CLIENT_ID=xxxx.apps.googleusercontent.com
@@ -23,7 +25,7 @@ A Google Cloud, el client web ha de tenir com a **Authorized JavaScript origins*
 - En local: `http://localhost:5000` (el port de `scripts/run-web.ps1`).
 - La versió desplegada (la URL de `docs/deploy-web.md`).
 
-Perquè surti a la versió desplegada, el pas `flutter build web` del CI (`.github/workflows/ci-flutter.yml`) ha de rebre també `--dart-define=GOOGLE_WEB_CLIENT_ID=...`.
+Al CI (`.github/workflows/ci-flutter.yml`), la variable de repositori `GOOGLE_WEB_CLIENT_ID` només es passa al build si té un valor. Si és buida o no existeix, s'utilitza el client per defecte.
 
 ## Android
 
