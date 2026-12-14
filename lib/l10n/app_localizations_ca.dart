@@ -3377,4 +3377,198 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get helpGuideAchievementsStep4Body =>
       'Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».';
+
+  @override
+  String get helpTitle => 'Ajuda';
+
+  @override
+  String get helpEntrySubtitle => 'Guies i preguntes';
+
+  @override
+  String get helpFaqsTitle => 'Preguntes freqüents';
+
+  @override
+  String get helpFaqSearchHint => 'Busca preguntes';
+
+  @override
+  String get helpFaqEmpty => 'No s\'ha trobat cap pregunta';
+
+  @override
+  String get helpFaqCategoryAll => 'Totes';
+
+  @override
+  String get helpFaqCategoryEvents => 'Esdeveniments';
+
+  @override
+  String get helpFaqCategoryAgenda => 'Agenda i assistència';
+
+  @override
+  String get helpFaqCategoryCommunity => 'Comunitat';
+
+  @override
+  String get helpFaqCategoryAchievements => 'Check-in i assoliments';
+
+  @override
+  String get helpFaqCategoryAccount => 'Compte i privacitat';
+
+  @override
+  String get helpFaqCategoryTechnical => 'Problemes tècnics';
+
+  @override
+  String get helpFaqFindQuestion => 'Com trobo plans que m\'interessin?';
+
+  @override
+  String get helpFaqFindAnswer =>
+      'A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.';
+
+  @override
+  String get helpFaqMobilityQuestion => 'Per què no em surt «Com arribar-hi»?';
+
+  @override
+  String helpFaqMobilityAnswer(String area) {
+    return 'Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de $area. També cal que l\'esdeveniment tingui la ubicació exacta.';
+  }
+
+  @override
+  String get helpFaqFinishedQuestion => 'Què vol dir «Finalitzat»?';
+
+  @override
+  String get helpFaqFinishedAnswer =>
+      'L\'esdeveniment ja s\'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.';
+
+  @override
+  String get helpFaqDataQuestion => 'D\'on surten els esdeveniments?';
+
+  @override
+  String get helpFaqDataAnswer =>
+      'De l\'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l\'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l\'esdeveniment.';
+
+  @override
+  String get helpFaqSaveQuestion => 'Com guardo un esdeveniment?';
+
+  @override
+  String get helpFaqSaveAnswer =>
+      'A la fitxa de l\'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.';
+
+  @override
+  String get helpFaqGoingQuestion => 'Què vol dir «Hi aniré»?';
+
+  @override
+  String get helpFaqGoingAnswer =>
+      'Que penses anar-hi. L\'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.';
+
+  @override
+  String get helpFaqRemindersQuestion => 'Quan rebré els recordatoris?';
+
+  @override
+  String helpFaqRemindersAnswer(
+    int dayBeforeHour,
+    int minutes,
+    int allDayHour,
+  ) {
+    return 'Si has marcat «Hi aniré», reps un avís el dia abans a les $dayBeforeHour:00 i un altre $minutes minuts abans de començar. Si l\'esdeveniment no té hora, el segon avís arriba a les $allDayHour:00 del mateix dia.';
+  }
+
+  @override
+  String get helpFaqCalendarQuestion =>
+      'Com afegeixo un esdeveniment al calendari?';
+
+  @override
+  String get helpFaqCalendarAnswer =>
+      'A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.';
+
+  @override
+  String get helpFaqShareQuestion => 'Com comparteixo plans amb algú?';
+
+  @override
+  String get helpFaqShareAnswer =>
+      'Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca\'ls i toca «Comparteix». Qui obri l\'enllaç els veurà encara que no tingui Caliu.';
+
+  @override
+  String get helpFaqChatQuestion =>
+      'Qui pot escriure al xat d\'un esdeveniment?';
+
+  @override
+  String get helpFaqChatAnswer =>
+      'Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.';
+
+  @override
+  String get helpFaqFollowQuestion => 'Com segueixo altres persones?';
+
+  @override
+  String get helpFaqFollowAnswer =>
+      'A Perfil › Social, busca el seu nom d\'usuari, obre el perfil i toca «Seguir».';
+
+  @override
+  String get helpFaqAssistantQuestion =>
+      'Què és l\'assistent de la pestanya Xat?';
+
+  @override
+  String get helpFaqAssistantAnswer =>
+      'És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».';
+
+  @override
+  String get helpFaqCheckInQuestion => 'Per què no puc fer check-in?';
+
+  @override
+  String helpFaqCheckInAnswer(int meters, int minutes) {
+    return 'El check-in comprova que ets a l\'esdeveniment. Has de ser a menys de $meters m del lloc, des de $minutes minuts abans que comenci fins a $minutes minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d\'un edifici, prova-ho a prop d\'una finestra o a l\'entrada.';
+  }
+
+  @override
+  String get helpFaqAchievementsQuestion => 'Com aconsegueixo assoliments?';
+
+  @override
+  String get helpFaqAchievementsAnswer =>
+      'Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.';
+
+  @override
+  String get helpFaqLanguageQuestion => 'Com canvio l\'idioma?';
+
+  @override
+  String get helpFaqLanguageAnswer =>
+      'A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l\'idioma del dispositiu.';
+
+  @override
+  String get helpFaqPasswordQuestion => 'He oblidat la contrasenya';
+
+  @override
+  String get helpFaqPasswordAnswer =>
+      'A la pantalla d\'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d\'enganxar a l\'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.';
+
+  @override
+  String get helpFaqNotificationsQuestion =>
+      'Com trio quines notificacions rebo?';
+
+  @override
+  String get helpFaqNotificationsAnswer =>
+      'Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d\'avís.';
+
+  @override
+  String get helpFaqDeleteQuestion => 'Com elimino el meu compte?';
+
+  @override
+  String get helpFaqDeleteAnswer =>
+      'A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S\'esborren el perfil i les teves dades, i no es pot desfer.';
+
+  @override
+  String get helpFaqLocationQuestion => 'L\'app no troba la meva ubicació';
+
+  @override
+  String get helpFaqLocationAnswer =>
+      'Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d\'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.';
+
+  @override
+  String get helpFaqPushQuestion => 'No em arriben les notificacions';
+
+  @override
+  String get helpFaqPushAnswer =>
+      'De moment les notificacions només arriben a l\'app d\'Android, no a la versió web ni a l\'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.';
+
+  @override
+  String get helpFaqSlowQuestion => 'L\'app tarda a carregar';
+
+  @override
+  String get helpFaqSlowAnswer =>
+      'Quan fa estona que ningú la fa servir, el servidor de Caliu s\'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.';
 }

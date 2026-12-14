@@ -4161,5 +4161,245 @@
   "helpGuideAchievementsStep4Body": "Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».",
   "@helpGuideAchievementsStep4Body": {
     "description": "Guies d’ús de l’Ajuda (#414, HU #412)."
+  },
+  "helpTitle": "Ajuda",
+  "@helpTitle": {
+    "description": "Títol de l'Ajuda i de l'entrada del perfil."
+  },
+  "helpEntrySubtitle": "Guies i preguntes",
+  "@helpEntrySubtitle": {
+    "description": "Subtítol de l'entrada «Ajuda» del perfil."
+  },
+  "helpFaqsTitle": "Preguntes freqüents",
+  "@helpFaqsTitle": {
+    "description": "Títol de la secció de preguntes freqüents."
+  },
+  "helpFaqSearchHint": "Busca preguntes",
+  "@helpFaqSearchHint": {
+    "description": "Text d'ajuda del cercador de preguntes freqüents."
+  },
+  "helpFaqEmpty": "No s'ha trobat cap pregunta",
+  "@helpFaqEmpty": {
+    "description": "Preguntes freqüents: cap resultat."
+  },
+  "helpFaqCategoryAll": "Totes",
+  "@helpFaqCategoryAll": {
+    "description": "Categoria de preguntes: totes."
+  },
+  "helpFaqCategoryEvents": "Esdeveniments",
+  "@helpFaqCategoryEvents": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAgenda": "Agenda i assistència",
+  "@helpFaqCategoryAgenda": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryCommunity": "Comunitat",
+  "@helpFaqCategoryCommunity": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAchievements": "Check-in i assoliments",
+  "@helpFaqCategoryAchievements": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAccount": "Compte i privacitat",
+  "@helpFaqCategoryAccount": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryTechnical": "Problemes tècnics",
+  "@helpFaqCategoryTechnical": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqFindQuestion": "Com trobo plans que m'interessin?",
+  "@helpFaqFindQuestion": {
+    "description": "Ajuda: helpFaqFindQuestion."
+  },
+  "helpFaqFindAnswer": "A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.",
+  "@helpFaqFindAnswer": {
+    "description": "Ajuda: helpFaqFindAnswer."
+  },
+  "helpFaqMobilityQuestion": "Per què no em surt «Com arribar-hi»?",
+  "@helpFaqMobilityQuestion": {
+    "description": "Ajuda: helpFaqMobilityQuestion."
+  },
+  "helpFaqMobilityAnswer": "Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de {area}. També cal que l'esdeveniment tingui la ubicació exacta.",
+  "@helpFaqMobilityAnswer": {
+    "description": "Ajuda: helpFaqMobilityAnswer.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpFaqFinishedQuestion": "Què vol dir «Finalitzat»?",
+  "@helpFaqFinishedQuestion": {
+    "description": "Ajuda: helpFaqFinishedQuestion."
+  },
+  "helpFaqFinishedAnswer": "L'esdeveniment ja s'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.",
+  "@helpFaqFinishedAnswer": {
+    "description": "Ajuda: helpFaqFinishedAnswer."
+  },
+  "helpFaqDataQuestion": "D'on surten els esdeveniments?",
+  "@helpFaqDataQuestion": {
+    "description": "Ajuda: helpFaqDataQuestion."
+  },
+  "helpFaqDataAnswer": "De l'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l'esdeveniment.",
+  "@helpFaqDataAnswer": {
+    "description": "Ajuda: helpFaqDataAnswer."
+  },
+  "helpFaqSaveQuestion": "Com guardo un esdeveniment?",
+  "@helpFaqSaveQuestion": {
+    "description": "Ajuda: helpFaqSaveQuestion."
+  },
+  "helpFaqSaveAnswer": "A la fitxa de l'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.",
+  "@helpFaqSaveAnswer": {
+    "description": "Ajuda: helpFaqSaveAnswer."
+  },
+  "helpFaqGoingQuestion": "Què vol dir «Hi aniré»?",
+  "@helpFaqGoingQuestion": {
+    "description": "Ajuda: helpFaqGoingQuestion."
+  },
+  "helpFaqGoingAnswer": "Que penses anar-hi. L'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.",
+  "@helpFaqGoingAnswer": {
+    "description": "Ajuda: helpFaqGoingAnswer."
+  },
+  "helpFaqRemindersQuestion": "Quan rebré els recordatoris?",
+  "@helpFaqRemindersQuestion": {
+    "description": "Ajuda: helpFaqRemindersQuestion."
+  },
+  "helpFaqRemindersAnswer": "Si has marcat «Hi aniré», reps un avís el dia abans a les {dayBeforeHour}:00 i un altre {minutes} minuts abans de començar. Si l'esdeveniment no té hora, el segon avís arriba a les {allDayHour}:00 del mateix dia.",
+  "@helpFaqRemindersAnswer": {
+    "description": "Ajuda: helpFaqRemindersAnswer.",
+    "placeholders": {
+      "dayBeforeHour": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "allDayHour": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqCalendarQuestion": "Com afegeixo un esdeveniment al calendari?",
+  "@helpFaqCalendarQuestion": {
+    "description": "Ajuda: helpFaqCalendarQuestion."
+  },
+  "helpFaqCalendarAnswer": "A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.",
+  "@helpFaqCalendarAnswer": {
+    "description": "Ajuda: helpFaqCalendarAnswer."
+  },
+  "helpFaqShareQuestion": "Com comparteixo plans amb algú?",
+  "@helpFaqShareQuestion": {
+    "description": "Ajuda: helpFaqShareQuestion."
+  },
+  "helpFaqShareAnswer": "Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca'ls i toca «Comparteix». Qui obri l'enllaç els veurà encara que no tingui Caliu.",
+  "@helpFaqShareAnswer": {
+    "description": "Ajuda: helpFaqShareAnswer."
+  },
+  "helpFaqChatQuestion": "Qui pot escriure al xat d'un esdeveniment?",
+  "@helpFaqChatQuestion": {
+    "description": "Ajuda: helpFaqChatQuestion."
+  },
+  "helpFaqChatAnswer": "Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.",
+  "@helpFaqChatAnswer": {
+    "description": "Ajuda: helpFaqChatAnswer."
+  },
+  "helpFaqFollowQuestion": "Com segueixo altres persones?",
+  "@helpFaqFollowQuestion": {
+    "description": "Ajuda: helpFaqFollowQuestion."
+  },
+  "helpFaqFollowAnswer": "A Perfil › Social, busca el seu nom d'usuari, obre el perfil i toca «Seguir».",
+  "@helpFaqFollowAnswer": {
+    "description": "Ajuda: helpFaqFollowAnswer."
+  },
+  "helpFaqAssistantQuestion": "Què és l'assistent de la pestanya Xat?",
+  "@helpFaqAssistantQuestion": {
+    "description": "Ajuda: helpFaqAssistantQuestion."
+  },
+  "helpFaqAssistantAnswer": "És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».",
+  "@helpFaqAssistantAnswer": {
+    "description": "Ajuda: helpFaqAssistantAnswer."
+  },
+  "helpFaqCheckInQuestion": "Per què no puc fer check-in?",
+  "@helpFaqCheckInQuestion": {
+    "description": "Ajuda: helpFaqCheckInQuestion."
+  },
+  "helpFaqCheckInAnswer": "El check-in comprova que ets a l'esdeveniment. Has de ser a menys de {meters} m del lloc, des de {minutes} minuts abans que comenci fins a {minutes} minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d'un edifici, prova-ho a prop d'una finestra o a l'entrada.",
+  "@helpFaqCheckInAnswer": {
+    "description": "Ajuda: helpFaqCheckInAnswer.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqAchievementsQuestion": "Com aconsegueixo assoliments?",
+  "@helpFaqAchievementsQuestion": {
+    "description": "Ajuda: helpFaqAchievementsQuestion."
+  },
+  "helpFaqAchievementsAnswer": "Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.",
+  "@helpFaqAchievementsAnswer": {
+    "description": "Ajuda: helpFaqAchievementsAnswer."
+  },
+  "helpFaqLanguageQuestion": "Com canvio l'idioma?",
+  "@helpFaqLanguageQuestion": {
+    "description": "Ajuda: helpFaqLanguageQuestion."
+  },
+  "helpFaqLanguageAnswer": "A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l'idioma del dispositiu.",
+  "@helpFaqLanguageAnswer": {
+    "description": "Ajuda: helpFaqLanguageAnswer."
+  },
+  "helpFaqPasswordQuestion": "He oblidat la contrasenya",
+  "@helpFaqPasswordQuestion": {
+    "description": "Ajuda: helpFaqPasswordQuestion."
+  },
+  "helpFaqPasswordAnswer": "A la pantalla d'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d'enganxar a l'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.",
+  "@helpFaqPasswordAnswer": {
+    "description": "Ajuda: helpFaqPasswordAnswer."
+  },
+  "helpFaqNotificationsQuestion": "Com trio quines notificacions rebo?",
+  "@helpFaqNotificationsQuestion": {
+    "description": "Ajuda: helpFaqNotificationsQuestion."
+  },
+  "helpFaqNotificationsAnswer": "Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d'avís.",
+  "@helpFaqNotificationsAnswer": {
+    "description": "Ajuda: helpFaqNotificationsAnswer."
+  },
+  "helpFaqDeleteQuestion": "Com elimino el meu compte?",
+  "@helpFaqDeleteQuestion": {
+    "description": "Ajuda: helpFaqDeleteQuestion."
+  },
+  "helpFaqDeleteAnswer": "A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S'esborren el perfil i les teves dades, i no es pot desfer.",
+  "@helpFaqDeleteAnswer": {
+    "description": "Ajuda: helpFaqDeleteAnswer."
+  },
+  "helpFaqLocationQuestion": "L'app no troba la meva ubicació",
+  "@helpFaqLocationQuestion": {
+    "description": "Ajuda: helpFaqLocationQuestion."
+  },
+  "helpFaqLocationAnswer": "Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.",
+  "@helpFaqLocationAnswer": {
+    "description": "Ajuda: helpFaqLocationAnswer."
+  },
+  "helpFaqPushQuestion": "No em arriben les notificacions",
+  "@helpFaqPushQuestion": {
+    "description": "Ajuda: helpFaqPushQuestion."
+  },
+  "helpFaqPushAnswer": "De moment les notificacions només arriben a l'app d'Android, no a la versió web ni a l'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.",
+  "@helpFaqPushAnswer": {
+    "description": "Ajuda: helpFaqPushAnswer."
+  },
+  "helpFaqSlowQuestion": "L'app tarda a carregar",
+  "@helpFaqSlowQuestion": {
+    "description": "Ajuda: helpFaqSlowQuestion."
+  },
+  "helpFaqSlowAnswer": "Quan fa estona que ningú la fa servir, el servidor de Caliu s'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.",
+  "@helpFaqSlowAnswer": {
+    "description": "Ajuda: helpFaqSlowAnswer."
   }
 }
