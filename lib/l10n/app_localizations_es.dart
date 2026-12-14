@@ -3305,4 +3305,212 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get helpFaqSlowAnswer =>
       'Cuando hace rato que nadie la usa, el servidor de Caliu se duerme y la primera carga puede tardar hasta un minuto. Espera unos segundos y vuelve a probar.';
+
+  @override
+  String get helpGuidesTitle => 'Guías de uso';
+
+  @override
+  String get helpGuideFindTitle => 'Encontrar planes';
+
+  @override
+  String get helpGuideFindSubtitle => 'Búsqueda, filtros y mapa';
+
+  @override
+  String get helpGuideFindStep1Title => 'Busca en Inicio';
+
+  @override
+  String get helpGuideFindStep1Body =>
+      'Escribe una palabra, un lugar o un artista en el buscador de Inicio.';
+
+  @override
+  String get helpGuideFindStep2Title => 'Filtra los resultados';
+
+  @override
+  String get helpGuideFindStep2Body =>
+      'Toca «Filtrar» para elegir fechas, categorías o municipio.';
+
+  @override
+  String get helpGuideFindStep3Title => 'Mira el mapa';
+
+  @override
+  String get helpGuideFindStep3Body =>
+      'En Mapa ves los eventos a tu alrededor. Toca un marcador para ver su resumen.';
+
+  @override
+  String get helpGuideFindStep4Title => 'Abre la ficha';
+
+  @override
+  String get helpGuideFindStep4Body =>
+      'Toca un evento para ver su horario, lugar, precio y cómo llegar.';
+
+  @override
+  String get helpGuideSaveTitle => 'Guardar y compartir';
+
+  @override
+  String get helpGuideSaveSubtitle => 'Tus planes en Guardados';
+
+  @override
+  String get helpGuideSaveStep1Title => 'Guárdalo';
+
+  @override
+  String get helpGuideSaveStep1Body =>
+      'En la ficha, toca «Guardar». El evento queda en Perfil › Guardados.';
+
+  @override
+  String get helpGuideSaveStep2Title => 'Elige varios';
+
+  @override
+  String get helpGuideSaveStep2Body =>
+      'En Guardados, toca «Seleccionar» y marca los que quieras compartir.';
+
+  @override
+  String get helpGuideSaveStep3Title => 'Comparte el enlace';
+
+  @override
+  String get helpGuideSaveStep3Body =>
+      'Toca «Compartir» y envía el enlace por la app que quieras.';
+
+  @override
+  String get helpGuideSaveStep4Title => 'Quien lo recibe, lo ve';
+
+  @override
+  String get helpGuideSaveStep4Body =>
+      'El enlace se abre aunque la otra persona no tenga Caliu.';
+
+  @override
+  String get helpGuideGoingTitle => 'Iré y check-in';
+
+  @override
+  String get helpGuideGoingSubtitle => 'Confirma que vas y que has estado';
+
+  @override
+  String get helpGuideGoingStep1Title => 'Marca «Iré»';
+
+  @override
+  String get helpGuideGoingStep1Body =>
+      'En la ficha, toca «Iré». Recibirás recordatorios y podrás entrar en el chat.';
+
+  @override
+  String get helpGuideGoingStep2Title => 'Ve';
+
+  @override
+  String get helpGuideGoingStep2Body =>
+      'El día del evento, abre la ficha cuando estés allí.';
+
+  @override
+  String get helpGuideGoingStep3Title => 'Haz check-in';
+
+  @override
+  String helpGuideGoingStep3Body(int meters) {
+    return 'Toca «Hacer check-in» a menos de $meters m del lugar, con la ubicación activada.';
+  }
+
+  @override
+  String get helpGuideGoingStep4Title => 'Suma logros';
+
+  @override
+  String get helpGuideGoingStep4Body =>
+      'Cada check-in cuenta para tus logros y queda en el historial.';
+
+  @override
+  String get helpGuideChatTitle => 'Chat del evento';
+
+  @override
+  String get helpGuideChatSubtitle => 'Habla con quien va';
+
+  @override
+  String get helpGuideChatStep1Title => 'Apúntate';
+
+  @override
+  String get helpGuideChatStep1Body =>
+      'Marca «Iré» o haz check-in para poder entrar en el chat.';
+
+  @override
+  String get helpGuideChatStep2Title => 'Abre el chat';
+
+  @override
+  String get helpGuideChatStep2Body => 'En la ficha del evento, toca «Chat».';
+
+  @override
+  String get helpGuideChatStep3Title => 'Escribe';
+
+  @override
+  String get helpGuideChatStep3Body =>
+      'Envía tu mensaje: lo verá todo el que va.';
+
+  @override
+  String get helpGuideChatStep4Title => 'Borra si hace falta';
+
+  @override
+  String get helpGuideChatStep4Body =>
+      'Mantén pulsado un mensaje tuyo para eliminarlo.';
+
+  @override
+  String get helpGuideAssistantTitle => 'Asistente de planes';
+
+  @override
+  String get helpGuideAssistantSubtitle => 'Pide planes con tus palabras';
+
+  @override
+  String get helpGuideAssistantStep1Title => 'Dónde está';
+
+  @override
+  String get helpGuideAssistantStep1Body =>
+      'En la pestaña Chat de la barra inferior.';
+
+  @override
+  String get helpGuideAssistantStep2Title => 'Qué le puedes pedir';
+
+  @override
+  String get helpGuideAssistantStep2Body =>
+      'Planes por fecha, lugar o tema, como «conciertos gratis este fin de semana».';
+
+  @override
+  String get helpGuideAssistantStep3Title => 'Qué te responde';
+
+  @override
+  String get helpGuideAssistantStep3Body =>
+      'Te propone eventos de Caliu que puedes abrir directamente.';
+
+  @override
+  String get helpGuideAssistantStep4Title => 'Historial';
+
+  @override
+  String get helpGuideAssistantStep4Body =>
+      'Las conversaciones se guardan en el historial de conversaciones para que las puedas volver a consultar.';
+
+  @override
+  String get helpGuideAchievementsTitle => 'Logros';
+
+  @override
+  String get helpGuideAchievementsSubtitle =>
+      'Premios por tu actividad cultural';
+
+  @override
+  String get helpGuideAchievementsStep1Title => 'Qué son';
+
+  @override
+  String get helpGuideAchievementsStep1Body =>
+      'Insignias que ganas al llegar a objetivos, como ir a tu primer evento.';
+
+  @override
+  String get helpGuideAchievementsStep2Title => 'Cómo avanzan';
+
+  @override
+  String get helpGuideAchievementsStep2Body =>
+      'Cuentan los check-ins, los eventos guardados y las personas que sigues.';
+
+  @override
+  String get helpGuideAchievementsStep3Title => 'Dónde los ves';
+
+  @override
+  String get helpGuideAchievementsStep3Body =>
+      'En Perfil › Cuenta › Logros, con el progreso de cada uno.';
+
+  @override
+  String get helpGuideAchievementsStep4Title => 'Cuando ganas uno';
+
+  @override
+  String get helpGuideAchievementsStep4Body =>
+      'La app te lo enseña en el momento, justo después del check-in.';
 }

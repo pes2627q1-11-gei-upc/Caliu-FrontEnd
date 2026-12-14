@@ -3268,4 +3268,212 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpFaqSlowAnswer =>
       'When nobody has used it for a while, Caliu\'s server goes to sleep and the first load can take up to a minute. Wait a few seconds and try again.';
+
+  @override
+  String get helpGuidesTitle => 'How-to guides';
+
+  @override
+  String get helpGuideFindTitle => 'Finding plans';
+
+  @override
+  String get helpGuideFindSubtitle => 'Search, filters and map';
+
+  @override
+  String get helpGuideFindStep1Title => 'Search on Home';
+
+  @override
+  String get helpGuideFindStep1Body =>
+      'Type a word, a place or an artist in the Home search bar.';
+
+  @override
+  String get helpGuideFindStep2Title => 'Filter the results';
+
+  @override
+  String get helpGuideFindStep2Body =>
+      'Tap «Filter» to choose dates, categories or town.';
+
+  @override
+  String get helpGuideFindStep3Title => 'Check the map';
+
+  @override
+  String get helpGuideFindStep3Body =>
+      'Map shows the events around you. Tap a marker to see a summary.';
+
+  @override
+  String get helpGuideFindStep4Title => 'Open the event';
+
+  @override
+  String get helpGuideFindStep4Body =>
+      'Tap an event to see its times, place, price and how to get there.';
+
+  @override
+  String get helpGuideSaveTitle => 'Saving and sharing';
+
+  @override
+  String get helpGuideSaveSubtitle => 'Your plans in Saved';
+
+  @override
+  String get helpGuideSaveStep1Title => 'Save it';
+
+  @override
+  String get helpGuideSaveStep1Body =>
+      'On the event page, tap «Save». It goes to Profile › Saved.';
+
+  @override
+  String get helpGuideSaveStep2Title => 'Pick a few';
+
+  @override
+  String get helpGuideSaveStep2Body =>
+      'In Saved, tap «Select» and tick the ones you want to share.';
+
+  @override
+  String get helpGuideSaveStep3Title => 'Share the link';
+
+  @override
+  String get helpGuideSaveStep3Body =>
+      'Tap «Share» and send the link with any app.';
+
+  @override
+  String get helpGuideSaveStep4Title => 'Anyone can open it';
+
+  @override
+  String get helpGuideSaveStep4Body =>
+      'The link works even if the other person doesn\'t have Caliu.';
+
+  @override
+  String get helpGuideGoingTitle => 'Going and check-in';
+
+  @override
+  String get helpGuideGoingSubtitle => 'Say you\'re going and that you went';
+
+  @override
+  String get helpGuideGoingStep1Title => 'Tap «I\'m going»';
+
+  @override
+  String get helpGuideGoingStep1Body =>
+      'On the event page, tap «I\'m going». You\'ll get reminders and can join the chat.';
+
+  @override
+  String get helpGuideGoingStep2Title => 'Go there';
+
+  @override
+  String get helpGuideGoingStep2Body =>
+      'On the day, open the event page once you are there.';
+
+  @override
+  String get helpGuideGoingStep3Title => 'Check in';
+
+  @override
+  String helpGuideGoingStep3Body(int meters) {
+    return 'Tap «Check in» less than $meters m from the place, with location turned on.';
+  }
+
+  @override
+  String get helpGuideGoingStep4Title => 'Earn achievements';
+
+  @override
+  String get helpGuideGoingStep4Body =>
+      'Each check-in counts towards your achievements and stays in your history.';
+
+  @override
+  String get helpGuideChatTitle => 'Event chat';
+
+  @override
+  String get helpGuideChatSubtitle => 'Talk to people who are going';
+
+  @override
+  String get helpGuideChatStep1Title => 'Sign up';
+
+  @override
+  String get helpGuideChatStep1Body =>
+      'Tap «I\'m going» or check in to be able to join the chat.';
+
+  @override
+  String get helpGuideChatStep2Title => 'Open the chat';
+
+  @override
+  String get helpGuideChatStep2Body => 'On the event page, tap «Chat».';
+
+  @override
+  String get helpGuideChatStep3Title => 'Write';
+
+  @override
+  String get helpGuideChatStep3Body =>
+      'Send your message: everyone going will see it.';
+
+  @override
+  String get helpGuideChatStep4Title => 'Delete if needed';
+
+  @override
+  String get helpGuideChatStep4Body =>
+      'Long-press one of your messages to delete it.';
+
+  @override
+  String get helpGuideAssistantTitle => 'Plan assistant';
+
+  @override
+  String get helpGuideAssistantSubtitle => 'Ask for plans in your own words';
+
+  @override
+  String get helpGuideAssistantStep1Title => 'Where it is';
+
+  @override
+  String get helpGuideAssistantStep1Body =>
+      'In the Chat tab of the bottom bar.';
+
+  @override
+  String get helpGuideAssistantStep2Title => 'What to ask';
+
+  @override
+  String get helpGuideAssistantStep2Body =>
+      'Plans by date, place or topic, like «free concerts this weekend».';
+
+  @override
+  String get helpGuideAssistantStep3Title => 'What it answers';
+
+  @override
+  String get helpGuideAssistantStep3Body =>
+      'It suggests Caliu events you can open directly.';
+
+  @override
+  String get helpGuideAssistantStep4Title => 'History';
+
+  @override
+  String get helpGuideAssistantStep4Body =>
+      'Conversations are kept in the conversation history so you can look at them again.';
+
+  @override
+  String get helpGuideAchievementsTitle => 'Achievements';
+
+  @override
+  String get helpGuideAchievementsSubtitle =>
+      'Rewards for your cultural activity';
+
+  @override
+  String get helpGuideAchievementsStep1Title => 'What they are';
+
+  @override
+  String get helpGuideAchievementsStep1Body =>
+      'Badges you earn by reaching goals, like going to your first event.';
+
+  @override
+  String get helpGuideAchievementsStep2Title => 'How they progress';
+
+  @override
+  String get helpGuideAchievementsStep2Body =>
+      'Check-ins, saved events and people you follow all count.';
+
+  @override
+  String get helpGuideAchievementsStep3Title => 'Where to see them';
+
+  @override
+  String get helpGuideAchievementsStep3Body =>
+      'In Profile › Account › Achievements, with your progress on each.';
+
+  @override
+  String get helpGuideAchievementsStep4Title => 'When you earn one';
+
+  @override
+  String get helpGuideAchievementsStep4Body =>
+      'The app shows it to you right away, just after the check-in.';
 }

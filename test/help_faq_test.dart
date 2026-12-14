@@ -123,6 +123,7 @@ void main() {
   group('HelpSection', () {
     test('fromName reconeix les seccions i rebutja la resta', () {
       expect(HelpSection.fromName('faqs'), HelpSection.faqs);
+      expect(HelpSection.fromName('guides'), HelpSection.guides);
       expect(HelpSection.fromName('no-existeix'), isNull);
       expect(HelpSection.fromName(null), isNull);
     });

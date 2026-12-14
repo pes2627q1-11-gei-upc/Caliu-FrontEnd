@@ -5354,6 +5354,372 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Quan fa estona que ningú la fa servir, el servidor de Caliu s\'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.'**
   String get helpFaqSlowAnswer;
+
+  /// Ajuda, guies d'ús: helpGuidesTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guies d\'ús'**
+  String get helpGuidesTitle;
+
+  /// Ajuda, guies d'ús: helpGuideFindTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Trobar plans'**
+  String get helpGuideFindTitle;
+
+  /// Ajuda, guies d'ús: helpGuideFindSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca, filtres i mapa'**
+  String get helpGuideFindSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Busca a Inici'**
+  String get helpGuideFindStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu una paraula, un lloc o un artista al cercador d\'Inici.'**
+  String get helpGuideFindStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtra els resultats'**
+  String get helpGuideFindStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Filtrar» per triar dates, categories o municipi.'**
+  String get helpGuideFindStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mira el mapa'**
+  String get helpGuideFindStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Mapa veus els esdeveniments al teu voltant. Toca un marcador per veure\'n el resum.'**
+  String get helpGuideFindStep3Body;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Obre la fitxa'**
+  String get helpGuideFindStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideFindStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca un esdeveniment per veure\'n l\'horari, el lloc, el preu i com arribar-hi.'**
+  String get helpGuideFindStep4Body;
+
+  /// Ajuda, guies d'ús: helpGuideSaveTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guardar i compartir'**
+  String get helpGuideSaveTitle;
+
+  /// Ajuda, guies d'ús: helpGuideSaveSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Els teus plans a Guardats'**
+  String get helpGuideSaveSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa\'l'**
+  String get helpGuideSaveStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa, toca «Desar». L\'esdeveniment queda a Perfil › Guardats.'**
+  String get helpGuideSaveStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria\'n uns quants'**
+  String get helpGuideSaveStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Guardats, toca «Selecciona» i marca els que vulguis compartir.'**
+  String get helpGuideSaveStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Comparteix l\'enllaç'**
+  String get helpGuideSaveStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Comparteix» i envia l\'enllaç per l\'app que vulguis.'**
+  String get helpGuideSaveStep3Body;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Qui el rep, el veu'**
+  String get helpGuideSaveStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideSaveStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'enllaç s\'obre encara que l\'altra persona no tingui Caliu.'**
+  String get helpGuideSaveStep4Body;
+
+  /// Ajuda, guies d'ús: helpGuideGoingTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré i check-in'**
+  String get helpGuideGoingTitle;
+
+  /// Ajuda, guies d'ús: helpGuideGoingSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Confirma que hi vas i que hi has estat'**
+  String get helpGuideGoingSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré»'**
+  String get helpGuideGoingStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa, toca «Hi aniré». Rebràs recordatoris i podràs entrar al xat.'**
+  String get helpGuideGoingStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ves-hi'**
+  String get helpGuideGoingStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'El dia de l\'esdeveniment, obre la fitxa quan hi siguis.'**
+  String get helpGuideGoingStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fes check-in'**
+  String get helpGuideGoingStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Fer check-in» a menys de {meters} m del lloc, amb la ubicació activada.'**
+  String helpGuideGoingStep3Body(int meters);
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Suma assoliments'**
+  String get helpGuideGoingStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideGoingStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cada check-in compta per als teus assoliments i queda a l\'historial.'**
+  String get helpGuideGoingStep4Body;
+
+  /// Ajuda, guies d'ús: helpGuideChatTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat de l\'esdeveniment'**
+  String get helpGuideChatTitle;
+
+  /// Ajuda, guies d'ús: helpGuideChatSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Parla amb qui hi va'**
+  String get helpGuideChatSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Apunta-t\'hi'**
+  String get helpGuideChatStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré» o fes check-in per poder entrar al xat.'**
+  String get helpGuideChatStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Obre el xat'**
+  String get helpGuideChatStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa de l\'esdeveniment, toca «Xat».'**
+  String get helpGuideChatStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu'**
+  String get helpGuideChatStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Envia el teu missatge: el veurà tothom qui hi va.'**
+  String get helpGuideChatStep3Body;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborra si cal'**
+  String get helpGuideChatStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideChatStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mantén premut un missatge teu per eliminar-lo.'**
+  String get helpGuideChatStep4Body;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistent de plans'**
+  String get helpGuideAssistantTitle;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Demana plans amb les teves paraules'**
+  String get helpGuideAssistantSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'On és'**
+  String get helpGuideAssistantStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A la pestanya Xat de la barra inferior.'**
+  String get helpGuideAssistantStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què li pots demanar'**
+  String get helpGuideAssistantStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Plans per data, lloc o tema, com «concerts gratuïts aquest cap de setmana».'**
+  String get helpGuideAssistantStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què et respon'**
+  String get helpGuideAssistantStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Et proposa esdeveniments de Caliu que pots obrir directament.'**
+  String get helpGuideAssistantStep3Body;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial'**
+  String get helpGuideAssistantStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideAssistantStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les converses es guarden a l\'historial de converses perquè les puguis tornar a consultar.'**
+  String get helpGuideAssistantStep4Body;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliments'**
+  String get helpGuideAchievementsTitle;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsSubtitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Premis per la teva activitat cultural'**
+  String get helpGuideAchievementsSubtitle;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep1Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Què són'**
+  String get helpGuideAchievementsStep1Title;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep1Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Insígnies que guanyes en arribar a objectius, com anar al teu primer esdeveniment.'**
+  String get helpGuideAchievementsStep1Body;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep2Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com avancen'**
+  String get helpGuideAchievementsStep2Title;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep2Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'Compten els check-ins, els esdeveniments guardats i les persones que segueixes.'**
+  String get helpGuideAchievementsStep2Body;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep3Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'On els veus'**
+  String get helpGuideAchievementsStep3Title;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep3Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'A Perfil › Compte › Assoliments, amb el progrés de cadascun.'**
+  String get helpGuideAchievementsStep3Body;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep4Title.
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan en guanyes un'**
+  String get helpGuideAchievementsStep4Title;
+
+  /// Ajuda, guies d'ús: helpGuideAchievementsStep4Body.
+  ///
+  /// In ca, this message translates to:
+  /// **'L\'app te l\'ensenya en el moment, just després del check-in.'**
+  String get helpGuideAchievementsStep4Body;
 }
 
 class _AppLocalizationsDelegate

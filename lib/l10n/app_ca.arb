@@ -4086,5 +4086,254 @@
   "helpFaqSlowAnswer": "Quan fa estona que ningú la fa servir, el servidor de Caliu s'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.",
   "@helpFaqSlowAnswer": {
     "description": "Ajuda: helpFaqSlowAnswer."
+  },
+  "helpGuidesTitle": "Guies d'ús",
+  "@helpGuidesTitle": {
+    "description": "Ajuda, guies d'ús: helpGuidesTitle."
+  },
+  "helpGuideFindTitle": "Trobar plans",
+  "@helpGuideFindTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideFindTitle."
+  },
+  "helpGuideFindSubtitle": "Cerca, filtres i mapa",
+  "@helpGuideFindSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideFindSubtitle."
+  },
+  "helpGuideFindStep1Title": "Busca a Inici",
+  "@helpGuideFindStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep1Title."
+  },
+  "helpGuideFindStep1Body": "Escriu una paraula, un lloc o un artista al cercador d'Inici.",
+  "@helpGuideFindStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep1Body."
+  },
+  "helpGuideFindStep2Title": "Filtra els resultats",
+  "@helpGuideFindStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep2Title."
+  },
+  "helpGuideFindStep2Body": "Toca «Filtrar» per triar dates, categories o municipi.",
+  "@helpGuideFindStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep2Body."
+  },
+  "helpGuideFindStep3Title": "Mira el mapa",
+  "@helpGuideFindStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep3Title."
+  },
+  "helpGuideFindStep3Body": "A Mapa veus els esdeveniments al teu voltant. Toca un marcador per veure'n el resum.",
+  "@helpGuideFindStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep3Body."
+  },
+  "helpGuideFindStep4Title": "Obre la fitxa",
+  "@helpGuideFindStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep4Title."
+  },
+  "helpGuideFindStep4Body": "Toca un esdeveniment per veure'n l'horari, el lloc, el preu i com arribar-hi.",
+  "@helpGuideFindStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideFindStep4Body."
+  },
+  "helpGuideSaveTitle": "Guardar i compartir",
+  "@helpGuideSaveTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveTitle."
+  },
+  "helpGuideSaveSubtitle": "Els teus plans a Guardats",
+  "@helpGuideSaveSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveSubtitle."
+  },
+  "helpGuideSaveStep1Title": "Desa'l",
+  "@helpGuideSaveStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep1Title."
+  },
+  "helpGuideSaveStep1Body": "A la fitxa, toca «Desar». L'esdeveniment queda a Perfil › Guardats.",
+  "@helpGuideSaveStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep1Body."
+  },
+  "helpGuideSaveStep2Title": "Tria'n uns quants",
+  "@helpGuideSaveStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep2Title."
+  },
+  "helpGuideSaveStep2Body": "A Guardats, toca «Selecciona» i marca els que vulguis compartir.",
+  "@helpGuideSaveStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep2Body."
+  },
+  "helpGuideSaveStep3Title": "Comparteix l'enllaç",
+  "@helpGuideSaveStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep3Title."
+  },
+  "helpGuideSaveStep3Body": "Toca «Comparteix» i envia l'enllaç per l'app que vulguis.",
+  "@helpGuideSaveStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep3Body."
+  },
+  "helpGuideSaveStep4Title": "Qui el rep, el veu",
+  "@helpGuideSaveStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep4Title."
+  },
+  "helpGuideSaveStep4Body": "L'enllaç s'obre encara que l'altra persona no tingui Caliu.",
+  "@helpGuideSaveStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideSaveStep4Body."
+  },
+  "helpGuideGoingTitle": "Hi aniré i check-in",
+  "@helpGuideGoingTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingTitle."
+  },
+  "helpGuideGoingSubtitle": "Confirma que hi vas i que hi has estat",
+  "@helpGuideGoingSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingSubtitle."
+  },
+  "helpGuideGoingStep1Title": "Marca «Hi aniré»",
+  "@helpGuideGoingStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep1Title."
+  },
+  "helpGuideGoingStep1Body": "A la fitxa, toca «Hi aniré». Rebràs recordatoris i podràs entrar al xat.",
+  "@helpGuideGoingStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep1Body."
+  },
+  "helpGuideGoingStep2Title": "Ves-hi",
+  "@helpGuideGoingStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep2Title."
+  },
+  "helpGuideGoingStep2Body": "El dia de l'esdeveniment, obre la fitxa quan hi siguis.",
+  "@helpGuideGoingStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep2Body."
+  },
+  "helpGuideGoingStep3Title": "Fes check-in",
+  "@helpGuideGoingStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep3Title."
+  },
+  "helpGuideGoingStep3Body": "Toca «Fer check-in» a menys de {meters} m del lloc, amb la ubicació activada.",
+  "@helpGuideGoingStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep3Body.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpGuideGoingStep4Title": "Suma assoliments",
+  "@helpGuideGoingStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep4Title."
+  },
+  "helpGuideGoingStep4Body": "Cada check-in compta per als teus assoliments i queda a l'historial.",
+  "@helpGuideGoingStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideGoingStep4Body."
+  },
+  "helpGuideChatTitle": "Xat de l'esdeveniment",
+  "@helpGuideChatTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideChatTitle."
+  },
+  "helpGuideChatSubtitle": "Parla amb qui hi va",
+  "@helpGuideChatSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideChatSubtitle."
+  },
+  "helpGuideChatStep1Title": "Apunta-t'hi",
+  "@helpGuideChatStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep1Title."
+  },
+  "helpGuideChatStep1Body": "Marca «Hi aniré» o fes check-in per poder entrar al xat.",
+  "@helpGuideChatStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep1Body."
+  },
+  "helpGuideChatStep2Title": "Obre el xat",
+  "@helpGuideChatStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep2Title."
+  },
+  "helpGuideChatStep2Body": "A la fitxa de l'esdeveniment, toca «Xat».",
+  "@helpGuideChatStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep2Body."
+  },
+  "helpGuideChatStep3Title": "Escriu",
+  "@helpGuideChatStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep3Title."
+  },
+  "helpGuideChatStep3Body": "Envia el teu missatge: el veurà tothom qui hi va.",
+  "@helpGuideChatStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep3Body."
+  },
+  "helpGuideChatStep4Title": "Esborra si cal",
+  "@helpGuideChatStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep4Title."
+  },
+  "helpGuideChatStep4Body": "Mantén premut un missatge teu per eliminar-lo.",
+  "@helpGuideChatStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideChatStep4Body."
+  },
+  "helpGuideAssistantTitle": "Assistent de plans",
+  "@helpGuideAssistantTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantTitle."
+  },
+  "helpGuideAssistantSubtitle": "Demana plans amb les teves paraules",
+  "@helpGuideAssistantSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantSubtitle."
+  },
+  "helpGuideAssistantStep1Title": "On és",
+  "@helpGuideAssistantStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep1Title."
+  },
+  "helpGuideAssistantStep1Body": "A la pestanya Xat de la barra inferior.",
+  "@helpGuideAssistantStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep1Body."
+  },
+  "helpGuideAssistantStep2Title": "Què li pots demanar",
+  "@helpGuideAssistantStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep2Title."
+  },
+  "helpGuideAssistantStep2Body": "Plans per data, lloc o tema, com «concerts gratuïts aquest cap de setmana».",
+  "@helpGuideAssistantStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep2Body."
+  },
+  "helpGuideAssistantStep3Title": "Què et respon",
+  "@helpGuideAssistantStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep3Title."
+  },
+  "helpGuideAssistantStep3Body": "Et proposa esdeveniments de Caliu que pots obrir directament.",
+  "@helpGuideAssistantStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep3Body."
+  },
+  "helpGuideAssistantStep4Title": "Historial",
+  "@helpGuideAssistantStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep4Title."
+  },
+  "helpGuideAssistantStep4Body": "Les converses es guarden a l'historial de converses perquè les puguis tornar a consultar.",
+  "@helpGuideAssistantStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAssistantStep4Body."
+  },
+  "helpGuideAchievementsTitle": "Assoliments",
+  "@helpGuideAchievementsTitle": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsTitle."
+  },
+  "helpGuideAchievementsSubtitle": "Premis per la teva activitat cultural",
+  "@helpGuideAchievementsSubtitle": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsSubtitle."
+  },
+  "helpGuideAchievementsStep1Title": "Què són",
+  "@helpGuideAchievementsStep1Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep1Title."
+  },
+  "helpGuideAchievementsStep1Body": "Insígnies que guanyes en arribar a objectius, com anar al teu primer esdeveniment.",
+  "@helpGuideAchievementsStep1Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep1Body."
+  },
+  "helpGuideAchievementsStep2Title": "Com avancen",
+  "@helpGuideAchievementsStep2Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep2Title."
+  },
+  "helpGuideAchievementsStep2Body": "Compten els check-ins, els esdeveniments guardats i les persones que segueixes.",
+  "@helpGuideAchievementsStep2Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep2Body."
+  },
+  "helpGuideAchievementsStep3Title": "On els veus",
+  "@helpGuideAchievementsStep3Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep3Title."
+  },
+  "helpGuideAchievementsStep3Body": "A Perfil › Compte › Assoliments, amb el progrés de cadascun.",
+  "@helpGuideAchievementsStep3Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep3Body."
+  },
+  "helpGuideAchievementsStep4Title": "Quan en guanyes un",
+  "@helpGuideAchievementsStep4Title": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep4Title."
+  },
+  "helpGuideAchievementsStep4Body": "L'app te l'ensenya en el moment, just després del check-in.",
+  "@helpGuideAchievementsStep4Body": {
+    "description": "Ajuda, guies d'ús: helpGuideAchievementsStep4Body."
   }
 }

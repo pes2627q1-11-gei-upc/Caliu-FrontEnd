@@ -3318,4 +3318,214 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get helpFaqSlowAnswer =>
       'Quan fa estona que ningú la fa servir, el servidor de Caliu s\'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.';
+
+  @override
+  String get helpGuidesTitle => 'Guies d\'ús';
+
+  @override
+  String get helpGuideFindTitle => 'Trobar plans';
+
+  @override
+  String get helpGuideFindSubtitle => 'Cerca, filtres i mapa';
+
+  @override
+  String get helpGuideFindStep1Title => 'Busca a Inici';
+
+  @override
+  String get helpGuideFindStep1Body =>
+      'Escriu una paraula, un lloc o un artista al cercador d\'Inici.';
+
+  @override
+  String get helpGuideFindStep2Title => 'Filtra els resultats';
+
+  @override
+  String get helpGuideFindStep2Body =>
+      'Toca «Filtrar» per triar dates, categories o municipi.';
+
+  @override
+  String get helpGuideFindStep3Title => 'Mira el mapa';
+
+  @override
+  String get helpGuideFindStep3Body =>
+      'A Mapa veus els esdeveniments al teu voltant. Toca un marcador per veure\'n el resum.';
+
+  @override
+  String get helpGuideFindStep4Title => 'Obre la fitxa';
+
+  @override
+  String get helpGuideFindStep4Body =>
+      'Toca un esdeveniment per veure\'n l\'horari, el lloc, el preu i com arribar-hi.';
+
+  @override
+  String get helpGuideSaveTitle => 'Guardar i compartir';
+
+  @override
+  String get helpGuideSaveSubtitle => 'Els teus plans a Guardats';
+
+  @override
+  String get helpGuideSaveStep1Title => 'Desa\'l';
+
+  @override
+  String get helpGuideSaveStep1Body =>
+      'A la fitxa, toca «Desar». L\'esdeveniment queda a Perfil › Guardats.';
+
+  @override
+  String get helpGuideSaveStep2Title => 'Tria\'n uns quants';
+
+  @override
+  String get helpGuideSaveStep2Body =>
+      'A Guardats, toca «Selecciona» i marca els que vulguis compartir.';
+
+  @override
+  String get helpGuideSaveStep3Title => 'Comparteix l\'enllaç';
+
+  @override
+  String get helpGuideSaveStep3Body =>
+      'Toca «Comparteix» i envia l\'enllaç per l\'app que vulguis.';
+
+  @override
+  String get helpGuideSaveStep4Title => 'Qui el rep, el veu';
+
+  @override
+  String get helpGuideSaveStep4Body =>
+      'L\'enllaç s\'obre encara que l\'altra persona no tingui Caliu.';
+
+  @override
+  String get helpGuideGoingTitle => 'Hi aniré i check-in';
+
+  @override
+  String get helpGuideGoingSubtitle => 'Confirma que hi vas i que hi has estat';
+
+  @override
+  String get helpGuideGoingStep1Title => 'Marca «Hi aniré»';
+
+  @override
+  String get helpGuideGoingStep1Body =>
+      'A la fitxa, toca «Hi aniré». Rebràs recordatoris i podràs entrar al xat.';
+
+  @override
+  String get helpGuideGoingStep2Title => 'Ves-hi';
+
+  @override
+  String get helpGuideGoingStep2Body =>
+      'El dia de l\'esdeveniment, obre la fitxa quan hi siguis.';
+
+  @override
+  String get helpGuideGoingStep3Title => 'Fes check-in';
+
+  @override
+  String helpGuideGoingStep3Body(int meters) {
+    return 'Toca «Fer check-in» a menys de $meters m del lloc, amb la ubicació activada.';
+  }
+
+  @override
+  String get helpGuideGoingStep4Title => 'Suma assoliments';
+
+  @override
+  String get helpGuideGoingStep4Body =>
+      'Cada check-in compta per als teus assoliments i queda a l\'historial.';
+
+  @override
+  String get helpGuideChatTitle => 'Xat de l\'esdeveniment';
+
+  @override
+  String get helpGuideChatSubtitle => 'Parla amb qui hi va';
+
+  @override
+  String get helpGuideChatStep1Title => 'Apunta-t\'hi';
+
+  @override
+  String get helpGuideChatStep1Body =>
+      'Marca «Hi aniré» o fes check-in per poder entrar al xat.';
+
+  @override
+  String get helpGuideChatStep2Title => 'Obre el xat';
+
+  @override
+  String get helpGuideChatStep2Body =>
+      'A la fitxa de l\'esdeveniment, toca «Xat».';
+
+  @override
+  String get helpGuideChatStep3Title => 'Escriu';
+
+  @override
+  String get helpGuideChatStep3Body =>
+      'Envia el teu missatge: el veurà tothom qui hi va.';
+
+  @override
+  String get helpGuideChatStep4Title => 'Esborra si cal';
+
+  @override
+  String get helpGuideChatStep4Body =>
+      'Mantén premut un missatge teu per eliminar-lo.';
+
+  @override
+  String get helpGuideAssistantTitle => 'Assistent de plans';
+
+  @override
+  String get helpGuideAssistantSubtitle =>
+      'Demana plans amb les teves paraules';
+
+  @override
+  String get helpGuideAssistantStep1Title => 'On és';
+
+  @override
+  String get helpGuideAssistantStep1Body =>
+      'A la pestanya Xat de la barra inferior.';
+
+  @override
+  String get helpGuideAssistantStep2Title => 'Què li pots demanar';
+
+  @override
+  String get helpGuideAssistantStep2Body =>
+      'Plans per data, lloc o tema, com «concerts gratuïts aquest cap de setmana».';
+
+  @override
+  String get helpGuideAssistantStep3Title => 'Què et respon';
+
+  @override
+  String get helpGuideAssistantStep3Body =>
+      'Et proposa esdeveniments de Caliu que pots obrir directament.';
+
+  @override
+  String get helpGuideAssistantStep4Title => 'Historial';
+
+  @override
+  String get helpGuideAssistantStep4Body =>
+      'Les converses es guarden a l\'historial de converses perquè les puguis tornar a consultar.';
+
+  @override
+  String get helpGuideAchievementsTitle => 'Assoliments';
+
+  @override
+  String get helpGuideAchievementsSubtitle =>
+      'Premis per la teva activitat cultural';
+
+  @override
+  String get helpGuideAchievementsStep1Title => 'Què són';
+
+  @override
+  String get helpGuideAchievementsStep1Body =>
+      'Insígnies que guanyes en arribar a objectius, com anar al teu primer esdeveniment.';
+
+  @override
+  String get helpGuideAchievementsStep2Title => 'Com avancen';
+
+  @override
+  String get helpGuideAchievementsStep2Body =>
+      'Compten els check-ins, els esdeveniments guardats i les persones que segueixes.';
+
+  @override
+  String get helpGuideAchievementsStep3Title => 'On els veus';
+
+  @override
+  String get helpGuideAchievementsStep3Body =>
+      'A Perfil › Compte › Assoliments, amb el progrés de cadascun.';
+
+  @override
+  String get helpGuideAchievementsStep4Title => 'Quan en guanyes un';
+
+  @override
+  String get helpGuideAchievementsStep4Body =>
+      'L\'app te l\'ensenya en el moment, just després del check-in.';
 }
