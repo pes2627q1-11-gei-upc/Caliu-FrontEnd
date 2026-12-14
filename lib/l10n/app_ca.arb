@@ -3382,6 +3382,10 @@
   "@mobilitySource": {
     "description": "Text de la interfície: mobilitySource."
   },
+  "mobilityOutOfArea": "Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) de moment només estan disponibles per als esdeveniments de Barcelona.",
+  "@mobilityOutOfArea": {
+    "description": "Fitxa: explica que la mobilitat només és disponible a Barcelona."
+  },
   "mobilityBikeStation": "Estació de bici",
   "@mobilityBikeStation": {
     "description": "Text de la interfície: mobilityBikeStation."

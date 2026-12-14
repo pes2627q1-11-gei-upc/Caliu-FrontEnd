@@ -536,10 +536,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ],
                           // Com arribar-hi (WayGo): s'amaga sola si no hi ha
-                          // dades o si WayGo falla.
+                          // dades o si WayGo falla; fora de Barcelona ho explica.
                           if (event.hasLocation)
                             EventMobilitySection(
                               eventId: event.id,
+                              municipality: event.municipality,
                               api: widget.mobilityApi,
                             ),
                           if (event.url != null &&

@@ -4503,6 +4503,12 @@ abstract class AppLocalizations {
   /// **'Dades de mobilitat de WayGo'**
   String get mobilitySource;
 
+  /// Fitxa: explica que la mobilitat només és disponible a Barcelona.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) de moment només estan disponibles per als esdeveniments de Barcelona.'**
+  String get mobilityOutOfArea;
+
   /// Text de la interfície: mobilityBikeStation.
   ///
   /// In ca, this message translates to:

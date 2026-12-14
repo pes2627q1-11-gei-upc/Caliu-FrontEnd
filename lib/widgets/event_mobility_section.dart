@@ -12,10 +12,21 @@ import '../theme/caliu_colors.dart';
 /// Demana la mobilitat sostenible propera (WayGo, a través del backend). Mentre
 /// carrega, si WayGo falla o si no hi ha cap punt, no ocupa espai: la resta de
 /// la fitxa funciona igual (RNF-08).
+///
+/// Fora de Barcelona no es demana res: el servei només hi és disponible, i la
+/// fitxa ho explica perquè l'usuari no es pensi que falta alguna cosa.
 class EventMobilitySection extends StatefulWidget {
-  const EventMobilitySection({super.key, required this.eventId, this.api});
+  const EventMobilitySection({
+    super.key,
+    required this.eventId,
+    this.municipality,
+    this.api,
+  });
 
   final String eventId;
+
+  /// Municipi de l'esdeveniment, per saber si és dins la zona de WayGo.
+  final String? municipality;
 
   /// Per defecte, [EventMobilityApi] contra el backend configurat.
   final EventMobilityApi? api;
@@ -27,6 +38,8 @@ class EventMobilitySection extends StatefulWidget {
 class _EventMobilitySectionState extends State<EventMobilitySection> {
   EventMobility? _mobility;
 
+  bool get _inArea => isMobilityArea(widget.municipality);
+
   @override
   void initState() {
     super.initState();
@@ -36,13 +49,15 @@ class _EventMobilitySectionState extends State<EventMobilitySection> {
   @override
   void didUpdateWidget(EventMobilitySection oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.eventId != widget.eventId) {
+    if (oldWidget.eventId != widget.eventId ||
+        oldWidget.municipality != widget.municipality) {
       _mobility = null;
       _load();
     }
   }
 
   Future<void> _load() async {
+    if (!_inArea) return;
     final eventId = widget.eventId;
     final mobility = await (widget.api ?? EventMobilityApi()).fetchForEvent(
       eventId,
@@ -53,9 +68,27 @@ class _EventMobilitySectionState extends State<EventMobilitySection> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    if (!_inArea) {
+      return Padding(
+        key: const ValueKey('event-mobility-out-of-area'),
+        padding: const EdgeInsets.only(top: 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _MobilityHeading(strings.mobilityTitle),
+            const SizedBox(height: 10),
+            _MobilityLine(
+              icon: Icons.info_outline,
+              text: strings.mobilityOutOfArea,
+            ),
+          ],
+        ),
+      );
+    }
+
     final mobility = _mobility;
     if (mobility == null) return const SizedBox.shrink();
-    final strings = AppLocalizations.of(context);
 
     return Padding(
       key: const ValueKey('event-mobility-section'),
@@ -63,35 +96,10 @@ class _EventMobilitySectionState extends State<EventMobilitySection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            strings.mobilityTitle,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: CaliuColors.maroon,
-            ),
-          ),
+          _MobilityHeading(strings.mobilityTitle),
           const SizedBox(height: 10),
           for (final line in mobilitySummaryLines(strings, mobility))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                children: [
-                  Icon(line.icon, size: 18, color: CaliuColors.textMuted),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      line.text,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: CaliuColors.textMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _MobilityLine(icon: line.icon, text: line.text),
           const SizedBox(height: 6),
           SizedBox(
             width: double.infinity,
@@ -115,6 +123,65 @@ class _EventMobilitySectionState extends State<EventMobilitySection> {
     );
   }
 }
+
+/// Títol «COM ARRIBAR-HI» de la secció.
+class _MobilityHeading extends StatelessWidget {
+  const _MobilityHeading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.8,
+        color: CaliuColors.maroon,
+      ),
+    );
+  }
+}
+
+/// Línia de text amb icona, amb l'estil del resum de la fitxa.
+class _MobilityLine extends StatelessWidget {
+  const _MobilityLine({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: CaliuColors.textMuted),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 14,
+                color: CaliuColors.textMuted,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Municipis on WayGo ofereix mobilitat (el mateix abast que el backend).
+const mobilityMunicipalities = {'barcelona'};
+
+/// Si l'esdeveniment és dins la zona on hi ha dades de mobilitat. Compara sense
+/// majúscules ni espais, com el backend.
+bool isMobilityArea(String? municipality) =>
+    mobilityMunicipalities.contains((municipality ?? '').trim().toLowerCase());
 
 /// Una línia del resum de la fitxa, amb la seva icona.
 typedef MobilitySummaryLine = ({IconData icon, String text});

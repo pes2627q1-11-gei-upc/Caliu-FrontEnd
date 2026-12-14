@@ -2720,6 +2720,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mobilitySource => 'Dades de mobilitat de WayGo';
 
   @override
+  String get mobilityOutOfArea =>
+      'Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) de moment només estan disponibles per als esdeveniments de Barcelona.';
+
+  @override
   String get mobilityBikeStation => 'Estació de bici';
 
   @override

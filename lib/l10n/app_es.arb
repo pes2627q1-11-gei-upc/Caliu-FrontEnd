@@ -733,6 +733,7 @@
   "mobilityScreenTitle": "Movilidad sostenible",
   "mobilityRoute": "Ruta",
   "mobilitySource": "Datos de movilidad de WayGo",
+  "mobilityOutOfArea": "Las opciones de movilidad sostenible (Bicing, AMBici y puntos de recarga) de momento solo están disponibles para los eventos de Barcelona.",
   "mobilityBikeStation": "Estación de bici",
   "mobilityChargingPoint": "Punto de recarga",
   "mobilityBikeStationsWithin": "{count, plural, one{1 estación de bici a menos de {meters} m} other{{count} estaciones de bici a menos de {meters} m}}",
