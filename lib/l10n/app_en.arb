@@ -1006,5 +1006,17 @@
   "helpTutorialCommunityBody": "Earn achievements through your activity and follow people to see what you share.",
   "helpTutorialCommunityTip1": "See your progress in Profile › Account › Achievements.",
   "helpTutorialCommunityTip2": "Find people in Profile › Social.",
-  "helpTutorialCommunityTip3": "Choose your notifications in Profile › Account."
+  "helpTutorialCommunityTip3": "Choose your notifications in Profile › Account.",
+  "helpContactTitle": "Contact and support",
+  "helpContactHeading": "Need help?",
+  "helpContactIntro": "If the help section doesn't answer your question, write to the Caliu team.",
+  "helpContactEmailLabel": "Email",
+  "helpContactCopied": "Couldn't open your email app. We copied the address: {email}",
+  "helpContactResponse": "We read every message and will reply as soon as we can.",
+  "helpContactTipTitle": "Tip",
+  "helpContactTip": "Tell us what you were trying to do and what happened. If it's about an event, include its name and, if you can, a screenshot.",
+  "helpContactMailSubject": "Help with Caliu",
+  "helpContactMailGreeting": "Hi, I need help with Caliu:",
+  "helpContactMailUser": "User: {username}",
+  "helpContactMailDevice": "Language: {language} · Platform: {platform}"
 }

@@ -22,4 +22,7 @@ abstract final class HelpFacts {
 
   /// Zona on hi ha dades de mobilitat sostenible (WayGo).
   static const mobilityArea = 'Barcelona';
+
+  /// Adreça de suport de l'equip de Caliu.
+  static const supportEmail = 'culturatcaliu@gmail.com';
 }

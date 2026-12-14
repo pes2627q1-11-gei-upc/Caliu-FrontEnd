@@ -4647,5 +4647,71 @@
   "helpTutorialCommunityTip3": "Tria quines notificacions vols a Perfil › Compte.",
   "@helpTutorialCommunityTip3": {
     "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip3."
+  },
+  "helpContactTitle": "Contacte i suport",
+  "@helpContactTitle": {
+    "description": "Ajuda, contacte: helpContactTitle."
+  },
+  "helpContactHeading": "Necessites ajuda?",
+  "@helpContactHeading": {
+    "description": "Ajuda, contacte: helpContactHeading."
+  },
+  "helpContactIntro": "Si l'ajuda no resol el teu dubte, escriu a l'equip de Caliu.",
+  "@helpContactIntro": {
+    "description": "Ajuda, contacte: helpContactIntro."
+  },
+  "helpContactEmailLabel": "Correu",
+  "@helpContactEmailLabel": {
+    "description": "Ajuda, contacte: helpContactEmailLabel."
+  },
+  "helpContactCopied": "No s'ha pogut obrir el correu. Hem copiat l'adreça: {email}",
+  "@helpContactCopied": {
+    "description": "Ajuda, contacte: helpContactCopied.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactResponse": "Llegim tots els missatges i et respondrem tan aviat com puguem.",
+  "@helpContactResponse": {
+    "description": "Ajuda, contacte: helpContactResponse."
+  },
+  "helpContactTipTitle": "Consell",
+  "@helpContactTipTitle": {
+    "description": "Ajuda, contacte: helpContactTipTitle."
+  },
+  "helpContactTip": "Explica què volies fer i què ha passat. Si és d'un esdeveniment, digues-ne el nom i, si pots, adjunta una captura de pantalla.",
+  "@helpContactTip": {
+    "description": "Ajuda, contacte: helpContactTip."
+  },
+  "helpContactMailSubject": "Ajuda amb Caliu",
+  "@helpContactMailSubject": {
+    "description": "Ajuda, contacte: helpContactMailSubject."
+  },
+  "helpContactMailGreeting": "Hola, necessito ajuda amb Caliu:",
+  "@helpContactMailGreeting": {
+    "description": "Ajuda, contacte: helpContactMailGreeting."
+  },
+  "helpContactMailUser": "Usuari: {username}",
+  "@helpContactMailUser": {
+    "description": "Ajuda, contacte: helpContactMailUser.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactMailDevice": "Idioma: {language} · Plataforma: {platform}",
+  "@helpContactMailDevice": {
+    "description": "Ajuda, contacte: helpContactMailDevice.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
   }
 }

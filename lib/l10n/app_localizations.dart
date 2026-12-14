@@ -6146,6 +6146,78 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Tria quines notificacions vols a Perfil › Compte.'**
   String get helpTutorialCommunityTip3;
+
+  /// Ajuda, contacte: helpContactTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Contacte i suport'**
+  String get helpContactTitle;
+
+  /// Ajuda, contacte: helpContactHeading.
+  ///
+  /// In ca, this message translates to:
+  /// **'Necessites ajuda?'**
+  String get helpContactHeading;
+
+  /// Ajuda, contacte: helpContactIntro.
+  ///
+  /// In ca, this message translates to:
+  /// **'Si l\'ajuda no resol el teu dubte, escriu a l\'equip de Caliu.'**
+  String get helpContactIntro;
+
+  /// Ajuda, contacte: helpContactEmailLabel.
+  ///
+  /// In ca, this message translates to:
+  /// **'Correu'**
+  String get helpContactEmailLabel;
+
+  /// Ajuda, contacte: helpContactCopied.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha pogut obrir el correu. Hem copiat l\'adreça: {email}'**
+  String helpContactCopied(String email);
+
+  /// Ajuda, contacte: helpContactResponse.
+  ///
+  /// In ca, this message translates to:
+  /// **'Llegim tots els missatges i et respondrem tan aviat com puguem.'**
+  String get helpContactResponse;
+
+  /// Ajuda, contacte: helpContactTipTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Consell'**
+  String get helpContactTipTitle;
+
+  /// Ajuda, contacte: helpContactTip.
+  ///
+  /// In ca, this message translates to:
+  /// **'Explica què volies fer i què ha passat. Si és d\'un esdeveniment, digues-ne el nom i, si pots, adjunta una captura de pantalla.'**
+  String get helpContactTip;
+
+  /// Ajuda, contacte: helpContactMailSubject.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ajuda amb Caliu'**
+  String get helpContactMailSubject;
+
+  /// Ajuda, contacte: helpContactMailGreeting.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hola, necessito ajuda amb Caliu:'**
+  String get helpContactMailGreeting;
+
+  /// Ajuda, contacte: helpContactMailUser.
+  ///
+  /// In ca, this message translates to:
+  /// **'Usuari: {username}'**
+  String helpContactMailUser(String username);
+
+  /// Ajuda, contacte: helpContactMailDevice.
+  ///
+  /// In ca, this message translates to:
+  /// **'Idioma: {language} · Plataforma: {platform}'**
+  String helpContactMailDevice(String language, String platform);
 }
 
 class _AppLocalizationsDelegate
