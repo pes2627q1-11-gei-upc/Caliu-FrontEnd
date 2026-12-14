@@ -47,11 +47,16 @@ const _backendLabels = [
 
 void main() {
   group('Categories i etiquetes en cada idioma', () {
-    test('totes les conegudes es tradueixen a castellà i anglès', () {
+    test('totes les conegudes tenen traducció pròpia', () {
       final es = AppLocalizationsEs();
       final en = AppLocalizationsEn();
+      final locales = [AppLocalizationsCa(), es, en];
       for (final label in _backendLabels) {
-        expect(eventLabel(label, en), isNot(label), reason: label);
+        // Si no fos coneguda, els tres idiomes retornarien el text original.
+        // Algunes coincideixen en un idioma («Arts», «Concerts», «Opera»),
+        // però no en tots tres.
+        final translated = locales.map((s) => eventLabel(label, s)).toSet();
+        expect(translated, isNot({label}), reason: label);
       }
       // Les que s'escriuen igual en castellà no es poden comprovar així.
       expect(eventLabel('Teatre', es), 'Teatro');
