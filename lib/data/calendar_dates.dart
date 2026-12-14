@@ -1,16 +1,10 @@
 import 'event.dart';
+import 'madrid_time.dart';
 
 /// Components del dia a Europe/Madrid, independentment de la zona del mòbil.
 /// Mateixa regla de canvi d'hora que Event.googleCalendarUri i la ingesta.
 DateTime madridCalendarDay(DateTime instant) {
-  final utc = instant.toUtc();
-  DateTime clockChange(int month) {
-    final lastDay = DateTime.utc(utc.year, month + 1, 0, 1);
-    return lastDay.subtract(Duration(days: lastDay.weekday % 7));
-  }
-
-  final summer = !utc.isBefore(clockChange(3)) && utc.isBefore(clockChange(10));
-  final madrid = utc.add(Duration(hours: summer ? 2 : 1));
+  final madrid = madridWallClock(instant);
   return DateTime(madrid.year, madrid.month, madrid.day);
 }
 
