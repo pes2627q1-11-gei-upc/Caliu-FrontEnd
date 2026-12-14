@@ -16,6 +16,7 @@ import 'data/auth_api.dart';
 import 'data/google_sign_in_identity.dart';
 import 'data/google_identity.dart';
 import 'widgets/google_sign_in_button.dart';
+import 'widgets/location_settings.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
 import 'data/calendar_api.dart';
@@ -422,7 +423,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 key: const Key('open-location-settings'),
-                onPressed: () => _location.openAppSettings(),
+                onPressed: () => openLocationSettings(context, _location),
                 icon: const Icon(Icons.settings),
                 label: Text(l10n.locationPrefOpenSettings),
               ),

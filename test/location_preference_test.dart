@@ -35,6 +35,7 @@ class _FakeLocation {
   int requestCalls = 0;
   int positionCalls = 0;
   int openSettingsCalls = 0;
+  bool settingsOpen = true;
 
   MapLocationService get service => MapLocationService(
     preference: preference,
@@ -56,7 +57,7 @@ class _FakeLocation {
     },
     openAppSettings: () async {
       openSettingsCalls++;
-      return true;
+      return settingsOpen;
     },
     wasPermissionRequested: () async => true,
     markPermissionRequested: () async {},
@@ -370,6 +371,27 @@ void main() {
       expect(fake.openSettingsCalls, 1);
       expect(fake.requestCalls, 0);
       expect(fake.positionCalls, 0);
+    });
+
+    testWidgets('si no es pot obrir la configuració, explica com fer-ho', (
+      tester,
+    ) async {
+      final preference = await _preference();
+      final fake = _FakeLocation(preference)..settingsOpen = false;
+      await _pumpProfile(tester, fake);
+      await _showLocationSetting(tester);
+
+      final button = find.byKey(const Key('open-location-settings'));
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      expect(fake.openSettingsCalls, 1);
+      expect(
+        find.byKey(const ValueKey('location-settings-help')),
+        findsOneWidget,
+      );
+      expect(find.text(AppLocalizationsCa().locationHelpTitle), findsOneWidget);
     });
 
     testWidgets('textos en castellà', (tester) async {
