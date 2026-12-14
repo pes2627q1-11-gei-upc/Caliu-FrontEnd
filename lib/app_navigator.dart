@@ -38,18 +38,18 @@ bool openEventDetail(
 }
 
 /// Handler de les notificacions que toca l'usuari (H.U #20): els recordatoris
-/// obren la fitxa de l'esdeveniment (tasca #273) i els missatges nous, el xat
-/// (#401). La resta s'ignoren.
+/// (tasca #273) i els esdeveniments propers (#401) obren la fitxa de
+/// l'esdeveniment, i els missatges nous, el xat (#401). La resta s'ignoren.
 void openNotification(
   Map<String, String> data, {
   GlobalKey<NavigatorState>? navigatorKey,
   EventScreenBuilder builder = eventDetailScreen,
   EventScreenBuilder chatBuilder = eventChatDetailScreen,
 }) {
-  final reminder = eventReminderId(data);
+  final detail = eventReminderId(data) ?? nearbyEventId(data);
   final chat = eventChatId(data);
-  if (reminder != null) {
-    openEventDetail(reminder, navigatorKey: navigatorKey, builder: builder);
+  if (detail != null) {
+    openEventDetail(detail, navigatorKey: navigatorKey, builder: builder);
   } else if (chat != null) {
     openEventDetail(chat, navigatorKey: navigatorKey, builder: chatBuilder);
   }

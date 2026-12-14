@@ -2,14 +2,16 @@ import 'avatar_controller.dart';
 import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
 import 'going_controller.dart';
+import 'nearby_location_sync.dart';
 import 'preferred_radius.dart';
 import 'push_notifications.dart';
 import 'warnings_controller.dart';
 
 /// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
 /// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto. També els avisos de moderació pendents (tasca #327) i el registre
-/// del dispositiu per a les notificacions push (H.U #20, tasca #272).
+/// i foto. També els avisos de moderació pendents (tasca #327), el registre
+/// del dispositiu per a les notificacions push (H.U #20, tasca #272) i la
+/// ubicació aproximada per als avisos d'esdeveniments propers (#401).
 ///
 /// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
 /// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
@@ -23,6 +25,7 @@ class UserDataSync {
     this.going,
     this.warnings,
     this.push,
+    this.nearby,
   });
 
   /// Instància de l'app, amb els controladors compartits.
@@ -34,13 +37,15 @@ class UserDataSync {
     going: GoingController.shared,
     warnings: WarningsController.shared,
     push: PushNotificationService.shared,
+    nearby: NearbyLocationSync.shared,
   );
 
   /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
   /// Si tots són els de l'app, retorna [shared] perquè les càrregues que
   /// llança el login i les de la pantalla es comparteixin.
-  /// Si no, no registra el dispositiu per a push ni carrega els avisos: les
-  /// pantalles amb controladors injectats no han d'inicialitzar Firebase.
+  /// Si no, no registra el dispositiu per a push, ni carrega els avisos, ni
+  /// envia la ubicació: les pantalles amb controladors injectats no han
+  /// d'inicialitzar Firebase ni llegir el GPS.
   static UserDataSync of({
     FavoritesController? favorites,
     FavoriteAlertsController? alerts,
@@ -88,6 +93,10 @@ class UserDataSync {
   /// pendent del diàleg de permís, i les pantalles no n'han de dependre.
   final PushNotificationService? push;
 
+  /// Ubicació aproximada (#401). Com [push], no forma part de la càrrega que
+  /// s'espera: llegir el GPS pot trigar uns segons.
+  final NearbyLocationSync? nearby;
+
   Future<void>? _loading;
 
   /// Carrega totes les dades del servidor. Cada controlador gestiona els seus
@@ -99,6 +108,7 @@ class UserDataSync {
     if (current != null) return current;
     // Mai llança; no s'espera (vegeu [push]).
     push?.load().ignore();
+    nearby?.load().ignore();
     late final Future<void> loading;
     loading =
         Future.wait<void>([
@@ -133,5 +143,6 @@ class UserDataSync {
     going?.clear();
     warnings?.clear();
     push?.clear();
+    nearby?.clear();
   }
 }
