@@ -2900,4 +2900,88 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.';
+
+  @override
+  String get achievementFirstEventTitle => 'Primeres passes';
+
+  @override
+  String achievementFirstEventDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Assisteix a $target actes culturals.',
+      one: 'Assisteix al teu primer acte cultural.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementExplorerTitle => 'Explorador cultural';
+
+  @override
+  String achievementExplorerDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Assisteix a $target actes culturals.',
+      one: 'Assisteix a $target acte cultural.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementMuseumsTitle => 'Amant dels museus';
+
+  @override
+  String achievementMuseumsDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Assisteix a $target exposicions.',
+      one: 'Assisteix a $target exposició.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementFairsTitle => 'Fira rere fira';
+
+  @override
+  String achievementFairsDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Assisteix a $target fires.',
+      one: 'Assisteix a $target fira.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementCollectorTitle => 'Col·leccionista';
+
+  @override
+  String achievementCollectorDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Desa $target esdeveniments a Preferits.',
+      one: 'Desa $target esdeveniment a Preferits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementSocialTitle => 'Ànima social';
+
+  @override
+  String achievementSocialDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Segueix $target persones de la comunitat.',
+      one: 'Segueix $target persona de la comunitat.',
+    );
+    return '$_temp0';
+  }
 }

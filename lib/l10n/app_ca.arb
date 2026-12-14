@@ -3584,5 +3584,83 @@
   "sharedPlanError": "No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.",
   "@sharedPlanError": {
     "description": "Pla compartit obert des d’un enllaç (#346, HU #238)."
+  },
+  "achievementFirstEventTitle": "Primeres passes",
+  "@achievementFirstEventTitle": {
+    "description": "Nom de la medalla «first-event» del catàleg d’assoliments."
+  },
+  "achievementFirstEventDescription": "{target, plural, one{Assisteix al teu primer acte cultural.} other{Assisteix a {target} actes culturals.}}",
+  "@achievementFirstEventDescription": {
+    "description": "Regla de la medalla «first-event». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementExplorerTitle": "Explorador cultural",
+  "@achievementExplorerTitle": {
+    "description": "Nom de la medalla «explorer» del catàleg d’assoliments."
+  },
+  "achievementExplorerDescription": "{target, plural, one{Assisteix a {target} acte cultural.} other{Assisteix a {target} actes culturals.}}",
+  "@achievementExplorerDescription": {
+    "description": "Regla de la medalla «explorer». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementMuseumsTitle": "Amant dels museus",
+  "@achievementMuseumsTitle": {
+    "description": "Nom de la medalla «museums» del catàleg d’assoliments."
+  },
+  "achievementMuseumsDescription": "{target, plural, one{Assisteix a {target} exposició.} other{Assisteix a {target} exposicions.}}",
+  "@achievementMuseumsDescription": {
+    "description": "Regla de la medalla «museums». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementFairsTitle": "Fira rere fira",
+  "@achievementFairsTitle": {
+    "description": "Nom de la medalla «fairs» del catàleg d’assoliments."
+  },
+  "achievementFairsDescription": "{target, plural, one{Assisteix a {target} fira.} other{Assisteix a {target} fires.}}",
+  "@achievementFairsDescription": {
+    "description": "Regla de la medalla «fairs». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementCollectorTitle": "Col·leccionista",
+  "@achievementCollectorTitle": {
+    "description": "Nom de la medalla «collector» del catàleg d’assoliments."
+  },
+  "achievementCollectorDescription": "{target, plural, one{Desa {target} esdeveniment a Preferits.} other{Desa {target} esdeveniments a Preferits.}}",
+  "@achievementCollectorDescription": {
+    "description": "Regla de la medalla «collector». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementSocialTitle": "Ànima social",
+  "@achievementSocialTitle": {
+    "description": "Nom de la medalla «social» del catàleg d’assoliments."
+  },
+  "achievementSocialDescription": "{target, plural, one{Segueix {target} persona de la comunitat.} other{Segueix {target} persones de la comunitat.}}",
+  "@achievementSocialDescription": {
+    "description": "Regla de la medalla «social». target: nombre que cal assolir.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
   }
 }

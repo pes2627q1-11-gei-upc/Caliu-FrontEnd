@@ -1,5 +1,6 @@
 import 'package:caliu/l10n/app_messages.dart';
 import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/achievement_texts.dart';
 import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -318,7 +319,7 @@ class _MedalCard extends StatelessWidget {
               Medal(achievement: achievement, radius: 34),
               const SizedBox(height: 10),
               Text(
-                achievement.title,
+                achievementTitle(achievement, AppLocalizations.of(context)),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -399,7 +400,7 @@ class _AchievementDetail extends StatelessWidget {
             Medal(achievement: achievement, radius: 44),
             const SizedBox(height: 16),
             Text(
-              achievement.title,
+              achievementTitle(achievement, AppLocalizations.of(context)),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,
@@ -409,7 +410,7 @@ class _AchievementDetail extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              achievement.description,
+              achievementDescription(achievement, AppLocalizations.of(context)),
               textAlign: TextAlign.center,
               style: const TextStyle(color: CaliuColors.textMuted),
             ),

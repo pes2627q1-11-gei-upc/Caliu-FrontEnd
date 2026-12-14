@@ -2852,4 +2852,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sharedPlanError =>
       'Could not load the plan. Check your connection and try again.';
+
+  @override
+  String get achievementFirstEventTitle => 'First steps';
+
+  @override
+  String achievementFirstEventDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Attend $target cultural events.',
+      one: 'Attend your first cultural event.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementExplorerTitle => 'Cultural explorer';
+
+  @override
+  String achievementExplorerDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Attend $target cultural events.',
+      one: 'Attend $target cultural event.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementMuseumsTitle => 'Museum lover';
+
+  @override
+  String achievementMuseumsDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Attend $target exhibitions.',
+      one: 'Attend $target exhibition.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementFairsTitle => 'Fair after fair';
+
+  @override
+  String achievementFairsDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Attend $target fairs.',
+      one: 'Attend $target fair.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementCollectorTitle => 'Collector';
+
+  @override
+  String achievementCollectorDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Save $target events to Favorites.',
+      one: 'Save $target event to Favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementSocialTitle => 'Social butterfly';
+
+  @override
+  String achievementSocialDescription(int target) {
+    String _temp0 = intl.Intl.pluralLogic(
+      target,
+      locale: localeName,
+      other: 'Follow $target people in the community.',
+      one: 'Follow $target person in the community.',
+    );
+    return '$_temp0';
+  }
 }

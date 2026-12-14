@@ -79,7 +79,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,7 +88,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -4679,6 +4682,78 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.'**
   String get sharedPlanError;
+
+  /// Nom de la medalla «first-event» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Primeres passes'**
+  String get achievementFirstEventTitle;
+
+  /// Regla de la medalla «first-event». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Assisteix al teu primer acte cultural.} other{Assisteix a {target} actes culturals.}}'**
+  String achievementFirstEventDescription(int target);
+
+  /// Nom de la medalla «explorer» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Explorador cultural'**
+  String get achievementExplorerTitle;
+
+  /// Regla de la medalla «explorer». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Assisteix a {target} acte cultural.} other{Assisteix a {target} actes culturals.}}'**
+  String achievementExplorerDescription(int target);
+
+  /// Nom de la medalla «museums» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amant dels museus'**
+  String get achievementMuseumsTitle;
+
+  /// Regla de la medalla «museums». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Assisteix a {target} exposició.} other{Assisteix a {target} exposicions.}}'**
+  String achievementMuseumsDescription(int target);
+
+  /// Nom de la medalla «fairs» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Fira rere fira'**
+  String get achievementFairsTitle;
+
+  /// Regla de la medalla «fairs». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Assisteix a {target} fira.} other{Assisteix a {target} fires.}}'**
+  String achievementFairsDescription(int target);
+
+  /// Nom de la medalla «collector» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Col·leccionista'**
+  String get achievementCollectorTitle;
+
+  /// Regla de la medalla «collector». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Desa {target} esdeveniment a Preferits.} other{Desa {target} esdeveniments a Preferits.}}'**
+  String achievementCollectorDescription(int target);
+
+  /// Nom de la medalla «social» del catàleg d’assoliments.
+  ///
+  /// In ca, this message translates to:
+  /// **'Ànima social'**
+  String get achievementSocialTitle;
+
+  /// Regla de la medalla «social». target: nombre que cal assolir.
+  ///
+  /// In ca, this message translates to:
+  /// **'{target, plural, one{Segueix {target} persona de la comunitat.} other{Segueix {target} persones de la comunitat.}}'**
+  String achievementSocialDescription(int target);
 }
 
 class _AppLocalizationsDelegate

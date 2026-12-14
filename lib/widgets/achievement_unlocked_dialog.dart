@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../achievements_screen.dart';
 import '../data/achievements_api.dart';
+import '../l10n/achievement_texts.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/caliu_colors.dart';
 
@@ -47,10 +48,10 @@ class AchievementUnlockedDialog extends StatelessWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Medal(achievement: achievement, radius: 22),
-                title: Text(achievement.title),
-                subtitle: achievement.description.isEmpty
+                title: Text(achievementTitle(achievement, strings)),
+                subtitle: achievementDescription(achievement, strings).isEmpty
                     ? null
-                    : Text(achievement.description),
+                    : Text(achievementDescription(achievement, strings)),
               ),
           ],
         ),

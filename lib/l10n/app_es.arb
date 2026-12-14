@@ -762,5 +762,17 @@
   "sharedPlanNotFound": "Este enlace no existe",
   "sharedPlanNotFoundBody": "Comprueba que el enlace esté completo o pide uno nuevo.",
   "sharedPlanEmpty": "Este plan ya no está disponible",
-  "sharedPlanError": "No se ha podido cargar el plan. Comprueba la conexión y vuelve a intentarlo."
+  "sharedPlanError": "No se ha podido cargar el plan. Comprueba la conexión y vuelve a intentarlo.",
+  "achievementFirstEventTitle": "Primeros pasos",
+  "achievementFirstEventDescription": "{target, plural, one{Asiste a tu primer acto cultural.} other{Asiste a {target} actos culturales.}}",
+  "achievementExplorerTitle": "Explorador cultural",
+  "achievementExplorerDescription": "{target, plural, one{Asiste a {target} acto cultural.} other{Asiste a {target} actos culturales.}}",
+  "achievementMuseumsTitle": "Amante de los museos",
+  "achievementMuseumsDescription": "{target, plural, one{Asiste a {target} exposición.} other{Asiste a {target} exposiciones.}}",
+  "achievementFairsTitle": "Feria tras feria",
+  "achievementFairsDescription": "{target, plural, one{Asiste a {target} feria.} other{Asiste a {target} ferias.}}",
+  "achievementCollectorTitle": "Coleccionista",
+  "achievementCollectorDescription": "{target, plural, one{Guarda {target} evento en Favoritos.} other{Guarda {target} eventos en Favoritos.}}",
+  "achievementSocialTitle": "Alma social",
+  "achievementSocialDescription": "{target, plural, one{Sigue a {target} persona de la comunidad.} other{Sigue a {target} personas de la comunidad.}}"
 }
