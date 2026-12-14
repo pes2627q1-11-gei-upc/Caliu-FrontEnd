@@ -2109,12 +2109,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your attendance was already confirmed.';
 
   @override
-  String get checkInTooFar =>
-      'You are too far away. Move within 200 m of the event and try again.';
+  String checkInTooFar(int meters) {
+    return 'You are too far away. Move within $meters m of the event and try again.';
+  }
 
   @override
-  String get checkInOutsideTimeWindow =>
-      'Check-in is only available during the event, with a 30-minute margin before and after.';
+  String checkInOutsideTimeWindow(int minutes) {
+    return 'Check-in is only available during the event, with a $minutes-minute margin before and after.';
+  }
 
   @override
   String get checkInLowAccuracy =>
@@ -3083,4 +3085,225 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpGuidesTitle => 'User guides';
+
+  @override
+  String get helpGuideSearchTitle => 'Finding events';
+
+  @override
+  String get helpGuideSearchSubtitle => 'Search, filters and map';
+
+  @override
+  String get helpGuideSearchStep1Title => 'Search by keyword';
+
+  @override
+  String get helpGuideSearchStep1Body =>
+      'On Home, type the name of an event, a place or an artist in the “Search events, places” field.';
+
+  @override
+  String get helpGuideSearchStep2Title => 'Open the filters';
+
+  @override
+  String get helpGuideSearchStep2Body =>
+      'Tap “Filter” to choose categories, price, date and time, county or municipality and a distance radius.';
+
+  @override
+  String get helpGuideSearchStep3Title => 'Apply the filters';
+
+  @override
+  String get helpGuideSearchStep3Body =>
+      'Tap “Apply filters” to see the results. “Reset all” clears them all at once.';
+
+  @override
+  String get helpGuideSearchStep4Title => 'Explore the map';
+
+  @override
+  String get helpGuideSearchStep4Body =>
+      'On the “Map” tab, tap a group of markers to zoom in and “Centre on my location” to go back to where you are.';
+
+  @override
+  String get helpGuideSearchStep5Title => 'Open the details';
+
+  @override
+  String get helpGuideSearchStep5Body =>
+      'Tap a marker or a result to see its preview and then the event’s full details.';
+
+  @override
+  String get helpGuideFavoritesTitle => 'Saved events and shared links';
+
+  @override
+  String get helpGuideFavoritesSubtitle =>
+      'Save events and share them with a link';
+
+  @override
+  String get helpGuideFavoritesStep1Title => 'Save an event';
+
+  @override
+  String get helpGuideFavoritesStep1Body =>
+      'Tap the heart on a card or on the event details. Tap it again to remove it.';
+
+  @override
+  String get helpGuideFavoritesStep2Title => 'Check your saved events';
+
+  @override
+  String get helpGuideFavoritesStep2Body =>
+      'Go to Profile, “Saved” tab. Swipe an event sideways to remove it.';
+
+  @override
+  String get helpGuideFavoritesStep3Title => 'Pick a few';
+
+  @override
+  String helpGuideFavoritesStep3Body(int max) {
+    return 'In “Saved”, tap “Select” or press and hold an event, and pick up to $max.';
+  }
+
+  @override
+  String get helpGuideFavoritesStep4Title => 'Share the link';
+
+  @override
+  String get helpGuideFavoritesStep4Body =>
+      'Tap “Share” to create a link and send it with any app you like.';
+
+  @override
+  String get helpGuideFavoritesStep5Title => 'Open a shared plan';
+
+  @override
+  String get helpGuideFavoritesStep5Body =>
+      'Whoever opens the link will see the “Shared plan” with the events you picked.';
+
+  @override
+  String get helpGuideGoingTitle => '“I\'m going” and check-in';
+
+  @override
+  String get helpGuideGoingSubtitle => 'Plan your outings and confirm you went';
+
+  @override
+  String get helpGuideGoingStep1Title => 'Tap “I\'m going”';
+
+  @override
+  String get helpGuideGoingStep1Body =>
+      'On the event details, tap “I\'m going”. The button changes to “You\'re going”.';
+
+  @override
+  String get helpGuideGoingStep2Title => 'Review your plans';
+
+  @override
+  String get helpGuideGoingStep2Body =>
+      'You\'ll find them in Profile, “I\'m going” tab, and in the “Calendar” on the “Account” tab.';
+
+  @override
+  String get helpGuideGoingStep3Title => 'Check in';
+
+  @override
+  String helpGuideGoingStep3Body(int meters, int minutes) {
+    return 'When you\'re there, tap “Check in” on the event details. You must be within $meters m, from $minutes minutes before it starts until $minutes minutes after it ends.';
+  }
+
+  @override
+  String get helpGuideGoingStep4Title => 'Check your history';
+
+  @override
+  String get helpGuideGoingStep4Body =>
+      'Events you checked in to appear in Profile, “History” tab, once they end.';
+
+  @override
+  String get helpGuideEventChatTitle => 'Event chat';
+
+  @override
+  String get helpGuideEventChatSubtitle => 'Talk to other attendees';
+
+  @override
+  String get helpGuideEventChatStep1Title => 'Who can join';
+
+  @override
+  String get helpGuideEventChatStep1Body =>
+      'Anyone who tapped “I\'m going” or checked in. Open it with the “Chat” button on the event details.';
+
+  @override
+  String get helpGuideEventChatStep2Title => 'Messages';
+
+  @override
+  String get helpGuideEventChatStep2Body =>
+      'Type in “Write a message…” and tap “Send”. If a message doesn\'t go through, tap “Not sent · Try again”.';
+
+  @override
+  String get helpGuideEventChatStep3Title => 'Deleting a message';
+
+  @override
+  String get helpGuideEventChatStep3Body =>
+      'Press and hold one of your messages and choose “Delete message”. Others will see “Message removed by the author”.';
+
+  @override
+  String get helpGuideEventChatStep4Title => 'Message notifications';
+
+  @override
+  String get helpGuideEventChatStep4Body =>
+      'With “Chat messages” turned on in your Profile notifications, we\'ll let you know about new messages. Tap the notification to open the chat.';
+
+  @override
+  String get helpGuideAssistantTitle => 'Plans assistant';
+
+  @override
+  String get helpGuideAssistantSubtitle => 'Ask Caliu\'s chatbot for plans';
+
+  @override
+  String get helpGuideAssistantStep1Title => 'Questions';
+
+  @override
+  String get helpGuideAssistantStep1Body =>
+      'On the “Chat” tab, ask what to do, where and when in your own words, for example “Free concerts this week”.';
+
+  @override
+  String get helpGuideAssistantStep2Title => 'Understood filters';
+
+  @override
+  String get helpGuideAssistantStep2Body =>
+      'Below the answer, “I understood:” shows the date, price or audience the assistant took from your question.';
+
+  @override
+  String get helpGuideAssistantStep3Title => 'Itineraries';
+
+  @override
+  String get helpGuideAssistantStep3Body =>
+      'If you ask for a plan with several stops, the assistant suggests an “Itinerary”. Tap “Open route in Google Maps” to follow it.';
+
+  @override
+  String get helpGuideAssistantStep4Title => 'Conversations';
+
+  @override
+  String get helpGuideAssistantStep4Body =>
+      '“New conversation” starts a new one. Earlier ones are in the “Conversation history”.';
+
+  @override
+  String get helpGuideAchievementsTitle => 'Achievements';
+
+  @override
+  String get helpGuideAchievementsSubtitle => 'Medals for going to events';
+
+  @override
+  String get helpGuideAchievementsStep1Title => 'Medals';
+
+  @override
+  String get helpGuideAchievementsStep1Body =>
+      'You\'ll find them under “Achievements” on the Profile\'s “Account” tab: in colour the ones you have, in grey the rest.';
+
+  @override
+  String get helpGuideAchievementsStep2Title => 'Progress';
+
+  @override
+  String get helpGuideAchievementsStep2Body =>
+      'Tap a medal to see what it takes and how far you are from getting it.';
+
+  @override
+  String get helpGuideAchievementsStep3Title => 'How to earn them';
+
+  @override
+  String get helpGuideAchievementsStep3Body =>
+      'Only confirmed attendance counts: every “Check in” adds to your medal progress.';
+
+  @override
+  String get helpGuideAchievementsStep4Title => 'New medal';
+
+  @override
+  String get helpGuideAchievementsStep4Body =>
+      'When a check-in unlocks one, a message pops up with “View achievements”.';
 }

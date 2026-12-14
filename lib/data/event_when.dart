@@ -60,6 +60,11 @@ bool eventHasEnded(Event event, DateTime now) {
 /// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
 const checkInGrace = Duration(minutes: 30);
 
+/// Distància màxima a l'esdeveniment per fer check-in, en metres
+/// (`CHECK_IN_RADIUS_METERS` de `domain/checkIn.js`). Es mostra als avisos
+/// del check-in i a les guies d'ús (#414).
+const checkInRadiusMeters = 200;
+
 /// Fins quan es pot fer check-in (#397), amb el mateix criteri que el backend
 /// (`checkInWindow` de `domain/checkIn.js`): la fi de l'esdeveniment més
 /// [checkInGrace]. Si la fi és a les 00:00 (data sense hora), dura tot aquell
