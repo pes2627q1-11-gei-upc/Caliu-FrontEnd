@@ -391,7 +391,7 @@ void main() {
         find.byKey(const ValueKey('location-settings-help')),
         findsOneWidget,
       );
-      expect(find.text(AppLocalizationsCa().locationHelpTitle), findsOneWidget);
+      expect(find.text(AppLocalizationsCa().locationAppTitle), findsOneWidget);
     });
 
     testWidgets('textos en castellà', (tester) async {

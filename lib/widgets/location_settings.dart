@@ -16,10 +16,13 @@ Future<void> openLocationSettings(
     context: context,
     builder: (context) {
       final l10n = AppLocalizations.of(context);
+      final native = location.canOpenSettings;
+      final title = native ? l10n.locationAppTitle : l10n.locationHelpTitle;
+      final body = native ? l10n.locationAppBody : l10n.locationHelpBody;
       return AlertDialog(
         key: const ValueKey('location-settings-help'),
-        title: Text(l10n.locationHelpTitle),
-        content: SingleChildScrollView(child: Text(l10n.locationHelpBody)),
+        title: Text(title),
+        content: SingleChildScrollView(child: Text(body)),
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(context),

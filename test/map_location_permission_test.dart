@@ -395,6 +395,7 @@ void main() {
 
       expect(help, findsOneWidget);
       expect(find.text(AppLocalizationsCa().locationHelpBody), findsOneWidget);
+      expect(find.textContaining('Configuració del lloc web'), findsOneWidget);
       expect(fake.openSettingsCalls, 0);
 
       await tester.tap(find.text(AppLocalizationsCa().locationHelpOk));
@@ -417,6 +418,8 @@ void main() {
 
       expect(fake.openSettingsCalls, 1);
       expect(help, findsOneWidget);
+      expect(find.text(AppLocalizationsCa().locationAppBody), findsOneWidget);
+      expect(find.text(AppLocalizationsCa().locationHelpBody), findsNothing);
     });
 
     testWidgets(

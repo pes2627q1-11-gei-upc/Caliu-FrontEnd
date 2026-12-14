@@ -606,7 +606,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get locationHelpBody =>
-      'Desde el navegador, Caliu no puede abrir los ajustes del móvil. Para activar la ubicación:\n\n• iPhone: Ajustes › Privacidad y seguridad › Localización. Actívala y, en la lista, toca el navegador (Sitios web de Safari o Chrome) y elige «Cuando se use la app». Si aún no funciona, en Safari: Ajustes › Apps › Safari › Ubicación › Preguntar.\n\n• Android: toca el icono de la izquierda de la dirección › Permisos › Ubicación › Permitir.\n\n• Ordenador: haz clic en el icono de la izquierda de la dirección y permite la ubicación.\n\nDespués, vuelve a cargar la página.';
+      'Desde el navegador, Caliu no puede abrir los ajustes del móvil. Para activar la ubicación:\n\n• iPhone: Ajustes › Privacidad y seguridad › Localización. Actívala y, en la lista, toca el navegador (Sitios web de Safari o Chrome) y elige «Cuando se use la app». Si aún no funciona, en Safari: Ajustes › Apps › Safari › Ubicación › Preguntar.\n\nEn Safari, abre Caliu y toca Menú de página › Ajustes del sitio web › Ubicación. Elige «Preguntar» o «Permitir».\n\n• Android: toca el icono de la izquierda de la dirección › Permisos › Ubicación › Permitir.\n\n• Ordenador: haz clic en el icono de la izquierda de la dirección y permite la ubicación.\n\nDespués, vuelve a cargar la página.';
+
+  @override
+  String get locationAppTitle => 'Activa la ubicación para Caliu';
+
+  @override
+  String get locationAppBody =>
+      'Android › Ajustes › Aplicaciones › Caliu › Permisos › Ubicación › Permitir solo mientras se usa la aplicación.\n\niPhone › Ajustes › Privacidad y seguridad › Localización › Caliu › Cuando se use la app.\n\nVuelve a Caliu e inténtalo de nuevo.';
 
   @override
   String get locationHelpOk => 'Entendido';
