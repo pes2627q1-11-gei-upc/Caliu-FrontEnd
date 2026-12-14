@@ -200,6 +200,8 @@ python -m http.server 5000 --directory build\web   # obre http://localhost:5000
   el flag `initial_permissions_requested` a `shared_preferences`. Si s'ha
   desactivat «usar la meva ubicació», no es demana ubicació. Denegar permisos
   no bloqueja l'app; els controls de «Hi aniré», mapa i check-in es mantenen.
+  Sense sessió, obrir el mapa demana la ubicació amb l'explicació habitual.
+  Si ja s'ha demanat des del mapa, el login posterior no la torna a demanar.
 
 - A **Perfil → Compte → Notificacions**, amb la sessió iniciada, es poden activar
   o desactivar les notificacions d'**esdeveniments propers** i **missatges del xat**.

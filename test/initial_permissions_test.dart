@@ -33,6 +33,7 @@ class _Setup {
         return permission = result;
       },
       markPermissionRequested: () async => mapAsked = true,
+      wasPermissionRequested: () async => mapAsked,
     );
     controller = createController();
   }
@@ -133,6 +134,17 @@ void main() {
     await s.request();
     expect(s.calls, isEmpty);
   });
+
+  test(
+    'ubicació demanada abans del login: no repeteix una denegació',
+    () async {
+      final s = await setup();
+      s.mapAsked = true;
+      s.permission = LocationPermission.denied;
+      await s.request();
+      expect(s.calls, ['push']);
+    },
+  );
 
   test('preferència d’ubicació desactivada: només notificacions', () async {
     final s = await setup(initial: {LocationPreference.preferenceKey: false});

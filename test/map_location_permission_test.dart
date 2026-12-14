@@ -2,7 +2,10 @@ import 'support/localized_test_app.dart';
 
 import 'dart:convert';
 
+import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/events_api.dart';
+import 'package:caliu/data/initial_permissions.dart';
+import 'package:caliu/data/location_preference.dart';
 import 'package:caliu/data/locality_catalog.dart';
 import 'package:caliu/data/map_location.dart';
 import 'package:caliu/l10n/app_localizations_ca.dart';
@@ -23,6 +26,7 @@ class _FakeLocation {
     this.wasAsked = false,
     this.isWeb = false,
     this.settingsOpen = true,
+    this.preference,
   });
 
   /// Com al navegador: no hi ha configuració del sistema que obrir.
@@ -30,6 +34,7 @@ class _FakeLocation {
 
   /// El que retorna el sistema en obrir la configuració.
   final bool settingsOpen;
+  final LocationPreference? preference;
 
   bool serviceEnabled = true;
   LocationPermission permission;
@@ -42,6 +47,7 @@ class _FakeLocation {
   final requestedMethods = <String>[];
 
   MapLocationService get service => MapLocationService(
+    preference: preference,
     isServiceEnabled: () async {
       requestedMethods.add('isServiceEnabled');
       return serviceEnabled;
@@ -73,6 +79,19 @@ class _FakeLocation {
       wasAsked = true;
     },
   );
+}
+
+class _Session implements AuthSessionStore {
+  _Session(this.token);
+
+  String? token;
+
+  @override
+  Future<String?> readToken() async => token;
+  @override
+  Future<void> saveToken(String value) async => token = value;
+  @override
+  Future<void> clear() async => token = null;
 }
 
 EventsApi _api({List<Map<String, dynamic>> locations = const []}) {
@@ -112,6 +131,96 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  for (final token in [null, 'session']) {
+    testWidgets('en obrir el mapa ${token == null ? 'sense' : 'amb'} sessió', (
+      tester,
+    ) async {
+      final fake = _FakeLocation(requestResult: LocationPermission.denied);
+      final session = _Session(token);
+      final api = _api();
+      Widget map(bool active) => LocalizedTestApp(
+        home: MapView(
+          isActive: active,
+          requestPermissionOnStart: false,
+          authSession: session,
+          eventsApi: api,
+          locationService: fake.service,
+        ),
+      );
+      final rationale = find.byKey(const ValueKey('map-location-rationale'));
+      await tester.pumpWidget(map(false));
+      await tester.pumpAndSettle();
+      expect(rationale, findsNothing);
+      expect(fake.requestCalls, 0);
+
+      await tester.pumpWidget(map(true));
+      // La ubicació continua carregant mentre la raó espera resposta.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      if (token != null) {
+        expect(rationale, findsNothing);
+        expect(fake.requestCalls, 0);
+        return;
+      }
+
+      expect(rationale, findsOneWidget);
+      expect(fake.requestCalls, 0);
+      await tester.tap(find.text(AppLocalizationsCa().mapRationaleContinue));
+      await tester.pumpAndSettle();
+      expect(fake.requestCalls, 1);
+      expect(fake.wasAsked, isTrue);
+
+      // Reobrir el mapa després de denegar no torna a mostrar la raó.
+      await tester.pumpWidget(map(false));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(map(true));
+      await tester.pumpAndSettle();
+      expect(rationale, findsNothing);
+      expect(fake.requestCalls, 1);
+
+      // Un login posterior demana push, però no repeteix la ubicació.
+      await session.saveToken('new-session');
+      var pushRequests = 0;
+      final initial = InitialPermissions(
+        session: session,
+        enablePush: () async => pushRequests++,
+        location: fake.service,
+        preferences: await SharedPreferences.getInstance(),
+      );
+      await tester.runAsync(() => initial.requestOnce(canRequest: () => true));
+      expect(pushRequests, 1);
+      expect(fake.requestCalls, 1);
+    });
+  }
+
+  testWidgets('sense sessió respecta la preferència d’ubicació desactivada', (
+    tester,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final preference = LocationPreference(preferences: prefs);
+    addTearDown(preference.dispose);
+    await preference.setEnabled(false);
+    final fake = _FakeLocation(preference: preference);
+    await tester.pumpWidget(
+      LocalizedTestApp(
+        home: MapView(
+          requestPermissionOnStart: false,
+          authSession: _Session(null),
+          eventsApi: _api(),
+          locationService: fake.service,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+    expect(fake.requestCalls, 0);
+    expect(fake.positionCalls, 0);
+    expect(
+      find.text(AppLocalizationsCa().mapBannerDisabledByUser),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a la principal el mapa ocult no demana permisos', (
     tester,
   ) async {
@@ -121,6 +230,7 @@ void main() {
       home: MapView(
         isActive: active,
         requestPermissionOnStart: false,
+        authSession: _Session('session'),
         eventsApi: api,
         locationService: fake.service,
       ),

@@ -64,6 +64,9 @@ class InitialPermissions {
       }
       if (!await _canRequest(canRequest)) return;
       if (!await _location.isLocationAllowed() || !canRequest()) return;
+      // El mapa pot haver-ho demanat abans d'iniciar sessió, fins i tot
+      // si l'usuari ho ha denegat o ha tancat la raó amb «Ara no».
+      if (await _location.wasPermissionRequested()) return;
       // El mapa no ha de repetir automàticament la raó després d'una denegació.
       await _location.markPermissionRequested();
       final permission = await _location.checkPermission();
