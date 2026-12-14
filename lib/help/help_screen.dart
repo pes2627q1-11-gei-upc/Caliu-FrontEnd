@@ -6,13 +6,15 @@ import 'help_faq_screen.dart';
 import 'help_glossary_screen.dart';
 import 'help_guides_screen.dart';
 import 'help_scaffold.dart';
+import 'help_tutorial_screen.dart';
 
 /// Seccions de l'Ajuda (HU #407). Una sola llista per al menú, la navegació i
 /// els títols: afegir una secció és afegir-la aquí.
 enum HelpSection {
   guides,
   faqs,
-  glossary;
+  glossary,
+  tutorial;
 
   /// La secció amb aquest nom, o null si no existeix.
   static HelpSection? fromName(String? name) {
@@ -26,18 +28,21 @@ enum HelpSection {
     HelpSection.guides => Icons.explore_outlined,
     HelpSection.faqs => Icons.help_outline,
     HelpSection.glossary => Icons.list_alt,
+    HelpSection.tutorial => Icons.lightbulb_outline,
   };
 
   String title(AppLocalizations strings) => switch (this) {
     HelpSection.guides => strings.helpGuidesTitle,
     HelpSection.faqs => strings.helpFaqsTitle,
     HelpSection.glossary => strings.helpGlossaryTitle,
+    HelpSection.tutorial => strings.helpTutorialTitle,
   };
 
   Widget screen({String? faqId}) => switch (this) {
     HelpSection.guides => const HelpGuidesScreen(),
     HelpSection.faqs => HelpFaqScreen(initialFaqId: faqId),
     HelpSection.glossary => const HelpGlossaryScreen(),
+    HelpSection.tutorial => const HelpTutorialScreen(),
   };
 }
 

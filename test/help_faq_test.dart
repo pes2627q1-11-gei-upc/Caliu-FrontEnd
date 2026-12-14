@@ -125,6 +125,7 @@ void main() {
       expect(HelpSection.fromName('faqs'), HelpSection.faqs);
       expect(HelpSection.fromName('guides'), HelpSection.guides);
       expect(HelpSection.fromName('glossary'), HelpSection.glossary);
+      expect(HelpSection.fromName('tutorial'), HelpSection.tutorial);
       expect(HelpSection.fromName('no-existeix'), isNull);
       expect(HelpSection.fromName(null), isNull);
     });

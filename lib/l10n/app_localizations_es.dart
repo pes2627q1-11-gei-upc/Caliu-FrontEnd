@@ -3644,4 +3644,125 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get helpTermHistoryDefinition =>
       'Pestaña del perfil con los eventos en los que has hecho check-in.';
+
+  @override
+  String get helpTutorialTitle => 'Tutorial rápido';
+
+  @override
+  String helpTutorialStepCounter(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get helpTutorialTips => 'Consejos';
+
+  @override
+  String get helpTutorialPrevious => 'Anterior';
+
+  @override
+  String get helpTutorialNext => 'Siguiente';
+
+  @override
+  String get helpTutorialFinish => 'Terminar';
+
+  @override
+  String get helpTutorialDoneTitle => 'Tutorial completado';
+
+  @override
+  String get helpTutorialDoneBody =>
+      'Ya sabes lo más importante de Caliu. Si tienes dudas, consulta las guías y las preguntas frecuentes.';
+
+  @override
+  String get helpTutorialRestart => 'Volver a verlo';
+
+  @override
+  String get helpTutorialWelcomeTitle => 'Bienvenido a Caliu';
+
+  @override
+  String get helpTutorialWelcomeBody =>
+      'Caliu te ayuda a encontrar planes culturales por toda Cataluña, guardarlos y compartirlos.';
+
+  @override
+  String get helpTutorialWelcomeTip1 =>
+      'Puedes usar la app en catalán, castellano o inglés.';
+
+  @override
+  String get helpTutorialWelcomeTip2 =>
+      'Con una cuenta, tus planes se guardan en la nube.';
+
+  @override
+  String get helpTutorialWelcomeTip3 =>
+      'Puedes volver a este tutorial desde Perfil › Ayuda.';
+
+  @override
+  String get helpTutorialDiscoverTitle => 'Descubre planes';
+
+  @override
+  String get helpTutorialDiscoverBody =>
+      'En Inicio buscas y filtras eventos, y en Mapa ves los que tienes cerca.';
+
+  @override
+  String get helpTutorialDiscoverTip1 =>
+      '«Para ti» te recomienda planes según tus gustos.';
+
+  @override
+  String get helpTutorialDiscoverTip2 =>
+      'Activa la ubicación para ver lo que pasa a tu alrededor.';
+
+  @override
+  String get helpTutorialDiscoverTip3 =>
+      'En la pestaña Chat, el asistente te propone planes.';
+
+  @override
+  String get helpTutorialSaveTitle => 'Guarda y comparte';
+
+  @override
+  String get helpTutorialSaveBody =>
+      'Guarda los eventos que te gusten y envíalos a quien quieras con un solo enlace.';
+
+  @override
+  String get helpTutorialSaveTip1 => 'Los encontrarás en Perfil › Guardados.';
+
+  @override
+  String get helpTutorialSaveTip2 => 'Añádelos al calendario desde la ficha.';
+
+  @override
+  String get helpTutorialSaveTip3 =>
+      'El enlace se abre aunque no tengan Caliu.';
+
+  @override
+  String get helpTutorialGoingTitle => 'Iré y check-in';
+
+  @override
+  String get helpTutorialGoingBody =>
+      'Marca «Iré» para recibir recordatorios y, cuando estés allí, haz check-in.';
+
+  @override
+  String get helpTutorialGoingTip1 => 'Con «Iré» entras en el chat del evento.';
+
+  @override
+  String helpTutorialGoingTip2(int meters) {
+    return 'Para hacer check-in tienes que estar a menos de $meters m.';
+  }
+
+  @override
+  String get helpTutorialGoingTip3 => 'Los check-ins quedan en tu historial.';
+
+  @override
+  String get helpTutorialCommunityTitle => 'Logros y comunidad';
+
+  @override
+  String get helpTutorialCommunityBody =>
+      'Gana logros con tu actividad y sigue a otras personas para ver qué tenéis en común.';
+
+  @override
+  String get helpTutorialCommunityTip1 =>
+      'Mira el progreso en Perfil › Cuenta › Logros.';
+
+  @override
+  String get helpTutorialCommunityTip2 => 'Busca personas en Perfil › Social.';
+
+  @override
+  String get helpTutorialCommunityTip3 =>
+      'Elige qué notificaciones quieres en Perfil › Cuenta.';
 }
