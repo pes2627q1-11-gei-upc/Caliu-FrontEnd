@@ -762,5 +762,17 @@
   "sharedPlanNotFound": "This link does not exist",
   "sharedPlanNotFoundBody": "Check that the link is complete or ask for a new one.",
   "sharedPlanEmpty": "This plan is no longer available",
-  "sharedPlanError": "Could not load the plan. Check your connection and try again."
+  "sharedPlanError": "Could not load the plan. Check your connection and try again.",
+  "achievementFirstEventTitle": "First steps",
+  "achievementFirstEventDescription": "{target, plural, one{Attend your first cultural event.} other{Attend {target} cultural events.}}",
+  "achievementExplorerTitle": "Cultural explorer",
+  "achievementExplorerDescription": "{target, plural, one{Attend {target} cultural event.} other{Attend {target} cultural events.}}",
+  "achievementMuseumsTitle": "Museum lover",
+  "achievementMuseumsDescription": "{target, plural, one{Attend {target} exhibition.} other{Attend {target} exhibitions.}}",
+  "achievementFairsTitle": "Fair after fair",
+  "achievementFairsDescription": "{target, plural, one{Attend {target} fair.} other{Attend {target} fairs.}}",
+  "achievementCollectorTitle": "Collector",
+  "achievementCollectorDescription": "{target, plural, one{Save {target} event to Favorites.} other{Save {target} events to Favorites.}}",
+  "achievementSocialTitle": "Social butterfly",
+  "achievementSocialDescription": "{target, plural, one{Follow {target} person in the community.} other{Follow {target} people in the community.}}"
 }
