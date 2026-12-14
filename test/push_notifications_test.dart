@@ -314,6 +314,23 @@ void main() {
       expect(setup.messaging.permissionRequests, 1);
       expect(setup.sentTokens, ['fcm-1']);
     });
+
+    test(
+      'load durant el diàleg espera el permís i registra el token',
+      () async {
+        final setup = _Setup(alreadyGranted: false);
+        final dialog = setup.messaging.permissionDialog = Completer<bool>();
+        final enabling = setup.service.enable();
+        await pumpEventQueue();
+        final loading = setup.service.load();
+        await pumpEventQueue();
+        expect(setup.sentTokens, isEmpty);
+        dialog.complete(true);
+        await Future.wait([enabling, loading]);
+        expect(setup.messaging.permissionRequests, 1);
+        expect(setup.sentTokens, ['fcm-1']);
+      },
+    );
   });
 
   group('PushNotificationService.clear', () {

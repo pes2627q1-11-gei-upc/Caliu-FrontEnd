@@ -112,6 +112,36 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets('a la principal el mapa ocult no demana permisos', (
+    tester,
+  ) async {
+    final fake = _FakeLocation();
+    final api = _api();
+    Widget map(bool active) => LocalizedTestApp(
+      home: MapView(
+        isActive: active,
+        requestPermissionOnStart: false,
+        eventsApi: api,
+        locationService: fake.service,
+      ),
+    );
+    await tester.pumpWidget(map(false));
+    await tester.pumpAndSettle();
+    expect(fake.requestCalls, 0);
+    expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
+
+    // El flux inicial ha concedit ubicació mentre el mapa era ocult.
+    fake.permission = LocationPermission.whileInUse;
+    await tester.pumpWidget(map(true));
+    await tester.pumpAndSettle();
+    expect(fake.requestCalls, 0);
+    expect(fake.positionCalls, 1);
+    expect(
+      tester.widget<GoogleMap>(find.byType(GoogleMap)).myLocationEnabled,
+      isTrue,
+    );
+  });
+
   testWidgets(
     'granted: sense banner de denegació, amb ubicació i sense demanar de nou',
     (tester) async {

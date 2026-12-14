@@ -69,7 +69,11 @@ class _MainScreenState extends State<MainScreen> {
     ),
     // H.U #8: recomanacions. En tornar-hi es recarreguen.
     RecommendationsScreen(isActive: _selectedIndex == 1),
-    MapView(isActive: _selectedIndex == 2, radius: _radius),
+    MapView(
+      isActive: _selectedIndex == 2,
+      radius: _radius,
+      requestPermissionOnStart: false,
+    ),
     // Issue #360: en tornar-hi revisa la sessió (iniciada potser des del Xat
     // o de «Per a tu»).
     // Tasca #309: després d'eliminar el compte, torna a Inici.

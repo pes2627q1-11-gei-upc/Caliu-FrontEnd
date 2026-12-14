@@ -63,6 +63,7 @@ class MapView extends StatefulWidget {
     this.eventsApi,
     this.locationService,
     this.localeController,
+    this.requestPermissionOnStart = true,
   }) : focusedEvent = null;
 
   const MapView.forEvent({
@@ -73,12 +74,16 @@ class MapView extends StatefulWidget {
        isActive = true,
        radius = null,
        eventsApi = null,
-       locationService = null;
+       locationService = null,
+       requestPermissionOnStart = false;
 
   final Event? focusedEvent;
 
   /// Si la pestanya Mapa és la visible (el mapa continua muntat a l'`IndexedStack`).
   final bool isActive;
+
+  /// La pantalla principal ja coordina els permisos després del login.
+  final bool requestPermissionOnStart;
   final SearchRadius? radius;
 
   /// Injectable per als tests (MockClient); en producció usa l'API per defecte.
@@ -230,6 +235,14 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     unawaited(_bootstrap());
   }
 
+  @override
+  void didUpdateWidget(covariant MapView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isActive && widget.isActive && !_showingEventLocation) {
+      unawaited(_recheckPermissionOnResume());
+    }
+  }
+
   void _localeChanged() {
     if (!mounted || _showingEventLocation) return;
     unawaited(_reloadKeepingPlace());
@@ -337,7 +350,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   Future<void> _bootstrap() async {
     // #299: raó + request només el primer cop; si ja denegat → mode sense ubicació.
     await _resolveAndApplyFocus(
-      requestIfNeeded: true,
+      requestIfNeeded: widget.requestPermissionOnStart,
       forceRequestEvenIfAsked: false,
     );
     if (!mounted) return;

@@ -8,6 +8,7 @@ import 'data/push_notifications.dart';
 import 'deep_links.dart';
 import 'data/user_data_sync.dart';
 import 'main_screen.dart';
+import 'widgets/initial_permissions_prompt.dart';
 
 Future<void> main() async {
   // Els controladors llegeixen el token de FlutterSecureStorage (platform
@@ -77,6 +78,7 @@ class _MyAppState extends State<MyApp> {
       builder: (context, _) {
         return MaterialApp(
           navigatorKey: appNavigatorKey,
+          navigatorObservers: [initialPermissionsRouteObserver],
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -87,7 +89,9 @@ class _MyAppState extends State<MyApp> {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
             useMaterial3: true,
           ),
-          home: widget.home ?? const MainScreen(),
+          home:
+              widget.home ??
+              const InitialPermissionsPrompt(child: MainScreen()),
           // Enllaços compartits oberts amb l'app instal·lada (#346).
           onGenerateRoute: deepLinkRoute,
         );
