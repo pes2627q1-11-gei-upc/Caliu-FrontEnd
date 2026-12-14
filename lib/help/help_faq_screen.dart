@@ -2,10 +2,10 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
-import '../widgets/caliu_search_field.dart';
 import 'help_accordion.dart';
 import 'help_faq.dart';
 import 'help_scaffold.dart';
+import 'help_search_field.dart';
 
 /// Preguntes freqüents amb cerca i categories (HU #416).
 class HelpFaqScreen extends StatefulWidget {
@@ -60,18 +60,11 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: TextField(
-              key: const ValueKey('help-faq-search'),
-              controller: _search,
-              style: CaliuSearchFieldStyle.textStyle,
-              cursorColor: CaliuSearchFieldStyle.foregroundColor,
-              decoration: CaliuSearchFieldStyle.decoration(
-                hintText: strings.helpFaqSearchHint,
-              ),
-              onChanged: (_) => setState(() => _openId = null),
-            ),
+          HelpSearchField(
+            key: const ValueKey('help-faq-search'),
+            controller: _search,
+            hintText: strings.helpFaqSearchHint,
+            onChanged: (_) => setState(() => _openId = null),
           ),
           SizedBox(
             height: 48,
@@ -97,16 +90,9 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
           ),
           Expanded(
             child: faqs.isEmpty
-                ? Center(
+                ? HelpEmptyResults(
                     key: const ValueKey('help-faq-empty'),
-                    child: Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Text(
-                        strings.helpFaqEmpty,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: CaliuColors.textMuted),
-                      ),
-                    ),
+                    text: strings.helpFaqEmpty,
                   )
                 // No és lazy (són poques preguntes) perquè es pugui portar a
                 // la vista la pregunta inicial.

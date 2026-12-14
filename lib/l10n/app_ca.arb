@@ -4335,5 +4335,168 @@
   "helpGuideAchievementsStep4Body": "L'app te l'ensenya en el moment, just després del check-in.",
   "@helpGuideAchievementsStep4Body": {
     "description": "Ajuda, guies d'ús: helpGuideAchievementsStep4Body."
+  },
+  "helpGlossaryTitle": "Glossari",
+  "@helpGlossaryTitle": {
+    "description": "Ajuda, glossari: helpGlossaryTitle."
+  },
+  "helpGlossarySearchHint": "Busca termes",
+  "@helpGlossarySearchHint": {
+    "description": "Ajuda, glossari: helpGlossarySearchHint."
+  },
+  "helpGlossaryEmpty": "No s'ha trobat cap terme",
+  "@helpGlossaryEmpty": {
+    "description": "Ajuda, glossari: helpGlossaryEmpty."
+  },
+  "helpTermGoingName": "Hi aniré",
+  "@helpTermGoingName": {
+    "description": "Ajuda, glossari: helpTermGoingName."
+  },
+  "helpTermGoingDefinition": "Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.",
+  "@helpTermGoingDefinition": {
+    "description": "Ajuda, glossari: helpTermGoingDefinition."
+  },
+  "helpTermCheckInName": "Check-in",
+  "@helpTermCheckInName": {
+    "description": "Ajuda, glossari: helpTermCheckInName."
+  },
+  "helpTermCheckInDefinition": "Confirmació que ets a l'esdeveniment, feta amb la teva ubicació: cal ser a menys de {meters} m del lloc.",
+  "@helpTermCheckInDefinition": {
+    "description": "Ajuda, glossari: helpTermCheckInDefinition.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermAchievementName": "Assoliment",
+  "@helpTermAchievementName": {
+    "description": "Ajuda, glossari: helpTermAchievementName."
+  },
+  "helpTermAchievementDefinition": "Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.",
+  "@helpTermAchievementDefinition": {
+    "description": "Ajuda, glossari: helpTermAchievementDefinition."
+  },
+  "helpTermSavedName": "Guardats",
+  "@helpTermSavedName": {
+    "description": "Ajuda, glossari: helpTermSavedName."
+  },
+  "helpTermSavedDefinition": "La teva llista d'esdeveniments desats, a Perfil. Des d'aquí en pots compartir diversos alhora.",
+  "@helpTermSavedDefinition": {
+    "description": "Ajuda, glossari: helpTermSavedDefinition."
+  },
+  "helpTermSharedLinkName": "Enllaç compartit",
+  "@helpTermSharedLinkName": {
+    "description": "Ajuda, glossari: helpTermSharedLinkName."
+  },
+  "helpTermSharedLinkDefinition": "Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.",
+  "@helpTermSharedLinkDefinition": {
+    "description": "Ajuda, glossari: helpTermSharedLinkDefinition."
+  },
+  "helpTermEventChatName": "Xat de l'esdeveniment",
+  "@helpTermEventChatName": {
+    "description": "Ajuda, glossari: helpTermEventChatName."
+  },
+  "helpTermEventChatDefinition": "Conversa entre les persones que hi aniran o que hi han fet check-in.",
+  "@helpTermEventChatDefinition": {
+    "description": "Ajuda, glossari: helpTermEventChatDefinition."
+  },
+  "helpTermAssistantName": "Assistent de plans",
+  "@helpTermAssistantName": {
+    "description": "Ajuda, glossari: helpTermAssistantName."
+  },
+  "helpTermAssistantDefinition": "Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.",
+  "@helpTermAssistantDefinition": {
+    "description": "Ajuda, glossari: helpTermAssistantDefinition."
+  },
+  "helpTermForYouName": "Per a tu",
+  "@helpTermForYouName": {
+    "description": "Ajuda, glossari: helpTermForYouName."
+  },
+  "helpTermForYouDefinition": "Recomanacions d'esdeveniments segons els teus gustos i la teva activitat.",
+  "@helpTermForYouDefinition": {
+    "description": "Ajuda, glossari: helpTermForYouDefinition."
+  },
+  "helpTermReminderName": "Recordatori",
+  "@helpTermReminderName": {
+    "description": "Ajuda, glossari: helpTermReminderName."
+  },
+  "helpTermReminderDefinition": "Notificació que reps el dia abans i {minutes} minuts abans d'un esdeveniment marcat amb «Hi aniré».",
+  "@helpTermReminderDefinition": {
+    "description": "Ajuda, glossari: helpTermReminderDefinition.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermCalendarName": "Calendari",
+  "@helpTermCalendarName": {
+    "description": "Ajuda, glossari: helpTermCalendarName."
+  },
+  "helpTermCalendarDefinition": "Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.",
+  "@helpTermCalendarDefinition": {
+    "description": "Ajuda, glossari: helpTermCalendarDefinition."
+  },
+  "helpTermFollowName": "Seguir",
+  "@helpTermFollowName": {
+    "description": "Ajuda, glossari: helpTermFollowName."
+  },
+  "helpTermFollowDefinition": "Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.",
+  "@helpTermFollowDefinition": {
+    "description": "Ajuda, glossari: helpTermFollowDefinition."
+  },
+  "helpTermGettingThereName": "Com arribar-hi",
+  "@helpTermGettingThereName": {
+    "description": "Ajuda, glossari: helpTermGettingThereName."
+  },
+  "helpTermGettingThereDefinition": "Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de {area}.",
+  "@helpTermGettingThereDefinition": {
+    "description": "Ajuda, glossari: helpTermGettingThereDefinition.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTermFinishedName": "Finalitzat",
+  "@helpTermFinishedName": {
+    "description": "Ajuda, glossari: helpTermFinishedName."
+  },
+  "helpTermFinishedDefinition": "Etiqueta dels esdeveniments que ja s'han acabat.",
+  "@helpTermFinishedDefinition": {
+    "description": "Ajuda, glossari: helpTermFinishedDefinition."
+  },
+  "helpTermAgendaName": "Agenda Cultural",
+  "@helpTermAgendaName": {
+    "description": "Ajuda, glossari: helpTermAgendaName."
+  },
+  "helpTermAgendaDefinition": "Catàleg de dades obertes de la Generalitat de Catalunya d'on surten els esdeveniments de Caliu. S'actualitza cada dia.",
+  "@helpTermAgendaDefinition": {
+    "description": "Ajuda, glossari: helpTermAgendaDefinition."
+  },
+  "helpTermMapName": "Mapa",
+  "@helpTermMapName": {
+    "description": "Ajuda, glossari: helpTermMapName."
+  },
+  "helpTermMapDefinition": "Pestanya amb els esdeveniments situats al voltant de la teva ubicació.",
+  "@helpTermMapDefinition": {
+    "description": "Ajuda, glossari: helpTermMapDefinition."
+  },
+  "helpTermFiltersName": "Filtres",
+  "@helpTermFiltersName": {
+    "description": "Ajuda, glossari: helpTermFiltersName."
+  },
+  "helpTermFiltersDefinition": "Opcions per acotar la cerca per data, categoria o municipi.",
+  "@helpTermFiltersDefinition": {
+    "description": "Ajuda, glossari: helpTermFiltersDefinition."
+  },
+  "helpTermHistoryName": "Historial",
+  "@helpTermHistoryName": {
+    "description": "Ajuda, glossari: helpTermHistoryName."
+  },
+  "helpTermHistoryDefinition": "Pestanya del perfil amb els esdeveniments on has fet check-in.",
+  "@helpTermHistoryDefinition": {
+    "description": "Ajuda, glossari: helpTermHistoryDefinition."
   }
 }

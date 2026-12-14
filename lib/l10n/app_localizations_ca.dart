@@ -3528,4 +3528,135 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get helpGuideAchievementsStep4Body =>
       'L\'app te l\'ensenya en el moment, just després del check-in.';
+
+  @override
+  String get helpGlossaryTitle => 'Glossari';
+
+  @override
+  String get helpGlossarySearchHint => 'Busca termes';
+
+  @override
+  String get helpGlossaryEmpty => 'No s\'ha trobat cap terme';
+
+  @override
+  String get helpTermGoingName => 'Hi aniré';
+
+  @override
+  String get helpTermGoingDefinition =>
+      'Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.';
+
+  @override
+  String get helpTermCheckInName => 'Check-in';
+
+  @override
+  String helpTermCheckInDefinition(int meters) {
+    return 'Confirmació que ets a l\'esdeveniment, feta amb la teva ubicació: cal ser a menys de $meters m del lloc.';
+  }
+
+  @override
+  String get helpTermAchievementName => 'Assoliment';
+
+  @override
+  String get helpTermAchievementDefinition =>
+      'Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.';
+
+  @override
+  String get helpTermSavedName => 'Guardats';
+
+  @override
+  String get helpTermSavedDefinition =>
+      'La teva llista d\'esdeveniments desats, a Perfil. Des d\'aquí en pots compartir diversos alhora.';
+
+  @override
+  String get helpTermSharedLinkName => 'Enllaç compartit';
+
+  @override
+  String get helpTermSharedLinkDefinition =>
+      'Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.';
+
+  @override
+  String get helpTermEventChatName => 'Xat de l\'esdeveniment';
+
+  @override
+  String get helpTermEventChatDefinition =>
+      'Conversa entre les persones que hi aniran o que hi han fet check-in.';
+
+  @override
+  String get helpTermAssistantName => 'Assistent de plans';
+
+  @override
+  String get helpTermAssistantDefinition =>
+      'Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.';
+
+  @override
+  String get helpTermForYouName => 'Per a tu';
+
+  @override
+  String get helpTermForYouDefinition =>
+      'Recomanacions d\'esdeveniments segons els teus gustos i la teva activitat.';
+
+  @override
+  String get helpTermReminderName => 'Recordatori';
+
+  @override
+  String helpTermReminderDefinition(int minutes) {
+    return 'Notificació que reps el dia abans i $minutes minuts abans d\'un esdeveniment marcat amb «Hi aniré».';
+  }
+
+  @override
+  String get helpTermCalendarName => 'Calendari';
+
+  @override
+  String get helpTermCalendarDefinition =>
+      'Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.';
+
+  @override
+  String get helpTermFollowName => 'Seguir';
+
+  @override
+  String get helpTermFollowDefinition =>
+      'Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.';
+
+  @override
+  String get helpTermGettingThereName => 'Com arribar-hi';
+
+  @override
+  String helpTermGettingThereDefinition(String area) {
+    return 'Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de $area.';
+  }
+
+  @override
+  String get helpTermFinishedName => 'Finalitzat';
+
+  @override
+  String get helpTermFinishedDefinition =>
+      'Etiqueta dels esdeveniments que ja s\'han acabat.';
+
+  @override
+  String get helpTermAgendaName => 'Agenda Cultural';
+
+  @override
+  String get helpTermAgendaDefinition =>
+      'Catàleg de dades obertes de la Generalitat de Catalunya d\'on surten els esdeveniments de Caliu. S\'actualitza cada dia.';
+
+  @override
+  String get helpTermMapName => 'Mapa';
+
+  @override
+  String get helpTermMapDefinition =>
+      'Pestanya amb els esdeveniments situats al voltant de la teva ubicació.';
+
+  @override
+  String get helpTermFiltersName => 'Filtres';
+
+  @override
+  String get helpTermFiltersDefinition =>
+      'Opcions per acotar la cerca per data, categoria o municipi.';
+
+  @override
+  String get helpTermHistoryName => 'Historial';
+
+  @override
+  String get helpTermHistoryDefinition =>
+      'Pestanya del perfil amb els esdeveniments on has fet check-in.';
 }

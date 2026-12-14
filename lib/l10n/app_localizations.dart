@@ -5720,6 +5720,228 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'L\'app te l\'ensenya en el moment, just després del check-in.'**
   String get helpGuideAchievementsStep4Body;
+
+  /// Ajuda, glossari: helpGlossaryTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Glossari'**
+  String get helpGlossaryTitle;
+
+  /// Ajuda, glossari: helpGlossarySearchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Busca termes'**
+  String get helpGlossarySearchHint;
+
+  /// Ajuda, glossari: helpGlossaryEmpty.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'ha trobat cap terme'**
+  String get helpGlossaryEmpty;
+
+  /// Ajuda, glossari: helpTermGoingName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Hi aniré'**
+  String get helpTermGoingName;
+
+  /// Ajuda, glossari: helpTermGoingDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.'**
+  String get helpTermGoingDefinition;
+
+  /// Ajuda, glossari: helpTermCheckInName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Check-in'**
+  String get helpTermCheckInName;
+
+  /// Ajuda, glossari: helpTermCheckInDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Confirmació que ets a l\'esdeveniment, feta amb la teva ubicació: cal ser a menys de {meters} m del lloc.'**
+  String helpTermCheckInDefinition(int meters);
+
+  /// Ajuda, glossari: helpTermAchievementName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliment'**
+  String get helpTermAchievementName;
+
+  /// Ajuda, glossari: helpTermAchievementDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.'**
+  String get helpTermAchievementDefinition;
+
+  /// Ajuda, glossari: helpTermSavedName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guardats'**
+  String get helpTermSavedName;
+
+  /// Ajuda, glossari: helpTermSavedDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'La teva llista d\'esdeveniments desats, a Perfil. Des d\'aquí en pots compartir diversos alhora.'**
+  String get helpTermSavedDefinition;
+
+  /// Ajuda, glossari: helpTermSharedLinkName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enllaç compartit'**
+  String get helpTermSharedLinkName;
+
+  /// Ajuda, glossari: helpTermSharedLinkDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.'**
+  String get helpTermSharedLinkDefinition;
+
+  /// Ajuda, glossari: helpTermEventChatName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat de l\'esdeveniment'**
+  String get helpTermEventChatName;
+
+  /// Ajuda, glossari: helpTermEventChatDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Conversa entre les persones que hi aniran o que hi han fet check-in.'**
+  String get helpTermEventChatDefinition;
+
+  /// Ajuda, glossari: helpTermAssistantName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistent de plans'**
+  String get helpTermAssistantName;
+
+  /// Ajuda, glossari: helpTermAssistantDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.'**
+  String get helpTermAssistantDefinition;
+
+  /// Ajuda, glossari: helpTermForYouName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Per a tu'**
+  String get helpTermForYouName;
+
+  /// Ajuda, glossari: helpTermForYouDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Recomanacions d\'esdeveniments segons els teus gustos i la teva activitat.'**
+  String get helpTermForYouDefinition;
+
+  /// Ajuda, glossari: helpTermReminderName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Recordatori'**
+  String get helpTermReminderName;
+
+  /// Ajuda, glossari: helpTermReminderDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Notificació que reps el dia abans i {minutes} minuts abans d\'un esdeveniment marcat amb «Hi aniré».'**
+  String helpTermReminderDefinition(int minutes);
+
+  /// Ajuda, glossari: helpTermCalendarName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Calendari'**
+  String get helpTermCalendarName;
+
+  /// Ajuda, glossari: helpTermCalendarDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.'**
+  String get helpTermCalendarDefinition;
+
+  /// Ajuda, glossari: helpTermFollowName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Seguir'**
+  String get helpTermFollowName;
+
+  /// Ajuda, glossari: helpTermFollowDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.'**
+  String get helpTermFollowDefinition;
+
+  /// Ajuda, glossari: helpTermGettingThereName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Com arribar-hi'**
+  String get helpTermGettingThereName;
+
+  /// Ajuda, glossari: helpTermGettingThereDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de {area}.'**
+  String helpTermGettingThereDefinition(String area);
+
+  /// Ajuda, glossari: helpTermFinishedName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Finalitzat'**
+  String get helpTermFinishedName;
+
+  /// Ajuda, glossari: helpTermFinishedDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Etiqueta dels esdeveniments que ja s\'han acabat.'**
+  String get helpTermFinishedDefinition;
+
+  /// Ajuda, glossari: helpTermAgendaName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Agenda Cultural'**
+  String get helpTermAgendaName;
+
+  /// Ajuda, glossari: helpTermAgendaDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Catàleg de dades obertes de la Generalitat de Catalunya d\'on surten els esdeveniments de Caliu. S\'actualitza cada dia.'**
+  String get helpTermAgendaDefinition;
+
+  /// Ajuda, glossari: helpTermMapName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Mapa'**
+  String get helpTermMapName;
+
+  /// Ajuda, glossari: helpTermMapDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pestanya amb els esdeveniments situats al voltant de la teva ubicació.'**
+  String get helpTermMapDefinition;
+
+  /// Ajuda, glossari: helpTermFiltersName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtres'**
+  String get helpTermFiltersName;
+
+  /// Ajuda, glossari: helpTermFiltersDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Opcions per acotar la cerca per data, categoria o municipi.'**
+  String get helpTermFiltersDefinition;
+
+  /// Ajuda, glossari: helpTermHistoryName.
+  ///
+  /// In ca, this message translates to:
+  /// **'Historial'**
+  String get helpTermHistoryName;
+
+  /// Ajuda, glossari: helpTermHistoryDefinition.
+  ///
+  /// In ca, this message translates to:
+  /// **'Pestanya del perfil amb els esdeveniments on has fet check-in.'**
+  String get helpTermHistoryDefinition;
 }
 
 class _AppLocalizationsDelegate
