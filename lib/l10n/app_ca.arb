@@ -2758,6 +2758,34 @@
   "@eventChatNotSent": {
     "description": "Xat de l’esdeveniment: enviament de missatges (#260)."
   },
+  "eventChatGifButton": "Enviar un GIF",
+  "@eventChatGifButton": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifSearchHint": "Cerca a KLIPY",
+  "@eventChatGifSearchHint": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifError": "No s’han pogut carregar els GIFs.",
+  "@eventChatGifError": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifEmpty": "No s’ha trobat cap GIF.",
+  "@eventChatGifEmpty": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifAttribution": "Amb la tecnologia de KLIPY",
+  "@eventChatGifAttribution": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifLabel": "GIF",
+  "@eventChatGifLabel": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
+  "eventChatGifUnavailable": "GIF no disponible",
+  "@eventChatGifUnavailable": {
+    "description": "Xat de l’esdeveniment: GIFs de KLIPY."
+  },
   "eventChatCharacterCount": "{current}/{maximum}",
   "@eventChatCharacterCount": {
     "description": "Xat de l’esdeveniment: enviament de missatges (#260).",

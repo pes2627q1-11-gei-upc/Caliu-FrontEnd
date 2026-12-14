@@ -90,6 +90,8 @@ El login amb Google està activat per defecte a l'APK i al web amb el client web
 
 Les alertes dels preferits també estan activades per defecte: silenciar un preferit desactiva el recordatori «Hi aniré» d'aquell esdeveniment (#270, #271, #272). Per desactivar la campana, compila amb `--dart-define=FAVORITE_ALERTS=false` o posa `FAVORITE_ALERTS=false` a `.env` i passa `--dart-define-from-file=.env`.
 
+Els GIFs del xat dels esdeveniments es cerquen a [KLIPY](https://klipy.com) directament des de l'app i s'envien com un missatge amb l'URL del GIF (el backend no canvia). Per activar el botó de GIF cal una clau de KLIPY: `--dart-define=KLIPY_API_KEY=...` o `KLIPY_API_KEY=...` a `.env`. Sense clau, el botó no es mostra. Al web de testing la clau surt del secret `KLIPY_API_KEY` del repo.
+
 ## Backend local
 
 Cal el repo [Caliu-Backend](https://github.com/pes2627q1-11-gei-upc/Caliu-Backend) amb `.env` (copieu `.env.example` allà).

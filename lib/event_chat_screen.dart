@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'data/event_chat_api.dart';
 import 'data/event_chat_controller.dart';
 import 'data/event_chat_socket.dart';
+import 'data/gif_api.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/event_chat/event_chat_message_tile.dart';
+import 'widgets/event_chat/gif_picker.dart';
 
 /// Sala de xat d'un esdeveniment (H.U #63 i #64, tasques #255 i #261).
 ///
@@ -21,6 +23,7 @@ class EventChatScreen extends StatefulWidget {
     this.api,
     this.controller,
     this.socket,
+    this.gifApi,
     this.now,
   });
 
@@ -41,6 +44,11 @@ class EventChatScreen extends StatefulWidget {
   /// Temps real (tasca #264). Per defecte, se'n crea un si l'API és la de
   /// l'app i no és el mode demo; amb una API injectada (tests), cap.
   final EventChatSocket? socket;
+
+  /// Cerca de GIFs de KLIPY. Per defecte, [createGifApi] si l'API és la de
+  /// l'app (sense `KLIPY_API_KEY` no n'hi ha i el botó no surt); amb una API
+  /// injectada (tests), cap.
+  final GifApi? gifApi;
 
   /// Per als tests (separadors «Avui» / «Ahir»).
   final DateTime? now;
@@ -69,6 +77,21 @@ class _EventChatScreenState extends State<EventChatScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _start();
+  }
+
+  GifApi? _gifs;
+  bool _gifsResolved = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_gifsResolved) return;
+    _gifsResolved = true;
+    _gifs =
+        widget.gifApi ??
+        (widget.api == null
+            ? createGifApi(localeName: AppLocalizations.of(context).localeName)
+            : null);
   }
 
   @override
@@ -116,7 +139,7 @@ class _EventChatScreenState extends State<EventChatScreen>
                 busy: true,
               ),
             Expanded(child: _body()),
-            EventChatInputBar(chat: _chat),
+            EventChatInputBar(chat: _chat, gifApi: _gifs),
           ],
         ),
       ),
@@ -295,11 +318,15 @@ void showEventChatError(
     ..showSnackBar(SnackBar(content: Text(localizeMessage(strings, message))));
 }
 
-/// Camp de text i botó d'enviar (tasca #260).
+/// Camp de text i botó d'enviar (tasca #260), amb el botó de GIF dins del
+/// camp si hi ha [gifApi].
 class EventChatInputBar extends StatefulWidget {
-  const EventChatInputBar({super.key, required this.chat});
+  const EventChatInputBar({super.key, required this.chat, this.gifApi});
 
   final EventChatController chat;
+
+  /// Sense, no es mostra el botó de GIF.
+  final GifApi? gifApi;
 
   @override
   State<EventChatInputBar> createState() => _EventChatInputBarState();
@@ -335,10 +362,21 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
     showEventChatError(messenger, strings, error.message);
   }
 
+  /// Obre el selector i envia l'URL del GIF triat com a missatge.
+  Future<void> _pickGif(GifApi api) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
+    final gif = await showGifPicker(context, api: api);
+    if (gif == null || !mounted) return;
+    final error = await widget.chat.send(gif.url);
+    if (error != null) showEventChatError(messenger, strings, error.message);
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final enabled = widget.chat.isLoaded;
+    final gifApi = widget.gifApi;
     return Material(
       color: CaliuColors.maroonDeep,
       child: SafeArea(
@@ -384,6 +422,18 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
                       decoration: InputDecoration(
                         hintText: strings.eventChatInputHint,
                         hintStyle: const TextStyle(color: Colors.white60),
+                        suffixIcon: gifApi == null
+                            ? null
+                            : IconButton(
+                                key: const ValueKey('event-chat-gif'),
+                                tooltip: strings.eventChatGifButton,
+                                onPressed: enabled
+                                    ? () => _pickGif(gifApi)
+                                    : null,
+                                color: Colors.white70,
+                                disabledColor: Colors.white30,
+                                icon: const Icon(Icons.gif_box_outlined),
+                              ),
                         filled: true,
                         fillColor: CaliuColors.maroon,
                         contentPadding: const EdgeInsets.symmetric(
