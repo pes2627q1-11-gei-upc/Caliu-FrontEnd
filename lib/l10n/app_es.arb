@@ -1018,5 +1018,17 @@
   "helpTutorialCommunityBody": "Gana logros con tu actividad y sigue a otras personas para ver qué tenéis en común.",
   "helpTutorialCommunityTip1": "Mira el progreso en Perfil › Cuenta › Logros.",
   "helpTutorialCommunityTip2": "Busca personas en Perfil › Social.",
-  "helpTutorialCommunityTip3": "Elige qué notificaciones quieres en Perfil › Cuenta."
+  "helpTutorialCommunityTip3": "Elige qué notificaciones quieres en Perfil › Cuenta.",
+  "helpContactTitle": "Contacto y soporte",
+  "helpContactHeading": "¿Necesitas ayuda?",
+  "helpContactIntro": "Si la ayuda no resuelve tu duda, escribe al equipo de Caliu.",
+  "helpContactEmailLabel": "Correo",
+  "helpContactCopied": "No se ha podido abrir el correo. Hemos copiado la dirección: {email}",
+  "helpContactResponse": "Leemos todos los mensajes y te responderemos lo antes posible.",
+  "helpContactTipTitle": "Consejo",
+  "helpContactTip": "Explica qué querías hacer y qué ha pasado. Si es de un evento, di su nombre y, si puedes, adjunta una captura de pantalla.",
+  "helpContactMailSubject": "Ayuda con Caliu",
+  "helpContactMailGreeting": "Hola, necesito ayuda con Caliu:",
+  "helpContactMailUser": "Usuario: {username}",
+  "helpContactMailDevice": "Idioma: {language} · Plataforma: {platform}"
 }

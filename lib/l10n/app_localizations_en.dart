@@ -3772,4 +3772,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpTutorialCommunityTip3 =>
       'Choose your notifications in Profile › Account.';
+
+  @override
+  String get helpContactTitle => 'Contact and support';
+
+  @override
+  String get helpContactHeading => 'Need help?';
+
+  @override
+  String get helpContactIntro =>
+      'If the help section doesn\'t answer your question, write to the Caliu team.';
+
+  @override
+  String get helpContactEmailLabel => 'Email';
+
+  @override
+  String helpContactCopied(String email) {
+    return 'Couldn\'t open your email app. We copied the address: $email';
+  }
+
+  @override
+  String get helpContactResponse =>
+      'We read every message and will reply as soon as we can.';
+
+  @override
+  String get helpContactTipTitle => 'Tip';
+
+  @override
+  String get helpContactTip =>
+      'Tell us what you were trying to do and what happened. If it\'s about an event, include its name and, if you can, a screenshot.';
+
+  @override
+  String get helpContactMailSubject => 'Help with Caliu';
+
+  @override
+  String get helpContactMailGreeting => 'Hi, I need help with Caliu:';
+
+  @override
+  String helpContactMailUser(String username) {
+    return 'User: $username';
+  }
+
+  @override
+  String helpContactMailDevice(String language, String platform) {
+    return 'Language: $language · Platform: $platform';
+  }
 }

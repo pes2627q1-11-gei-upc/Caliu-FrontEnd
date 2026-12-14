@@ -858,7 +858,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               token: _token!,
               onSessionExpired: _expireSession,
             ),
-          const HelpEntryTile(),
+          HelpEntryTile(username: _token == null ? null : _profile?.username),
           const SizedBox(height: 20),
           Text(
             AppLocalizations.of(context).profileServerTitle,

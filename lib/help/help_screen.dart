@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../help_guides_screen.dart';
 import '../theme/caliu_colors.dart';
+import 'help_contact_screen.dart';
 import 'help_faq_screen.dart';
 import 'help_glossary_screen.dart';
 import 'help_scaffold.dart';
@@ -14,7 +15,8 @@ enum HelpSection {
   guides,
   faqs,
   glossary,
-  tutorial;
+  tutorial,
+  contact;
 
   /// La secció amb aquest nom, o null si no existeix.
   static HelpSection? fromName(String? name) {
@@ -29,6 +31,7 @@ enum HelpSection {
     HelpSection.faqs => Icons.help_outline,
     HelpSection.glossary => Icons.list_alt,
     HelpSection.tutorial => Icons.lightbulb_outline,
+    HelpSection.contact => Icons.chat_bubble_outline,
   };
 
   String title(AppLocalizations strings) => switch (this) {
@@ -36,37 +39,47 @@ enum HelpSection {
     HelpSection.faqs => strings.helpFaqsTitle,
     HelpSection.glossary => strings.helpGlossaryTitle,
     HelpSection.tutorial => strings.helpTutorialTitle,
+    HelpSection.contact => strings.helpContactTitle,
   };
 
-  Widget screen({String? faqId}) => switch (this) {
+  /// Pantalla de la secció. [username] és el de la sessió, si n'hi ha, perquè
+  /// el missatge de contacte ja el porti.
+  Widget screen({String? faqId, String? username}) => switch (this) {
     HelpSection.guides => const HelpGuidesScreen(),
     HelpSection.faqs => HelpFaqScreen(initialFaqId: faqId),
     HelpSection.glossary => const HelpGlossaryScreen(),
     HelpSection.tutorial => const HelpTutorialScreen(),
+    HelpSection.contact => HelpContactScreen(username: username),
   };
 }
 
 /// Obre l'Ajuda. Amb [section], obre directament aquella secció per sobre del
 /// menú, de manera que el botó enrere hi torna. Amb [faqId], la pregunta surt
-/// oberta.
+/// oberta. Amb [username], el contacte sap qui escriu.
 Future<void> openHelp(
   BuildContext context, {
   HelpSection? section,
   String? faqId,
+  String? username,
 }) {
   final navigator = Navigator.of(context);
   final menu = navigator.push<void>(
-    MaterialPageRoute(builder: (_) => const HelpMenuScreen()),
+    MaterialPageRoute(builder: (_) => HelpMenuScreen(username: username)),
   );
   if (section == null) return menu;
   return navigator.push<void>(
-    MaterialPageRoute(builder: (_) => section.screen(faqId: faqId)),
+    MaterialPageRoute(
+      builder: (_) => section.screen(faqId: faqId, username: username),
+    ),
   );
 }
 
 /// Menú de l'Ajuda: una fila per secció.
 class HelpMenuScreen extends StatelessWidget {
-  const HelpMenuScreen({super.key});
+  const HelpMenuScreen({super.key, this.username});
+
+  /// Nom d'usuari de la sessió, si n'hi ha.
+  final String? username;
 
   @override
   Widget build(BuildContext context) {
@@ -89,9 +102,11 @@ class HelpMenuScreen extends StatelessWidget {
                 ),
               ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(
-                context,
-              ).push<void>(MaterialPageRoute(builder: (_) => section.screen())),
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => section.screen(username: username),
+                ),
+              ),
             ),
             const Divider(height: 1, color: CaliuColors.filterBorder),
           ],
@@ -103,7 +118,10 @@ class HelpMenuScreen extends StatelessWidget {
 
 /// Entrada «Ajuda» del perfil. Es veu amb sessió i sense.
 class HelpEntryTile extends StatelessWidget {
-  const HelpEntryTile({super.key});
+  const HelpEntryTile({super.key, this.username});
+
+  /// Nom d'usuari de la sessió, si n'hi ha.
+  final String? username;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +132,7 @@ class HelpEntryTile extends StatelessWidget {
       title: Text(strings.helpTitle),
       subtitle: Text(strings.helpEntrySubtitle),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => openHelp(context),
+      onTap: () => openHelp(context, username: username),
     );
   }
 }
