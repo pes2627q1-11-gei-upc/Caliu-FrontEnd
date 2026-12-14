@@ -43,6 +43,9 @@ const eventReminderType = 'event_reminder';
 /// (backend #401).
 const eventChatType = 'event_chat';
 
+/// Tipus de les notificacions d'esdeveniments nous a prop (backend #401).
+const nearbyEventType = 'nearby_event';
+
 /// Id de l'esdeveniment si [data] és una notificació del tipus [type]
 /// (`{ type, eventId }`); si no, null.
 String? _eventIdOf(Map<String, String> data, String type) {
@@ -60,6 +63,11 @@ String? eventReminderId(Map<String, String> data) =>
 /// (`{ type: 'event_chat', eventId }`); si no, null.
 String? eventChatId(Map<String, String> data) =>
     _eventIdOf(data, eventChatType);
+
+/// Id de l'esdeveniment (el primer de l'avís) si [data] és d'esdeveniments
+/// nous a prop (`{ type: 'nearby_event', eventId }`); si no, null.
+String? nearbyEventId(Map<String, String> data) =>
+    _eventIdOf(data, nearbyEventType);
 
 /// Plataforma d'aquest dispositiu per al backend, o null si l'app no hi
 /// registra notificacions push. El web queda fora de moment: necessitaria la
