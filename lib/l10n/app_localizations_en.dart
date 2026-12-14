@@ -599,7 +599,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationHelpBody =>
-      'From the browser, Caliu can\'t open your phone\'s settings. To turn on location:\n\n• iPhone: Settings › Privacy & Security › Location Services. Turn it on and, in the list, tap your browser (Safari Websites or Chrome) and choose “While Using the App”. If it still doesn\'t work, in Safari: Settings › Apps › Safari › Location › Ask.\n\n• Android: tap the icon to the left of the address › Permissions › Location › Allow.\n\n• Computer: click the icon to the left of the address and allow location.\n\nThen reload the page.';
+      'From the browser, Caliu can\'t open your phone\'s settings. To turn on location:\n\n• iPhone: Settings › Privacy & Security › Location Services. Turn it on and, in the list, tap your browser (Safari Websites or Chrome) and choose “While Using the App”. If it still doesn\'t work, in Safari: Settings › Apps › Safari › Location › Ask.\n\nIn Safari, open Caliu and tap Page Menu › Website Settings › Location. Choose “Ask” or “Allow”.\n\n• Android: tap the icon to the left of the address › Permissions › Location › Allow.\n\n• Computer: click the icon to the left of the address and allow location.\n\nThen reload the page.';
+
+  @override
+  String get locationAppTitle => 'Enable location for Caliu';
+
+  @override
+  String get locationAppBody =>
+      'Android › Settings › Apps › Caliu › Permissions › Location › Allow only while using the app.\n\niPhone › Settings › Privacy & Security › Location Services › Caliu › While Using the App.\n\nReturn to Caliu and try again.';
 
   @override
   String get locationHelpOk => 'Got it';

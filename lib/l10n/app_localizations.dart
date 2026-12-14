@@ -1177,8 +1177,20 @@ abstract class AppLocalizations {
   /// Text de la interfície: locationHelpBody.
   ///
   /// In ca, this message translates to:
-  /// **'Des del navegador, Caliu no pot obrir la configuració del mòbil. Per activar la ubicació:\n\n• iPhone: Configuració › Privadesa i seguretat › Localització. Activa-la i, a la llista, toca el navegador (Llocs web de Safari o Chrome) i tria «Mentre s\'utilitza l\'app». Si encara no funciona, a Safari: Configuració › Apps › Safari › Ubicació › Preguntar.\n\n• Android: toca la icona de l\'esquerra de l\'adreça › Permisos › Ubicació › Permet.\n\n• Ordinador: fes clic a la icona de l\'esquerra de l\'adreça i permet la ubicació.\n\nDesprés, torna a carregar la pàgina.'**
+  /// **'Des del navegador, Caliu no pot obrir la configuració del mòbil. Per activar la ubicació:\n\n• iPhone: Configuració › Privadesa i seguretat › Localització. Activa-la i, a la llista, toca el navegador (Llocs web de Safari o Chrome) i tria «Mentre s\'utilitza l\'app». Si encara no funciona, a Safari: Configuració › Apps › Safari › Ubicació › Preguntar.\n\nA Safari, obre Caliu i toca Menú de pàgina › Configuració del lloc web › Ubicació. Tria «Preguntar» o «Permetre».\n\n• Android: toca la icona de l\'esquerra de l\'adreça › Permisos › Ubicació › Permet.\n\n• Ordinador: fes clic a la icona de l\'esquerra de l\'adreça i permet la ubicació.\n\nDesprés, torna a carregar la pàgina.'**
   String get locationHelpBody;
+
+  /// Text de la interfície: locationAppTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Activa la ubicació per a Caliu'**
+  String get locationAppTitle;
+
+  /// Text de la interfície: locationAppBody.
+  ///
+  /// In ca, this message translates to:
+  /// **'Android › Configuració › Aplicacions › Caliu › Permisos › Ubicació › Permet mentre s’utilitza l’app.\n\niPhone › Configuració › Privadesa i seguretat › Localització › Caliu › Mentre s’utilitza l’app.\n\nTorna a Caliu i prova-ho de nou.'**
+  String get locationAppBody;
 
   /// Text de la interfície: locationHelpOk.
   ///
