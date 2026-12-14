@@ -36,6 +36,7 @@ class _Api implements ApproxLocationApi {
   final calls = <String>[];
   Object? error;
   Completer<void>? gate;
+  Completer<void>? removeGate;
 
   @override
   Future<void> save({
@@ -51,6 +52,7 @@ class _Api implements ApproxLocationApi {
   @override
   Future<void> remove({required String authToken}) async {
     calls.add('DELETE $authToken');
+    await removeGate?.future;
     if (error != null) throw error!;
   }
 }
@@ -291,6 +293,158 @@ void main() {
         session.token = 'jwt-altre';
         await sync.load();
         expect(api.calls.last, 'PUT jwt-altre 41.39,2.17');
+      },
+    );
+  });
+
+  // Revisió de la PR #151: ordre entre lectures, enviaments i esborraments.
+  group('NearbyLocationSync: desactivar o tancar sessió amb feina en curs', () {
+    late _Api api;
+    late _Session session;
+    late LocationPreference preference;
+    late SharedPreferences prefs;
+    late Completer<void> reading;
+
+    NearbyLocationSync build() => NearbyLocationSync(
+      api: api,
+      session: session,
+      preference: preference,
+      platform: DevicePlatform.android,
+      read: (_) async {
+        await reading.future;
+        return (lat: 41.39, lng: 2.17);
+      },
+      preferences: () async => prefs,
+    );
+
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
+    bool removalPending() =>
+        prefs.getBool(NearbyLocationSync.pendingRemovalKey) ?? false;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      prefs = await SharedPreferences.getInstance();
+      api = _Api();
+      session = _Session();
+      preference = LocationPreference(preferences: prefs);
+      reading = Completer<void>();
+    });
+
+    test('lectura pendent → desactivar → DELETE → acaba la lectura: no hi ha '
+        'PUT', () async {
+      final sync = build();
+      final load = sync.load();
+      await settle();
+
+      await preference.setEnabled(false);
+      await settle();
+      reading.complete();
+      await load;
+      await settle();
+
+      expect(api.calls, ['DELETE jwt-test']);
+      expect(prefs.getString(NearbyLocationSync.sentKey), isNull);
+      expect(removalPending(), isFalse);
+    });
+
+    test('un PUT que ja ha sortit arriba abans que el DELETE', () async {
+      reading.complete();
+      api.gate = Completer<void>();
+      final sync = build();
+      final load = sync.load();
+      await settle();
+      expect(api.calls, ['PUT jwt-test 41.39,2.17']);
+
+      await preference.setEnabled(false);
+      await settle();
+      expect(api.calls, hasLength(1)); // el DELETE espera el PUT
+      api.gate!.complete();
+      await load;
+      await settle();
+
+      expect(api.calls, ['PUT jwt-test 41.39,2.17', 'DELETE jwt-test']);
+      expect(prefs.getString(NearbyLocationSync.sentKey), isNull);
+    });
+
+    test(
+      'tornar-la a activar amb el DELETE en curs envia el PUT després',
+      () async {
+        reading.complete();
+        final sync = build();
+        await sync.load();
+        api.calls.clear();
+        api.removeGate = Completer<void>();
+
+        await preference.setEnabled(false);
+        await settle();
+        await preference.setEnabled(true);
+        await settle();
+        expect(api.calls, ['DELETE jwt-test']);
+        api.removeGate!.complete();
+        await settle();
+
+        expect(api.calls, ['DELETE jwt-test', 'PUT jwt-test 41.39,2.17']);
+        expect(removalPending(), isFalse);
+      },
+    );
+
+    test('canviar de compte durant una càrrega: la d’abans no escriu res i el '
+        'compte nou envia la seva', () async {
+      final sync = build();
+      final before = sync.load();
+      await settle();
+
+      sync.clear();
+      session.token = 'jwt-altre';
+      final after = sync.load();
+      expect(identical(before, after), isFalse);
+      reading.complete();
+      await Future.wait([before, after]);
+
+      expect(api.calls, ['PUT jwt-altre 41.39,2.17']);
+      expect(
+        prefs.getString(NearbyLocationSync.sentKey),
+        startsWith('41.39,2.17,'),
+      );
+    });
+
+    test('un esborrament fallit es reintenta en la càrrega següent', () async {
+      reading.complete();
+      final sync = build();
+      api.error = const ApproxLocationException();
+      await preference.setEnabled(false);
+      await settle();
+      expect(api.calls, ['DELETE jwt-test']);
+      expect(removalPending(), isTrue);
+
+      api.error = null; // torna la connexió
+      await sync.load();
+      expect(api.calls, ['DELETE jwt-test', 'DELETE jwt-test']);
+      expect(removalPending(), isFalse);
+
+      await sync.load(); // ja no queda res pendent
+      expect(api.calls, hasLength(2));
+    });
+
+    test(
+      'sense sessió, l’esborrament queda pendent fins que n’hi ha',
+      () async {
+        final sync = build();
+        session.token = null;
+        await preference.setEnabled(false);
+        await settle();
+        expect(api.calls, isEmpty);
+        expect(removalPending(), isTrue);
+
+        session.token = 'jwt-test';
+        await sync.load();
+        expect(api.calls, ['DELETE jwt-test']);
+        expect(removalPending(), isFalse);
       },
     );
   });

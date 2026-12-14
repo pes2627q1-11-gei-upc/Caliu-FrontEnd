@@ -65,32 +65,71 @@ class NearbyLocationSync {
   final Future<SharedPreferences> Function() _preferences;
   final DateTime Function() _clock;
 
+  /// Esborrament pendent (`DELETE`) que encara no s'ha pogut fer: sense sessió
+  /// o amb un error. Es reintenta a cada [load] mentre la ubicació estigui
+  /// desactivada.
+  static const pendingRemovalKey = 'nearby_location_removal_pending';
+
   bool _wasEnabled;
   Future<void>? _loading;
+  Future<void>? _removing;
+
+  /// Canvia en desactivar la ubicació i en tancar la sessió: una lectura o un
+  /// enviament començats abans ja no escriuen res (vegeu [_isStale]).
+  int _generation = 0;
 
   /// Arrodoneix a 2 decimals (uns 1 km), com el backend: la posició exacta no
   /// surt mai del dispositiu.
   static double approximate(double value) => (value * 100).round() / 100;
 
-  /// Envia la ubicació si cal. Les crides mentre n'hi ha una en curs la
-  /// comparteixen.
-  Future<void> load() =>
-      _loading ??= _send().whenComplete(() => _loading = null);
+  /// Envia la ubicació si cal o, si està desactivada, reintenta l'esborrament
+  /// pendent. Les crides mentre n'hi ha una en curs la comparteixen.
+  Future<void> load() {
+    final current = _loading;
+    if (current != null) return current;
+    late final Future<void> loading;
+    loading = _sync().whenComplete(() {
+      if (identical(_loading, loading)) _loading = null;
+    });
+    return _loading = loading;
+  }
+
+  Future<void> _sync() async {
+    if (_platform == null) return;
+    // Un esborrament en curs acaba abans: així no pot arribar després del PUT.
+    await _removing;
+    await preference.load();
+    if (preference.enabled) {
+      await _send();
+    } else {
+      await _retryRemoval();
+    }
+  }
+
+  bool _isStale(int generation) =>
+      generation != _generation || !preference.enabled;
 
   Future<void> _send() async {
-    if (_platform == null) return;
+    final generation = _generation;
     try {
       final token = await _session.readToken();
-      if (token == null || token.isEmpty) return;
+      if (token == null || token.isEmpty || _isStale(generation)) return;
       final location = await _read(preference);
-      if (location == null) return;
+      if (location == null || _isStale(generation)) return;
       final lat = approximate(location.lat);
       final lng = approximate(location.lng);
       final prefs = await _preferences();
       final now = _clock();
-      if (_alreadySent(prefs.getString(sentKey), lat, lng, now)) return;
+      if (_isStale(generation) ||
+          _alreadySent(prefs.getString(sentKey), lat, lng, now)) {
+        return;
+      }
       await _api.save(authToken: token, lat: lat, lng: lng);
+      // Si mentrestant s'ha desactivat o s'ha tancat la sessió, no es recorda:
+      // l'esborrament espera aquest enviament i arriba després.
+      if (_isStale(generation)) return;
       await prefs.setString(sentKey, '$lat,$lng,${now.millisecondsSinceEpoch}');
+      await prefs.remove(pendingRemovalKey);
     } catch (error) {
       _logFailure('enviar la ubicació', error);
     }
@@ -107,8 +146,13 @@ class NearbyLocationSync {
             resendAfter;
   }
 
-  /// En tancar la sessió: el compte següent ha d'enviar la seva.
-  void clear() => _forgetSent().ignore();
+  /// En tancar la sessió: el que encara és en curs ja no escriu res, i el
+  /// compte següent fa la seva pròpia càrrega i envia la seva ubicació.
+  void clear() {
+    _generation++;
+    _loading = null;
+    _forgetSent().ignore();
+  }
 
   Future<void> _forgetSent() async {
     try {
@@ -128,13 +172,41 @@ class NearbyLocationSync {
     (enabled ? load() : _remove()).ignore();
   }
 
-  Future<void> _remove() async {
-    if (_platform == null) return;
-    await _forgetSent();
+  /// Desactivar la ubicació: invalida les lectures i els enviaments en curs,
+  /// n'espera l'acabament i, en últim lloc, l'esborra del backend.
+  Future<void> _remove() {
+    if (_platform == null) return Future<void>.value();
+    _generation++;
+    final inFlight = _loading;
+    _loading = null;
+    return _removing = _removeAfter(inFlight)
+        .whenComplete(() => _removing = null);
+  }
+
+  Future<void> _removeAfter(Future<void>? inFlight) async {
     try {
+      final prefs = await _preferences();
+      await prefs.setBool(pendingRemovalKey, true);
+      await prefs.remove(sentKey);
+    } catch (error) {
+      _logFailure('oblidar la ubicació enviada', error);
+    }
+    // Un PUT que ja havia sortit ha d'arribar abans que el DELETE.
+    await inFlight;
+    await _retryRemoval();
+  }
+
+  /// Fa l'esborrament pendent, si n'hi ha i hi ha sessió. Si falla, queda
+  /// pendent per a la propera càrrega.
+  Future<void> _retryRemoval() async {
+    try {
+      final prefs = await _preferences();
+      if (prefs.getBool(pendingRemovalKey) != true) return;
       final token = await _session.readToken();
       if (token == null || token.isEmpty) return;
       await _api.remove(authToken: token);
+      if (preference.enabled) return; // s'ha tornat a activar: ja s'enviarà
+      await prefs.remove(pendingRemovalKey);
     } catch (error) {
       _logFailure('esborrar la ubicació', error);
     }
