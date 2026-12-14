@@ -137,7 +137,10 @@ jobs:
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
           PASSWORD_RESET: ${{ vars.PASSWORD_RESET != 'false' }}
           FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS != 'false' }}
+          # GIFs del xat d'esdeveniment. Sense el secret, el botó de GIF no surt.
+          KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
         run: |
+          if [ -z "$KLIPY_API_KEY" ]; then echo "::warning::Falta el secret KLIPY_API_KEY: el botó de GIF del xat no es mostrarà"; fi
           google_args=()
           if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
             google_args+=(--dart-define="GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID")
@@ -147,7 +150,8 @@ jobs:
             --dart-define=API_BASE_URL=https://caliu-api.onrender.com \
             "${google_args[@]}" \
             --dart-define="PASSWORD_RESET=$PASSWORD_RESET" \
-            --dart-define="FAVORITE_ALERTS=$FAVORITE_ALERTS"
+            --dart-define="FAVORITE_ALERTS=$FAVORITE_ALERTS" \
+            --dart-define="KLIPY_API_KEY=$KLIPY_API_KEY"
       - name: Versiona els fitxers web per evitar codi antic en cache
         run: node scripts/version-web-build.mjs build/web
       # Panell d'administració (H.U #237, tasca #340): mateix codi i API, amb el punt d'entrada

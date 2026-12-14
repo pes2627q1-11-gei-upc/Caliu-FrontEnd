@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3771,6 +3768,48 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'No enviat · Tornar a provar'**
   String get eventChatNotSent;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'Enviar un GIF'**
+  String get eventChatGifButton;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca a KLIPY'**
+  String get eventChatGifSearchHint;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’han pogut carregar els GIFs.'**
+  String get eventChatGifError;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s’ha trobat cap GIF.'**
+  String get eventChatGifEmpty;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb la tecnologia de KLIPY'**
+  String get eventChatGifAttribution;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'GIF'**
+  String get eventChatGifLabel;
+
+  /// Xat de l’esdeveniment: GIFs de KLIPY.
+  ///
+  /// In ca, this message translates to:
+  /// **'GIF no disponible'**
+  String get eventChatGifUnavailable;
 
   /// Xat de l’esdeveniment: enviament de missatges (#260).
   ///

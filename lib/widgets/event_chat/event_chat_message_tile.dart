@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../data/event_chat_api.dart';
 import '../../data/event_chat_controller.dart';
+import '../../data/gif_api.dart';
 import '../../theme/caliu_colors.dart';
 import '../user_avatar.dart';
 
@@ -59,6 +60,13 @@ class EventChatMessageTile extends StatelessWidget {
     final failed = sendState == EventChatSendState.failed;
     final bubble = message.isDeleted
         ? _RemovedBubble(messageId: message.id, isMine: isMine)
+        : isGifMessage(message.text)
+        ? EventChatGifBubble(
+            key: ValueKey('event-chat-gif-${message.id}'),
+            url: message.text!.trim(),
+            isMine: isMine,
+            failed: failed,
+          )
         : Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
@@ -190,6 +198,114 @@ class EventChatMessageTile extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Mida màxima d'un GIF dins del xat.
+const eventChatGifMaxWidth = 220.0;
+const eventChatGifMaxHeight = 260.0;
+
+/// Missatge que és un GIF de KLIPY (vegeu [isGifMessage]): es mostra la
+/// imatge en lloc de l'URL, amb les mateixes cantonades que la bombolla.
+class EventChatGifBubble extends StatelessWidget {
+  const EventChatGifBubble({
+    super.key,
+    required this.url,
+    required this.isMine,
+    this.failed = false,
+  });
+
+  final String url;
+  final bool isMine;
+
+  /// No s'ha pogut enviar: vora vermella, com la resta de bombolles.
+  final bool failed;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.only(
+      topLeft: const Radius.circular(18),
+      topRight: const Radius.circular(18),
+      bottomLeft: Radius.circular(isMine ? 18 : 4),
+      bottomRight: Radius.circular(isMine ? 4 : 18),
+    );
+    final strings = AppLocalizations.of(context);
+    return Semantics(
+      image: true,
+      label: strings.eventChatGifLabel,
+      child: Container(
+        foregroundDecoration: failed
+            ? BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: CaliuColors.red, width: 1.5),
+              )
+            : null,
+        child: ClipRRect(
+          borderRadius: radius,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: eventChatGifMaxWidth,
+              maxHeight: eventChatGifMaxHeight,
+            ),
+            child: Image.network(
+              url,
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : const _GifPlaceholder(
+                      child: SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: CaliuColors.red,
+                        ),
+                      ),
+                    ),
+              errorBuilder: (context, error, stackTrace) => _GifPlaceholder(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.broken_image_outlined,
+                      color: CaliuColors.textMuted,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      strings.eventChatGifUnavailable,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: CaliuColors.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Espai del GIF mentre es carrega o si no es pot carregar.
+class _GifPlaceholder extends StatelessWidget {
+  const _GifPlaceholder({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 200,
+      height: 150,
+      color: CaliuColors.maroon.withValues(alpha: 0.08),
+      alignment: Alignment.center,
+      child: child,
     );
   }
 }

@@ -2279,6 +2279,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventChatNotSent => 'No enviado · Reintentar';
 
   @override
+  String get eventChatGifButton => 'Enviar un GIF';
+
+  @override
+  String get eventChatGifSearchHint => 'Buscar en KLIPY';
+
+  @override
+  String get eventChatGifError => 'No se han podido cargar los GIFs.';
+
+  @override
+  String get eventChatGifEmpty => 'No se ha encontrado ningún GIF.';
+
+  @override
+  String get eventChatGifAttribution => 'Con la tecnología de KLIPY';
+
+  @override
+  String get eventChatGifLabel => 'GIF';
+
+  @override
+  String get eventChatGifUnavailable => 'GIF no disponible';
+
+  @override
   String eventChatCharacterCount(int current, int maximum) {
     return '$current/$maximum';
   }
