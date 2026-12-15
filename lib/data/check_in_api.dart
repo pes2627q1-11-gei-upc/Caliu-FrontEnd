@@ -38,6 +38,15 @@ class CheckInResult {
   final bool alreadyCheckedIn;
 }
 
+/// Si l'usuari ja ha fet check-in a un esdeveniment
+/// (`GET /events/{id}/check-in`, seguiment de #434).
+class CheckInStatus {
+  const CheckInStatus({required this.checkedIn, this.checkedInAt});
+
+  final bool checkedIn;
+  final DateTime? checkedInAt;
+}
+
 /// POST /events/{id}/check-in (#244). Sense persistència de coordenades.
 class CheckInApi {
   CheckInApi({
@@ -147,6 +156,53 @@ class CheckInApi {
       _ => CheckInFailure.unknown,
     };
     throw CheckInException(failure);
+  }
+
+  /// `GET /events/{id}/check-in`: si l'usuari autenticat ja hi ha fet
+  /// check-in. Una petició petita, sense dades de l'esdeveniment. Llança
+  /// [CheckInException] sense sessió (`unauthorized`), si l'esdeveniment no
+  /// existeix (`notFound`), sense connexió (`network`) o amb una resposta
+  /// inesperada.
+  Future<CheckInStatus> fetchStatus(String eventId) async {
+    final token = await _token();
+    if (token == null || token.isEmpty) {
+      throw const CheckInException(CheckInFailure.unauthorized);
+    }
+    final http.Response response;
+    try {
+      response = await _client
+          .get(
+            Uri.parse(
+              '$_baseUrl/events/${Uri.encodeComponent(eventId)}/check-in',
+            ),
+            headers: {'authorization': 'Bearer $token'},
+          )
+          .timeout(timeout);
+    } on Exception {
+      throw const CheckInException(CheckInFailure.network);
+    }
+    if (response.statusCode != 200) {
+      throw CheckInException(switch (response.statusCode) {
+        401 => CheckInFailure.unauthorized,
+        404 => CheckInFailure.notFound,
+        _ => CheckInFailure.unknown,
+      });
+    }
+    Object? body;
+    try {
+      body = jsonDecode(response.body);
+    } on FormatException {
+      body = null;
+    }
+    final checkedIn = body is Map<String, dynamic> ? body['checkedIn'] : null;
+    if (checkedIn is! bool) {
+      throw const CheckInException(CheckInFailure.invalidResponse);
+    }
+    final date = (body as Map<String, dynamic>)['checkedInAt'];
+    return CheckInStatus(
+      checkedIn: checkedIn,
+      checkedInAt: date is String ? DateTime.tryParse(date) : null,
+    );
   }
 
   void close() {

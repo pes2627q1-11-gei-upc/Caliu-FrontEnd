@@ -1,9 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
-import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/check_in_api.dart';
-import 'package:caliu/data/event.dart';
 import 'package:caliu/data/map_location.dart';
+import 'package:caliu/data/user_data_sync.dart';
 import 'package:caliu/widgets/check_in_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,32 +16,10 @@ import 'support/check_in_fakes.dart';
 import 'support/localized_test_app.dart';
 
 // #434: un cop fet el check-in, el botó ho mostra («Check-in fet», ple i
-// amb un tic), com «Hi aniré» quan es marca.
+// amb un tic), com «Hi aniré» quan es marca. L'estat es consulta amb
+// `GET /events/{id}/check-in` en obrir la fitxa i en canviar de sessió.
 
 const _button = ValueKey('check-in-button');
-
-/// Assistències de l'usuari, comptant les consultes.
-class _Activity implements ActivityApi {
-  _Activity(this.eventIds, {this.error});
-
-  final List<String> eventIds;
-  final Object? error;
-  var calls = 0;
-
-  @override
-  Future<List<ActivityEntry>> fetchActivity() async {
-    calls++;
-    if (error != null) throw error!;
-    return [
-      for (final id in eventIds)
-        ActivityEntry(
-          id: 'a-$id',
-          event: Event(id: id, title: 'Concert'),
-          at: DateTime.utc(2026, 12, 15, 18),
-        ),
-    ];
-  }
-}
 
 MapLocationService _location() => MapLocationService(
   isServiceEnabled: () async => true,
@@ -50,38 +28,51 @@ MapLocationService _location() => MapLocationService(
 
 void main() {
   late List<http.Request> requests;
-  late http.Response Function() respond;
+  late http.Response Function() respondPost;
+  late Future<http.Response> Function() respondStatus;
+  late CheckInSession session;
+  late ValueNotifier<int> sessionVersion;
 
-  CheckInApi api({String? token = 'jwt-test'}) => CheckInApi(
-    client: MockClient((request) async {
-      requests.add(request);
-      return respond();
+  http.Response status(bool checkedIn) => http.Response(
+    jsonEncode({
+      'eventId': 'event-1',
+      'checkedIn': checkedIn,
+      'checkedInAt': checkedIn ? '2026-12-15T18:05:00.000Z' : null,
     }),
-    session: CheckInSession(token),
+    200,
   );
 
-  Future<void> pump(
-    WidgetTester tester, {
-    required CheckInApi checkIn,
-    required _Activity activity,
-  }) async {
-    await tester.pumpWidget(
-      LocalizedTestApp(
-        home: Scaffold(
-          body: CheckInButton(
-            eventId: 'event-1',
-            api: checkIn,
-            activityApi: activity,
-            locationService: _location(),
-            currentPosition: () async => checkInPosition(),
-          ),
-        ),
+  List<String> methods() => requests.map((r) => r.method).toList();
+
+  CheckInApi api() => CheckInApi(
+    client: MockClient((request) async {
+      requests.add(request);
+      return request.method == 'GET' ? respondStatus() : respondPost();
+    }),
+    session: session,
+  );
+
+  Widget button({Locale? locale, bool? loadStatus = true}) => LocalizedTestApp(
+    locale: locale ?? const Locale('ca'),
+    home: Scaffold(
+      body: CheckInButton(
+        key: ValueKey(locale),
+        eventId: 'event-1',
+        api: api(),
+        loadStatus: loadStatus,
+        sessionChanges: sessionVersion,
+        locationService: _location(),
+        currentPosition: () async => checkInPosition(),
       ),
-    );
+    ),
+  );
+
+  Future<void> pump(WidgetTester tester, {bool? loadStatus = true}) async {
+    await tester.pumpWidget(button(loadStatus: loadStatus));
     await tester.pumpAndSettle();
   }
 
-  bool done(WidgetTester tester) =>
+  bool done() =>
       find.byType(FilledButton).evaluate().isNotEmpty &&
       find.text('Check-in fet').evaluate().isNotEmpty;
 
@@ -89,122 +80,242 @@ void main() {
     // La preferència «Usar la meva ubicació» es llegeix de SharedPreferences.
     SharedPreferences.setMockInitialValues({});
     requests = [];
-    respond = () => http.Response(jsonEncode(checkInResponse()), 201);
+    session = CheckInSession();
+    sessionVersion = ValueNotifier(0);
+    respondPost = () => http.Response(jsonEncode(checkInResponse()), 201);
+    respondStatus = () async => status(false);
+  });
+
+  group('CheckInApi.fetchStatus', () {
+    test('consulta GET /events/{id}/check-in amb el token', () async {
+      respondStatus = () async => status(true);
+      final result = await api().fetchStatus('event-1');
+      expect(result.checkedIn, isTrue);
+      expect(result.checkedInAt, DateTime.utc(2026, 12, 15, 18, 5));
+      expect(requests.single.method, 'GET');
+      expect(requests.single.url.path, '/events/event-1/check-in');
+      expect(requests.single.headers['authorization'], 'Bearer jwt-test');
+    });
+
+    test('sense check-in, checkedInAt és null', () async {
+      final result = await api().fetchStatus('event-1');
+      expect(result.checkedIn, isFalse);
+      expect(result.checkedInAt, isNull);
+    });
+
+    test('tradueix els errors', () async {
+      for (final (response, failure) in [
+        (http.Response('', 401), CheckInFailure.unauthorized),
+        (http.Response('{"error":"x"}', 404), CheckInFailure.notFound),
+        (http.Response('', 500), CheckInFailure.unknown),
+        (http.Response('no és json', 200), CheckInFailure.invalidResponse),
+        (
+          http.Response('{"checkedIn":"sí"}', 200),
+          CheckInFailure.invalidResponse,
+        ),
+      ]) {
+        respondStatus = () async => response;
+        await expectLater(
+          api().fetchStatus('event-1'),
+          throwsA(
+            isA<CheckInException>().having(
+              (e) => e.failure,
+              'failure',
+              failure,
+            ),
+          ),
+        );
+      }
+      respondStatus = () async => throw http.ClientException('offline');
+      await expectLater(
+        api().fetchStatus('event-1'),
+        throwsA(
+          isA<CheckInException>().having(
+            (e) => e.failure,
+            'failure',
+            CheckInFailure.network,
+          ),
+        ),
+      );
+    });
+
+    test('sense sessió no fa cap petició', () async {
+      session = CheckInSession(null);
+      await expectLater(
+        api().fetchStatus('event-1'),
+        throwsA(isA<CheckInException>()),
+      );
+      expect(requests, isEmpty);
+    });
   });
 
   testWidgets('si ja hi havia fet check-in, la fitxa ho mostra en obrir-se', (
     tester,
   ) async {
-    final activity = _Activity(['altre', 'event-1']);
-    await pump(tester, checkIn: api(), activity: activity);
+    respondStatus = () async => status(true);
+    await pump(tester);
 
-    expect(activity.calls, 1);
-    expect(done(tester), isTrue);
+    expect(methods(), ['GET']);
+    expect(done(), isTrue);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
 
-    // Tornar-lo a tocar només ho recorda: ni GPS ni petició.
+    // Tornar-lo a tocar només ho recorda: ni GPS ni cap altra petició.
     await tester.tap(find.byKey(_button));
     await tester.pump();
     expect(
       find.text('La teva assistència ja estava confirmada.'),
       findsOneWidget,
     );
-    expect(requests, isEmpty);
+    expect(methods(), ['GET']);
   });
 
   testWidgets('si no hi ha fet check-in, el botó és el de sempre', (
     tester,
   ) async {
-    await pump(tester, checkIn: api(), activity: _Activity(['altre']));
+    await pump(tester);
 
-    expect(done(tester), isFalse);
+    expect(done(), isFalse);
     expect(find.byType(OutlinedButton), findsOneWidget);
     expect(find.text('Fer check-in'), findsOneWidget);
   });
 
   testWidgets('fet el check-in, passa a «Check-in fet»', (tester) async {
-    await pump(tester, checkIn: api(), activity: _Activity([]));
-    expect(done(tester), isFalse);
+    await pump(tester);
+    expect(done(), isFalse);
 
     await tester.tap(find.byKey(_button));
     await tester.pumpAndSettle();
 
-    expect(requests, hasLength(1));
+    expect(methods(), ['GET', 'POST']);
     expect(find.text('Assistència confirmada!'), findsOneWidget);
-    expect(done(tester), isTrue);
+    expect(done(), isTrue);
   });
 
   testWidgets('si el servidor diu que ja estava fet, també ho mostra', (
     tester,
   ) async {
-    respond = () =>
+    respondPost = () =>
         http.Response(jsonEncode(checkInResponse(alreadyCheckedIn: true)), 200);
-    await pump(tester, checkIn: api(), activity: _Activity([]));
+    await pump(tester);
 
     await tester.tap(find.byKey(_button));
     await tester.pumpAndSettle();
 
-    expect(done(tester), isTrue);
+    expect(done(), isTrue);
   });
 
   testWidgets('si el check-in falla, el botó no canvia', (tester) async {
-    respond = () => http.Response(
+    respondPost = () => http.Response(
       jsonEncode({'error': 'Massa lluny', 'code': 'CHECK_IN_TOO_FAR'}),
       422,
     );
-    await pump(tester, checkIn: api(), activity: _Activity([]));
+    await pump(tester);
 
     await tester.tap(find.byKey(_button));
     await tester.pumpAndSettle();
 
-    expect(done(tester), isFalse);
+    expect(done(), isFalse);
     expect(find.byType(OutlinedButton), findsOneWidget);
   });
 
-  testWidgets('sense sessió no es consulta l’activitat', (tester) async {
-    final activity = _Activity(['event-1']);
-    await pump(tester, checkIn: api(token: null), activity: activity);
+  testWidgets('sense sessió no es consulta l’estat', (tester) async {
+    session = CheckInSession(null);
+    await pump(tester);
 
-    expect(activity.calls, 0);
-    expect(done(tester), isFalse);
+    expect(requests, isEmpty);
+    expect(done(), isFalse);
   });
 
-  testWidgets('si no es pot consultar l’activitat, el botó funciona igual', (
+  testWidgets('si la consulta falla (p. ex. 404), el botó funciona igual', (
     tester,
   ) async {
-    await pump(
-      tester,
-      checkIn: api(),
-      activity: _Activity([], error: Exception('xarxa')),
-    );
+    respondStatus = () async => http.Response('{"error":"x"}', 404);
+    await pump(tester);
 
-    expect(done(tester), isFalse);
+    expect(done(), isFalse);
     await tester.tap(find.byKey(_button));
     await tester.pumpAndSettle();
-    expect(done(tester), isTrue);
+    expect(done(), isTrue);
+  });
+
+  testWidgets('sense demanar-ho (tests amb API falsa), no es consulta', (
+    tester,
+  ) async {
+    await pump(tester, loadStatus: null);
+    expect(requests, isEmpty);
+  });
+
+  testWidgets('iniciar sessió amb la fitxa oberta torna a consultar l’estat', (
+    tester,
+  ) async {
+    session = CheckInSession(null);
+    await pump(tester);
+    expect(requests, isEmpty);
+
+    // Login des de la mateixa fitxa (p. ex. en tocar «Hi aniré»): el compte
+    // ja hi havia fet check-in.
+    session.token = 'jwt-test';
+    respondStatus = () async => status(true);
+    sessionVersion.value++;
+    await tester.pumpAndSettle();
+
+    expect(methods(), ['GET']);
+    expect(done(), isTrue);
+  });
+
+  testWidgets('tancar sessió torna a «Fer check-in» sense cap petició', (
+    tester,
+  ) async {
+    respondStatus = () async => status(true);
+    await pump(tester);
+    expect(done(), isTrue);
+
+    session.token = null;
+    sessionVersion.value++;
+    await tester.pumpAndSettle();
+
+    expect(done(), isFalse);
+    expect(methods(), ['GET']);
+  });
+
+  testWidgets('una resposta que arriba tard no pinta l’estat del compte '
+      'anterior', (tester) async {
+    final slow = Completer<http.Response>();
+    respondStatus = () => slow.future;
+    await pump(tester);
+
+    // Mentre arriba, es tanca la sessió.
+    session.token = null;
+    sessionVersion.value++;
+    await tester.pumpAndSettle();
+    slow.complete(status(true));
+    await tester.pumpAndSettle();
+
+    expect(done(), isFalse);
   });
 
   testWidgets('també en castellà i en anglès', (tester) async {
+    respondStatus = () async => status(true);
     for (final (locale, label) in [
       (const Locale('es'), 'Check-in hecho'),
       (const Locale('en'), 'Checked in'),
     ]) {
-      await tester.pumpWidget(
-        LocalizedTestApp(
-          locale: locale,
-          home: Scaffold(
-            body: CheckInButton(
-              key: ValueKey(locale),
-              eventId: 'event-1',
-              api: api(),
-              activityApi: _Activity(['event-1']),
-              locationService: _location(),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(button(locale: locale));
       await tester.pumpAndSettle();
       expect(find.text(label), findsOneWidget);
     }
+  });
+
+  test('UserDataSync avisa en iniciar i en tancar sessió', () async {
+    final sync = UserDataSync();
+    var changes = 0;
+    sync.sessionVersion.addListener(() => changes++);
+
+    await sync.load(); // obrir l'app no és un canvi de sessió
+    expect(changes, 0);
+    await sync.reload(); // login o registre
+    expect(changes, 1);
+    sync.clear(); // logout
+    expect(changes, 2);
   });
 }
