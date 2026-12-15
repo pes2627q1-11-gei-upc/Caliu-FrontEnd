@@ -1,0 +1,17 @@
+# Icona de l'app a Android, generada a partir d'assets/branding/icon.png.
+# Si canvia la imatge, torna a generar totes les mides:
+#   dart pub global activate flutter_launcher_icons 0.14.4
+#   dart pub global run flutter_launcher_icons
+#   python scripts/generate-web-icons.py   (icones web)
+flutter_launcher_icons:
+  image_path: "assets/branding/icon.png"
+
+  android: true
+  min_sdk_android: 21
+  # Mateix crema que el fons d'icon.png, perquè no es noti la vora.
+  adaptive_icon_background: "#FBF4E4"
+  adaptive_icon_foreground: "assets/branding/icon.png"
+  # 16 % de marge: flama i text queden dins la zona segura de la màscara.
+  adaptive_icon_foreground_inset: 16
+
+  ios: false
