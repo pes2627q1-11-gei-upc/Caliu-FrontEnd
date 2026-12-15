@@ -3137,4 +3137,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventLabelOutreach => 'Divulgación';
+
+  @override
+  String get helpGuidesTitle => 'Guías de uso';
 }

@@ -47,6 +47,8 @@ import 'package:caliu/data/map_event_markers.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:caliu/favorites_list.dart';
 import 'package:caliu/going_list.dart';
+import 'package:caliu/help_guides_screen.dart';
+import 'package:caliu/data/help_guides.dart';
 import 'package:caliu/follow_lists_screen.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
@@ -237,5 +239,7 @@ void main() {
     expect(ChatFiltersRow, isNotNull);
     expect(ChatItineraryCard, isNotNull);
     expect(ChatMarkdown, isNotNull);
+    expect(HelpGuidesScreen, isNotNull);
+    expect(HelpGuide, isNotNull);
   });
 }

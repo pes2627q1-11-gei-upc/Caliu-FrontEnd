@@ -3101,4 +3101,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventLabelOutreach => 'Outreach';
+
+  @override
+  String get helpGuidesTitle => 'User guides';
 }
