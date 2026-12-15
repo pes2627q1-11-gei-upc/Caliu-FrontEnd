@@ -144,8 +144,9 @@ class _GuideStepRow extends StatelessWidget {
     final color = helpGuideStepColor(index, count);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
+      // El número (o el punt) queda centrat amb tot el pas: títol i
+      // descripció.
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: 56,
@@ -184,6 +185,7 @@ class _GuideStepRow extends StatelessWidget {
   }
 }
 
+/// Número gran del pas, del color que li toca entre el groc i el vermell.
 class _StepNumber extends StatelessWidget {
   const _StepNumber({required this.number, required this.color});
 
@@ -192,18 +194,14 @@ class _StepNumber extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
-    return CircleAvatar(
+    return Text(
+      '$number',
       key: const ValueKey('help-guide-step-number'),
-      radius: 14,
-      backgroundColor: color,
-      child: Text(
-        '$number',
-        style: TextStyle(
-          color: dark ? Colors.white : CaliuColors.maroonDeep,
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-        ),
+      style: TextStyle(
+        color: color,
+        fontSize: 26,
+        height: 1.1,
+        fontWeight: FontWeight.w800,
       ),
     );
   }
@@ -216,16 +214,12 @@ class _StepDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      // Alineat amb la primera línia del títol del pas.
-      padding: const EdgeInsets.only(top: 6),
-      child: ExcludeSemantics(
-        child: Container(
-          key: const ValueKey('help-guide-step-dot'),
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
+    return ExcludeSemantics(
+      child: Container(
+        key: const ValueKey('help-guide-step-dot'),
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
     );
   }

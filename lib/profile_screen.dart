@@ -38,6 +38,7 @@ import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'help/help_screen.dart';
 import 'user_search_tab.dart';
 import 'widgets/notification_settings_section.dart';
 import 'widgets/profile_avatar.dart';
@@ -124,7 +125,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   /// Pestanyes del perfil. En sortir de Perfil amb la barra inferior es torna
   /// a Compte, perquè en tornar-hi no aparegui la pestanya d'abans.
-  late final TabController _tabs = TabController(length: 6, vsync: this);
+  late final TabController _tabs = TabController(length: 7, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -730,7 +731,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
           indicatorColor: CaliuColors.redSoft,
-          // Sis pestanyes: en mòbils estrets no hi caben senceres, així que
+          // Set pestanyes: en mòbils estrets no hi caben senceres, així que
           // es poden desplaçar en lloc de tallar els noms.
           isScrollable: true,
           tabAlignment: TabAlignment.start,
@@ -766,6 +767,11 @@ class _ProfileScreenState extends State<ProfileScreen>
               icon: const Icon(Icons.people_outline),
               text: AppLocalizations.of(context).profileSocialTab,
             ),
+            Tab(
+              key: const Key('profile-help-tab'),
+              icon: const Icon(Icons.help_outline),
+              text: AppLocalizations.of(context).helpTitle,
+            ),
           ],
         ),
       ),
@@ -789,6 +795,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             api: widget.attendedApi,
           ),
           _socialTab(sessionKey),
+          HelpSectionList(username: _token == null ? null : _profile?.username),
         ],
       ),
     );

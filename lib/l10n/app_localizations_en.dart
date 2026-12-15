@@ -3327,4 +3327,491 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpGuideAchievementsStep4Body =>
       'When a check-in unlocks one, a message pops up with “View achievements”.';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpFaqsTitle => 'Frequently asked questions';
+
+  @override
+  String get helpFaqSearchHint => 'Search questions';
+
+  @override
+  String get helpFaqEmpty => 'No questions found';
+
+  @override
+  String get helpFaqCategoryAll => 'All';
+
+  @override
+  String get helpFaqCategoryEvents => 'Events';
+
+  @override
+  String get helpFaqCategoryAgenda => 'Plans and attendance';
+
+  @override
+  String get helpFaqCategoryCommunity => 'Community';
+
+  @override
+  String get helpFaqCategoryAchievements => 'Check-in and achievements';
+
+  @override
+  String get helpFaqCategoryAccount => 'Account and privacy';
+
+  @override
+  String get helpFaqCategoryTechnical => 'Technical issues';
+
+  @override
+  String get helpFaqFindQuestion => 'How do I find plans I like?';
+
+  @override
+  String get helpFaqFindAnswer =>
+      'On Home you can search by keyword and filter by date, place or category, and «For you» has recommendations based on your tastes. Map shows the events near you.';
+
+  @override
+  String get helpFaqMobilityQuestion => 'Why don\'t I see «Getting there»?';
+
+  @override
+  String helpFaqMobilityAnswer(String area) {
+    return 'Sustainable mobility options (Bicing, AMBici and charging points) come from the WayGo service and are currently only available for events in $area. The event also needs an exact location.';
+  }
+
+  @override
+  String get helpFaqFinishedQuestion => 'What does «Finished» mean?';
+
+  @override
+  String get helpFaqFinishedAnswer =>
+      'The event is over. You can still look at it, but you can no longer check in.';
+
+  @override
+  String get helpFaqDataQuestion => 'Where do the events come from?';
+
+  @override
+  String get helpFaqDataAnswer =>
+      'From the Cultural Agenda in the Government of Catalonia\'s open data. Caliu updates it every day; if something looks wrong, check the event\'s official website.';
+
+  @override
+  String get helpFaqSaveQuestion => 'How do I save an event?';
+
+  @override
+  String get helpFaqSaveAnswer =>
+      'On the event page, tap «Save». You will find it in Profile › Saved.';
+
+  @override
+  String get helpFaqGoingQuestion => 'What does «I\'m going» mean?';
+
+  @override
+  String get helpFaqGoingAnswer =>
+      'That you plan to attend. The event appears in Profile › Going, you can join its chat and you get reminders before it starts.';
+
+  @override
+  String get helpFaqRemindersQuestion => 'When will I get reminders?';
+
+  @override
+  String helpFaqRemindersAnswer(
+    int dayBeforeHour,
+    int minutes,
+    int allDayHour,
+  ) {
+    return 'If you marked «I\'m going», you get a notice the day before at $dayBeforeHour:00 and another one $minutes minutes before it starts. If the event has no start time, the second notice arrives at $allDayHour:00 that day.';
+  }
+
+  @override
+  String get helpFaqCalendarQuestion => 'How do I add an event to my calendar?';
+
+  @override
+  String get helpFaqCalendarAnswer =>
+      'On the event page, tap «Add to calendar» to add it to your phone\'s calendar. Profile › Account › Calendar also shows Caliu\'s calendar with your plans.';
+
+  @override
+  String get helpFaqShareQuestion => 'How do I share plans with someone?';
+
+  @override
+  String get helpFaqShareAnswer =>
+      'One event: use the share button on its page. Several: in Profile › Saved, tap «Select», tick them and tap «Share». Anyone who opens the link will see them even without Caliu.';
+
+  @override
+  String get helpFaqChatQuestion => 'Who can write in an event\'s chat?';
+
+  @override
+  String get helpFaqChatAnswer =>
+      'People who marked «I\'m going» or who checked in. You can delete your own messages by long-pressing them.';
+
+  @override
+  String get helpFaqFollowQuestion => 'How do I follow other people?';
+
+  @override
+  String get helpFaqFollowAnswer =>
+      'In Profile › Social, search for their username, open the profile and tap «Follow».';
+
+  @override
+  String get helpFaqAssistantQuestion =>
+      'What is the assistant in the Chat tab?';
+
+  @override
+  String get helpFaqAssistantAnswer =>
+      'It is an AI assistant that suggests Caliu events. Ask it anything, for example «a plan for Saturday afternoon near Girona».';
+
+  @override
+  String get helpFaqCheckInQuestion => 'Why can\'t I check in?';
+
+  @override
+  String helpFaqCheckInAnswer(int meters, int minutes) {
+    return 'Check-in confirms that you are at the event. You must be less than $meters m away, from $minutes minutes before it starts until $minutes minutes after it ends, with location turned on and accurate enough. If you are indoors, try near a window or at the entrance.';
+  }
+
+  @override
+  String get helpFaqAchievementsQuestion => 'How do I earn achievements?';
+
+  @override
+  String get helpFaqAchievementsAnswer =>
+      'By checking in at events, saving them to your favourites and following other people. Profile › Account › Achievements shows your progress on each one.';
+
+  @override
+  String get helpFaqLanguageQuestion => 'How do I change the language?';
+
+  @override
+  String get helpFaqLanguageAnswer =>
+      'In Profile › Account › Language. You can choose Catalan, Spanish, English or the device language.';
+
+  @override
+  String get helpFaqPasswordQuestion => 'I forgot my password';
+
+  @override
+  String get helpFaqPasswordAnswer =>
+      'On the sign-in screen, tap «Forgot password». You will get an email with a code to paste into the app within 30 minutes to set a new one. Don\'t share it with anyone.';
+
+  @override
+  String get helpFaqNotificationsQuestion =>
+      'How do I choose which notifications I get?';
+
+  @override
+  String get helpFaqNotificationsAnswer =>
+      'When signed in, Profile › Account › Notifications lets you turn each kind of notice on or off.';
+
+  @override
+  String get helpFaqDeleteQuestion => 'How do I delete my account?';
+
+  @override
+  String get helpFaqDeleteAnswer =>
+      'In Profile › Account, at the bottom of the account card, tap «Delete account». Your profile and data are erased and it can\'t be undone.';
+
+  @override
+  String get helpFaqLocationQuestion => 'The app can\'t find my location';
+
+  @override
+  String get helpFaqLocationAnswer =>
+      'Check that your phone\'s location is on and that Caliu has permission (also in Profile › Account › Use my location). In a browser, allow location for the page in the browser settings and reload it.';
+
+  @override
+  String get helpFaqPushQuestion => 'I\'m not getting notifications';
+
+  @override
+  String get helpFaqPushAnswer =>
+      'For now notifications only reach the Android app, not the web version or iPhone. Check that you allowed notifications and that they aren\'t turned off in Profile › Account › Notifications.';
+
+  @override
+  String get helpFaqSlowQuestion => 'The app is slow to load';
+
+  @override
+  String get helpFaqSlowAnswer =>
+      'When nobody has used it for a while, Caliu\'s server goes to sleep and the first load can take up to a minute. Wait a few seconds and try again.';
+
+  @override
+  String get helpGlossaryTitle => 'Glossary';
+
+  @override
+  String get helpGlossarySearchHint => 'Search terms';
+
+  @override
+  String get helpGlossaryEmpty => 'No terms found';
+
+  @override
+  String get helpTermGoingName => 'I\'m going';
+
+  @override
+  String get helpTermGoingDefinition =>
+      'Button to say you plan to attend an event. It turns on reminders and gives you access to its chat.';
+
+  @override
+  String get helpTermCheckInName => 'Check-in';
+
+  @override
+  String helpTermCheckInDefinition(int meters) {
+    return 'Confirmation that you are at the event, using your location: you must be less than $meters m away.';
+  }
+
+  @override
+  String get helpTermAchievementName => 'Achievement';
+
+  @override
+  String get helpTermAchievementDefinition =>
+      'Badge you earn by reaching a goal, like going to several events or following other people.';
+
+  @override
+  String get helpTermSavedName => 'Saved';
+
+  @override
+  String get helpTermSavedDefinition =>
+      'Your list of saved events, in Profile. From here you can share several at once.';
+
+  @override
+  String get helpTermSharedLinkName => 'Shared link';
+
+  @override
+  String get helpTermSharedLinkDefinition =>
+      'Link with one or more events that you can send to anyone, whether or not they have Caliu.';
+
+  @override
+  String get helpTermEventChatName => 'Event chat';
+
+  @override
+  String get helpTermEventChatDefinition =>
+      'Conversation between the people who are going or who checked in.';
+
+  @override
+  String get helpTermAssistantName => 'Plan assistant';
+
+  @override
+  String get helpTermAssistantDefinition =>
+      'AI chat in the Chat tab that suggests events based on what you ask.';
+
+  @override
+  String get helpTermForYouName => 'For you';
+
+  @override
+  String get helpTermForYouDefinition =>
+      'Event recommendations based on your tastes and activity.';
+
+  @override
+  String get helpTermReminderName => 'Reminder';
+
+  @override
+  String helpTermReminderDefinition(int minutes) {
+    return 'Notification you get the day before and $minutes minutes before an event marked «I\'m going».';
+  }
+
+  @override
+  String get helpTermCalendarName => 'Calendar';
+
+  @override
+  String get helpTermCalendarDefinition =>
+      'Day-by-day view of your plans in Caliu, in Profile › Account › Calendar.';
+
+  @override
+  String get helpTermFollowName => 'Follow';
+
+  @override
+  String get helpTermFollowDefinition =>
+      'Add someone to the people you follow to find them easily and see which events you share.';
+
+  @override
+  String get helpTermGettingThereName => 'Getting there';
+
+  @override
+  String helpTermGettingThereDefinition(String area) {
+    return 'Section of the event page with nearby bike stations and charging points. For now, only for events in $area.';
+  }
+
+  @override
+  String get helpTermFinishedName => 'Finished';
+
+  @override
+  String get helpTermFinishedDefinition =>
+      'Label for events that are already over.';
+
+  @override
+  String get helpTermAgendaName => 'Cultural Agenda';
+
+  @override
+  String get helpTermAgendaDefinition =>
+      'Open data catalogue from the Government of Catalonia that Caliu\'s events come from. It is updated every day.';
+
+  @override
+  String get helpTermMapName => 'Map';
+
+  @override
+  String get helpTermMapDefinition =>
+      'Tab showing the events around your location.';
+
+  @override
+  String get helpTermFiltersName => 'Filters';
+
+  @override
+  String get helpTermFiltersDefinition =>
+      'Options to narrow your search by date, category or town.';
+
+  @override
+  String get helpTermHistoryName => 'History';
+
+  @override
+  String get helpTermHistoryDefinition =>
+      'Profile tab with the events where you checked in.';
+
+  @override
+  String get helpTutorialTitle => 'Quick tutorial';
+
+  @override
+  String helpTutorialStepCounter(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get helpTutorialTips => 'Tips';
+
+  @override
+  String get helpTutorialPrevious => 'Previous';
+
+  @override
+  String get helpTutorialNext => 'Next';
+
+  @override
+  String get helpTutorialFinish => 'Finish';
+
+  @override
+  String get helpTutorialDoneTitle => 'Tutorial completed';
+
+  @override
+  String get helpTutorialDoneBody =>
+      'You now know the essentials of Caliu. If you have questions, check the guides and FAQ.';
+
+  @override
+  String get helpTutorialRestart => 'Watch again';
+
+  @override
+  String get helpTutorialWelcomeTitle => 'Welcome to Caliu';
+
+  @override
+  String get helpTutorialWelcomeBody =>
+      'Caliu helps you find cultural plans all over Catalonia, save them and share them.';
+
+  @override
+  String get helpTutorialWelcomeTip1 =>
+      'You can use the app in Catalan, Spanish or English.';
+
+  @override
+  String get helpTutorialWelcomeTip2 =>
+      'With an account, your plans are saved in the cloud.';
+
+  @override
+  String get helpTutorialWelcomeTip3 =>
+      'You can come back to this tutorial from Profile › Help.';
+
+  @override
+  String get helpTutorialDiscoverTitle => 'Discover plans';
+
+  @override
+  String get helpTutorialDiscoverBody =>
+      'On Home you search and filter events, and Map shows the ones near you.';
+
+  @override
+  String get helpTutorialDiscoverTip1 =>
+      '«For you» recommends plans based on your tastes.';
+
+  @override
+  String get helpTutorialDiscoverTip2 =>
+      'Turn on location to see what\'s happening around you.';
+
+  @override
+  String get helpTutorialDiscoverTip3 =>
+      'In the Chat tab, the assistant suggests plans.';
+
+  @override
+  String get helpTutorialSaveTitle => 'Save and share';
+
+  @override
+  String get helpTutorialSaveBody =>
+      'Save the events you like and send them to anyone with a single link.';
+
+  @override
+  String get helpTutorialSaveTip1 => 'You\'ll find them in Profile › Saved.';
+
+  @override
+  String get helpTutorialSaveTip2 =>
+      'Add them to your calendar from the event page.';
+
+  @override
+  String get helpTutorialSaveTip3 => 'The link opens even without Caliu.';
+
+  @override
+  String get helpTutorialGoingTitle => 'Going and check-in';
+
+  @override
+  String get helpTutorialGoingBody =>
+      'Tap «I\'m going» to get reminders and, once you\'re there, check in.';
+
+  @override
+  String get helpTutorialGoingTip1 =>
+      '«I\'m going» lets you join the event chat.';
+
+  @override
+  String helpTutorialGoingTip2(int meters) {
+    return 'To check in you must be less than $meters m away.';
+  }
+
+  @override
+  String get helpTutorialGoingTip3 => 'Check-ins stay in your history.';
+
+  @override
+  String get helpTutorialCommunityTitle => 'Achievements and community';
+
+  @override
+  String get helpTutorialCommunityBody =>
+      'Earn achievements through your activity and follow people to see what you share.';
+
+  @override
+  String get helpTutorialCommunityTip1 =>
+      'See your progress in Profile › Account › Achievements.';
+
+  @override
+  String get helpTutorialCommunityTip2 => 'Find people in Profile › Social.';
+
+  @override
+  String get helpTutorialCommunityTip3 =>
+      'Choose your notifications in Profile › Account.';
+
+  @override
+  String get helpContactTitle => 'Contact and support';
+
+  @override
+  String get helpContactHeading => 'Need help?';
+
+  @override
+  String get helpContactIntro =>
+      'If the help section doesn\'t answer your question, write to the Caliu team.';
+
+  @override
+  String get helpContactEmailLabel => 'Email';
+
+  @override
+  String helpContactCopied(String email) {
+    return 'Couldn\'t open your email app. We copied the address: $email';
+  }
+
+  @override
+  String get helpContactResponse =>
+      'We read every message and will reply as soon as we can.';
+
+  @override
+  String get helpContactTipTitle => 'Tip';
+
+  @override
+  String get helpContactTip =>
+      'Tell us what you were trying to do and what happened. If it\'s about an event, include its name and, if you can, a screenshot.';
+
+  @override
+  String get helpContactMailSubject => 'Help with Caliu';
+
+  @override
+  String get helpContactMailGreeting => 'Hi, I need help with Caliu:';
+
+  @override
+  String helpContactMailUser(String username) {
+    return 'User: $username';
+  }
+
+  @override
+  String helpContactMailDevice(String language, String platform) {
+    return 'Language: $language · Platform: $platform';
+  }
 }

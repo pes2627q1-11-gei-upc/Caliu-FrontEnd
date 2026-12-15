@@ -403,4 +403,34 @@ void main() {
       ),
     );
   });
+
+  testWidgets('si és massa lluny, l’avís porta a l’ajuda del check-in', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      api: _api(
+        (_) async =>
+            http.Response(jsonEncode({'code': 'CHECK_IN_TOO_FAR'}), 422),
+      ),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('check-in-help')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Preguntes freqüents'), findsOneWidget);
+    expect(find.textContaining('menys de 200 m'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('help-section-faqs')), findsOneWidget);
+  });
+
+  testWidgets('si l’esdeveniment no existeix, l’avís no porta a l’ajuda', (
+    tester,
+  ) async {
+    await _pump(tester, api: _api((_) async => http.Response('{}', 404)));
+
+    expect(find.byKey(const ValueKey('check-in-help')), findsNothing);
+  });
 }

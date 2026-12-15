@@ -7,6 +7,8 @@ import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/locale_controller.dart';
+import 'package:caliu/help/help_faq_screen.dart';
+import 'package:caliu/help/help_screen.dart';
 import 'package:caliu/main.dart';
 import 'package:caliu/profile_screen.dart';
 import 'package:flutter/material.dart';
@@ -222,6 +224,31 @@ void main() {
       _expectSelected(tester, 'Català');
     },
   );
+
+  for (final token in [null, 'token-de-prova']) {
+    testWidgets(
+      'el perfil té la pestanya d’Ajuda ${token == null ? 'sense' : 'amb'} sessió',
+      (tester) async {
+        final locales = await _controller();
+        await _pumpProfile(tester, locales, token: token);
+        expect(find.byKey(const Key('open-help')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('profile-help-tab')));
+        await tester.pumpAndSettle();
+        expect(find.byType(HelpSectionList), findsOneWidget);
+        for (final section in HelpSection.values) {
+          expect(
+            find.byKey(ValueKey('help-section-${section.name}')),
+            findsOneWidget,
+          );
+        }
+
+        await tester.tap(find.byKey(const ValueKey('help-section-faqs')));
+        await tester.pumpAndSettle();
+        expect(find.byType(HelpFaqScreen), findsOneWidget);
+      },
+    );
+  }
 
   testWidgets('cancel·lar el selector no modifica la preferència', (
     tester,

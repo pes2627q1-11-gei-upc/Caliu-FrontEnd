@@ -6,6 +6,8 @@ import '../data/achievements_api.dart';
 import '../data/check_in_api.dart';
 import '../data/event_when.dart';
 import '../data/map_location.dart';
+import '../help/help_faq.dart';
+import '../help/help_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
@@ -174,7 +176,15 @@ class _CheckInButtonState extends State<CheckInButton> {
     } on CheckInException catch (error) {
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
-      _show(switch (error.failure) {
+      // Si el problema és la distància, l'hora o la ubicació, l'avís porta a
+      // la pregunta freqüent que explica les condicions del check-in.
+      final explainable = switch (error.failure) {
+        CheckInFailure.tooFar ||
+        CheckInFailure.outsideTimeWindow ||
+        CheckInFailure.lowAccuracy => true,
+        _ => false,
+      };
+      _show(helpAction: explainable, switch (error.failure) {
         CheckInFailure.tooFar => strings.checkInTooFar(checkInRadiusMeters),
         CheckInFailure.outsideTimeWindow => strings.checkInOutsideTimeWindow(
           checkInGrace.inMinutes,
@@ -203,9 +213,27 @@ class _CheckInButtonState extends State<CheckInButton> {
     }
   }
 
-  void _show(String message) {
+  void _show(String message, {bool helpAction = false}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: helpAction
+              ? SnackBarAction(
+                  key: const ValueKey('check-in-help'),
+                  label: AppLocalizations.of(context).helpTitle,
+                  onPressed: () {
+                    if (!mounted) return;
+                    openHelp(
+                      context,
+                      section: HelpSection.faqs,
+                      faqId: HelpFaqIds.checkIn,
+                    );
+                  },
+                )
+              : null,
+        ),
+      );
   }
 }

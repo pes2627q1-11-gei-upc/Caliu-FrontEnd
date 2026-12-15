@@ -3377,4 +3377,494 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get helpGuideAchievementsStep4Body =>
       'Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».';
+
+  @override
+  String get helpTitle => 'Ajuda';
+
+  @override
+  String get helpFaqsTitle => 'Preguntes freqüents';
+
+  @override
+  String get helpFaqSearchHint => 'Busca preguntes';
+
+  @override
+  String get helpFaqEmpty => 'No s\'ha trobat cap pregunta';
+
+  @override
+  String get helpFaqCategoryAll => 'Totes';
+
+  @override
+  String get helpFaqCategoryEvents => 'Esdeveniments';
+
+  @override
+  String get helpFaqCategoryAgenda => 'Agenda i assistència';
+
+  @override
+  String get helpFaqCategoryCommunity => 'Comunitat';
+
+  @override
+  String get helpFaqCategoryAchievements => 'Check-in i assoliments';
+
+  @override
+  String get helpFaqCategoryAccount => 'Compte i privacitat';
+
+  @override
+  String get helpFaqCategoryTechnical => 'Problemes tècnics';
+
+  @override
+  String get helpFaqFindQuestion => 'Com trobo plans que m\'interessin?';
+
+  @override
+  String get helpFaqFindAnswer =>
+      'A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.';
+
+  @override
+  String get helpFaqMobilityQuestion => 'Per què no em surt «Com arribar-hi»?';
+
+  @override
+  String helpFaqMobilityAnswer(String area) {
+    return 'Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de $area. També cal que l\'esdeveniment tingui la ubicació exacta.';
+  }
+
+  @override
+  String get helpFaqFinishedQuestion => 'Què vol dir «Finalitzat»?';
+
+  @override
+  String get helpFaqFinishedAnswer =>
+      'L\'esdeveniment ja s\'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.';
+
+  @override
+  String get helpFaqDataQuestion => 'D\'on surten els esdeveniments?';
+
+  @override
+  String get helpFaqDataAnswer =>
+      'De l\'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l\'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l\'esdeveniment.';
+
+  @override
+  String get helpFaqSaveQuestion => 'Com guardo un esdeveniment?';
+
+  @override
+  String get helpFaqSaveAnswer =>
+      'A la fitxa de l\'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.';
+
+  @override
+  String get helpFaqGoingQuestion => 'Què vol dir «Hi aniré»?';
+
+  @override
+  String get helpFaqGoingAnswer =>
+      'Que penses anar-hi. L\'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.';
+
+  @override
+  String get helpFaqRemindersQuestion => 'Quan rebré els recordatoris?';
+
+  @override
+  String helpFaqRemindersAnswer(
+    int dayBeforeHour,
+    int minutes,
+    int allDayHour,
+  ) {
+    return 'Si has marcat «Hi aniré», reps un avís el dia abans a les $dayBeforeHour:00 i un altre $minutes minuts abans de començar. Si l\'esdeveniment no té hora, el segon avís arriba a les $allDayHour:00 del mateix dia.';
+  }
+
+  @override
+  String get helpFaqCalendarQuestion =>
+      'Com afegeixo un esdeveniment al calendari?';
+
+  @override
+  String get helpFaqCalendarAnswer =>
+      'A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.';
+
+  @override
+  String get helpFaqShareQuestion => 'Com comparteixo plans amb algú?';
+
+  @override
+  String get helpFaqShareAnswer =>
+      'Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca\'ls i toca «Comparteix». Qui obri l\'enllaç els veurà encara que no tingui Caliu.';
+
+  @override
+  String get helpFaqChatQuestion =>
+      'Qui pot escriure al xat d\'un esdeveniment?';
+
+  @override
+  String get helpFaqChatAnswer =>
+      'Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.';
+
+  @override
+  String get helpFaqFollowQuestion => 'Com segueixo altres persones?';
+
+  @override
+  String get helpFaqFollowAnswer =>
+      'A Perfil › Social, busca el seu nom d\'usuari, obre el perfil i toca «Seguir».';
+
+  @override
+  String get helpFaqAssistantQuestion =>
+      'Què és l\'assistent de la pestanya Xat?';
+
+  @override
+  String get helpFaqAssistantAnswer =>
+      'És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».';
+
+  @override
+  String get helpFaqCheckInQuestion => 'Per què no puc fer check-in?';
+
+  @override
+  String helpFaqCheckInAnswer(int meters, int minutes) {
+    return 'El check-in comprova que ets a l\'esdeveniment. Has de ser a menys de $meters m del lloc, des de $minutes minuts abans que comenci fins a $minutes minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d\'un edifici, prova-ho a prop d\'una finestra o a l\'entrada.';
+  }
+
+  @override
+  String get helpFaqAchievementsQuestion => 'Com aconsegueixo assoliments?';
+
+  @override
+  String get helpFaqAchievementsAnswer =>
+      'Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.';
+
+  @override
+  String get helpFaqLanguageQuestion => 'Com canvio l\'idioma?';
+
+  @override
+  String get helpFaqLanguageAnswer =>
+      'A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l\'idioma del dispositiu.';
+
+  @override
+  String get helpFaqPasswordQuestion => 'He oblidat la contrasenya';
+
+  @override
+  String get helpFaqPasswordAnswer =>
+      'A la pantalla d\'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d\'enganxar a l\'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.';
+
+  @override
+  String get helpFaqNotificationsQuestion =>
+      'Com trio quines notificacions rebo?';
+
+  @override
+  String get helpFaqNotificationsAnswer =>
+      'Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d\'avís.';
+
+  @override
+  String get helpFaqDeleteQuestion => 'Com elimino el meu compte?';
+
+  @override
+  String get helpFaqDeleteAnswer =>
+      'A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S\'esborren el perfil i les teves dades, i no es pot desfer.';
+
+  @override
+  String get helpFaqLocationQuestion => 'L\'app no troba la meva ubicació';
+
+  @override
+  String get helpFaqLocationAnswer =>
+      'Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d\'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.';
+
+  @override
+  String get helpFaqPushQuestion => 'No em arriben les notificacions';
+
+  @override
+  String get helpFaqPushAnswer =>
+      'De moment les notificacions només arriben a l\'app d\'Android, no a la versió web ni a l\'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.';
+
+  @override
+  String get helpFaqSlowQuestion => 'L\'app tarda a carregar';
+
+  @override
+  String get helpFaqSlowAnswer =>
+      'Quan fa estona que ningú la fa servir, el servidor de Caliu s\'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.';
+
+  @override
+  String get helpGlossaryTitle => 'Glossari';
+
+  @override
+  String get helpGlossarySearchHint => 'Busca termes';
+
+  @override
+  String get helpGlossaryEmpty => 'No s\'ha trobat cap terme';
+
+  @override
+  String get helpTermGoingName => 'Hi aniré';
+
+  @override
+  String get helpTermGoingDefinition =>
+      'Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.';
+
+  @override
+  String get helpTermCheckInName => 'Check-in';
+
+  @override
+  String helpTermCheckInDefinition(int meters) {
+    return 'Confirmació que ets a l\'esdeveniment, feta amb la teva ubicació: cal ser a menys de $meters m del lloc.';
+  }
+
+  @override
+  String get helpTermAchievementName => 'Assoliment';
+
+  @override
+  String get helpTermAchievementDefinition =>
+      'Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.';
+
+  @override
+  String get helpTermSavedName => 'Guardats';
+
+  @override
+  String get helpTermSavedDefinition =>
+      'La teva llista d\'esdeveniments desats, a Perfil. Des d\'aquí en pots compartir diversos alhora.';
+
+  @override
+  String get helpTermSharedLinkName => 'Enllaç compartit';
+
+  @override
+  String get helpTermSharedLinkDefinition =>
+      'Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.';
+
+  @override
+  String get helpTermEventChatName => 'Xat de l\'esdeveniment';
+
+  @override
+  String get helpTermEventChatDefinition =>
+      'Conversa entre les persones que hi aniran o que hi han fet check-in.';
+
+  @override
+  String get helpTermAssistantName => 'Assistent de plans';
+
+  @override
+  String get helpTermAssistantDefinition =>
+      'Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.';
+
+  @override
+  String get helpTermForYouName => 'Per a tu';
+
+  @override
+  String get helpTermForYouDefinition =>
+      'Recomanacions d\'esdeveniments segons els teus gustos i la teva activitat.';
+
+  @override
+  String get helpTermReminderName => 'Recordatori';
+
+  @override
+  String helpTermReminderDefinition(int minutes) {
+    return 'Notificació que reps el dia abans i $minutes minuts abans d\'un esdeveniment marcat amb «Hi aniré».';
+  }
+
+  @override
+  String get helpTermCalendarName => 'Calendari';
+
+  @override
+  String get helpTermCalendarDefinition =>
+      'Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.';
+
+  @override
+  String get helpTermFollowName => 'Seguir';
+
+  @override
+  String get helpTermFollowDefinition =>
+      'Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.';
+
+  @override
+  String get helpTermGettingThereName => 'Com arribar-hi';
+
+  @override
+  String helpTermGettingThereDefinition(String area) {
+    return 'Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de $area.';
+  }
+
+  @override
+  String get helpTermFinishedName => 'Finalitzat';
+
+  @override
+  String get helpTermFinishedDefinition =>
+      'Etiqueta dels esdeveniments que ja s\'han acabat.';
+
+  @override
+  String get helpTermAgendaName => 'Agenda Cultural';
+
+  @override
+  String get helpTermAgendaDefinition =>
+      'Catàleg de dades obertes de la Generalitat de Catalunya d\'on surten els esdeveniments de Caliu. S\'actualitza cada dia.';
+
+  @override
+  String get helpTermMapName => 'Mapa';
+
+  @override
+  String get helpTermMapDefinition =>
+      'Pestanya amb els esdeveniments situats al voltant de la teva ubicació.';
+
+  @override
+  String get helpTermFiltersName => 'Filtres';
+
+  @override
+  String get helpTermFiltersDefinition =>
+      'Opcions per acotar la cerca per data, categoria o municipi.';
+
+  @override
+  String get helpTermHistoryName => 'Historial';
+
+  @override
+  String get helpTermHistoryDefinition =>
+      'Pestanya del perfil amb els esdeveniments on has fet check-in.';
+
+  @override
+  String get helpTutorialTitle => 'Tutorial ràpid';
+
+  @override
+  String helpTutorialStepCounter(int current, int total) {
+    return 'Pas $current de $total';
+  }
+
+  @override
+  String get helpTutorialTips => 'Consells';
+
+  @override
+  String get helpTutorialPrevious => 'Anterior';
+
+  @override
+  String get helpTutorialNext => 'Següent';
+
+  @override
+  String get helpTutorialFinish => 'Acaba';
+
+  @override
+  String get helpTutorialDoneTitle => 'Tutorial completat';
+
+  @override
+  String get helpTutorialDoneBody =>
+      'Ja saps el més important de Caliu. Si tens dubtes, consulta les guies i les preguntes freqüents.';
+
+  @override
+  String get helpTutorialRestart => 'Torna a veure\'l';
+
+  @override
+  String get helpTutorialWelcomeTitle => 'Benvingut a Caliu';
+
+  @override
+  String get helpTutorialWelcomeBody =>
+      'Caliu t\'ajuda a trobar plans culturals arreu de Catalunya, guardar-los i compartir-los.';
+
+  @override
+  String get helpTutorialWelcomeTip1 =>
+      'Pots fer servir l\'app en català, castellà o anglès.';
+
+  @override
+  String get helpTutorialWelcomeTip2 =>
+      'Amb un compte, els teus plans es guarden al núvol.';
+
+  @override
+  String get helpTutorialWelcomeTip3 =>
+      'Pots tornar a aquest tutorial des de Perfil › Ajuda.';
+
+  @override
+  String get helpTutorialDiscoverTitle => 'Descobreix plans';
+
+  @override
+  String get helpTutorialDiscoverBody =>
+      'A Inici busques i filtres esdeveniments, i a Mapa veus els que tens a prop.';
+
+  @override
+  String get helpTutorialDiscoverTip1 =>
+      '«Per a tu» et recomana plans segons els teus gustos.';
+
+  @override
+  String get helpTutorialDiscoverTip2 =>
+      'Activa la ubicació per veure el que passa al teu voltant.';
+
+  @override
+  String get helpTutorialDiscoverTip3 =>
+      'A la pestanya Xat, l\'assistent et proposa plans.';
+
+  @override
+  String get helpTutorialSaveTitle => 'Guarda i comparteix';
+
+  @override
+  String get helpTutorialSaveBody =>
+      'Desa els esdeveniments que t\'agradin i envia\'ls a qui vulguis amb un sol enllaç.';
+
+  @override
+  String get helpTutorialSaveTip1 => 'Els trobaràs a Perfil › Guardats.';
+
+  @override
+  String get helpTutorialSaveTip2 =>
+      'Afegeix-los al calendari des de la fitxa.';
+
+  @override
+  String get helpTutorialSaveTip3 =>
+      'L\'enllaç s\'obre encara que no tinguin Caliu.';
+
+  @override
+  String get helpTutorialGoingTitle => 'Hi aniré i check-in';
+
+  @override
+  String get helpTutorialGoingBody =>
+      'Marca «Hi aniré» per rebre recordatoris i, quan hi siguis, fes check-in.';
+
+  @override
+  String get helpTutorialGoingTip1 =>
+      'Amb «Hi aniré» entres al xat de l\'esdeveniment.';
+
+  @override
+  String helpTutorialGoingTip2(int meters) {
+    return 'Per fer check-in has de ser a menys de $meters m.';
+  }
+
+  @override
+  String get helpTutorialGoingTip3 => 'Els check-ins queden al teu historial.';
+
+  @override
+  String get helpTutorialCommunityTitle => 'Assoliments i comunitat';
+
+  @override
+  String get helpTutorialCommunityBody =>
+      'Guanya assoliments amb la teva activitat i segueix altres persones per veure què teniu en comú.';
+
+  @override
+  String get helpTutorialCommunityTip1 =>
+      'Mira el progrés a Perfil › Compte › Assoliments.';
+
+  @override
+  String get helpTutorialCommunityTip2 => 'Busca persones a Perfil › Social.';
+
+  @override
+  String get helpTutorialCommunityTip3 =>
+      'Tria quines notificacions vols a Perfil › Compte.';
+
+  @override
+  String get helpContactTitle => 'Contacte i suport';
+
+  @override
+  String get helpContactHeading => 'Necessites ajuda?';
+
+  @override
+  String get helpContactIntro =>
+      'Si l\'ajuda no resol el teu dubte, escriu a l\'equip de Caliu.';
+
+  @override
+  String get helpContactEmailLabel => 'Correu';
+
+  @override
+  String helpContactCopied(String email) {
+    return 'No s\'ha pogut obrir el correu. Hem copiat l\'adreça: $email';
+  }
+
+  @override
+  String get helpContactResponse =>
+      'Llegim tots els missatges i et respondrem tan aviat com puguem.';
+
+  @override
+  String get helpContactTipTitle => 'Consell';
+
+  @override
+  String get helpContactTip =>
+      'Explica què volies fer i què ha passat. Si és d\'un esdeveniment, digues-ne el nom i, si pots, adjunta una captura de pantalla.';
+
+  @override
+  String get helpContactMailSubject => 'Ajuda amb Caliu';
+
+  @override
+  String get helpContactMailGreeting => 'Hola, necessito ajuda amb Caliu:';
+
+  @override
+  String helpContactMailUser(String username) {
+    return 'Usuari: $username';
+  }
+
+  @override
+  String helpContactMailDevice(String language, String platform) {
+    return 'Idioma: $language · Plataforma: $platform';
+  }
 }

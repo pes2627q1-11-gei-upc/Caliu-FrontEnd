@@ -4161,5 +4161,619 @@
   "helpGuideAchievementsStep4Body": "Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».",
   "@helpGuideAchievementsStep4Body": {
     "description": "Guies d’ús de l’Ajuda (#414, HU #412)."
+  },
+  "helpTitle": "Ajuda",
+  "@helpTitle": {
+    "description": "Títol de l'Ajuda i de l'entrada del perfil."
+  },
+  "helpFaqsTitle": "Preguntes freqüents",
+  "@helpFaqsTitle": {
+    "description": "Títol de la secció de preguntes freqüents."
+  },
+  "helpFaqSearchHint": "Busca preguntes",
+  "@helpFaqSearchHint": {
+    "description": "Text d'ajuda del cercador de preguntes freqüents."
+  },
+  "helpFaqEmpty": "No s'ha trobat cap pregunta",
+  "@helpFaqEmpty": {
+    "description": "Preguntes freqüents: cap resultat."
+  },
+  "helpFaqCategoryAll": "Totes",
+  "@helpFaqCategoryAll": {
+    "description": "Categoria de preguntes: totes."
+  },
+  "helpFaqCategoryEvents": "Esdeveniments",
+  "@helpFaqCategoryEvents": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAgenda": "Agenda i assistència",
+  "@helpFaqCategoryAgenda": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryCommunity": "Comunitat",
+  "@helpFaqCategoryCommunity": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAchievements": "Check-in i assoliments",
+  "@helpFaqCategoryAchievements": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryAccount": "Compte i privacitat",
+  "@helpFaqCategoryAccount": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqCategoryTechnical": "Problemes tècnics",
+  "@helpFaqCategoryTechnical": {
+    "description": "Categoria de preguntes."
+  },
+  "helpFaqFindQuestion": "Com trobo plans que m'interessin?",
+  "@helpFaqFindQuestion": {
+    "description": "Ajuda: helpFaqFindQuestion."
+  },
+  "helpFaqFindAnswer": "A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.",
+  "@helpFaqFindAnswer": {
+    "description": "Ajuda: helpFaqFindAnswer."
+  },
+  "helpFaqMobilityQuestion": "Per què no em surt «Com arribar-hi»?",
+  "@helpFaqMobilityQuestion": {
+    "description": "Ajuda: helpFaqMobilityQuestion."
+  },
+  "helpFaqMobilityAnswer": "Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de {area}. També cal que l'esdeveniment tingui la ubicació exacta.",
+  "@helpFaqMobilityAnswer": {
+    "description": "Ajuda: helpFaqMobilityAnswer.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpFaqFinishedQuestion": "Què vol dir «Finalitzat»?",
+  "@helpFaqFinishedQuestion": {
+    "description": "Ajuda: helpFaqFinishedQuestion."
+  },
+  "helpFaqFinishedAnswer": "L'esdeveniment ja s'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.",
+  "@helpFaqFinishedAnswer": {
+    "description": "Ajuda: helpFaqFinishedAnswer."
+  },
+  "helpFaqDataQuestion": "D'on surten els esdeveniments?",
+  "@helpFaqDataQuestion": {
+    "description": "Ajuda: helpFaqDataQuestion."
+  },
+  "helpFaqDataAnswer": "De l'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l'esdeveniment.",
+  "@helpFaqDataAnswer": {
+    "description": "Ajuda: helpFaqDataAnswer."
+  },
+  "helpFaqSaveQuestion": "Com guardo un esdeveniment?",
+  "@helpFaqSaveQuestion": {
+    "description": "Ajuda: helpFaqSaveQuestion."
+  },
+  "helpFaqSaveAnswer": "A la fitxa de l'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.",
+  "@helpFaqSaveAnswer": {
+    "description": "Ajuda: helpFaqSaveAnswer."
+  },
+  "helpFaqGoingQuestion": "Què vol dir «Hi aniré»?",
+  "@helpFaqGoingQuestion": {
+    "description": "Ajuda: helpFaqGoingQuestion."
+  },
+  "helpFaqGoingAnswer": "Que penses anar-hi. L'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.",
+  "@helpFaqGoingAnswer": {
+    "description": "Ajuda: helpFaqGoingAnswer."
+  },
+  "helpFaqRemindersQuestion": "Quan rebré els recordatoris?",
+  "@helpFaqRemindersQuestion": {
+    "description": "Ajuda: helpFaqRemindersQuestion."
+  },
+  "helpFaqRemindersAnswer": "Si has marcat «Hi aniré», reps un avís el dia abans a les {dayBeforeHour}:00 i un altre {minutes} minuts abans de començar. Si l'esdeveniment no té hora, el segon avís arriba a les {allDayHour}:00 del mateix dia.",
+  "@helpFaqRemindersAnswer": {
+    "description": "Ajuda: helpFaqRemindersAnswer.",
+    "placeholders": {
+      "dayBeforeHour": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "allDayHour": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqCalendarQuestion": "Com afegeixo un esdeveniment al calendari?",
+  "@helpFaqCalendarQuestion": {
+    "description": "Ajuda: helpFaqCalendarQuestion."
+  },
+  "helpFaqCalendarAnswer": "A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.",
+  "@helpFaqCalendarAnswer": {
+    "description": "Ajuda: helpFaqCalendarAnswer."
+  },
+  "helpFaqShareQuestion": "Com comparteixo plans amb algú?",
+  "@helpFaqShareQuestion": {
+    "description": "Ajuda: helpFaqShareQuestion."
+  },
+  "helpFaqShareAnswer": "Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca'ls i toca «Comparteix». Qui obri l'enllaç els veurà encara que no tingui Caliu.",
+  "@helpFaqShareAnswer": {
+    "description": "Ajuda: helpFaqShareAnswer."
+  },
+  "helpFaqChatQuestion": "Qui pot escriure al xat d'un esdeveniment?",
+  "@helpFaqChatQuestion": {
+    "description": "Ajuda: helpFaqChatQuestion."
+  },
+  "helpFaqChatAnswer": "Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.",
+  "@helpFaqChatAnswer": {
+    "description": "Ajuda: helpFaqChatAnswer."
+  },
+  "helpFaqFollowQuestion": "Com segueixo altres persones?",
+  "@helpFaqFollowQuestion": {
+    "description": "Ajuda: helpFaqFollowQuestion."
+  },
+  "helpFaqFollowAnswer": "A Perfil › Social, busca el seu nom d'usuari, obre el perfil i toca «Seguir».",
+  "@helpFaqFollowAnswer": {
+    "description": "Ajuda: helpFaqFollowAnswer."
+  },
+  "helpFaqAssistantQuestion": "Què és l'assistent de la pestanya Xat?",
+  "@helpFaqAssistantQuestion": {
+    "description": "Ajuda: helpFaqAssistantQuestion."
+  },
+  "helpFaqAssistantAnswer": "És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».",
+  "@helpFaqAssistantAnswer": {
+    "description": "Ajuda: helpFaqAssistantAnswer."
+  },
+  "helpFaqCheckInQuestion": "Per què no puc fer check-in?",
+  "@helpFaqCheckInQuestion": {
+    "description": "Ajuda: helpFaqCheckInQuestion."
+  },
+  "helpFaqCheckInAnswer": "El check-in comprova que ets a l'esdeveniment. Has de ser a menys de {meters} m del lloc, des de {minutes} minuts abans que comenci fins a {minutes} minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d'un edifici, prova-ho a prop d'una finestra o a l'entrada.",
+  "@helpFaqCheckInAnswer": {
+    "description": "Ajuda: helpFaqCheckInAnswer.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqAchievementsQuestion": "Com aconsegueixo assoliments?",
+  "@helpFaqAchievementsQuestion": {
+    "description": "Ajuda: helpFaqAchievementsQuestion."
+  },
+  "helpFaqAchievementsAnswer": "Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.",
+  "@helpFaqAchievementsAnswer": {
+    "description": "Ajuda: helpFaqAchievementsAnswer."
+  },
+  "helpFaqLanguageQuestion": "Com canvio l'idioma?",
+  "@helpFaqLanguageQuestion": {
+    "description": "Ajuda: helpFaqLanguageQuestion."
+  },
+  "helpFaqLanguageAnswer": "A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l'idioma del dispositiu.",
+  "@helpFaqLanguageAnswer": {
+    "description": "Ajuda: helpFaqLanguageAnswer."
+  },
+  "helpFaqPasswordQuestion": "He oblidat la contrasenya",
+  "@helpFaqPasswordQuestion": {
+    "description": "Ajuda: helpFaqPasswordQuestion."
+  },
+  "helpFaqPasswordAnswer": "A la pantalla d'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d'enganxar a l'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.",
+  "@helpFaqPasswordAnswer": {
+    "description": "Ajuda: helpFaqPasswordAnswer."
+  },
+  "helpFaqNotificationsQuestion": "Com trio quines notificacions rebo?",
+  "@helpFaqNotificationsQuestion": {
+    "description": "Ajuda: helpFaqNotificationsQuestion."
+  },
+  "helpFaqNotificationsAnswer": "Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d'avís.",
+  "@helpFaqNotificationsAnswer": {
+    "description": "Ajuda: helpFaqNotificationsAnswer."
+  },
+  "helpFaqDeleteQuestion": "Com elimino el meu compte?",
+  "@helpFaqDeleteQuestion": {
+    "description": "Ajuda: helpFaqDeleteQuestion."
+  },
+  "helpFaqDeleteAnswer": "A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S'esborren el perfil i les teves dades, i no es pot desfer.",
+  "@helpFaqDeleteAnswer": {
+    "description": "Ajuda: helpFaqDeleteAnswer."
+  },
+  "helpFaqLocationQuestion": "L'app no troba la meva ubicació",
+  "@helpFaqLocationQuestion": {
+    "description": "Ajuda: helpFaqLocationQuestion."
+  },
+  "helpFaqLocationAnswer": "Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.",
+  "@helpFaqLocationAnswer": {
+    "description": "Ajuda: helpFaqLocationAnswer."
+  },
+  "helpFaqPushQuestion": "No em arriben les notificacions",
+  "@helpFaqPushQuestion": {
+    "description": "Ajuda: helpFaqPushQuestion."
+  },
+  "helpFaqPushAnswer": "De moment les notificacions només arriben a l'app d'Android, no a la versió web ni a l'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.",
+  "@helpFaqPushAnswer": {
+    "description": "Ajuda: helpFaqPushAnswer."
+  },
+  "helpFaqSlowQuestion": "L'app tarda a carregar",
+  "@helpFaqSlowQuestion": {
+    "description": "Ajuda: helpFaqSlowQuestion."
+  },
+  "helpFaqSlowAnswer": "Quan fa estona que ningú la fa servir, el servidor de Caliu s'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.",
+  "@helpFaqSlowAnswer": {
+    "description": "Ajuda: helpFaqSlowAnswer."
+  },
+  "helpGlossaryTitle": "Glossari",
+  "@helpGlossaryTitle": {
+    "description": "Ajuda, glossari: helpGlossaryTitle."
+  },
+  "helpGlossarySearchHint": "Busca termes",
+  "@helpGlossarySearchHint": {
+    "description": "Ajuda, glossari: helpGlossarySearchHint."
+  },
+  "helpGlossaryEmpty": "No s'ha trobat cap terme",
+  "@helpGlossaryEmpty": {
+    "description": "Ajuda, glossari: helpGlossaryEmpty."
+  },
+  "helpTermGoingName": "Hi aniré",
+  "@helpTermGoingName": {
+    "description": "Ajuda, glossari: helpTermGoingName."
+  },
+  "helpTermGoingDefinition": "Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.",
+  "@helpTermGoingDefinition": {
+    "description": "Ajuda, glossari: helpTermGoingDefinition."
+  },
+  "helpTermCheckInName": "Check-in",
+  "@helpTermCheckInName": {
+    "description": "Ajuda, glossari: helpTermCheckInName."
+  },
+  "helpTermCheckInDefinition": "Confirmació que ets a l'esdeveniment, feta amb la teva ubicació: cal ser a menys de {meters} m del lloc.",
+  "@helpTermCheckInDefinition": {
+    "description": "Ajuda, glossari: helpTermCheckInDefinition.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermAchievementName": "Assoliment",
+  "@helpTermAchievementName": {
+    "description": "Ajuda, glossari: helpTermAchievementName."
+  },
+  "helpTermAchievementDefinition": "Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.",
+  "@helpTermAchievementDefinition": {
+    "description": "Ajuda, glossari: helpTermAchievementDefinition."
+  },
+  "helpTermSavedName": "Guardats",
+  "@helpTermSavedName": {
+    "description": "Ajuda, glossari: helpTermSavedName."
+  },
+  "helpTermSavedDefinition": "La teva llista d'esdeveniments desats, a Perfil. Des d'aquí en pots compartir diversos alhora.",
+  "@helpTermSavedDefinition": {
+    "description": "Ajuda, glossari: helpTermSavedDefinition."
+  },
+  "helpTermSharedLinkName": "Enllaç compartit",
+  "@helpTermSharedLinkName": {
+    "description": "Ajuda, glossari: helpTermSharedLinkName."
+  },
+  "helpTermSharedLinkDefinition": "Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.",
+  "@helpTermSharedLinkDefinition": {
+    "description": "Ajuda, glossari: helpTermSharedLinkDefinition."
+  },
+  "helpTermEventChatName": "Xat de l'esdeveniment",
+  "@helpTermEventChatName": {
+    "description": "Ajuda, glossari: helpTermEventChatName."
+  },
+  "helpTermEventChatDefinition": "Conversa entre les persones que hi aniran o que hi han fet check-in.",
+  "@helpTermEventChatDefinition": {
+    "description": "Ajuda, glossari: helpTermEventChatDefinition."
+  },
+  "helpTermAssistantName": "Assistent de plans",
+  "@helpTermAssistantName": {
+    "description": "Ajuda, glossari: helpTermAssistantName."
+  },
+  "helpTermAssistantDefinition": "Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.",
+  "@helpTermAssistantDefinition": {
+    "description": "Ajuda, glossari: helpTermAssistantDefinition."
+  },
+  "helpTermForYouName": "Per a tu",
+  "@helpTermForYouName": {
+    "description": "Ajuda, glossari: helpTermForYouName."
+  },
+  "helpTermForYouDefinition": "Recomanacions d'esdeveniments segons els teus gustos i la teva activitat.",
+  "@helpTermForYouDefinition": {
+    "description": "Ajuda, glossari: helpTermForYouDefinition."
+  },
+  "helpTermReminderName": "Recordatori",
+  "@helpTermReminderName": {
+    "description": "Ajuda, glossari: helpTermReminderName."
+  },
+  "helpTermReminderDefinition": "Notificació que reps el dia abans i {minutes} minuts abans d'un esdeveniment marcat amb «Hi aniré».",
+  "@helpTermReminderDefinition": {
+    "description": "Ajuda, glossari: helpTermReminderDefinition.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermCalendarName": "Calendari",
+  "@helpTermCalendarName": {
+    "description": "Ajuda, glossari: helpTermCalendarName."
+  },
+  "helpTermCalendarDefinition": "Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.",
+  "@helpTermCalendarDefinition": {
+    "description": "Ajuda, glossari: helpTermCalendarDefinition."
+  },
+  "helpTermFollowName": "Seguir",
+  "@helpTermFollowName": {
+    "description": "Ajuda, glossari: helpTermFollowName."
+  },
+  "helpTermFollowDefinition": "Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.",
+  "@helpTermFollowDefinition": {
+    "description": "Ajuda, glossari: helpTermFollowDefinition."
+  },
+  "helpTermGettingThereName": "Com arribar-hi",
+  "@helpTermGettingThereName": {
+    "description": "Ajuda, glossari: helpTermGettingThereName."
+  },
+  "helpTermGettingThereDefinition": "Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de {area}.",
+  "@helpTermGettingThereDefinition": {
+    "description": "Ajuda, glossari: helpTermGettingThereDefinition.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTermFinishedName": "Finalitzat",
+  "@helpTermFinishedName": {
+    "description": "Ajuda, glossari: helpTermFinishedName."
+  },
+  "helpTermFinishedDefinition": "Etiqueta dels esdeveniments que ja s'han acabat.",
+  "@helpTermFinishedDefinition": {
+    "description": "Ajuda, glossari: helpTermFinishedDefinition."
+  },
+  "helpTermAgendaName": "Agenda Cultural",
+  "@helpTermAgendaName": {
+    "description": "Ajuda, glossari: helpTermAgendaName."
+  },
+  "helpTermAgendaDefinition": "Catàleg de dades obertes de la Generalitat de Catalunya d'on surten els esdeveniments de Caliu. S'actualitza cada dia.",
+  "@helpTermAgendaDefinition": {
+    "description": "Ajuda, glossari: helpTermAgendaDefinition."
+  },
+  "helpTermMapName": "Mapa",
+  "@helpTermMapName": {
+    "description": "Ajuda, glossari: helpTermMapName."
+  },
+  "helpTermMapDefinition": "Pestanya amb els esdeveniments situats al voltant de la teva ubicació.",
+  "@helpTermMapDefinition": {
+    "description": "Ajuda, glossari: helpTermMapDefinition."
+  },
+  "helpTermFiltersName": "Filtres",
+  "@helpTermFiltersName": {
+    "description": "Ajuda, glossari: helpTermFiltersName."
+  },
+  "helpTermFiltersDefinition": "Opcions per acotar la cerca per data, categoria o municipi.",
+  "@helpTermFiltersDefinition": {
+    "description": "Ajuda, glossari: helpTermFiltersDefinition."
+  },
+  "helpTermHistoryName": "Historial",
+  "@helpTermHistoryName": {
+    "description": "Ajuda, glossari: helpTermHistoryName."
+  },
+  "helpTermHistoryDefinition": "Pestanya del perfil amb els esdeveniments on has fet check-in.",
+  "@helpTermHistoryDefinition": {
+    "description": "Ajuda, glossari: helpTermHistoryDefinition."
+  },
+  "helpTutorialTitle": "Tutorial ràpid",
+  "@helpTutorialTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialTitle."
+  },
+  "helpTutorialStepCounter": "Pas {current} de {total}",
+  "@helpTutorialStepCounter": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialStepCounter.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialTips": "Consells",
+  "@helpTutorialTips": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialTips."
+  },
+  "helpTutorialPrevious": "Anterior",
+  "@helpTutorialPrevious": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialPrevious."
+  },
+  "helpTutorialNext": "Següent",
+  "@helpTutorialNext": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialNext."
+  },
+  "helpTutorialFinish": "Acaba",
+  "@helpTutorialFinish": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialFinish."
+  },
+  "helpTutorialDoneTitle": "Tutorial completat",
+  "@helpTutorialDoneTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDoneTitle."
+  },
+  "helpTutorialDoneBody": "Ja saps el més important de Caliu. Si tens dubtes, consulta les guies i les preguntes freqüents.",
+  "@helpTutorialDoneBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDoneBody."
+  },
+  "helpTutorialRestart": "Torna a veure'l",
+  "@helpTutorialRestart": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialRestart."
+  },
+  "helpTutorialWelcomeTitle": "Benvingut a Caliu",
+  "@helpTutorialWelcomeTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTitle."
+  },
+  "helpTutorialWelcomeBody": "Caliu t'ajuda a trobar plans culturals arreu de Catalunya, guardar-los i compartir-los.",
+  "@helpTutorialWelcomeBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeBody."
+  },
+  "helpTutorialWelcomeTip1": "Pots fer servir l'app en català, castellà o anglès.",
+  "@helpTutorialWelcomeTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip1."
+  },
+  "helpTutorialWelcomeTip2": "Amb un compte, els teus plans es guarden al núvol.",
+  "@helpTutorialWelcomeTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip2."
+  },
+  "helpTutorialWelcomeTip3": "Pots tornar a aquest tutorial des de Perfil › Ajuda.",
+  "@helpTutorialWelcomeTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialWelcomeTip3."
+  },
+  "helpTutorialDiscoverTitle": "Descobreix plans",
+  "@helpTutorialDiscoverTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTitle."
+  },
+  "helpTutorialDiscoverBody": "A Inici busques i filtres esdeveniments, i a Mapa veus els que tens a prop.",
+  "@helpTutorialDiscoverBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverBody."
+  },
+  "helpTutorialDiscoverTip1": "«Per a tu» et recomana plans segons els teus gustos.",
+  "@helpTutorialDiscoverTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip1."
+  },
+  "helpTutorialDiscoverTip2": "Activa la ubicació per veure el que passa al teu voltant.",
+  "@helpTutorialDiscoverTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip2."
+  },
+  "helpTutorialDiscoverTip3": "A la pestanya Xat, l'assistent et proposa plans.",
+  "@helpTutorialDiscoverTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialDiscoverTip3."
+  },
+  "helpTutorialSaveTitle": "Guarda i comparteix",
+  "@helpTutorialSaveTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTitle."
+  },
+  "helpTutorialSaveBody": "Desa els esdeveniments que t'agradin i envia'ls a qui vulguis amb un sol enllaç.",
+  "@helpTutorialSaveBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveBody."
+  },
+  "helpTutorialSaveTip1": "Els trobaràs a Perfil › Guardats.",
+  "@helpTutorialSaveTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip1."
+  },
+  "helpTutorialSaveTip2": "Afegeix-los al calendari des de la fitxa.",
+  "@helpTutorialSaveTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip2."
+  },
+  "helpTutorialSaveTip3": "L'enllaç s'obre encara que no tinguin Caliu.",
+  "@helpTutorialSaveTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialSaveTip3."
+  },
+  "helpTutorialGoingTitle": "Hi aniré i check-in",
+  "@helpTutorialGoingTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTitle."
+  },
+  "helpTutorialGoingBody": "Marca «Hi aniré» per rebre recordatoris i, quan hi siguis, fes check-in.",
+  "@helpTutorialGoingBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingBody."
+  },
+  "helpTutorialGoingTip1": "Amb «Hi aniré» entres al xat de l'esdeveniment.",
+  "@helpTutorialGoingTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip1."
+  },
+  "helpTutorialGoingTip2": "Per fer check-in has de ser a menys de {meters} m.",
+  "@helpTutorialGoingTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip2.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialGoingTip3": "Els check-ins queden al teu historial.",
+  "@helpTutorialGoingTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialGoingTip3."
+  },
+  "helpTutorialCommunityTitle": "Assoliments i comunitat",
+  "@helpTutorialCommunityTitle": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTitle."
+  },
+  "helpTutorialCommunityBody": "Guanya assoliments amb la teva activitat i segueix altres persones per veure què teniu en comú.",
+  "@helpTutorialCommunityBody": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityBody."
+  },
+  "helpTutorialCommunityTip1": "Mira el progrés a Perfil › Compte › Assoliments.",
+  "@helpTutorialCommunityTip1": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip1."
+  },
+  "helpTutorialCommunityTip2": "Busca persones a Perfil › Social.",
+  "@helpTutorialCommunityTip2": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip2."
+  },
+  "helpTutorialCommunityTip3": "Tria quines notificacions vols a Perfil › Compte.",
+  "@helpTutorialCommunityTip3": {
+    "description": "Ajuda, tutorial ràpid: helpTutorialCommunityTip3."
+  },
+  "helpContactTitle": "Contacte i suport",
+  "@helpContactTitle": {
+    "description": "Ajuda, contacte: helpContactTitle."
+  },
+  "helpContactHeading": "Necessites ajuda?",
+  "@helpContactHeading": {
+    "description": "Ajuda, contacte: helpContactHeading."
+  },
+  "helpContactIntro": "Si l'ajuda no resol el teu dubte, escriu a l'equip de Caliu.",
+  "@helpContactIntro": {
+    "description": "Ajuda, contacte: helpContactIntro."
+  },
+  "helpContactEmailLabel": "Correu",
+  "@helpContactEmailLabel": {
+    "description": "Ajuda, contacte: helpContactEmailLabel."
+  },
+  "helpContactCopied": "No s'ha pogut obrir el correu. Hem copiat l'adreça: {email}",
+  "@helpContactCopied": {
+    "description": "Ajuda, contacte: helpContactCopied.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactResponse": "Llegim tots els missatges i et respondrem tan aviat com puguem.",
+  "@helpContactResponse": {
+    "description": "Ajuda, contacte: helpContactResponse."
+  },
+  "helpContactTipTitle": "Consell",
+  "@helpContactTipTitle": {
+    "description": "Ajuda, contacte: helpContactTipTitle."
+  },
+  "helpContactTip": "Explica què volies fer i què ha passat. Si és d'un esdeveniment, digues-ne el nom i, si pots, adjunta una captura de pantalla.",
+  "@helpContactTip": {
+    "description": "Ajuda, contacte: helpContactTip."
+  },
+  "helpContactMailSubject": "Ajuda amb Caliu",
+  "@helpContactMailSubject": {
+    "description": "Ajuda, contacte: helpContactMailSubject."
+  },
+  "helpContactMailGreeting": "Hola, necessito ajuda amb Caliu:",
+  "@helpContactMailGreeting": {
+    "description": "Ajuda, contacte: helpContactMailGreeting."
+  },
+  "helpContactMailUser": "Usuari: {username}",
+  "@helpContactMailUser": {
+    "description": "Ajuda, contacte: helpContactMailUser.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactMailDevice": "Idioma: {language} · Plataforma: {platform}",
+  "@helpContactMailDevice": {
+    "description": "Ajuda, contacte: helpContactMailDevice.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
   }
 }
