@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'avatar_controller.dart';
 import 'favorite_alerts_controller.dart';
 import 'favorites_controller.dart';
@@ -99,6 +101,11 @@ class UserDataSync {
 
   Future<void>? _loading;
 
+  /// Canvia cada cop que s'inicia sessió ([reload]) o es tanca ([clear]).
+  /// Hi poden escoltar les pantalles que mostren dades del compte i no tenen
+  /// controlador propi, com el botó de check-in (seguiment de #434).
+  final ValueNotifier<int> sessionVersion = ValueNotifier(0);
+
   /// Carrega totes les dades del servidor. Cada controlador gestiona els seus
   /// errors, així que no llança mai. Les crides repetides mentre hi ha una
   /// càrrega en curs (p. ex. el login i la pantalla que l'ha obert) la
@@ -129,7 +136,9 @@ class UserDataSync {
   /// amb el compte anterior: els controladors en descarten el resultat.
   Future<void> reload() {
     _loading = null;
-    return load();
+    final loading = load();
+    sessionVersion.value++;
+    return loading;
   }
 
   /// Oblida les dades del compte (en tancar o caducar la sessió). Les
@@ -144,5 +153,6 @@ class UserDataSync {
     warnings?.clear();
     push?.clear();
     nearby?.clear();
+    sessionVersion.value++;
   }
 }

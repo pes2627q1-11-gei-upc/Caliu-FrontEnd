@@ -3,10 +3,10 @@ import 'package:geolocator/geolocator.dart';
 
 import '../data/achievement_unlocks.dart';
 import '../data/achievements_api.dart';
-import '../data/activity_api.dart';
 import '../data/check_in_api.dart';
 import '../data/event_when.dart';
 import '../data/map_location.dart';
+import '../data/user_data_sync.dart';
 import '../help/help_faq.dart';
 import '../help/help_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -21,8 +21,9 @@ import 'login_prompt.dart';
 /// (H.U #18, tasca #250).
 ///
 /// Un cop fet, el botó passa a «Check-in fet» (ple, amb un tic), com «Hi
-/// aniré» quan es marca (#434). En obrir la fitxa es consulta si l'usuari ja
-/// hi havia fet check-in, i tornar-lo a tocar només ho recorda.
+/// aniré» quan es marca (#434). En obrir la fitxa, i cada cop que s'inicia o
+/// es tanca sessió, es consulta si l'usuari ja hi havia fet check-in
+/// (`GET /events/{id}/check-in`); tornar-lo a tocar només ho recorda.
 class CheckInButton extends StatefulWidget {
   const CheckInButton({
     super.key,
@@ -33,7 +34,8 @@ class CheckInButton extends StatefulWidget {
     this.loginBuilder,
     this.achievementsApi,
     this.achievementsBuilder,
-    this.activityApi,
+    this.loadStatus,
+    this.sessionChanges,
   });
 
   final String eventId;
@@ -50,10 +52,13 @@ class CheckInButton extends StatefulWidget {
   /// Per als tests; per defecte, la pantalla d'Assoliments.
   final WidgetBuilder? achievementsBuilder;
 
-  /// Assistències de l'usuari, per saber si ja hi ha fet check-in. Per
-  /// defecte, el backend; si els tests injecten [api] però no aquest, no es
-  /// consulta.
-  final ActivityApi? activityApi;
+  /// Si es consulta si l'usuari ja hi ha fet check-in. Per defecte, sí; si els
+  /// tests injecten [api] però no ho demanen, no es consulta.
+  final bool? loadStatus;
+
+  /// Canvis de sessió que tornen a consultar l'estat. Per defecte,
+  /// [UserDataSync.sessionVersion] de l'app.
+  final Listenable? sessionChanges;
 
   @override
   State<CheckInButton> createState() => _CheckInButtonState();
@@ -67,36 +72,49 @@ class _CheckInButtonState extends State<CheckInButton> {
       (widget.api == null ? createAchievementsApi() : null);
   bool _busy = false;
 
-  /// Ja hi ha fet check-in (#434): per la consulta inicial o perquè s'acaba
-  /// de fer.
+  /// Ja hi ha fet check-in (#434): per la consulta de l'estat o perquè
+  /// s'acaba de fer.
   bool _done = false;
+
+  late final bool _loadsStatus = widget.loadStatus ?? widget.api == null;
+  Listenable? _sessionChanges;
+
+  /// Canvia a cada consulta de l'estat i a cada check-in: una resposta que
+  /// arriba tard (d'abans d'un canvi de sessió) ja no pinta res.
+  int _statusRequest = 0;
 
   @override
   void initState() {
     super.initState();
-    _loadDone();
+    if (!_loadsStatus) return;
+    _sessionChanges =
+        widget.sessionChanges ?? UserDataSync.shared.sessionVersion;
+    _sessionChanges!.addListener(_loadStatus);
+    _loadStatus();
   }
 
-  /// Si l'usuari ja hi havia fet check-in. És opcional: si no hi ha sessió o
-  /// falla, el botó es queda com sempre.
-  Future<void> _loadDone() async {
-    final activity =
-        widget.activityApi ?? (widget.api == null ? createActivityApi() : null);
-    if (activity == null) return;
+  /// Si l'usuari ja hi ha fet check-in. És opcional: sense sessió el botó
+  /// torna a «Fer check-in», i si la consulta falla es queda com estava.
+  Future<void> _loadStatus() async {
+    final request = ++_statusRequest;
     try {
-      if (!await _api.hasSession()) return;
-      final entries = await activity.fetchActivity();
-      if (!mounted) return;
-      if (entries.any((entry) => entry.event.id == widget.eventId)) {
-        setState(() => _done = true);
+      if (!await _api.hasSession()) {
+        if (mounted && request == _statusRequest && _done) {
+          setState(() => _done = false);
+        }
+        return;
       }
+      final status = await _api.fetchStatus(widget.eventId);
+      if (!mounted || request != _statusRequest) return;
+      setState(() => _done = status.checkedIn);
     } catch (_) {
-      // Sense l'estat previ, el check-in continua funcionant igual.
+      // Sense l'estat, el check-in continua funcionant igual.
     }
   }
 
   @override
   void dispose() {
+    _sessionChanges?.removeListener(_loadStatus);
     if (widget.api == null) _api.close();
     super.dispose();
   }
@@ -225,6 +243,7 @@ class _CheckInButtonState extends State<CheckInButton> {
       }
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
+      _statusRequest++; // una consulta de l'estat que arribi ara ja no compta
       setState(() => _done = true);
       _show(
         result.alreadyCheckedIn
