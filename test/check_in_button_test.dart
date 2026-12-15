@@ -102,11 +102,11 @@ void main() {
           checkInResponse(alreadyCheckedIn: true),
           strings.checkInAlreadyConfirmed,
         ),
-        (422, {'code': 'CHECK_IN_TOO_FAR'}, strings.checkInTooFar),
+        (422, {'code': 'CHECK_IN_TOO_FAR'}, strings.checkInTooFar(200)),
         (
           422,
           {'code': 'CHECK_IN_OUTSIDE_TIME_WINDOW'},
-          strings.checkInOutsideTimeWindow,
+          strings.checkInOutsideTimeWindow(30),
         ),
         (422, {'code': 'CHECK_IN_LOW_ACCURACY'}, strings.checkInLowAccuracy),
         (422, {'code': 'CHECK_IN_NO_LOCATION'}, strings.checkInNoLocation),

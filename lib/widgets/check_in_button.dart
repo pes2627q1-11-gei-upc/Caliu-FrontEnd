@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import '../data/achievement_unlocks.dart';
 import '../data/achievements_api.dart';
 import '../data/check_in_api.dart';
+import '../data/event_when.dart';
 import '../data/map_location.dart';
 import '../l10n/app_localizations.dart';
 import '../login_screen.dart';
@@ -174,8 +175,10 @@ class _CheckInButtonState extends State<CheckInButton> {
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
       _show(switch (error.failure) {
-        CheckInFailure.tooFar => strings.checkInTooFar,
-        CheckInFailure.outsideTimeWindow => strings.checkInOutsideTimeWindow,
+        CheckInFailure.tooFar => strings.checkInTooFar(checkInRadiusMeters),
+        CheckInFailure.outsideTimeWindow => strings.checkInOutsideTimeWindow(
+          checkInGrace.inMinutes,
+        ),
         CheckInFailure.lowAccuracy => strings.checkInLowAccuracy,
         CheckInFailure.noLocation => strings.checkInNoLocation,
         CheckInFailure.invalidRequest => strings.checkInInvalidRequest,

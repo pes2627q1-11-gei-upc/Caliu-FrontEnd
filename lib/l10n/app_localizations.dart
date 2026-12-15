@@ -3535,17 +3535,17 @@ abstract class AppLocalizations {
   /// **'La teva assistència ja estava confirmada.'**
   String get checkInAlreadyConfirmed;
 
-  /// Check-in de l’esdeveniment (#246 / #247).
+  /// Check-in de l’esdeveniment (#246 / #247). Xifres de les constants de l’app (#414).
   ///
   /// In ca, this message translates to:
-  /// **'Ets massa lluny. Apropa’t a menys de 200 m de l’esdeveniment i torna-ho a provar.'**
-  String get checkInTooFar;
+  /// **'Ets massa lluny. Apropa’t a menys de {meters} m de l’esdeveniment i torna-ho a provar.'**
+  String checkInTooFar(int meters);
 
-  /// Check-in de l’esdeveniment (#246 / #247).
+  /// Check-in de l’esdeveniment (#246 / #247). Xifres de les constants de l’app (#414).
   ///
   /// In ca, this message translates to:
-  /// **'El check-in només està disponible durant l’esdeveniment, amb 30 minuts de marge abans i després.'**
-  String get checkInOutsideTimeWindow;
+  /// **'El check-in només està disponible durant l’esdeveniment, amb {minutes} minuts de marge abans i després.'**
+  String checkInOutsideTimeWindow(int minutes);
 
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
@@ -5081,6 +5081,390 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Guies d’ús'**
   String get helpGuidesTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Trobar esdeveniments'**
+  String get helpGuideSearchTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca, filtres i mapa'**
+  String get helpGuideSearchSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca per paraules'**
+  String get helpGuideSearchStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'A l’Inici, escriu al camp «Cerca esdeveniments, llocs» el nom d’un acte, d’un lloc o d’un artista.'**
+  String get helpGuideSearchStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Obre els filtres'**
+  String get helpGuideSearchStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Filtrar» per triar categories, preu, data i hora, comarca o municipi i un radi de distància.'**
+  String get helpGuideSearchStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Aplica els filtres'**
+  String get helpGuideSearchStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Aplicar filtres» per veure els resultats. Amb «Restablir tot» els treus tots alhora.'**
+  String get helpGuideSearchStep3Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Explora el mapa'**
+  String get helpGuideSearchStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'A la pestanya «Mapa», toca un grup de marcadors per apropar-t’hi i «Centrar a la meva ubicació» per tornar on ets.'**
+  String get helpGuideSearchStep4Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Obre la fitxa'**
+  String get helpGuideSearchStep5Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca un marcador o un resultat per veure’n la previsualització i, després, la fitxa completa de l’esdeveniment.'**
+  String get helpGuideSearchStep5Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Preferits i enllaços compartits'**
+  String get helpGuideFavoritesTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa esdeveniments i comparteix-los amb un enllaç'**
+  String get helpGuideFavoritesSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Desa un esdeveniment'**
+  String get helpGuideFavoritesStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca el cor d’una targeta o de la fitxa. Si el tornes a tocar, el treus dels preferits.'**
+  String get helpGuideFavoritesStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Consulta els preferits'**
+  String get helpGuideFavoritesStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Ves a Perfil, pestanya «Guardats». Llisca un esdeveniment cap al costat per treure’l.'**
+  String get helpGuideFavoritesStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Tria’n uns quants'**
+  String get helpGuideFavoritesStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'A «Guardats», toca «Selecciona» o mantén premut un esdeveniment, i marca’n fins a {max}.'**
+  String helpGuideFavoritesStep3Body(int max);
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Comparteix l’enllaç'**
+  String get helpGuideFavoritesStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca «Comparteix» per crear un enllaç i envia’l per l’app que vulguis.'**
+  String get helpGuideFavoritesStep4Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Obre un pla compartit'**
+  String get helpGuideFavoritesStep5Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Qui obri l’enllaç veurà el «Pla compartit» amb els esdeveniments que has triat.'**
+  String get helpGuideFavoritesStep5Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'«Hi aniré» i check-in'**
+  String get helpGuideGoingTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Planifica els teus plans i confirma que hi has anat'**
+  String get helpGuideGoingSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Marca «Hi aniré»'**
+  String get helpGuideGoingStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'A la fitxa de l’esdeveniment, toca «Hi aniré». El botó passa a dir «Hi aniràs».'**
+  String get helpGuideGoingStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Revisa els teus plans'**
+  String get helpGuideGoingStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Els trobaràs a Perfil, pestanya «Hi aniré», i al «Calendari» de la pestanya «Compte».'**
+  String get helpGuideGoingStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Fes check-in'**
+  String get helpGuideGoingStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan hi siguis, toca «Fer check-in» a la fitxa. Has d’estar a menys de {meters} m, des de {minutes} minuts abans de l’inici fins a {minutes} minuts després de la fi.'**
+  String helpGuideGoingStep3Body(int meters, int minutes);
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Consulta l’historial'**
+  String get helpGuideGoingStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Els esdeveniments on has fet check-in queden a Perfil, pestanya «Historial», quan s’acaben.'**
+  String get helpGuideGoingStep4Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Xat de l’esdeveniment'**
+  String get helpGuideEventChatTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Parla amb la resta d’assistents'**
+  String get helpGuideEventChatSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Qui hi pot entrar'**
+  String get helpGuideEventChatStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Qui ha marcat «Hi aniré» o hi ha fet check-in. S’obre amb el botó «Xat» de la fitxa.'**
+  String get helpGuideEventChatStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Missatges'**
+  String get helpGuideEventChatStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Escriu a «Escriu un missatge…» i toca «Enviar». Si un missatge no surt, toca «No enviat · Tornar a provar».'**
+  String get helpGuideEventChatStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar un missatge'**
+  String get helpGuideEventChatStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Mantén premut un missatge teu i tria «Esborrar el missatge». La resta veurà «Missatge retirat per l’autor».'**
+  String get helpGuideEventChatStep3Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Avisos de missatges'**
+  String get helpGuideEventChatStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb «Missatges del xat» activat a les notificacions del Perfil, t’avisem dels missatges nous. Si toques l’avís, s’obre el xat.'**
+  String get helpGuideEventChatStep4Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Assistent de plans'**
+  String get helpGuideAssistantTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Demana plans al xatbot de Caliu'**
+  String get helpGuideAssistantSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Preguntes'**
+  String get helpGuideAssistantStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'A la pestanya «Xat», pregunta què fer, on i quan amb les teves paraules, per exemple «Concerts gratuïts aquesta setmana».'**
+  String get helpGuideAssistantStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtres entesos'**
+  String get helpGuideAssistantStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Sota la resposta, «He entès:» mostra la data, el preu o el públic que l’assistent ha tret de la pregunta.'**
+  String get helpGuideAssistantStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Itineraris'**
+  String get helpGuideAssistantStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Si demanes un pla amb diverses parades, l’assistent proposa un «Itinerari». Toca «Veure la ruta a Google Maps» per seguir-lo.'**
+  String get helpGuideAssistantStep3Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Converses'**
+  String get helpGuideAssistantStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Amb «Nova conversa» en comences una altra. Les anteriors són a l’«Historial de converses».'**
+  String get helpGuideAssistantStep4Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Assoliments'**
+  String get helpGuideAchievementsTitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Medalles per anar a esdeveniments'**
+  String get helpGuideAchievementsSubtitle;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Medalles'**
+  String get helpGuideAchievementsStep1Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Les trobaràs a «Assoliments», a la pestanya «Compte» del Perfil: de color les aconseguides i en gris les que encara no.'**
+  String get helpGuideAchievementsStep1Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Progrés'**
+  String get helpGuideAchievementsStep2Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Toca una medalla per veure què demana i quant et falta per aconseguir-la.'**
+  String get helpGuideAchievementsStep2Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Com es guanyen'**
+  String get helpGuideAchievementsStep3Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Només compten les assistències confirmades: cada «Fer check-in» suma al progrés de les medalles.'**
+  String get helpGuideAchievementsStep3Body;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Medalla nova'**
+  String get helpGuideAchievementsStep4Title;
+
+  /// Guies d’ús de l’Ajuda (#414, HU #412).
+  ///
+  /// In ca, this message translates to:
+  /// **'Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».'**
+  String get helpGuideAchievementsStep4Body;
 }
 
 class _AppLocalizationsDelegate

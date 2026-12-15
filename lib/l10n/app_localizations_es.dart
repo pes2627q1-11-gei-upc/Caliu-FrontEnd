@@ -2137,12 +2137,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get checkInAlreadyConfirmed => 'Tu asistencia ya estaba confirmada.';
 
   @override
-  String get checkInTooFar =>
-      'Estás demasiado lejos. Acércate a menos de 200 m del evento e inténtalo de nuevo.';
+  String checkInTooFar(int meters) {
+    return 'Estás demasiado lejos. Acércate a menos de $meters m del evento e inténtalo de nuevo.';
+  }
 
   @override
-  String get checkInOutsideTimeWindow =>
-      'El check-in solo está disponible durante el evento, con 30 minutos de margen antes y después.';
+  String checkInOutsideTimeWindow(int minutes) {
+    return 'El check-in solo está disponible durante el evento, con $minutes minutos de margen antes y después.';
+  }
 
   @override
   String get checkInLowAccuracy =>
@@ -3140,4 +3142,226 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpGuidesTitle => 'Guías de uso';
+
+  @override
+  String get helpGuideSearchTitle => 'Encontrar eventos';
+
+  @override
+  String get helpGuideSearchSubtitle => 'Búsqueda, filtros y mapa';
+
+  @override
+  String get helpGuideSearchStep1Title => 'Busca por palabras';
+
+  @override
+  String get helpGuideSearchStep1Body =>
+      'En Inicio, escribe en el campo «Busca eventos, lugares» el nombre de un acto, un lugar o un artista.';
+
+  @override
+  String get helpGuideSearchStep2Title => 'Abre los filtros';
+
+  @override
+  String get helpGuideSearchStep2Body =>
+      'Toca «Filtrar» para elegir categorías, precio, fecha y hora, comarca o municipio y un radio de distancia.';
+
+  @override
+  String get helpGuideSearchStep3Title => 'Aplica los filtros';
+
+  @override
+  String get helpGuideSearchStep3Body =>
+      'Toca «Aplicar filtros» para ver los resultados. Con «Restablecer todo» los quitas todos a la vez.';
+
+  @override
+  String get helpGuideSearchStep4Title => 'Explora el mapa';
+
+  @override
+  String get helpGuideSearchStep4Body =>
+      'En la pestaña «Mapa», toca un grupo de marcadores para acercarte y «Centrar en mi ubicación» para volver a donde estás.';
+
+  @override
+  String get helpGuideSearchStep5Title => 'Abre la ficha';
+
+  @override
+  String get helpGuideSearchStep5Body =>
+      'Toca un marcador o un resultado para ver la vista previa y, después, la ficha completa del evento.';
+
+  @override
+  String get helpGuideFavoritesTitle => 'Favoritos y enlaces compartidos';
+
+  @override
+  String get helpGuideFavoritesSubtitle =>
+      'Guarda eventos y compártelos con un enlace';
+
+  @override
+  String get helpGuideFavoritesStep1Title => 'Guarda un evento';
+
+  @override
+  String get helpGuideFavoritesStep1Body =>
+      'Toca el corazón de una tarjeta o de la ficha. Si lo vuelves a tocar, lo quitas de favoritos.';
+
+  @override
+  String get helpGuideFavoritesStep2Title => 'Consulta tus favoritos';
+
+  @override
+  String get helpGuideFavoritesStep2Body =>
+      'Ve a Perfil, pestaña «Guardados». Desliza un evento hacia un lado para quitarlo.';
+
+  @override
+  String get helpGuideFavoritesStep3Title => 'Elige varios';
+
+  @override
+  String helpGuideFavoritesStep3Body(int max) {
+    return 'En «Guardados», toca «Seleccionar» o mantén pulsado un evento, y marca hasta $max.';
+  }
+
+  @override
+  String get helpGuideFavoritesStep4Title => 'Comparte el enlace';
+
+  @override
+  String get helpGuideFavoritesStep4Body =>
+      'Toca «Compartir» para crear un enlace y envíalo por la app que quieras.';
+
+  @override
+  String get helpGuideFavoritesStep5Title => 'Abre un plan compartido';
+
+  @override
+  String get helpGuideFavoritesStep5Body =>
+      'Quien abra el enlace verá el «Plan compartido» con los eventos que has elegido.';
+
+  @override
+  String get helpGuideGoingTitle => '«Iré» y check-in';
+
+  @override
+  String get helpGuideGoingSubtitle =>
+      'Planifica tus planes y confirma que has ido';
+
+  @override
+  String get helpGuideGoingStep1Title => 'Marca «Iré»';
+
+  @override
+  String get helpGuideGoingStep1Body =>
+      'En la ficha del evento, toca «Iré». El botón pasa a decir «Irás».';
+
+  @override
+  String get helpGuideGoingStep2Title => 'Revisa tus planes';
+
+  @override
+  String get helpGuideGoingStep2Body =>
+      'Los encontrarás en Perfil, pestaña «Iré», y en el «Calendario» de la pestaña «Cuenta».';
+
+  @override
+  String get helpGuideGoingStep3Title => 'Haz check-in';
+
+  @override
+  String helpGuideGoingStep3Body(int meters, int minutes) {
+    return 'Cuando estés allí, toca «Hacer check-in» en la ficha. Tienes que estar a menos de $meters m, desde $minutes minutos antes del inicio hasta $minutes minutos después del final.';
+  }
+
+  @override
+  String get helpGuideGoingStep4Title => 'Consulta el historial';
+
+  @override
+  String get helpGuideGoingStep4Body =>
+      'Los eventos en los que has hecho check-in quedan en Perfil, pestaña «Historial», cuando terminan.';
+
+  @override
+  String get helpGuideEventChatTitle => 'Chat del evento';
+
+  @override
+  String get helpGuideEventChatSubtitle => 'Habla con el resto de asistentes';
+
+  @override
+  String get helpGuideEventChatStep1Title => 'Quién puede entrar';
+
+  @override
+  String get helpGuideEventChatStep1Body =>
+      'Quien ha marcado «Iré» o ha hecho check-in. Se abre con el botón «Chat» de la ficha.';
+
+  @override
+  String get helpGuideEventChatStep2Title => 'Mensajes';
+
+  @override
+  String get helpGuideEventChatStep2Body =>
+      'Escribe en «Escribe un mensaje…» y toca «Enviar». Si un mensaje no sale, toca «No enviado · Reintentar».';
+
+  @override
+  String get helpGuideEventChatStep3Title => 'Borrar un mensaje';
+
+  @override
+  String get helpGuideEventChatStep3Body =>
+      'Mantén pulsado un mensaje tuyo y elige «Borrar el mensaje». El resto verá «Mensaje retirado por el autor».';
+
+  @override
+  String get helpGuideEventChatStep4Title => 'Avisos de mensajes';
+
+  @override
+  String get helpGuideEventChatStep4Body =>
+      'Con «Mensajes del chat» activado en las notificaciones del Perfil, te avisamos de los mensajes nuevos. Si tocas el aviso, se abre el chat.';
+
+  @override
+  String get helpGuideAssistantTitle => 'Asistente de planes';
+
+  @override
+  String get helpGuideAssistantSubtitle => 'Pide planes al chatbot de Caliu';
+
+  @override
+  String get helpGuideAssistantStep1Title => 'Preguntas';
+
+  @override
+  String get helpGuideAssistantStep1Body =>
+      'En la pestaña «Chat», pregunta qué hacer, dónde y cuándo con tus palabras, por ejemplo «Conciertos gratis esta semana».';
+
+  @override
+  String get helpGuideAssistantStep2Title => 'Filtros entendidos';
+
+  @override
+  String get helpGuideAssistantStep2Body =>
+      'Bajo la respuesta, «He entendido:» muestra la fecha, el precio o el público que el asistente ha sacado de la pregunta.';
+
+  @override
+  String get helpGuideAssistantStep3Title => 'Itinerarios';
+
+  @override
+  String get helpGuideAssistantStep3Body =>
+      'Si pides un plan con varias paradas, el asistente propone un «Itinerario». Toca «Ver la ruta en Google Maps» para seguirlo.';
+
+  @override
+  String get helpGuideAssistantStep4Title => 'Conversaciones';
+
+  @override
+  String get helpGuideAssistantStep4Body =>
+      'Con «Nueva conversación» empiezas otra. Las anteriores están en el «Historial de conversaciones».';
+
+  @override
+  String get helpGuideAchievementsTitle => 'Logros';
+
+  @override
+  String get helpGuideAchievementsSubtitle => 'Medallas por ir a eventos';
+
+  @override
+  String get helpGuideAchievementsStep1Title => 'Medallas';
+
+  @override
+  String get helpGuideAchievementsStep1Body =>
+      'Las encontrarás en «Logros», en la pestaña «Cuenta» del Perfil: en color las conseguidas y en gris las que aún no.';
+
+  @override
+  String get helpGuideAchievementsStep2Title => 'Progreso';
+
+  @override
+  String get helpGuideAchievementsStep2Body =>
+      'Toca una medalla para ver qué pide y cuánto te falta para conseguirla.';
+
+  @override
+  String get helpGuideAchievementsStep3Title => 'Cómo se ganan';
+
+  @override
+  String get helpGuideAchievementsStep3Body =>
+      'Solo cuentan las asistencias confirmadas: cada «Hacer check-in» suma al progreso de las medallas.';
+
+  @override
+  String get helpGuideAchievementsStep4Title => 'Medalla nueva';
+
+  @override
+  String get helpGuideAchievementsStep4Body =>
+      'Cuando un check-in desbloquea una, aparece un aviso con «Ver logros».';
 }

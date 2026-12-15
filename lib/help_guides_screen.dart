@@ -10,9 +10,11 @@ import 'theme/caliu_colors.dart';
 /// alhora i obrir-ne una tanca l'anterior. Les guies de processos numeren els
 /// passos (1..n) i les de conceptes els marquen amb un punt.
 class HelpGuidesScreen extends StatefulWidget {
-  const HelpGuidesScreen({super.key, required this.guides});
+  const HelpGuidesScreen({super.key, this.guides});
 
-  final List<HelpGuide> guides;
+  /// Per als tests; per defecte, les 6 guies de [helpGuides] en l'idioma de
+  /// l'app.
+  final List<HelpGuide>? guides;
 
   @override
   State<HelpGuidesScreen> createState() => _HelpGuidesScreenState();
@@ -28,7 +30,7 @@ class _HelpGuidesScreenState extends State<HelpGuidesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final guides = widget.guides;
+    final guides = widget.guides ?? helpGuides(AppLocalizations.of(context));
     return Scaffold(
       backgroundColor: CaliuColors.beige,
       appBar: AppBar(
