@@ -3369,9 +3369,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpTitle => 'Ayuda';
 
   @override
-  String get helpEntrySubtitle => 'Guías y preguntas';
-
-  @override
   String get helpFaqsTitle => 'Preguntas frecuentes';
 
   @override

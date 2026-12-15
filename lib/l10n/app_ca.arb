@@ -4166,10 +4166,6 @@
   "@helpTitle": {
     "description": "Títol de l'Ajuda i de l'entrada del perfil."
   },
-  "helpEntrySubtitle": "Guies i preguntes",
-  "@helpEntrySubtitle": {
-    "description": "Subtítol de l'entrada «Ajuda» del perfil."
-  },
   "helpFaqsTitle": "Preguntes freqüents",
   "@helpFaqsTitle": {
     "description": "Títol de la secció de preguntes freqüents."

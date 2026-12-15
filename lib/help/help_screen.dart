@@ -74,7 +74,8 @@ Future<void> openHelp(
   );
 }
 
-/// Menú de l'Ajuda: una fila per secció.
+/// Menú de l'Ajuda com a pantalla, per quan s'obre des d'un altre lloc (per
+/// exemple, l'avís d'un check-in fallit).
 class HelpMenuScreen extends StatelessWidget {
   const HelpMenuScreen({super.key, this.username});
 
@@ -83,42 +84,17 @@ class HelpMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
     return HelpScaffold(
-      title: strings.helpTitle,
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          for (final section in HelpSection.values) ...[
-            ListTile(
-              key: ValueKey('help-section-${section.name}'),
-              leading: Icon(section.icon, color: CaliuColors.maroon),
-              title: Text(
-                section.title(strings),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: CaliuColors.maroonDeep,
-                ),
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => section.screen(username: username),
-                ),
-              ),
-            ),
-            const Divider(height: 1, color: CaliuColors.filterBorder),
-          ],
-        ],
-      ),
+      title: AppLocalizations.of(context).helpTitle,
+      body: HelpSectionList(username: username),
     );
   }
 }
 
-/// Entrada «Ajuda» del perfil. Es veu amb sessió i sense.
-class HelpEntryTile extends StatelessWidget {
-  const HelpEntryTile({super.key, this.username});
+/// Llista de seccions de l'Ajuda. És el contingut de la pestanya «Ajuda» del
+/// perfil i del [HelpMenuScreen].
+class HelpSectionList extends StatelessWidget {
+  const HelpSectionList({super.key, this.username});
 
   /// Nom d'usuari de la sessió, si n'hi ha.
   final String? username;
@@ -126,13 +102,31 @@ class HelpEntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return ListTile(
-      key: const Key('open-help'),
-      leading: const Icon(Icons.help_outline),
-      title: Text(strings.helpTitle),
-      subtitle: Text(strings.helpEntrySubtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => openHelp(context, username: username),
+    return ListView(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      children: [
+        for (final section in HelpSection.values) ...[
+          ListTile(
+            key: ValueKey('help-section-${section.name}'),
+            leading: Icon(section.icon, color: CaliuColors.maroon),
+            title: Text(
+              section.title(strings),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: CaliuColors.maroonDeep,
+              ),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => section.screen(username: username),
+              ),
+            ),
+          ),
+          const Divider(height: 1, color: CaliuColors.filterBorder),
+        ],
+      ],
     );
   }
 }

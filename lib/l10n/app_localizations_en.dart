@@ -3332,9 +3332,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTitle => 'Help';
 
   @override
-  String get helpEntrySubtitle => 'Guides and questions';
-
-  @override
   String get helpFaqsTitle => 'Frequently asked questions';
 
   @override

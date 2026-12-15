@@ -140,18 +140,10 @@ void main() {
   });
 
   group('Menú d’ajuda', () {
-    testWidgets('l’entrada del perfil obre el menú i el menú la secció', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        const LocalizedTestApp(home: Scaffold(body: HelpEntryTile())),
-      );
+    testWidgets('el menú mostra totes les seccions i les obre', (tester) async {
+      await tester.pumpWidget(const LocalizedTestApp(home: HelpMenuScreen()));
       expect(find.text('Ajuda'), findsOneWidget);
-      expect(find.text('Guies i preguntes'), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('open-help')));
-      await tester.pumpAndSettle();
-      expect(find.byType(HelpMenuScreen), findsOneWidget);
+      expect(find.byType(HelpSectionList), findsOneWidget);
       for (final section in HelpSection.values) {
         expect(
           find.byKey(ValueKey('help-section-${section.name}')),

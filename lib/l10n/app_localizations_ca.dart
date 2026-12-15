@@ -3382,9 +3382,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get helpTitle => 'Ajuda';
 
   @override
-  String get helpEntrySubtitle => 'Guies i preguntes';
-
-  @override
   String get helpFaqsTitle => 'Preguntes freqüents';
 
   @override

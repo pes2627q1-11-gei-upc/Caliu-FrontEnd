@@ -5475,12 +5475,6 @@ abstract class AppLocalizations {
   /// **'Ajuda'**
   String get helpTitle;
 
-  /// Subtítol de l'entrada «Ajuda» del perfil.
-  ///
-  /// In ca, this message translates to:
-  /// **'Guies i preguntes'**
-  String get helpEntrySubtitle;
-
   /// Títol de la secció de preguntes freqüents.
   ///
   /// In ca, this message translates to:
