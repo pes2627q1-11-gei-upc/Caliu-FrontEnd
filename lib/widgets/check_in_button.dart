@@ -3,6 +3,7 @@ import 'package:geolocator/geolocator.dart';
 
 import '../data/achievement_unlocks.dart';
 import '../data/achievements_api.dart';
+import '../data/activity_api.dart';
 import '../data/check_in_api.dart';
 import '../data/event_when.dart';
 import '../data/map_location.dart';
@@ -18,6 +19,10 @@ import 'login_prompt.dart';
 ///
 /// Si el check-in és nou i desbloqueja medalles, ho avisa amb un diàleg
 /// (H.U #18, tasca #250).
+///
+/// Un cop fet, el botó passa a «Check-in fet» (ple, amb un tic), com «Hi
+/// aniré» quan es marca (#434). En obrir la fitxa es consulta si l'usuari ja
+/// hi havia fet check-in, i tornar-lo a tocar només ho recorda.
 class CheckInButton extends StatefulWidget {
   const CheckInButton({
     super.key,
@@ -28,6 +33,7 @@ class CheckInButton extends StatefulWidget {
     this.loginBuilder,
     this.achievementsApi,
     this.achievementsBuilder,
+    this.activityApi,
   });
 
   final String eventId;
@@ -44,6 +50,11 @@ class CheckInButton extends StatefulWidget {
   /// Per als tests; per defecte, la pantalla d'Assoliments.
   final WidgetBuilder? achievementsBuilder;
 
+  /// Assistències de l'usuari, per saber si ja hi ha fet check-in. Per
+  /// defecte, el backend; si els tests injecten [api] però no aquest, no es
+  /// consulta.
+  final ActivityApi? activityApi;
+
   @override
   State<CheckInButton> createState() => _CheckInButtonState();
 }
@@ -56,6 +67,34 @@ class _CheckInButtonState extends State<CheckInButton> {
       (widget.api == null ? createAchievementsApi() : null);
   bool _busy = false;
 
+  /// Ja hi ha fet check-in (#434): per la consulta inicial o perquè s'acaba
+  /// de fer.
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDone();
+  }
+
+  /// Si l'usuari ja hi havia fet check-in. És opcional: si no hi ha sessió o
+  /// falla, el botó es queda com sempre.
+  Future<void> _loadDone() async {
+    final activity =
+        widget.activityApi ?? (widget.api == null ? createActivityApi() : null);
+    if (activity == null) return;
+    try {
+      if (!await _api.hasSession()) return;
+      final entries = await activity.fetchActivity();
+      if (!mounted) return;
+      if (entries.any((entry) => entry.event.id == widget.eventId)) {
+        setState(() => _done = true);
+      }
+    } catch (_) {
+      // Sense l'estat previ, el check-in continua funcionant igual.
+    }
+  }
+
   @override
   void dispose() {
     if (widget.api == null) _api.close();
@@ -65,6 +104,24 @@ class _CheckInButtonState extends State<CheckInButton> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    if (_done && !_busy) {
+      return Semantics(
+        checked: true,
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            key: const ValueKey('check-in-button'),
+            onPressed: () => _show(strings.checkInAlreadyConfirmed),
+            icon: const Icon(Icons.check_circle),
+            label: Text(strings.checkInDone),
+            style: FilledButton.styleFrom(
+              backgroundColor: CaliuColors.red,
+              foregroundColor: Colors.white,
+            ),
+          ),
+        ),
+      );
+    }
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton.icon(
@@ -168,6 +225,7 @@ class _CheckInButtonState extends State<CheckInButton> {
       }
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
+      setState(() => _done = true);
       _show(
         result.alreadyCheckedIn
             ? strings.checkInAlreadyConfirmed

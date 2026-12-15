@@ -567,6 +567,7 @@
   "calendarEventSource": "Favorites and going",
   "calendarEventCount": "{count, plural, =0{No events} =1{1 event} other{{count} events}}",
   "checkInButton": "Check in",
+  "checkInDone": "Checked in",
   "checkInLoading": "Verifying attendance…",
   "checkInConfirmed": "Attendance confirmed!",
   "achievementUnlockedTitle": "{count, plural, one{You earned a medal!} other{You earned {count} medals!}}",

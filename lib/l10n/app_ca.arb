@@ -2563,6 +2563,10 @@
   "@checkInButton": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."
   },
+  "checkInDone": "Check-in fet",
+  "@checkInDone": {
+    "description": "Botó de check-in quan l’usuari ja l’ha fet (#434)."
+  },
   "checkInLoading": "Verificant assistència…",
   "@checkInLoading": {
     "description": "Check-in de l’esdeveniment (#246 / #247)."

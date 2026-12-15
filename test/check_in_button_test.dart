@@ -233,10 +233,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Assistència confirmada!'), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
+      // Fet el check-in, el botó passa a «Check-in fet» (#434).
       expect(
-        tester.widget<OutlinedButton>(find.byKey(_button)).onPressed,
+        tester.widget<FilledButton>(find.byKey(_button)).onPressed,
         isNotNull,
       );
+      expect(find.text('Check-in fet'), findsOneWidget);
     },
   );
 
