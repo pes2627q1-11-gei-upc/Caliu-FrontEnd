@@ -4,6 +4,7 @@ import 'package:caliu/help/help_faq.dart';
 import 'package:caliu/help/help_faq_screen.dart';
 import 'package:caliu/help/help_screen.dart';
 import 'package:caliu/help/help_text.dart';
+import 'package:caliu/help_guides_screen.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,6 +129,7 @@ void main() {
 
   group('HelpSection', () {
     test('fromName reconeix les seccions i rebutja la resta', () {
+      expect(HelpSection.fromName('guides'), HelpSection.guides);
       expect(HelpSection.fromName('faqs'), HelpSection.faqs);
       expect(HelpSection.fromName('no-existeix'), isNull);
       expect(HelpSection.fromName(null), isNull);
@@ -161,6 +163,11 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(HelpMenuScreen), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('help-section-guides')));
+      await tester.pumpAndSettle();
+      expect(find.byType(HelpGuidesScreen), findsOneWidget);
+      expect(find.text('Guies d’ús'), findsOneWidget);
     });
 
     testWidgets('openHelp amb secció obre la pregunta per sobre del menú', (
