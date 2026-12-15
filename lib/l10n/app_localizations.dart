@@ -3502,6 +3502,12 @@ abstract class AppLocalizations {
   /// **'Fer check-in'**
   String get checkInButton;
 
+  /// Botó de check-in quan l’usuari ja l’ha fet (#434).
+  ///
+  /// In ca, this message translates to:
+  /// **'Check-in fet'**
+  String get checkInDone;
+
   /// Check-in de l’esdeveniment (#246 / #247).
   ///
   /// In ca, this message translates to:

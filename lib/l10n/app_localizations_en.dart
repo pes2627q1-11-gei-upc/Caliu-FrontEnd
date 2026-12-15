@@ -2082,6 +2082,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkInButton => 'Check in';
 
   @override
+  String get checkInDone => 'Checked in';
+
+  @override
   String get checkInLoading => 'Verifying attendance…';
 
   @override

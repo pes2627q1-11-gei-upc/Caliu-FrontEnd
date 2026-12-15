@@ -567,6 +567,7 @@
   "calendarEventSource": "Favoritos e «Iré»",
   "calendarEventCount": "{count, plural, =0{Ningún evento} =1{1 evento} other{{count} eventos}}",
   "checkInButton": "Hacer check-in",
+  "checkInDone": "Check-in hecho",
   "checkInLoading": "Verificando asistencia…",
   "checkInConfirmed": "¡Asistencia confirmada!",
   "achievementUnlockedTitle": "{count, plural, one{¡Has conseguido una medalla!} other{¡Has conseguido {count} medallas!}}",

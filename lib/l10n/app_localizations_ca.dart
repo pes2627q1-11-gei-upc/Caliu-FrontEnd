@@ -2121,6 +2121,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get checkInButton => 'Fer check-in';
 
   @override
+  String get checkInDone => 'Check-in fet';
+
+  @override
   String get checkInLoading => 'Verificant assistència…';
 
   @override
