@@ -152,7 +152,11 @@ void main() {
       expect(numbers, findsNWidgets(guide.steps.length));
       for (var i = 1; i <= guide.steps.length; i++) {
         expect(
-          find.descendant(of: numbers, matching: find.text('$i')),
+          find.descendant(
+            of: numbers,
+            matching: find.text('$i'),
+            matchRoot: true,
+          ),
           findsOneWidget,
         );
       }
@@ -200,24 +204,22 @@ void main() {
       }
     });
 
-    testWidgets('el número es llegeix sobre el primer i l’últim color', (
+    testWidgets('el número va del groc del primer pas al vermell de l’últim', (
       tester,
     ) async {
       final guide = helpGuides(_strings('ca')).first;
       await tester.pumpWidget(_realApp());
       await _open(tester, guide.id);
 
-      final avatars = tester
-          .widgetList<CircleAvatar>(
+      final numbers = tester
+          .widgetList<Text>(
             find.byKey(const ValueKey('help-guide-step-number')),
           )
           .toList();
-      expect(avatars.first.backgroundColor, CaliuColors.amber);
-      expect(avatars.last.backgroundColor, CaliuColors.red);
-      Color numberColor(CircleAvatar avatar) =>
-          ((avatar.child! as Text).style!.color)!;
-      expect(numberColor(avatars.first), CaliuColors.maroonDeep);
-      expect(numberColor(avatars.last), Colors.white);
+      expect(numbers.first.data, '1');
+      expect(numbers.first.style!.color, CaliuColors.amber);
+      expect(numbers.last.data, '${guide.steps.length}');
+      expect(numbers.last.style!.color, CaliuColors.red);
     });
   });
 
