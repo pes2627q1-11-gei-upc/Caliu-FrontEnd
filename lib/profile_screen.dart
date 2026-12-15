@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/event_label_texts.dart';
@@ -42,6 +43,8 @@ import 'help/help_screen.dart';
 import 'user_search_tab.dart';
 import 'widgets/notification_settings_section.dart';
 import 'widgets/profile_avatar.dart';
+
+const bool _showServerStatus = !kReleaseMode;
 
 /// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
 /// recent (tasca #152), historial d’assistència (tasca #169) i Social, amb
@@ -173,7 +176,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   @override
   void initState() {
     super.initState();
-    _check();
+    if (_showServerStatus) _check();
     _loadAccount();
     unawaited(_location.preference.load());
   }
@@ -864,47 +867,56 @@ class _ProfileScreenState extends State<ProfileScreen>
               token: _token!,
               onSessionExpired: _expireSession,
             ),
-          const SizedBox(height: 20),
-          Text(
-            AppLocalizations.of(context).profileServerTitle,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: CaliuColors.maroon,
-              fontWeight: FontWeight.w600,
+          if (_showServerStatus) ...[
+            const SizedBox(height: 20),
+            Text(
+              AppLocalizations.of(context).profileServerTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: CaliuColors.maroon,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            AppLocalizations.of(context).profileServerInstructions(apiBaseUrl),
-            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
-          ),
-          const SizedBox(height: 16),
-          if (_loading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else
-            _HealthCard(health: _health!),
-          const SizedBox(height: 16),
-          Text(
-            AppLocalizations.of(context)
-                .profileChatbotServerInstructions(_api.chatbotHealthUrl),
-            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
-          ),
-          const SizedBox(height: 16),
-          if (_chatbotLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else
-            _HealthCard(health: _chatbotHealth!),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: _loading && _chatbotLoading ? null : _check,
-            icon: const Icon(Icons.refresh),
-            label: Text(AppLocalizations.of(context).profileCheckAgain),
-          ),
+            const SizedBox(height: 8),
+            Text(
+              AppLocalizations.of(context)
+                  .profileServerInstructions(apiBaseUrl),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else
+              _HealthCard(health: _health!),
+            const SizedBox(height: 16),
+            Text(
+              AppLocalizations.of(context)
+                  .profileChatbotServerInstructions(_api.chatbotHealthUrl),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (_chatbotLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else
+              _HealthCard(health: _chatbotHealth!),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _loading && _chatbotLoading ? null : _check,
+              icon: const Icon(Icons.refresh),
+              label: Text(AppLocalizations.of(context).profileCheckAgain),
+            ),
+          ],
         ],
       ),
     );
