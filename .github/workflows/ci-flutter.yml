@@ -5,6 +5,15 @@ on:
     branches: [main, development]
   push:
     branches: [main, development]
+  workflow_dispatch:
+
+# We only cancel old PR runs; each push keeps its own run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   analyze-test:
@@ -15,15 +24,17 @@ jobs:
         with:
           node-version: 22
       - run: node --test scripts/version-web-build.test.mjs
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
           cache: true
-      - run: flutter pub get
+      - run: flutter pub get --enforce-lockfile
       - name: Comprova el format (dart format lib test)
         run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage
+      - name: Comprova Google sense client web
+        run: flutter test --dart-define=GOOGLE_WEB_CLIENT_ID= test/google_sign_in_button_test.dart --plain-name 'configuració del client web'
       - name: Comprova el mínim de cobertura de línies
         shell: bash
         env:
@@ -47,3 +58,134 @@ jobs:
           name: flutter-coverage
           path: coverage/lcov.info
           retention-days: 7
+
+  # Sonar waits for the coverage; the build can proceed in parallel.
+  sonarcloud:
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutter-coverage
+          path: coverage/
+      # We reuse the scanner downloads between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: sonar-${{ runner.os }}-${{ hashFiles('.github/workflows/ci-flutter.yml') }}
+          restore-keys: sonar-${{ runner.os }}-
+      - name: Comprova el token de SonarCloud
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::error::Falta el secret SONAR_TOKEN. Consulta docs/sonarcloud.md."
+            exit 1
+          fi
+      - name: SonarCloud amb cobertura i Quality Gate
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
+      - name: Avisa de les PR externes sense anàlisi Sonar
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: echo "::notice::SonarCloud s'omet a les PR de forks; els tests i el llindar de cobertura s'han executat."
+
+  # Testing web: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
+  # Admin panel: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/
+  # Only if analyze-test has passed (format, analyze, tests and coverage).
+  # Global concurrency only for PRs: a new push does not cancel analyze-test.
+  # build goes to the pages-build group; only deploy uses pages, so a new build does not cancel an ongoing deploy.
+  build:
+    needs: analyze-test
+    if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-build
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node --test scripts/version-web-build.test.mjs
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      # Same Google Maps key as the Android app, stored as a repo secret.
+      - name: Genera web/maps_config.js
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+        run: |
+          if [ -z "$MAPS_API_KEY" ]; then echo "::warning::Falta el secret MAPS_API_KEY: el mapa no es carregarà"; fi
+          printf 'window.MAPS_API_KEY = "%s";\n' "$MAPS_API_KEY" > web/maps_config.js
+      - name: Build the public app
+        env:
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+          PASSWORD_RESET: ${{ vars.PASSWORD_RESET != 'false' }}
+          FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS != 'false' }}
+          # Event chat GIFs. Without the secret, the GIF button does not appear.
+          KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
+        run: |
+          if [ -z "$KLIPY_API_KEY" ]; then echo "::warning::Falta el secret KLIPY_API_KEY: el botó de GIF del xat no es mostrarà"; fi
+          google_args=()
+          if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
+            google_args+=(--dart-define="GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID")
+          fi
+          flutter build web --release \
+            --base-href /Caliu-FrontEnd/ \
+            --dart-define=API_BASE_URL=https://caliu-api.onrender.com \
+            "${google_args[@]}" \
+            --dart-define="PASSWORD_RESET=$PASSWORD_RESET" \
+            --dart-define="FAVORITE_ALERTS=$FAVORITE_ALERTS" \
+            --dart-define="KLIPY_API_KEY=$KLIPY_API_KEY"
+      - name: Versiona els fitxers web per evitar codi antic en cache
+        run: node scripts/version-web-build.mjs build/web
+      # Admin panel (H.U #237, task #340): same code and API, with the entry point
+      # lib/main_admin.dart, published at /Caliu-FrontEnd/admin/ inside the same Pages artifact.
+      - name: Compila el panell d'administració
+        run: >
+          flutter build web --release
+          --target lib/main_admin.dart
+          --base-href /Caliu-FrontEnd/admin/
+          --output build/web-admin
+          --dart-define=API_BASE_URL=https://caliu-api.onrender.com
+      - name: Versiona el panell i l'afegeix a la web
+        run: |
+          node scripts/version-web-build.mjs build/web-admin
+          rm -rf build/web/admin
+          mv build/web-admin build/web/admin
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: build/web
+
+  deploy:
+    # We do not publish until the build and the Quality Gate have passed.
+    needs: [build, sonarcloud]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/attended_list.dart';
 import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/attended_api.dart';
@@ -5,13 +7,14 @@ import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 final _now = DateTime(2026, 11, 19, 12);
 
@@ -97,7 +100,7 @@ Future<void> _pump(
   WidgetBuilder? loginBuilder,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: AttendedList(api: api, now: _now, loginBuilder: loginBuilder),
       ),
@@ -232,7 +235,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession('test-token'),

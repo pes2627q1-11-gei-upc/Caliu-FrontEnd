@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 const _concert = Event(
   id: 'evt-1',
@@ -50,7 +54,7 @@ Future<void> _pumpScreen(
   FavoritesController favorites,
 ) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: Scaffold(
         body: FavoritesList(favorites: favorites, now: DateTime(2026, 11, 18)),
       ),
@@ -120,7 +124,7 @@ void main() {
       await _pumpScreen(tester, FavoritesController(api));
       expect(find.text('Encara no tens preferits'), findsOneWidget);
 
-      // Afegit des d'un altre dispositiu: el servidor ja el té.
+      // Added from another device: the server already has it.
       await api.addFavorite(_concert);
       await tester.fling(
         find.text('Encara no tens preferits'),
@@ -157,7 +161,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession('test-token'),
@@ -176,7 +180,7 @@ void main() {
   });
 }
 
-/// Falla les primeres [failures] càrregues amb un error que no és 401.
+/// Fails the first [failures] loads with an error that is not 401.
 class _FlakyApi implements FavoritesApi {
   _FlakyApi({required this.failures, required this.favorites});
 

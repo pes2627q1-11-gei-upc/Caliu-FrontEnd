@@ -1,39 +1,46 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
 import 'package:flutter/material.dart';
 
 import 'activity_list.dart';
 import 'data/attended_api.dart';
 import 'data/event.dart';
+import 'data/event_when.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/reload_on_locale_change.dart';
 import 'widgets/event_list_tile.dart';
 
-/// Historial complet d'esdeveniments passats als quals ha assistit l'usuari,
-/// agrupats per any, per a la pestanya Historial del perfil (tasca #169,
-/// H.U #51). Es carrega en mostrar-se i estirant cap avall.
+/// Full history of past events the user has attended,
+/// grouped by year, for the profile's History tab (task #169,
+/// H.U #51). It loads when shown and on pull-to-refresh.
 class AttendedList extends StatefulWidget {
   const AttendedList({super.key, this.api, this.now, this.loginBuilder});
 
-  /// Per defecte, [createAttendedApi].
+  /// By default, [createAttendedApi].
   final AttendedApi? api;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
   State<AttendedList> createState() => _AttendedListState();
 }
 
-class _AttendedListState extends State<AttendedList> {
+class _AttendedListState extends State<AttendedList>
+    with ReloadOnLocaleChange<AttendedList> {
   late final AttendedApi _api = widget.api ?? createAttendedApi();
 
   List<Event>? _events;
   AttendedApiException? _error;
   bool _loading = true;
+  int _request = 0;
 
   @override
   void initState() {
@@ -41,30 +48,32 @@ class _AttendedListState extends State<AttendedList> {
     _load();
   }
 
+  @override
+  void reloadForLocale() => _load();
+
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final events = await _api.fetchAttended();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = events;
         _error = null;
         _loading = false;
       });
     } on AttendedApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _events = null;
-        _error = const AttendedApiException(
-          'No s\'ha pogut carregar l\'historial',
-        );
+        _error = const AttendedApiException('i18n.attendedLoadError');
         _loading = false;
       });
     }
@@ -76,8 +85,8 @@ class _AttendedListState extends State<AttendedList> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure el teu historial.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).attendedLoginNotice,
               ),
       ),
     );
@@ -115,33 +124,31 @@ class _AttendedListState extends State<AttendedList> {
       if (error.isUnauthorized) {
         return CenteredMessage(
           icon: Icons.lock_outline,
-          title: 'Inicia sessió per veure el teu historial',
+          title: AppLocalizations.of(context).attendedLoginTitle,
           action: FilledButton.icon(
             onPressed: _login,
             icon: const Icon(Icons.login),
-            label: const Text('Inicia sessió'),
+            label: Text(AppLocalizations.of(context).attendedSignIn),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
           ),
         );
       }
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: FilledButton(
           onPressed: _load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).attendedRetry),
         ),
       );
     }
 
     if (events == null || events.isEmpty) {
-      return const CenteredMessage(
+      return CenteredMessage(
         icon: Icons.event_available,
-        title: 'Encara no has assistit a cap esdeveniment',
-        subtitle:
-            'Quan assisteixis a exposicions, fires o concerts, els trobaràs '
-            'aquí per recordar-los.',
+        title: AppLocalizations.of(context).attendedEmpty,
+        subtitle: AppLocalizations.of(context).attendedEmptyBody,
       );
     }
 
@@ -161,6 +168,10 @@ class _AttendedListState extends State<AttendedList> {
                 key: ValueKey(event.id),
                 event: event,
                 subtitle: _subtitle(event, now),
+                // The history only has past events: the label
+                // (#288) makes it clear without dimming all of them.
+                finished: eventHasEnded(event, now),
+                muted: false,
                 onTap: () => _openDetail(event),
               ),
             ),
@@ -171,15 +182,19 @@ class _AttendedListState extends State<AttendedList> {
 
   String _subtitle(Event event, DateTime now) {
     final parts = <String>[
-      activityWhen(event.startDate!, now),
+      activityWhen(
+        event.startDate!,
+        now,
+        strings: AppLocalizations.of(context),
+      ),
       if (event.shortPlace.isNotEmpty) event.shortPlace,
     ];
     return parts.join(' · ');
   }
 }
 
-/// Agrupa els esdeveniments per any de la data d'inici, mantenint l'ordre
-/// (els anys apareixen en l'ordre en què surten a la llista).
+/// Groups the events by start date year, keeping the order
+/// (years appear in the order they come in the list).
 Map<int, List<Event>> groupByYear(List<Event> events) {
   final groups = <int, List<Event>>{};
   for (final event in events) {
@@ -201,7 +216,10 @@ class _YearHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
       child: Text(
-        '$year · $count ${count == 1 ? 'esdeveniment' : 'esdeveniments'}',
+        AppLocalizations.of(context).attendedYearCount(
+          localizedYear(year, AppLocalizations.of(context)),
+          count,
+        ),
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w800,

@@ -1,8 +1,10 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Missatge centrat (llista buida o error) que es pot estirar per recarregar.
+/// Centered message (empty list or error) that can be pulled to reload.
 class CenteredMessage extends StatelessWidget {
   const CenteredMessage({
     super.key,
@@ -33,7 +35,7 @@ class CenteredMessage extends StatelessWidget {
                   Icon(icon, size: 56, color: CaliuColors.textMuted),
                   const SizedBox(height: 16),
                   Text(
-                    title,
+                    localizeMessage(AppLocalizations.of(context), title),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 17,

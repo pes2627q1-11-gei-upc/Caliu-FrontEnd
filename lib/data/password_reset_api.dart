@@ -8,47 +8,48 @@ class PasswordResetException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// Massa peticions (rate limit).
+  /// Too many requests (rate limit).
   bool get isRateLimited => statusCode == 429;
 
-  /// El token no és vàlid, ha caducat o ja s'ha fet servir.
+  /// The token is not valid, has expired or has already been used.
   bool get isInvalidToken => statusCode == 400;
 
   @override
   String toString() => message;
 }
 
-/// L'enllaç «He oblidat la contrasenya» es va amagar perquè, sense backend,
-/// l'usuari no rebia cap correu i quedava encallat (revisió de la PR #33).
-/// Ara els endpoints existeixen (tasca #232), però el correu només s'envia si
-/// el servidor té configurat el servei (si no, respon 503). Cal que l'equip
-/// confirmi que funciona abans d'activar-lo. Per provar-lo:
-/// `flutter run --dart-define=PASSWORD_RESET=true`.
-const passwordResetAvailable = bool.fromEnvironment('PASSWORD_RESET');
+/// The backend sends the recovery code via the Gmail API.
+/// Recovery is enabled by default and can be disabled with
+/// `--dart-define=PASSWORD_RESET=false`.
+const passwordResetAvailable = bool.fromEnvironment(
+  'PASSWORD_RESET',
+  defaultValue: true,
+);
 
-/// Recuperació de contrasenya per correu (H.U #57).
+/// Password recovery by email (H.U #57).
 ///
-/// Endpoints del backend (OpenAPI), vegeu [HttpPasswordResetApi]:
-/// - `POST /auth/forgot-password` → body `{ "email" }`. Respon 202 existeixi
-///   o no el compte, perquè no reveli quins correus hi ha; 503 si el servei
-///   de correu no està configurat.
-/// - `POST /auth/reset-password` → body `{ "token", "password" }`. 400 si
-///   el codi no és vàlid, ha caducat o ja s'ha fet servir.
-/// - Tots dos amb rate limit: 429 si se supera.
+/// Backend endpoints (OpenAPI), see [HttpPasswordResetApi]:
+/// - `POST /auth/forgot-password` → body `{ "email" }`. Responds 202 whether
+///   or not the account exists, so it does not reveal which emails exist; 503
+///   if the email
+///   service is not configured.
+/// - `POST /auth/reset-password` → body `{ "token", "password" }`. 400 if
+///   the code is not valid, has expired or has already been used.
+/// - Both with rate limit: 429 if exceeded.
 abstract interface class PasswordResetApi {
-  /// Demana que s'enviï el correu amb el token de reset.
+  /// Requests the email with the reset token to be sent.
   Future<void> requestReset(String email);
 
-  /// Canvia la contrasenya amb el [token] rebut per correu.
+  /// Changes the password with the [token] received by email.
   Future<void> resetPassword({required String token, required String password});
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #232).
+/// Instance used by the app: the real backend (task #232).
 PasswordResetApi createPasswordResetApi() => HttpPasswordResetApi();
 
-/// Implementació en memòria, per als tests. Simula els comptes
-/// existents, la caducitat dels tokens, que només es puguin fer servir un cop
-/// i el rate limit.
+/// In-memory implementation, for tests. It simulates existing
+/// accounts, token expiry, single-use tokens
+/// and the rate limit.
 class MockPasswordResetApi implements PasswordResetApi {
   MockPasswordResetApi({
     Set<String>? accounts,
@@ -64,7 +65,7 @@ class MockPasswordResetApi implements PasswordResetApi {
 
   final Set<String> _accounts;
 
-  /// Token → moment en què caduca.
+  /// Token → moment it expires.
   final Map<String, DateTime> _tokens;
   final Set<String> _usedTokens = {};
   final List<DateTime> _requests = [];
@@ -73,18 +74,19 @@ class MockPasswordResetApi implements PasswordResetApi {
   final int maxRequestsPerWindow;
   final Duration rateLimitWindow;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
   final DateTime Function() _clock;
 
-  /// Últim token "enviat per correu" (per als tests i les proves).
+  /// Last token "sent by email" (for tests and trials).
   String? lastIssuedToken;
 
   @override
   Future<void> requestReset(String email) async {
     await _simulateRequest();
     final normalized = email.trim().toLowerCase();
-    // Si el compte no existeix, es respon igual però no s'envia res.
+    // If the account does not exist, the response is the same but nothing is
+    // sent.
     if (!_accounts.contains(normalized)) return;
     final token = _newToken();
     _tokens[token] = _clock().add(tokenLifetime);
@@ -144,5 +146,5 @@ class MockPasswordResetApi implements PasswordResetApi {
   }
 }
 
-/// Comptes simulats que poden rebre el correu de recuperació.
+/// Mocked accounts that can receive the recovery email.
 const sampleAccounts = {'prova@example.cat'};

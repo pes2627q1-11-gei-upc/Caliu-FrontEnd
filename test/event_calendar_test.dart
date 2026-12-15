@@ -1,8 +1,9 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/event_detail_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -20,11 +21,19 @@ const _eventJson = {
   'url': 'https://agenda.cultura.gencat.cat/activitat?id=concert&lang=ca',
 };
 
+/// Same event but in the future: the detail of an ended event no longer
+/// offers adding it to the calendar (task #288).
+final _upcomingJson = <String, Object?>{
+  ..._eventJson,
+  'startDate': '2030-11-30T18:30:00+01:00',
+  'endDate': '2030-11-30T20:00:00+01:00',
+};
+
 Future<void> _openEvent(WidgetTester tester, Map<String, Object?> json) async {
   await http.runWithClient(
     () async {
       await tester.pumpWidget(
-        const MaterialApp(home: EventDetailScreen(eventId: 'concert')),
+        const LocalizedTestApp(home: EventDetailScreen(eventId: 'concert')),
       );
       await tester.pumpAndSettle();
     },
@@ -79,7 +88,7 @@ void main() {
   });
 
   test('la mitjanit de Barcelona es publica com a dia sencer', () {
-    // A l’hivern, 23.00 UTC és la mitjanit a Barcelona.
+    // In winter, 23:00 UTC is midnight in Barcelona.
     final event = Event.fromJson({
       ..._eventJson,
       'startDate': '2026-11-29T23:00:00.000Z',
@@ -307,9 +316,11 @@ void main() {
       launch = call;
       return true;
     });
-    final json = {..._eventJson, 'endDate': null};
+    final json = {..._upcomingJson, 'endDate': null};
     await _openEvent(tester, json);
 
+    await tester.ensureVisible(find.text('Afegir al calendari'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Afegir al calendari'));
     await tester.pumpAndSettle();
 
@@ -341,6 +352,8 @@ void main() {
     expect(find.text('Música & dansa'), findsOneWidget);
     expect(find.text('Afegir al calendari'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Afegir al calendari'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Afegir al calendari'));
     await tester.pumpAndSettle();
 
@@ -362,7 +375,7 @@ void main() {
   testWidgets('la fitxa d’un esdeveniment curt també mostra el botó', (
     tester,
   ) async {
-    await _openEvent(tester, _eventJson);
+    await _openEvent(tester, _upcomingJson);
 
     expect(find.text('Afegir al calendari'), findsOneWidget);
   });

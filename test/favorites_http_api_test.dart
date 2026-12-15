@@ -1,3 +1,7 @@
+import 'package:caliu/data/events_api.dart';
+
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
@@ -42,7 +46,8 @@ Map<String, dynamic> _favoriteJson(String id, String title, {bool? alerts}) => {
 String _listBody(List<Map<String, dynamic>> items) =>
     jsonEncode({'items': items});
 
-/// Client que respon segons [handler] i guarda les peticions rebudes.
+/// Client that responds according to [handler] and stores the received
+/// requests.
 (FavoritesHttpClient, List<http.Request>) _client(
   Future<http.Response> Function(http.Request request) handler, {
   AuthSessionStore? session,
@@ -62,7 +67,11 @@ String _listBody(List<Map<String, dynamic>> items) =>
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<FavoritesApiException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 void main() {
@@ -85,7 +94,8 @@ void main() {
       expect(favorites.first.hasLocation, isTrue);
       final request = requests.single;
       expect(request.method, 'GET');
-      expect(request.url.toString(), '$_baseUrl/users/me/favorites');
+      expect(request.url.path, '/users/me/favorites');
+      expect(request.url.queryParameters['lang'], defaultEventsLanguageCode());
       expect(request.headers['authorization'], 'Bearer jwt-prova');
     });
 
@@ -286,7 +296,7 @@ void main() {
   });
 }
 
-/// Error de xarxa simulat (com un `SocketException`).
+/// Mocked network error (like a `SocketException`).
 class SocketExceptionLike implements Exception {
   const SocketExceptionLike();
 }

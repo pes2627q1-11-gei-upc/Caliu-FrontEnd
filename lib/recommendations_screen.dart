@@ -1,12 +1,17 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import 'data/auth_session.dart';
 import 'data/event.dart';
+import 'data/locale_controller.dart';
 import 'data/favorites_controller.dart';
 import 'data/recommendations_api.dart';
 import 'data/recommendations_location.dart';
+import 'data/user_data_sync.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
@@ -15,15 +20,14 @@ import 'widgets/recommendation_card.dart';
 
 export 'data/recommendations_location.dart' show RecommendationsLocation;
 
-/// Pestanya «Per a tu» (H.U #8, tasca #122): esdeveniments recomanats segons
-/// els preferits, les preferències i la ubicació de l'usuari.
+/// «Per a tu» tab (H.U #8, task #122): events recommended according to
+/// the user's favorites, preferences and location.
 ///
-/// No mostra els esdeveniments que ja són preferits: el backend exclou els
-/// que té desats, però els preferits de l'app encara són locals
-/// (`MockFavoritesApi`) i es filtren aquí; en marcar-ne un, desapareix a
-/// l'instant. Quan canvien els preferits es tornen a demanar les
-/// recomanacions (tasca #160): ara només hi té efecte el filtre local, i
-/// quan els preferits es desin al backend també s'ajustarà l'ordre.
+/// It does not show events that are already favorites: the backend excludes
+/// those it has saved, and here those of [FavoritesController] are also
+/// filtered so that, when marking one, it disappears instantly without waiting
+/// for the response. When the favorites change the recommendations are
+/// requested again (task #160).
 class RecommendationsScreen extends StatefulWidget {
   const RecommendationsScreen({
     super.key,
@@ -36,29 +40,29 @@ class RecommendationsScreen extends StatefulWidget {
     this.loginBuilder,
   });
 
-  /// Per defecte, [RecommendationsApi].
+  /// By default, [RecommendationsApi].
   final RecommendationsApi? api;
 
-  /// Per defecte, [AuthSession].
+  /// By default, [AuthSession].
   final AuthSessionStore? session;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Ubicació per ordenar per proximitat. Per defecte, la del GPS si ja hi ha
-  /// permís (sense demanar-lo); null si no se'n pot obtenir.
+  /// Location to sort by proximity. By default, the GPS one if there is already
+  /// permission (without asking for it); null if it cannot be obtained.
   final Future<RecommendationsLocation?> Function()? locate;
 
-  /// Si la pestanya és la visible. No es carrega res fins que ho és per
-  /// primera vegada (l'`IndexedStack` munta totes les pestanyes en obrir
-  /// l'app) i, en tornar-hi, es recarrega en segon pla.
+  /// Whether the tab is the visible one. Nothing is loaded until it is for
+  /// the first time (the `IndexedStack` mounts all the tabs when opening
+  /// the app) and, when returning to it, it reloads in the background.
   final bool isActive;
 
-  /// Espera abans de tornar a demanar les recomanacions quan canvien els
-  /// preferits, per agrupar diversos tocs seguits.
+  /// Wait before requesting the recommendations again when the
+  /// favorites change, to group several consecutive taps.
   final Duration refreshDelay;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -81,9 +85,12 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
   Timer? _refreshTimer;
   Set<String> _favoriteIds = {};
 
+  final LocaleController _locales = LocaleController.shared;
+
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
     _favoriteIds = _currentFavoriteIds();
     _favorites.addListener(_favoritesChanged);
     if (widget.isActive) _load();
@@ -99,21 +106,28 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
 
   @override
   void dispose() {
+    _locales.removeListener(_localeChanged);
     _refreshTimer?.cancel();
     _favorites.removeListener(_favoritesChanged);
     super.dispose();
   }
 
+  void _localeChanged() {
+    if (!mounted || !widget.isActive) return;
+    _refreshTimer?.cancel();
+    _load();
+  }
+
   Set<String> _currentFavoriteIds() =>
       _favorites.favorites.map((event) => event.id).toSet();
 
-  /// Els preferits ja marcats no es recomanen.
+  /// Already marked favorites are not recommended.
   List<Event> get _visible =>
       _events.where((event) => !_favorites.isFavorite(event.id)).toList();
 
-  /// Tasca #160: l'esdeveniment marcat desapareix a l'instant (el filtre de
-  /// [_visible]) i, poc després, es tornen a demanar les recomanacions. Si la
-  /// pestanya no es veu, ja es recarregarà en tornar-hi.
+  /// Task #160: the marked event disappears instantly (the filter of
+  /// [_visible]) and, shortly after, the recommendations are requested again.
+  /// If the tab is not visible, it will reload when returning to it.
   void _favoritesChanged() {
     if (!mounted) return;
     final ids = _currentFavoriteIds();
@@ -126,8 +140,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     _refreshTimer = Timer(widget.refreshDelay, () => _load(quiet: true));
   }
 
-  /// [quiet]: recàrrega en segon pla, sense amagar la llista actual. Si
-  /// falla, la llista es manté i s'avisa amb un SnackBar.
+  /// [quiet]: background reload, without hiding the current list. If
+  /// it fails, the list is kept and a SnackBar warns about it.
   Future<void> _load({bool quiet = false}) async {
     final request = ++_request;
     _loadedOnce = true;
@@ -171,12 +185,9 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       }
       _showError(e.message, background: background);
     } catch (_) {
-      // P. ex. si falla el secure storage: mai no es queda carregant.
+      // E.g. if secure storage fails: it never stays loading.
       if (!mounted || request != _request) return;
-      _showError(
-        'No s\'han pogut carregar les recomanacions. Torna-ho a provar.',
-        background: background,
-      );
+      _showError('i18n.recommendationsLoadError', background: background);
     }
   }
 
@@ -195,20 +206,24 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       if (!background) _error = message;
     });
     if (background) {
-      ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(localizeMessage(AppLocalizations.of(context), message)),
+        ),
+      );
     }
   }
 
-  /// Token caducat: es tanca la sessió (com fan Perfil i Preferències) i es
-  /// demana tornar a entrar. Només s'esborra si és el mateix que ha fallat.
+  /// Expired token: the session is closed (as Profile and Preferences do) and
+  /// the user is asked to sign in again. It is only deleted if it is the same
+  /// one that failed.
   Future<void> _expireSession(String? token) async {
     try {
       if (token != null && await _session.readToken() == token) {
         await _session.clear();
       }
     } catch (_) {
-      // Encara que falli l'emmagatzematge, la pantalla demana iniciar sessió.
+      // Even if storage fails, the screen asks to sign in.
     }
     _favorites.clear();
     if (mounted) _showLogin();
@@ -229,14 +244,15 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure les teves recomanacions.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).recommendationsLoginNotice,
               ),
       ),
     );
     if (loggedIn == true && mounted) {
-      await _favorites.load();
-      // Carregar els preferits pot programar un refresc: ja carreguem ara.
+      await UserDataSync.reloadFavorites(_favorites);
+      // Loading the favorites may schedule a refresh: we are already loading
+      // now.
       _refreshTimer?.cancel();
       if (mounted) await _load();
     }
@@ -262,7 +278,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroon,
         foregroundColor: Colors.white,
-        title: const Text('Per a tu'),
+        title: Text(AppLocalizations.of(context).recommendationsTitle),
       ),
       body: Column(
         children: [
@@ -274,12 +290,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   Expanded(
                     child: Text(
                       _loading
-                          ? 'Carregant recomanacions…'
+                          ? AppLocalizations.of(context).recommendationsLoading
                           : _error != null || !_loadedOnce
                           ? ''
-                          : visible.length == 1
-                          ? '1 recomanació'
-                          : '${visible.length} recomanacions',
+                          : AppLocalizations.of(context)
+                                .recommendationsCount(visible.length),
                       key: const ValueKey('recommendations-count'),
                       style: const TextStyle(
                         color: CaliuColors.textMuted,
@@ -289,7 +304,9 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   ),
                   TextButton(
                     onPressed: _loading ? null : () => _load(quiet: true),
-                    child: const Text('Actualitzar'),
+                    child: Text(
+                      AppLocalizations.of(context).recommendationsRefresh,
+                    ),
                   ),
                 ],
               ),
@@ -307,8 +324,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
   }
 
   Widget _buildBody(List<Event> visible) {
-    // Pestanya encara no visitada: no hi ha res a mostrar (ni un spinner,
-    // que a més seria una animació infinita mentre la pestanya és amagada).
+    // Tab not visited yet: there is nothing to show (not even a spinner,
+    // which would also be an endless animation while the tab is hidden).
     if (!_loadedOnce) return const SizedBox.shrink();
 
     if (_loading && _events.isEmpty) {
@@ -320,14 +337,12 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     if (_needsLogin) {
       return CenteredMessage(
         icon: Icons.star_outline,
-        title: 'Inicia sessió per veure recomanacions per a tu',
-        subtitle:
-            'Les fem a partir dels teus preferits, les teves preferències i '
-            'la teva ubicació.',
+        title: AppLocalizations.of(context).recommendationsLoginTitle,
+        subtitle: AppLocalizations.of(context).recommendationsLoginBody,
         action: FilledButton.icon(
           onPressed: _login,
           icon: const Icon(Icons.login),
-          label: const Text('Inicia sessió'),
+          label: Text(AppLocalizations.of(context).recommendationsSignIn),
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
         ),
       );
@@ -336,30 +351,29 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     if (_error case final error?) {
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error,
+        title: localizeMessage(AppLocalizations.of(context), error),
         action: FilledButton(
           onPressed: () => _load(),
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).recommendationsRetry),
         ),
       );
     }
 
     if (visible.isEmpty) {
-      // Amb ubicació, el backend només busca dins del radi d'activitat.
+      // With a location, the backend only searches within the activity radius.
       return CenteredMessage(
         icon: Icons.star_outline,
         title: _usedLocation
-            ? 'No hi ha recomanacions dins del teu radi d\'activitat'
-            : 'Encara no tenim recomanacions per a tu',
+            ? AppLocalizations.of(context).recommendationsEmptyRadius
+            : AppLocalizations.of(context).recommendationsEmpty,
         subtitle: _usedLocation
-            ? 'Pots ampliar el radi a Perfil → Preferències.'
-            : 'Marca alguns esdeveniments com a preferits o tria les teves '
-                  'categories a Perfil → Preferències.',
+            ? AppLocalizations.of(context).recommendationsExpandRadius
+            : AppLocalizations.of(context).recommendationsChoosePreferences,
       );
     }
 
-    // Mateix disseny de targeta que la secció de recomanacions d'Inici.
+    // Same card design as the Home recommendations section.
     return ListView.separated(
       key: const ValueKey('recommendations-list'),
       physics: const AlwaysScrollableScrollPhysics(),

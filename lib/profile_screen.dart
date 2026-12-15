@@ -1,37 +1,60 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
+import 'package:caliu/l10n/app_messages.dart';
 
 import 'achievements_screen.dart';
+import 'admin/admin_gate.dart';
 import 'activity_list.dart';
 import 'attended_list.dart';
+import 'calendar_screen.dart';
 import 'config.dart';
-import 'data/achievements_api.dart';
 import 'data/activity_api.dart';
 import 'data/attended_api.dart';
 import 'data/auth_api.dart';
+import 'data/google_sign_in_identity.dart';
+import 'data/google_identity.dart';
+import 'widgets/google_sign_in_button.dart';
+import 'widgets/location_settings.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/calendar_api.dart';
 import 'data/avatar_controller.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/going_controller.dart';
+import 'data/locale_controller.dart';
+import 'data/map_location.dart';
 import 'data/preferred_radius.dart';
+import 'data/user_data_sync.dart';
 import 'data/users_api.dart';
 import 'favorites_list.dart';
 import 'follow_lists_screen.dart';
+import 'going_list.dart';
 import 'login_screen.dart';
 import 'preferences_screen.dart';
 import 'register_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'help/help_screen.dart';
+import 'user_search_tab.dart';
+import 'widgets/notification_settings_section.dart';
 import 'widgets/profile_avatar.dart';
 
-/// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
-/// recent (tasca #152) i historial d’assistència (tasca #169), cadascun a la
-/// seva pestanya.
+const bool _showServerStatus = !kReleaseMode;
+
+/// Profile tab: account and API status, saved favorites, recent
+/// activity (task #152), attendance history (task #169) and Social, with
+/// the user search (H.U #353), each in its own tab.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
     this.usersApi,
     this.authApi,
+    this.googleIdentity,
     this.authSession,
     this.eventsApi,
     this.favorites,
@@ -41,42 +64,71 @@ class ProfileScreen extends StatefulWidget {
     this.activityApi,
     this.attendedApi,
     this.preferredRadius,
+    this.going,
+    this.localeController,
+    this.locationService,
+    this.isActive = true,
+    this.onAccountDeleted,
   });
 
-  /// Radi d'activitat de les preferències (H.U #9); per defecte,
+  /// After deleting the account (task #309): [MainScreen] goes back to Home.
+  final VoidCallback? onAccountDeleted;
+
+  /// Whether it is the visible tab. The `IndexedStack` of [MainScreen] keeps
+  /// this screen alive: when returning to it the saved session is checked, in
+  /// case the user signed in or out from another tab (Xat, Per a tu...) (#360).
+  final bool isActive;
+
+  /// Activity radius from the preferences (H.U #9); by default,
   /// [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Per a les llistes de seguidors i seguits; per defecte, [createUsersApi].
+  /// App language (task #304). By default, [LocaleController.shared].
+  final LocaleController? localeController;
+
+  /// Location preference and access to the system settings (#301).
+  /// By default, a [MapLocationService] with [LocationPreference.shared].
+  final MapLocationService? locationService;
+
+  /// For the follower and following lists and the user search; by
+  /// default, [createUsersApi].
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
+  final GoogleIdentity? googleIdentity;
   final AuthSessionStore? authSession;
   final EventsApi? eventsApi;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Foto de perfil. Per defecte, [AvatarController.shared].
+  /// Profile photo. By default, [AvatarController.shared].
   final AvatarController? avatar;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
-  /// Per defecte, [FavoriteAlertsController.shared].
+  /// By default, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// Per defecte, [createActivityApi].
+  /// By default, [createActivityApi].
   final ActivityApi? activityApi;
 
-  /// Per defecte, [createAttendedApi].
+  /// By default, [createAttendedApi].
   final AttendedApi? attendedApi;
+
+  /// «Hi aniré» plans (H.U #17). By default, [GoingController.shared].
+  final GoingController? going;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends State<ProfileScreen>
+    with SingleTickerProviderStateMixin {
+  /// Profile tabs. When leaving Profile with the bottom bar it goes back
+  /// to Account, so the previous tab does not appear when returning.
+  late final TabController _tabs = TabController(length: 7, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -89,21 +141,76 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.avatar ?? AvatarController.shared;
   late final FavoriteAlertsController _alerts =
       widget.alerts ?? FavoriteAlertsController.shared;
+  late final GoingController _going = widget.going ?? GoingController.shared;
+
+  /// Favorites, alerts, «Hi aniré», radius and photo of the account (H.U #27).
+  late final UserDataSync _userData = UserDataSync.of(
+    favorites: _favorites,
+    alerts: favoriteAlertsAvailable ? _alerts : null,
+    preferredRadius: _preferredRadius,
+    avatar: _avatar,
+    going: _going,
+  );
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
+  late final MapLocationService _location =
+      widget.locationService ?? MapLocationService();
   ApiHealth? _health;
+  ApiHealth? _chatbotHealth;
   AuthenticatedProfile? _profile;
   String? _token;
   String? _profileError;
   bool _loading = true;
+  bool _chatbotLoading = true;
   bool _profileLoading = true;
   bool _loggingOut = false;
   bool _logoutDialogOpen = false;
+  bool _deletingAccount = false;
+  bool _deleteDialogOpen = false;
   int _accountRequestId = 0;
+
+  /// While signing out or deleting the account, neither of the two actions
+  /// can be started again.
+  bool get _leavingAccount => _loggingOut || _deletingAccount;
 
   @override
   void initState() {
     super.initState();
-    _check();
+    if (_showServerStatus) _check();
     _loadAccount();
+    unawaited(_location.preference.load());
+  }
+
+  @override
+  void didUpdateWidget(ProfileScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) _syncSession();
+    if (!widget.isActive && oldWidget.isActive) _tabs.index = 0;
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  /// Issue #360: the session may have changed from another tab. If the
+  /// saved token is not the one the profile shows, the account is reloaded (and
+  /// the favorites, the photo, etc. of the current account).
+  Future<void> _syncSession() async {
+    if (_profileLoading || _leavingAccount) return;
+    final String? token;
+    try {
+      token = await _authSession.readToken();
+    } on Exception {
+      return;
+    }
+    if (!mounted || token == _token) return;
+    if (token == null) {
+      await _loadAccount();
+    } else {
+      await _onSignedIn();
+    }
   }
 
   Future<void> _loadAccount() async {
@@ -146,7 +253,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } on Exception {
       if (!mounted || requestId != _accountRequestId) return;
       setState(() {
-        _profileError = 'No s’ha pogut llegir la sessió desada al dispositiu.';
+        _profileError = 'i18n.profileSessionReadError';
         _profileLoading = false;
       });
     }
@@ -168,14 +275,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (registered == true) await _onSignedIn();
   }
 
-  /// Nou compte o nova sessió: carrega el perfil i els seus preferits.
+  /// New account or new session: loads the profile and the account data
+  /// (favorites, alerts, the map and search radius #125, and the photo #35).
+  /// If the login is already loading them, the same load is shared.
   Future<void> _onSignedIn() async {
-    _favorites.load();
-    // La foto és del compte que acaba d'entrar (revisió de la PR #35).
-    _avatar.load();
-    // El radi de les preferències passa a ser el del mapa i la cerca (#125).
-    _preferredRadius.load();
-    if (favoriteAlertsAvailable) _alerts.load();
+    _userData.load().ignore();
     await _loadAccount();
   }
 
@@ -195,13 +299,153 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (updated == true && mounted && _token == token) await _loadAccount();
   }
 
-  /// Les llistes del compte propi fan servir [ownProfileId], no l'id real.
+  Future<void> _openLanguagePicker() async {
+    final l10n = AppLocalizations.of(context);
+    final choice = await showModalBottomSheet<_LanguageChoice>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        Widget option({
+          required String label,
+          required bool isSelected,
+          required _LanguageChoice value,
+        }) {
+          return ListTile(
+            title: Text(label),
+            trailing: isSelected
+                ? Icon(
+                    Icons.check,
+                    color: Theme.of(sheetContext).colorScheme.primary,
+                  )
+                : null,
+            onTap: () => Navigator.pop(sheetContext, value),
+          );
+        }
+
+        final current = _locales.locale?.languageCode;
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    l10n.languageTitle,
+                    style: Theme.of(sheetContext).textTheme.titleMedium,
+                  ),
+                ),
+              ),
+              option(
+                label: l10n.languageDevice,
+                isSelected: current == null,
+                value: _LanguageChoice.device,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileCatalan,
+                isSelected: current == 'ca',
+                value: _LanguageChoice.ca,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileSpanish,
+                isSelected: current == 'es',
+                value: _LanguageChoice.es,
+              ),
+              option(
+                label: AppLocalizations.of(context).profileEnglish,
+                isSelected: current == 'en',
+                value: _LanguageChoice.en,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || choice == null) return;
+    try {
+      switch (choice) {
+        case _LanguageChoice.device:
+          await _locales.setLocale(null);
+        case _LanguageChoice.ca:
+          await _locales.setLocale(const Locale('ca'));
+        case _LanguageChoice.es:
+          await _locales.setLocale(const Locale('es'));
+        case _LanguageChoice.en:
+          await _locales.setLocale(const Locale('en'));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).languageSaveError)),
+      );
+    }
+  }
+
+  Future<void> _setLocationEnabled(bool value) async {
+    try {
+      await _location.preference.setEnabled(value);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).locationSaveError)),
+      );
+    }
+  }
+
+  Widget _locationSetting(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _location.preference,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
+        final enabled = _location.preference.enabled;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              key: const Key('toggle-location'),
+              secondary: const Icon(Icons.my_location),
+              title: Text(l10n.locationPrefTitle),
+              subtitle: Text(
+                enabled
+                    ? l10n.locationPrefOnSubtitle
+                    : l10n.locationPrefOffSubtitle,
+              ),
+              value: enabled,
+              onChanged: _setLocationEnabled,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+              child: Text(
+                l10n.locationPrefOsNote,
+                style: const TextStyle(
+                  color: CaliuColors.textMuted,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const Key('open-location-settings'),
+                onPressed: () => openLocationSettings(context, _location),
+                icon: const Icon(Icons.settings),
+                label: Text(l10n.locationPrefOpenSettings),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// The own account lists use [ownProfileId], not the real id.
   void _openFollowLists(FollowList list) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FollowListsScreen(
           userId: ownProfileId,
-          title: 'El meu perfil',
+          title: AppLocalizations.of(context).profileOwnTitle,
           initialList: list,
           api: widget.usersApi,
         ),
@@ -220,39 +464,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } on Exception {
       // The expired account must no longer be visible even if storage fails.
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;
       _profile = null;
-      _profileError = 'La sessió ha caducat. Inicia sessió de nou.';
+      _profileError = 'i18n.profileSessionExpired';
       _profileLoading = false;
     });
   }
 
   Future<void> _logout() async {
     final token = _token;
-    if (token == null || _loggingOut || _logoutDialogOpen) return;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
 
     _logoutDialogOpen = true;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Tancar sessió?'),
-        content: const Text(
-          'Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.',
-        ),
+        title: Text(AppLocalizations.of(context).profileLogoutTitle),
+        content: Text(AppLocalizations.of(context).profileLogoutBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel·la'),
+            child: Text(AppLocalizations.of(context).profileCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Tanca la sessió'),
+            child: Text(AppLocalizations.of(context).profileLogout),
           ),
         ],
       ),
@@ -278,25 +522,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final choice = await showDialog<_LogoutFailureChoice>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('No s’ha pogut confirmar el tancament'),
-          content: const Text(
-            'El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.',
+          title: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedTitle,
+          ),
+          content: Text(
+            AppLocalizations.of(context).profileLogoutUnconfirmedBody,
           ),
           actions: [
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.cancel),
-              child: const Text('Mantén la sessió'),
+              child: Text(AppLocalizations.of(context).profileKeepSession),
             ),
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.retry),
-              child: const Text('Reintenta'),
+              child: Text(AppLocalizations.of(context).profileRetry),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(context, _LogoutFailureChoice.local),
-              child: const Text('Tanca només aquí'),
+              child: Text(AppLocalizations.of(context).profileLogoutLocal),
             ),
           ],
         ),
@@ -321,20 +567,102 @@ class _ProfileScreenState extends State<ProfileScreen> {
         await _authSession.clear();
       }
     } on Exception {
-      errorMessage = 'No s’ha pogut esborrar la sessió desada al dispositiu.';
+      errorMessage = 'i18n.profileSessionClearError';
     }
-    _favorites.clear();
-    _avatar.clear();
-    _alerts.clear();
-    _preferredRadius.clear();
+    _userData.clear();
     if (!mounted || _token != token) return;
     setState(() {
       _token = null;
       _profile = null;
       _profileLoading = false;
       _loggingOut = false;
+      _deletingAccount = false;
       _profileError = errorMessage;
     });
+  }
+
+  /// H.U #33, task #308: two confirmations before deleting the account. The
+  /// second one asks for the password, because the backend (#306) checks the
+  /// identity again before deleting anything.
+  Future<void> _deleteAccount() async {
+    final token = _token;
+    if (token == null ||
+        _leavingAccount ||
+        _logoutDialogOpen ||
+        _deleteDialogOpen) {
+      return;
+    }
+
+    _deleteDialogOpen = true;
+    try {
+      final firstConfirmation = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          final l10n = AppLocalizations.of(context);
+          return AlertDialog(
+            title: Text(l10n.profileDeleteAccountTitle),
+            content: Text(l10n.profileDeleteAccountBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l10n.profileCancel),
+              ),
+              FilledButton(
+                key: const Key('delete-account-continue'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: CaliuColors.red,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l10n.profileDeleteAccountContinue),
+              ),
+            ],
+          );
+        },
+      );
+      if (firstConfirmation != true || !mounted || _token != token) return;
+
+      final outcome = await showDialog<_DeleteOutcome>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => _DeleteAccountDialog(
+          googleIdentity: widget.googleIdentity,
+          onDelete: (password, idToken) => _authApi.deleteAccount(
+            token,
+            password: password,
+            idToken: idToken,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      switch (outcome) {
+        case _DeleteOutcome.deleted:
+          await _finishAccountDeletion(token);
+        case _DeleteOutcome.sessionExpired:
+          await _expireSession(token);
+        case null:
+          break;
+      }
+    } finally {
+      _deleteDialogOpen = false;
+    }
+  }
+
+  /// Task #309: the server has already deleted the account. The local session
+  /// is closed, the account data is cleared and it goes back to Home.
+  Future<void> _finishAccountDeletion(String token) async {
+    setState(() {
+      _deletingAccount = true;
+      _profileError = null;
+    });
+    await _clearLocalSession(token);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).profileAccountDeleted),
+      ),
+    );
+    widget.onAccountDeleted?.call();
   }
 
   Future<void> _editUsername() async {
@@ -360,7 +688,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Future<void> _check() async {
+  Future<void>? _apiCheck;
+  Future<void>? _chatbotCheck;
+
+  /// Checks the API and the chatbot at the same time. The two checks are
+  /// independent: if the chatbot has not answered yet (on Render it may take a
+  /// while to wake up), "Tornar a comprovar" only retries the API.
+  Future<void> _check() => Future.wait([
+    _apiCheck ??= _checkApi().whenComplete(() => _apiCheck = null),
+    _chatbotCheck ??= _checkChatbot().whenComplete(() => _chatbotCheck = null),
+  ]);
+
+  Future<void> _checkApi() async {
     setState(() => _loading = true);
     final health = await _api.fetchHealth();
     if (!mounted) return;
@@ -370,55 +709,113 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
+  Future<void> _checkChatbot() async {
+    setState(() => _chatbotLoading = true);
+    final health = await _api.fetchChatbotHealth();
+    if (!mounted) return;
+    setState(() {
+      _chatbotHealth = health;
+      _chatbotLoading = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
+    // The tabs are rebuilt when signing in or out.
     final sessionKey = _token ?? 'sense-sessio';
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        backgroundColor: CaliuColors.beige,
-        appBar: AppBar(
-          backgroundColor: CaliuColors.maroonDeep,
-          foregroundColor: Colors.white,
-          title: const Text('Perfil'),
-          bottom: const TabBar(
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
-            indicatorColor: CaliuColors.redSoft,
-            // Quatre pestanyes: menys marge i lletra més petita perquè els
-            // noms no es tallin en mòbils estrets.
-            labelPadding: EdgeInsets.symmetric(horizontal: 4),
-            labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            unselectedLabelStyle: TextStyle(fontSize: 12),
-            tabs: [
-              Tab(icon: Icon(Icons.person_outline), text: 'Compte'),
-              Tab(icon: Icon(Icons.favorite_border), text: 'Guardats'),
-              Tab(icon: Icon(Icons.history), text: 'Activitat'),
-              Tab(icon: Icon(Icons.event_available), text: 'Historial'),
-            ],
+    return Scaffold(
+      backgroundColor: CaliuColors.beige,
+      appBar: AppBar(
+        backgroundColor: CaliuColors.maroonDeep,
+        foregroundColor: Colors.white,
+        title: Text(AppLocalizations.of(context).profileTitle),
+        bottom: TabBar(
+          controller: _tabs,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: CaliuColors.redSoft,
+          // Seven tabs: on narrow phones they do not fit entirely, so
+          // they can be scrolled instead of truncating the names.
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+          labelStyle: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
           ),
-        ),
-        body: TabBarView(
-          children: [
-            _accountTab(context),
-            FavoritesList(
-              key: ValueKey('guardats-$sessionKey'),
-              favorites: _favorites,
-              // Campana amagada fins que hi hagi notificacions reals.
-              alerts: favoriteAlertsAvailable ? _alerts : null,
+          unselectedLabelStyle: const TextStyle(fontSize: 12),
+          tabs: [
+            Tab(
+              icon: const Icon(Icons.person_outline),
+              text: AppLocalizations.of(context).profileAccountTab,
             ),
-            ActivityList(
-              key: ValueKey('activitat-$sessionKey'),
-              api: widget.activityApi,
+            Tab(
+              icon: const Icon(Icons.favorite_border),
+              text: AppLocalizations.of(context).profileSavedTab,
             ),
-            AttendedList(
-              key: ValueKey('historial-$sessionKey'),
-              api: widget.attendedApi,
+            Tab(
+              icon: const Icon(Icons.event_note_outlined),
+              text: AppLocalizations.of(context).profileGoingTab,
+            ),
+            Tab(
+              icon: const Icon(Icons.history),
+              text: AppLocalizations.of(context).profileActivityTab,
+            ),
+            Tab(
+              icon: const Icon(Icons.event_available),
+              text: AppLocalizations.of(context).profileHistoryTab,
+            ),
+            Tab(
+              key: const Key('profile-social-tab'),
+              icon: const Icon(Icons.people_outline),
+              text: AppLocalizations.of(context).profileSocialTab,
+            ),
+            Tab(
+              key: const Key('profile-help-tab'),
+              icon: const Icon(Icons.help_outline),
+              text: AppLocalizations.of(context).helpTitle,
             ),
           ],
         ),
       ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _accountTab(context),
+          FavoritesList(
+            key: ValueKey('guardats-$sessionKey'),
+            favorites: _favorites,
+            // Bell hidden until there are real notifications.
+            alerts: favoriteAlertsAvailable ? _alerts : null,
+          ),
+          GoingList(key: ValueKey('hi-anire-$sessionKey'), going: _going),
+          ActivityList(
+            key: ValueKey('activitat-$sessionKey'),
+            api: widget.activityApi,
+          ),
+          AttendedList(
+            key: ValueKey('historial-$sessionKey'),
+            api: widget.attendedApi,
+          ),
+          _socialTab(sessionKey),
+          HelpSectionList(username: _token == null ? null : _profile?.username),
+        ],
+      ),
+    );
+  }
+
+  /// User search (H.U #353). While the saved session is being read it is not
+  /// known yet whether there is an account: the sign-in invitation is not
+  /// shown.
+  Widget _socialTab(String sessionKey) {
+    if (_token == null && _profileLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return UserSearchTab(
+      key: ValueKey('social-$sessionKey'),
+      api: widget.usersApi,
+      signedIn: _token != null,
+      onSignIn: _openLogin,
     );
   }
 
@@ -429,34 +826,98 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.all(20),
         children: [
           _accountCard(context),
-          const SizedBox(height: 20),
-          Text(
-            'Estat del servidor',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: CaliuColors.maroon,
-              fontWeight: FontWeight.w600,
+          ListTile(
+            key: const Key('open-calendar'),
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(AppLocalizations.of(context).calendarTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final api = CalendarApi(session: _authSession);
+              try {
+                await Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => CalendarScreen(api: api)),
+                );
+              } finally {
+                api.close();
+              }
+              if (mounted) _syncSession();
+            },
+          ),
+          ListenableBuilder(
+            listenable: _locales,
+            builder: (context, _) {
+              final l10n = AppLocalizations.of(context);
+              final currentLanguage = switch (_locales.locale?.languageCode) {
+                'ca' => AppLocalizations.of(context).profileCatalan,
+                'es' => AppLocalizations.of(context).profileSpanish,
+                'en' => AppLocalizations.of(context).profileEnglish,
+                _ => l10n.languageDevice,
+              };
+              return ListTile(
+                key: const Key('open-language'),
+                leading: const Icon(Icons.language),
+                title: Text(l10n.languageTitle),
+                subtitle: Text(currentLanguage),
+                onTap: _openLanguagePicker,
+              );
+            },
+          ),
+          _locationSetting(context),
+          if (!_profileLoading && _profile != null && _token != null)
+            NotificationSettingsSection(
+              token: _token!,
+              onSessionExpired: _expireSession,
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Comprova que el mòbil arriba a l’API ($apiBaseUrl). '
-            'Estira cap avall per tornar a provar.',
-            style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
-          ),
-          const SizedBox(height: 16),
-          if (_loading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else
-            _HealthCard(health: _health!),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: _loading ? null : _check,
-            icon: const Icon(Icons.refresh),
-            label: const Text('Tornar a comprovar'),
-          ),
+          if (_showServerStatus) ...[
+            const SizedBox(height: 20),
+            Text(
+              AppLocalizations.of(context).profileServerTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: CaliuColors.maroon,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              AppLocalizations.of(context)
+                  .profileServerInstructions(apiBaseUrl),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else
+              _HealthCard(health: _health!),
+            const SizedBox(height: 16),
+            Text(
+              AppLocalizations.of(context)
+                  .profileChatbotServerInstructions(_api.chatbotHealthUrl),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (_chatbotLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else
+              _HealthCard(health: _chatbotHealth!),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _loading && _chatbotLoading ? null : _check,
+              icon: const Icon(Icons.refresh),
+              label: Text(AppLocalizations.of(context).profileCheckAgain),
+            ),
+          ],
         ],
       ),
     );
@@ -484,7 +945,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               Row(
                 children: [
-                  // Foto de perfil, que es pot canviar tocant-la (tasca #150).
+                  // Profile photo, which can be changed by tapping it (task
+                  // #150).
                   ProfileAvatar(
                     username: profile.username,
                     controller: _avatar,
@@ -498,7 +960,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Text(
                           (profile.username?.trim().isNotEmpty ?? false)
                               ? profile.username!.trim()
-                              : 'Sense nom d’usuari',
+                              : AppLocalizations.of(context).profileUnnamedUser,
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
                                 color: CaliuColors.maroon,
@@ -507,70 +969,95 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Text(
                           profile.email,
-                          style: TextStyle(color: CaliuColors.textMuted),
+                          style: const TextStyle(color: CaliuColors.textMuted),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Edita el nom d’usuari',
+                    tooltip: AppLocalizations.of(context).profileEditUsername,
                     onPressed: _editUsername,
                     icon: const Icon(Icons.edit_outlined),
                   ),
                 ],
               ),
-              // Seguidors i seguits del propi compte (tasca #184).
+              // Followers and following of the own account (task #184).
               Row(
                 children: [
                   TextButton.icon(
                     key: const Key('my-followers'),
                     onPressed: () => _openFollowLists(FollowList.followers),
                     icon: const Icon(Icons.group_outlined),
-                    label: const Text('Seguidors'),
+                    label: Text(AppLocalizations.of(context).profileFollowers),
                   ),
                   TextButton.icon(
                     key: const Key('my-following'),
                     onPressed: () => _openFollowLists(FollowList.following),
                     icon: const Icon(Icons.person_add_alt),
-                    label: const Text('Seguits'),
+                    label: Text(AppLocalizations.of(context).profileFollowing),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
                 profile.preferences.isEmpty
-                    ? 'Encara no tens preferències desades.'
-                    : 'Preferències: ${profile.preferences.join(', ')}',
-                style: TextStyle(color: CaliuColors.textMuted),
+                    ? AppLocalizations.of(context).profileNoPreferences
+                    : AppLocalizations.of(context).profilePreferences(
+                        eventLabels(
+                          profile.preferences,
+                          AppLocalizations.of(context),
+                        ).join(', '),
+                      ),
+                style: const TextStyle(color: CaliuColors.textMuted),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _openPreferences,
                 icon: const Icon(Icons.tune),
-                label: const Text('Edita les preferències'),
+                label: Text(
+                  AppLocalizations.of(context).profileEditPreferences,
+                ),
               ),
               if (_profileError case final error?) ...[
                 const SizedBox(height: 12),
-                Text(error, style: const TextStyle(color: CaliuColors.red)),
+                Text(
+                  localizeMessage(AppLocalizations.of(context), error),
+                  style: const TextStyle(color: CaliuColors.red),
+                ),
               ],
-              // Catàleg de medalles (tasca #177): amagat fins que es pugui
-              // carregar el progrés real del compte.
-              if (achievementsAvailable) ...[
+              // Medal catalog (task #177) with the real progress of the
+              // account, which the backend updates on each check-in (#248).
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('open-achievements'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AchievementsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.emoji_events_outlined),
+                label: Text(AppLocalizations.of(context).profileAchievements),
+              ),
+              // Admin panel (H.U #237): administrators only.
+              if (profile.isAdmin) ...[
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
-                  key: const Key('open-achievements'),
+                  key: const Key('open-admin-panel'),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const AchievementsScreen(),
+                      builder: (_) => AdminGate(
+                        authApi: _authApi,
+                        authSession: _authSession,
+                      ),
                     ),
                   ),
-                  icon: const Icon(Icons.emoji_events_outlined),
-                  label: const Text('Assoliments'),
+                  icon: const Icon(Icons.admin_panel_settings_outlined),
+                  label: Text(AppLocalizations.of(context).adminPanelTitle),
                 ),
               ],
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: _loggingOut ? null : _logout,
+                onPressed: _leavingAccount ? null : _logout,
                 icon: _loggingOut
                     ? const SizedBox(
                         width: 18,
@@ -579,7 +1066,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       )
                     : const Icon(Icons.logout),
                 label: Text(
-                  _loggingOut ? 'Tancant sessió…' : 'Tanca la sessió',
+                  _loggingOut
+                      ? AppLocalizations.of(context).profileSigningOut
+                      : AppLocalizations.of(context).profileLogout,
+                ),
+              ),
+              // H.U #33: delete the account, with double confirmation (#308).
+              const SizedBox(height: 8),
+              TextButton.icon(
+                key: const Key('delete-account'),
+                style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
+                onPressed: _leavingAccount ? null : _deleteAccount,
+                icon: _deletingAccount
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.delete_forever_outlined),
+                label: Text(
+                  _deletingAccount
+                      ? AppLocalizations.of(context).profileDeletingAccount
+                      : AppLocalizations.of(context).profileDeleteAccount,
                 ),
               ),
             ],
@@ -597,7 +1105,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Accedeix al teu compte',
+              AppLocalizations.of(context).profileAccessAccount,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: CaliuColors.maroon,
                 fontWeight: FontWeight.w600,
@@ -605,13 +1113,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             if (_profileError case final error?) ...[
               const SizedBox(height: 8),
-              Text(error, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), error),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _openLogin,
               icon: const Icon(Icons.login),
-              label: const Text('Inicia sessió'),
+              label: Text(AppLocalizations.of(context).profileSignIn),
               style: FilledButton.styleFrom(
                 backgroundColor: CaliuColors.maroon,
                 foregroundColor: Colors.white,
@@ -619,7 +1130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             TextButton(
               onPressed: _openRegistration,
-              child: const Text('Encara no tens compte? Registra’t'),
+              child: Text(AppLocalizations.of(context).profileRegisterPrompt),
             ),
           ],
         ),
@@ -629,6 +1140,152 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 enum _LogoutFailureChoice { cancel, retry, local }
+
+enum _DeleteOutcome { deleted, sessionExpired }
+
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({required this.onDelete, this.googleIdentity});
+  final GoogleIdentity? googleIdentity;
+
+  final Future<void> Function(String? password, String? idToken) onDelete;
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _password = TextEditingController();
+  bool get canUseGoogle =>
+      widget.googleIdentity != null || googleSignInConfigured;
+  String? _idToken;
+  bool _deleting = false;
+  bool _obscure = true;
+  String? _errorMessage;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _delete() async {
+    if (_deleting || (_idToken == null && _password.text.isEmpty)) return;
+    setState(() {
+      _deleting = true;
+      _errorMessage = null;
+    });
+    try {
+      await widget.onDelete(_idToken == null ? _password.text : null, _idToken);
+      if (mounted) Navigator.pop(context, _DeleteOutcome.deleted);
+    } on AuthApiException catch (error) {
+      if (!mounted) return;
+      if (error.statusCode == 401) {
+        Navigator.pop(context, _DeleteOutcome.sessionExpired);
+        return;
+      }
+      setState(() {
+        _deleting = false;
+        _idToken = null;
+        _errorMessage = error.message;
+      });
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _deleting = false;
+        _idToken = null;
+        _errorMessage = 'i18n.authDeleteAccountError';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.profileDeleteAccountConfirmTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            canUseGoogle
+                ? l10n.deleteAccountWithGoogle
+                : l10n.profileDeleteAccountConfirmBody,
+          ),
+          if (canUseGoogle && _idToken == null)
+            GoogleSignInButton(
+              identity: widget.googleIdentity,
+              enabled: !_deleting,
+              onSignedIn: () {},
+              onError: (message) => setState(() => _errorMessage = message),
+              onReauthenticate: (token) => setState(() {
+                _password.clear();
+                _idToken = token;
+                _errorMessage = null;
+              }),
+            ),
+          const SizedBox(height: 16),
+          if (_idToken == null)
+            TextField(
+              key: const Key('delete-account-password'),
+              controller: _password,
+              autofocus: !canUseGoogle,
+              enabled: !_deleting,
+              obscureText: _obscure,
+              autofillHints: const [AutofillHints.password],
+              textInputAction: TextInputAction.done,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _delete(),
+              decoration: InputDecoration(
+                labelText: l10n.loginPassword,
+                border: const OutlineInputBorder(),
+                suffixIcon: IconButton(
+                  tooltip: _obscure
+                      ? l10n.loginShowPassword
+                      : l10n.loginHidePassword,
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                  icon: Icon(
+                    _obscure
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                  ),
+                ),
+              ),
+            ),
+          if (_errorMessage case final message?) ...[
+            const SizedBox(height: 8),
+            Text(
+              localizeMessage(l10n, message),
+              style: const TextStyle(color: CaliuColors.red),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _deleting ? null : () => Navigator.pop(context),
+          child: Text(l10n.profileCancel),
+        ),
+        FilledButton(
+          key: const Key('delete-account-confirm'),
+          style: FilledButton.styleFrom(
+            backgroundColor: CaliuColors.red,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: _deleting || (_idToken == null && _password.text.isEmpty)
+              ? null
+              : _delete,
+          child: Text(
+            _deleting
+                ? l10n.profileDeletingAccount
+                : l10n.profileDeleteAccountConfirm,
+          ),
+        ),
+      ],
+    );
+  }
+}
 
 class _EditUsernameDialog extends StatefulWidget {
   const _EditUsernameDialog({
@@ -688,8 +1345,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _errorMessage =
-            'No s’ha pogut actualitzar el perfil. Torna-ho a provar.';
+        _errorMessage = 'i18n.profileUpdateError';
       });
     }
   }
@@ -697,7 +1353,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Canvia el nom d’usuari'),
+      title: Text(AppLocalizations.of(context).profileChangeUsername),
       content: Form(
         key: _formKey,
         child: Column(
@@ -709,15 +1365,21 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
               autofocus: true,
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _saving ? null : _save(),
-              decoration: const InputDecoration(
-                labelText: 'Nom d’usuari',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).profileUsername,
+                border: const OutlineInputBorder(),
               ),
-              validator: AuthValidators.username,
+              validator: (value) => AuthValidators.username(
+                value,
+                strings: AppLocalizations.of(context),
+              ),
             ),
             if (_errorMessage case final message?) ...[
               const SizedBox(height: 8),
-              Text(message, style: const TextStyle(color: CaliuColors.red)),
+              Text(
+                localizeMessage(AppLocalizations.of(context), message),
+                style: const TextStyle(color: CaliuColors.red),
+              ),
             ],
           ],
         ),
@@ -725,7 +1387,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('Cancel·la'),
+          child: Text(AppLocalizations.of(context).profileCancel),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
@@ -735,7 +1397,7 @@ class _EditUsernameDialogState extends State<_EditUsernameDialog> {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Desa'),
+              : Text(AppLocalizations.of(context).profileSave),
         ),
       ],
     );
@@ -751,13 +1413,16 @@ class _HealthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ok = health.ok;
     final color = ok ? const Color(0xFF2E7D32) : CaliuColors.red;
-    final title = ok ? 'Connectat' : 'No es pot connectar';
+    final title = ok
+        ? AppLocalizations.of(context).profileConnected
+        : AppLocalizations.of(context).profileDisconnected;
     final detail = ok
         ? [
             if (health.service != null) health.service!,
-            if (health.status != null) 'status: ${health.status}',
+            if (health.status != null)
+              AppLocalizations.of(context).profileServerStatus(health.status!),
           ].join(' · ')
-        : (health.error ?? 'Error desconegut');
+        : (health.error ?? 'i18n.profileUnknownError');
 
     return Card(
       color: CaliuColors.beigeCard,
@@ -792,8 +1457,11 @@ class _HealthCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              detail,
-              style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+              localizeMessage(AppLocalizations.of(context), detail),
+              style: const TextStyle(
+                color: CaliuColors.textMuted,
+                fontSize: 13,
+              ),
             ),
             const SizedBox(height: 8),
             SelectableText(
@@ -806,3 +1474,5 @@ class _HealthCard extends StatelessWidget {
     );
   }
 }
+
+enum _LanguageChoice { device, ca, es, en }

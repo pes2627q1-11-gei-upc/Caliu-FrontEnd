@@ -1,14 +1,22 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import 'data/avatar_controller.dart';
 import 'data/date_range_filter.dart';
 import 'data/event.dart';
 import 'data/event_count_preview.dart';
 import 'data/event_query.dart';
 import 'data/events_api.dart';
 import 'data/favorites_controller.dart';
+import 'data/locale_controller.dart';
 import 'data/search_radius.dart';
 import 'event_detail_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/caliu_search_field.dart';
 import 'widgets/event_list_tile.dart';
 import 'widgets/favorite_button.dart';
 
@@ -17,21 +25,37 @@ class SearchScreen extends StatefulWidget {
     super.key,
     this.radius,
     this.api,
+    this.localeController,
     this.favorites,
+    this.avatar,
     this.homeHeader,
+    this.onOpenProfile,
+    this.initialLocation,
   });
 
   final SearchRadius? radius;
   final EventsApi? api;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [LocaleController.shared].
+  final LocaleController? localeController;
+
+  /// Locality chosen in the map. Without a value, it keeps the usual search.
+  final EventLocation? initialLocation;
+
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Contingut propi de la pàgina d'Inici (p. ex. les recomanacions) que es
-  /// mostra damunt dels resultats. Només el passa la pestanya Inici: la cerca
-  /// que s'obre des del mapa no en té. S'amaga quan hi ha una cerca aplicada
-  /// (text o filtres) per deixar tot l'espai als resultats.
+  /// Profile photo. By default, [AvatarController.shared].
+  final AvatarController? avatar;
+
+  /// Own content of the Home page (e.g. the recommendations) shown
+  /// above the results. Only the Home tab passes it: the search
+  /// opened from the map has none. It hides when a search is applied
+  /// (text or filters) to leave all the space to the results.
   final Widget? homeHeader;
+
+  /// Opens the existing profile tab from the Home header.
+  final VoidCallback? onOpenProfile;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -42,6 +66,10 @@ class _SearchScreenState extends State<SearchScreen> {
   static const _selectorMinKm = 1.0;
   static const _selectorMaxKm = 50.0;
   late final EventsApi _api = widget.api ?? EventsApi();
+  late final AvatarController _avatar =
+      widget.avatar ?? AvatarController.shared;
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
   late final SearchRadius _radius = widget.radius ?? SearchRadius();
   double _draftRadius = _initialRadiusKm;
   int _request = 0;
@@ -68,18 +96,27 @@ class _SearchScreenState extends State<SearchScreen> {
   String? _error;
   bool _searched = false;
 
-  /// Si l'última cerca executada tenia criteris de l'usuari (text o filtres).
-  /// El radi no hi compta: per defecte ve de les preferències (#125).
+  /// Whether the last executed search had user criteria (text or filters).
+  /// The radius does not count: by default it comes from the preferences
+  /// (#125).
   bool _searchActive = false;
 
   @override
   void initState() {
     super.initState();
+    _comarcaController.text = widget.initialLocation?.comarca ?? '';
+    _municipalityController.text = widget.initialLocation?.municipality ?? '';
     _draftRadius = (_radius.radiusKm ?? _initialRadiusKm)
         .clamp(_selectorMinKm, _selectorMaxKm)
         .roundToDouble();
     _radius.addListener(_radiusChanged);
+    _locales.addListener(_localeChanged);
     _loadCategories();
+    _runSearch();
+  }
+
+  void _localeChanged() {
+    if (!mounted || !_searched) return;
     _runSearch();
   }
 
@@ -108,6 +145,7 @@ class _SearchScreenState extends State<SearchScreen> {
     _editingRadius?.dispose();
     _locationsVersion.dispose();
     _filterPreview?.dispose();
+    _locales.removeListener(_localeChanged);
     _radius.removeListener(_radiusChanged);
     if (widget.radius == null) _radius.dispose();
     _searchController.dispose();
@@ -187,7 +225,7 @@ class _SearchScreenState extends State<SearchScreen> {
       if (!mounted || request != _request) return;
       setState(() {
         _loading = false;
-        _error = 'Error cercant esdeveniments';
+        _error = 'i18n.searchLoadError';
         _results = [];
         _total = 0;
       });
@@ -224,7 +262,7 @@ class _SearchScreenState extends State<SearchScreen> {
       final applied = await _showFilters(preview);
       if (!mounted) return;
       if (applied == true) {
-        // Una única confirmació notifica la llista i el mapa.
+        // A single confirmation notifies the list and the map.
         _radius.adopt(draft);
       } else {
         setState(() {
@@ -263,12 +301,12 @@ class _SearchScreenState extends State<SearchScreen> {
               surfaceTintColor: Colors.transparent,
               centerTitle: true,
               toolbarHeight: 64,
-              title: const Text(
-                'Filtrar',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              title: Text(
+                AppLocalizations.of(context).searchFilter,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               leading: IconButton(
-                tooltip: 'Tancar filtres',
+                tooltip: AppLocalizations.of(context).searchCloseFilters,
                 onPressed: () => Navigator.pop(context, false),
                 icon: const Icon(Icons.close),
                 style: IconButton.styleFrom(backgroundColor: Colors.white),
@@ -282,10 +320,10 @@ class _SearchScreenState extends State<SearchScreen> {
                       _searchController.clear();
                       _resetFilters();
                     }),
-                    child: const FittedBox(
+                    child: FittedBox(
                       child: Text(
-                        'Restablir tot',
-                        style: TextStyle(color: CaliuColors.red),
+                        AppLocalizations.of(context).searchReset,
+                        style: const TextStyle(color: CaliuColors.red),
                       ),
                     ),
                   ),
@@ -337,7 +375,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                   EdgeInsets.symmetric(horizontal: 16),
                                 ),
                                 controller: _searchController,
-                                hintText: 'Cerca esdeveniments, llocs…',
+                                hintText: AppLocalizations.of(context)
+                                    .searchHint,
                                 leading: const Icon(
                                   Icons.search,
                                   color: CaliuColors.maroonAccent,
@@ -348,7 +387,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                 },
                                 trailing: [
                                   IconButton(
-                                    tooltip: 'Esborrar cerca',
+                                    tooltip: AppLocalizations.of(context)
+                                        .searchClear,
                                     icon: const Icon(
                                       Icons.cancel_outlined,
                                       color: CaliuColors.maroonAccent,
@@ -363,9 +403,9 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ),
                             const SizedBox(height: 28),
-                            const Text(
-                              'CATEGORIES',
-                              style: TextStyle(
+                            Text(
+                              AppLocalizations.of(context).searchCategories,
+                              style: const TextStyle(
                                 color: CaliuColors.red,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -387,7 +427,12 @@ class _SearchScreenState extends State<SearchScreen> {
                                     category,
                                   );
                                   return FilterChip(
-                                    label: Text(category),
+                                    label: Text(
+                                      eventLabel(
+                                        category,
+                                        AppLocalizations.of(context),
+                                      ),
+                                    ),
                                     showCheckmark: false,
                                     avatar: selected
                                         ? const DecoratedBox(
@@ -465,7 +510,10 @@ class _SearchScreenState extends State<SearchScreen> {
                     _buildApplyFiltersButton(context, preview),
                     if (preview.error != null)
                       Text(
-                        preview.error!,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          preview.error!,
+                        ),
                         style: const TextStyle(color: CaliuColors.red),
                       ),
                   ],
@@ -477,7 +525,7 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
     final result = await Navigator.of(context, rootNavigator: true).push(route);
-    // Manté vius els notificadors fins que s'ha desmuntat la ruta de sortida.
+    // Keeps the notifiers alive until the exit route has been unmounted.
     await route.completed;
     return result;
   }
@@ -494,8 +542,7 @@ class _SearchScreenState extends State<SearchScreen> {
       _locationsLoaded = true;
     } catch (_) {
       if (!mounted) return;
-      _locationsError =
-          'No s’han pogut carregar les comarques i els municipis.';
+      _locationsError = 'i18n.searchLocationsError';
     }
     if (!mounted) return;
     _loadingLocations = false;
@@ -527,7 +574,8 @@ class _SearchScreenState extends State<SearchScreen> {
       TextEditingController controller,
       List<String> options,
     ) {
-      // Conserva un filtre guardat encara que ja no surti al catàleg.
+      final isComarca = identical(controller, _comarcaController);
+      // Keeps a saved filter even if it no longer appears in the catalog.
       final selected = controller.text;
       final availableOptions = [
         if (selected.isNotEmpty && !options.contains(selected)) selected,
@@ -563,7 +611,9 @@ class _SearchScreenState extends State<SearchScreen> {
           DropdownMenuItem(
             value: '',
             child: Text(
-              label == 'Comarca' ? 'Totes les comarques' : 'Tots els municipis',
+              isComarca
+                  ? AppLocalizations.of(context).searchAllCounties
+                  : AppLocalizations.of(context).searchAllMunicipalities,
             ),
           ),
           ...availableOptions.map(
@@ -575,7 +625,7 @@ class _SearchScreenState extends State<SearchScreen> {
             : (value) {
                 setModalState(() {
                   controller.text = value ?? '';
-                  if (label == 'Comarca') _municipalityController.clear();
+                  if (isComarca) _municipalityController.clear();
                 });
                 _updateFilterPreview();
               },
@@ -585,13 +635,21 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        selector('Comarca', _comarcaController, comarques),
+        selector(
+          AppLocalizations.of(context).searchCounty,
+          _comarcaController,
+          comarques,
+        ),
         const SizedBox(height: 16),
-        selector('Municipi', _municipalityController, municipis),
+        selector(
+          AppLocalizations.of(context).searchMunicipality,
+          _municipalityController,
+          municipis,
+        ),
         if (_locationsLoaded && _locations.isEmpty)
-          const Text(
-            'No hi ha localitats disponibles.',
-            style: TextStyle(color: CaliuColors.maroonDeep),
+          Text(
+            AppLocalizations.of(context).searchNoLocations,
+            style: const TextStyle(color: CaliuColors.maroonDeep),
           ),
         if (_loadingLocations)
           const Padding(
@@ -600,12 +658,12 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         if (_locationsError != null) ...[
           Text(
-            _locationsError!,
+            localizeMessage(AppLocalizations.of(context), _locationsError!),
             style: const TextStyle(color: CaliuColors.red),
           ),
           TextButton(
             onPressed: _loadLocations,
-            child: const Text('Tornar a carregar localitats'),
+            child: Text(AppLocalizations.of(context).searchReloadLocations),
           ),
         ],
       ],
@@ -639,31 +697,49 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'PREU',
-          style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
+        Text(
+          AppLocalizations.of(context).searchPrice,
+          style: const TextStyle(
+            color: CaliuColors.red,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            option('Tots', null),
-            option('Gratuïts', EventPriceFilter.free),
-            option('De pagament', EventPriceFilter.paid),
+            option(AppLocalizations.of(context).searchAnyPrice, null),
+            option(
+              AppLocalizations.of(context).searchFree,
+              EventPriceFilter.free,
+            ),
+            option(
+              AppLocalizations.of(context).searchPaid,
+              EventPriceFilter.paid,
+            ),
           ],
         ),
       ],
     );
   }
 
+  String _dateFilterLabel(DateRangeFilter filter) => switch (filter) {
+    DateRangeFilter.today => AppLocalizations.of(context).searchToday,
+    DateRangeFilter.tomorrow => AppLocalizations.of(context).searchTomorrow,
+    DateRangeFilter.weekend => AppLocalizations.of(context).searchWeekend,
+  };
+
   Widget _buildFilterDates(StateSetter setModalState) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'DATA I HORA',
-          style: TextStyle(color: CaliuColors.red, fontWeight: FontWeight.w700),
+        Text(
+          AppLocalizations.of(context).searchDateTime,
+          style: const TextStyle(
+            color: CaliuColors.red,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 12),
         LayoutBuilder(
@@ -697,7 +773,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              filter.label,
+                              _dateFilterLabel(filter),
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: selected
@@ -725,10 +801,10 @@ class _SearchScreenState extends State<SearchScreen> {
     EventCountPreview preview,
   ) {
     final count = preview.loading
-        ? 'Comptant…'
+        ? AppLocalizations.of(context).searchCounting
         : preview.error != null
-        ? 'No disponible'
-        : '${preview.total} ${preview.total == 1 ? 'esdeveniment' : 'esdeveniments'}';
+        ? AppLocalizations.of(context).searchUnavailable
+        : AppLocalizations.of(context).searchEventCount(preview.total ?? 0);
     return SizedBox(
       width: double.infinity,
       height: 56,
@@ -745,7 +821,11 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Aplicar filtres', maxLines: 1, softWrap: false),
+              Text(
+                AppLocalizations.of(context).searchApply,
+                maxLines: 1,
+                softWrap: false,
+              ),
               const SizedBox(width: 20),
               Text(
                 count,
@@ -763,17 +843,19 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildRadiusFilter(StateSetter setModalState) {
-    String distance(double km) => '${km.toStringAsFixed(0)} km';
+    String distance(double km) =>
+        AppLocalizations.of(context)
+            .eventKilometers(localizedNumber(km, AppLocalizations.of(context)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(height: 32),
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'RADI DE DISTÀNCIA',
-                style: TextStyle(
+                AppLocalizations.of(context).searchRadius,
+                style: const TextStyle(
                   color: CaliuColors.red,
                   fontWeight: FontWeight.w700,
                 ),
@@ -807,15 +889,16 @@ class _SearchScreenState extends State<SearchScreen> {
                 : (value) => _filterRadius.apply(value.roundToDouble()),
           ),
         ),
-        if (_filterRadius.locating) const Text('Obtenint ubicació…'),
+        if (_filterRadius.locating)
+          Text(AppLocalizations.of(context).searchLocating),
         if (_filterRadius.radiusKm != null || _filterRadius.locating)
           TextButton(
             onPressed: _filterRadius.clear,
-            child: const Text('Treure radi'),
+            child: Text(AppLocalizations.of(context).searchRemoveRadius),
           ),
         if (_filterRadius.error != null)
           Text(
-            _filterRadius.error!,
+            localizeMessage(AppLocalizations.of(context), _filterRadius.error!),
             style: const TextStyle(color: CaliuColors.red),
           ),
         const Divider(height: 32),
@@ -841,7 +924,7 @@ class _SearchScreenState extends State<SearchScreen> {
           return Padding(
             padding: const EdgeInsets.only(right: 8),
             child: ChoiceChip(
-              label: Text(filter.label),
+              label: Text(_dateFilterLabel(filter)),
               selected: selected,
               onSelected: _loading ? null : (_) => _selectDateFilter(filter),
               selectedColor: CaliuColors.red,
@@ -875,8 +958,7 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildSearchBar({bool home = false}) {
     final activeFilters =
         _selectedCategories.length +
         (_comarcaController.text.trim().isEmpty ? 0 : 1) +
@@ -884,45 +966,162 @@ class _SearchScreenState extends State<SearchScreen> {
         (_radius.radiusKm == null ? 0 : 1) +
         (_radius.price == null ? 0 : 1);
 
-    return Scaffold(
-      backgroundColor: CaliuColors.beige,
-      appBar: AppBar(
-        backgroundColor: CaliuColors.maroon,
-        foregroundColor: Colors.white,
-        title: const Text('Cerca'),
+    return SearchBar(
+      controller: _searchController,
+      hintText: home
+          ? AppLocalizations.of(context).homeSearchHint
+          : AppLocalizations.of(context).searchHint,
+      backgroundColor: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.backgroundColor)
+          : null,
+      elevation: home ? const WidgetStatePropertyAll(0) : null,
+      shape: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.shape)
+          : null,
+      side: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.borderSide)
+          : null,
+      textStyle: home
+          ? const WidgetStatePropertyAll(CaliuSearchFieldStyle.textStyle)
+          : null,
+      hintStyle: home
+          ? WidgetStatePropertyAll(CaliuSearchFieldStyle.hintStyle)
+          : null,
+      leading: home ? CaliuSearchFieldStyle.leading : const Icon(Icons.search),
+      trailing: [
+        if (_searchController.text.isNotEmpty)
+          IconButton(
+            color: home ? CaliuSearchFieldStyle.foregroundColor : null,
+            tooltip: home ? AppLocalizations.of(context).homeClearSearch : null,
+            icon: const Icon(Icons.clear),
+            onPressed: () {
+              _searchController.clear();
+              setState(() {});
+              _runSearch();
+            },
+          ),
+        IconButton(
+          color: home ? CaliuSearchFieldStyle.foregroundColor : null,
+          tooltip: AppLocalizations.of(context).searchFilters,
+          onPressed: _openFilters,
+          icon: Badge(
+            isLabelVisible: activeFilters > 0,
+            label: Text(
+              localizedNumber(activeFilters, AppLocalizations.of(context)),
+            ),
+            child: const Icon(Icons.tune),
+          ),
+        ),
+      ],
+      onChanged: (_) => setState(() {}),
+      onSubmitted: (_) => _runSearch(),
+    );
+  }
+
+  PreferredSizeWidget _buildHomeAppBar() {
+    final strings = AppLocalizations.of(context);
+    // AppBar puts the SafeArea inside the background, which also covers the
+    // status bar.
+    return AppBar(
+      backgroundColor: CaliuColors.maroonDeep,
+      foregroundColor: CaliuColors.beige,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
       ),
-      body: Column(
+      automaticallyImplyLeading: false,
+      toolbarHeight: 80,
+      titleSpacing: 20,
+      title: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: SearchBar(
-              controller: _searchController,
-              hintText: 'Cerca esdeveniments, llocs…',
-              leading: const Icon(Icons.search),
-              trailing: [
-                if (_searchController.text.isNotEmpty)
-                  IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() {});
-                      _runSearch();
-                    },
-                  ),
-                IconButton(
-                  tooltip: 'Filtres',
-                  onPressed: _openFilters,
-                  icon: Badge(
-                    isLabelVisible: activeFilters > 0,
-                    label: Text('$activeFilters'),
-                    child: const Icon(Icons.tune),
-                  ),
-                ),
-              ],
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (_) => _runSearch(),
+          Image.asset(
+            'assets/logo-mark.png',
+            width: 28,
+            height: 40,
+            excludeFromSemantics: true,
+          ),
+          const SizedBox(width: 14),
+          Flexible(
+            child: Text(
+              strings.appTitle,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
             ),
           ),
+        ],
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 20),
+          child: ListenableBuilder(
+            listenable: _avatar,
+            builder: (context, _) {
+              final bytes = _avatar.bytes;
+              return IconButton(
+                key: const ValueKey('home-profile-button'),
+                tooltip: strings.homeOpenProfile,
+                onPressed: widget.onOpenProfile,
+                style: IconButton.styleFrom(
+                  fixedSize: const Size(48, 48),
+                  padding: bytes != null ? const EdgeInsets.all(2) : null,
+                  backgroundColor: CaliuColors.red,
+                  foregroundColor: CaliuColors.amber,
+                  side: const BorderSide(color: CaliuColors.redSoft, width: 2),
+                  shape: const CircleBorder(),
+                ),
+                icon: bytes != null
+                    ? ClipOval(
+                        child: Image.memory(
+                          bytes,
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : const Icon(Icons.person_outline),
+              );
+            },
+          ),
+        ),
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(80),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: _buildSearchBar(home: true),
+            ),
+            const SizedBox(
+              height: 4,
+              width: double.infinity,
+              child: ColoredBox(color: CaliuColors.red),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: CaliuColors.beige,
+      appBar: widget.homeHeader != null
+          ? _buildHomeAppBar()
+          : AppBar(
+              backgroundColor: CaliuColors.maroon,
+              foregroundColor: Colors.white,
+              title: Text(AppLocalizations.of(context).searchTitle),
+            ),
+      body: Column(
+        children: [
+          if (widget.homeHeader == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: _buildSearchBar(),
+            ),
           _buildDateChips(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -931,9 +1130,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 Expanded(
                   child: Text(
                     _loading
-                        ? 'Cercant…'
+                        ? AppLocalizations.of(context).searchSearching
                         : _searched
-                        ? '$_total esdeveniments'
+                        ? AppLocalizations.of(context).searchEventCount(_total)
                         : '',
                     style: const TextStyle(
                       color: CaliuColors.textMuted,
@@ -943,7 +1142,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 TextButton(
                   onPressed: _loading || _radius.locating ? null : _runSearch,
-                  child: const Text('Cercar'),
+                  child: Text(AppLocalizations.of(context).searchSubmit),
                 ),
               ],
             ),
@@ -956,10 +1155,10 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  /// Inici: la capçalera (recomanacions) i els resultats fan scroll junts,
-  /// perquè el carrusel no robi espai fix a la llista. Amb una cerca aplicada
-  /// la capçalera s'amaga, però es manté muntada per no perdre'n l'estat ni
-  /// tornar-la a carregar en esborrar la cerca.
+  /// Home: the header (recommendations) and the results scroll together,
+  /// so the carousel does not take fixed space from the list. With a search
+  /// applied the header is hidden, but it stays mounted so as not to lose its
+  /// state or reload it when clearing the search.
   Widget _buildHomeBody() {
     return CustomScrollView(
       key: const ValueKey('search-home-body'),
@@ -982,7 +1181,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           )
         else
-          // Carregant, error o sense resultats: el mateix missatge de sempre.
+          // Loading, error or no results: the same message as always.
           SliverFillRemaining(hasScrollBody: false, child: _buildBody()),
       ],
     );
@@ -991,7 +1190,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _resultTile(Event event) {
     return EventListTile(
       event: event,
-      subtitle: eventListSubtitle(event),
+      subtitle: eventListSubtitle(event, strings: AppLocalizations.of(context)),
       onTap: () => _openDetail(event),
       trailing: FavoriteButton(event: event, controller: widget.favorites),
     );
@@ -1011,12 +1210,15 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(_error!, textAlign: TextAlign.center),
+              Text(
+                localizeMessage(AppLocalizations.of(context), _error!),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: _runSearch,
                 style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-                child: const Text('Tornar a provar'),
+                child: Text(AppLocalizations.of(context).searchRetry),
               ),
             ],
           ),
@@ -1025,10 +1227,10 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
     if (_results.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'Cap esdeveniment amb aquests criteris',
-          style: TextStyle(color: CaliuColors.textMuted),
+          AppLocalizations.of(context).searchEmpty,
+          style: const TextStyle(color: CaliuColors.textMuted),
         ),
       );
     }

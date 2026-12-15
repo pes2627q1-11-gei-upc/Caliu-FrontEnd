@@ -1,10 +1,34 @@
-import 'dart:convert';
+import 'package:caliu/l10n/message_code.dart';
+import 'package:caliu/l10n/resolve_app_locale.dart';
 
+import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import 'event.dart';
 import 'event_query.dart';
+import 'locale_controller.dart';
+
+/// Languages accepted by `?lang=` in GET /events and GET /events/{id}.
+const List<Locale> eventsApiLocales = <Locale>[
+  Locale('ca'),
+  Locale('es'),
+  Locale('en'),
+];
+
+/// Short code `ca|es|en` from the app locale (or the device's).
+///
+/// Same criterion as [MaterialApp.localeResolutionCallback] in `main.dart`.
+String defaultEventsLanguageCode() {
+  final forced = LocaleController.shared.locale;
+  return resolveAppLocale(
+    forced ?? PlatformDispatcher.instance.locale,
+    eventsApiLocales,
+  ).languageCode;
+}
 
 class EventsApiException implements Exception {
   EventsApiException(this.message);
@@ -51,19 +75,30 @@ class EventLocation {
 }
 
 class EventsApi {
-  EventsApi({http.Client? client, String? baseUrl})
-    : _client = client ?? http.Client(),
-      _baseUrl = baseUrl ?? apiBaseUrl;
+  EventsApi({
+    http.Client? client,
+    String? baseUrl,
+    String Function()? languageCode,
+  }) : _client = client ?? http.Client(),
+       _baseUrl = baseUrl ?? apiBaseUrl,
+       _languageCode = languageCode ?? defaultEventsLanguageCode;
 
   final http.Client _client;
   final String _baseUrl;
+  final String Function() _languageCode;
 
   String get baseUrl => _baseUrl;
+
+  /// Always a short code `ca`, `es` or `en` (never `es-ES`).
+  String get languageCode {
+    final raw = _languageCode().split(RegExp('[-_]')).first;
+    return resolveAppLocale(Locale(raw), eventsApiLocales).languageCode;
+  }
 
   Future<List<EventLocation>> fetchLocations() async {
     final decoded = await _getJson(Uri.parse('$_baseUrl/events/locations'));
     if (decoded is! Map<String, dynamic> || decoded['locations'] is! List) {
-      throw EventsApiException('Resposta inesperada del catàleg de localitats');
+      throw EventsApiException('i18n.eventsLocationsFormatError');
     }
     return (decoded['locations'] as List)
         .whereType<Map<String, dynamic>>()
@@ -77,46 +112,70 @@ class EventsApi {
         .toList();
   }
 
-  /// GET /health — útil per veure si el mòbil arriba a l’API.
-  Future<ApiHealth> fetchHealth() async {
-    final uri = Uri.parse('$_baseUrl/health');
+  /// URL the API uses to check the chatbot.
+  String get chatbotHealthUrl => '$_baseUrl/health/chatbot';
+
+  /// GET /health — useful to see whether the phone reaches the API.
+  Future<ApiHealth> fetchHealth() => _fetchHealthAt(
+    Uri.parse('$_baseUrl/health'),
+    baseUrl: _baseUrl,
+    timeout: const Duration(seconds: 8),
+  );
+
+  /// GET /health/chatbot — the API checks the Python service and returns its
+  /// status. The app never talks directly to Python.
+  ///
+  /// The timeout is longer because on Render the Python service may be
+  /// asleep and take a while to wake up.
+  Future<ApiHealth> fetchChatbotHealth() => _fetchHealthAt(
+    Uri.parse(chatbotHealthUrl),
+    baseUrl: chatbotHealthUrl,
+    timeout: const Duration(seconds: 30),
+  );
+
+  Future<ApiHealth> _fetchHealthAt(
+    Uri uri, {
+    required String baseUrl,
+    required Duration timeout,
+  }) async {
     try {
-      final response = await _client
-          .get(uri)
-          .timeout(const Duration(seconds: 8));
+      final response = await _client.get(uri).timeout(timeout);
       if (response.statusCode != 200) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
-          error: 'HTTP ${response.statusCode}',
+          baseUrl: baseUrl,
+          error: localMessageCode('eventsHttpStatus', {
+            'status': response.statusCode,
+          }),
         );
       }
       final decoded = jsonDecode(response.body);
       if (decoded is! Map<String, dynamic>) {
         return ApiHealth(
           ok: false,
-          baseUrl: _baseUrl,
-          error: 'Resposta inesperada',
+          baseUrl: baseUrl,
+          error: 'i18n.eventsUnexpectedResponse',
         );
       }
       return ApiHealth(
         ok: true,
-        baseUrl: _baseUrl,
+        baseUrl: baseUrl,
         status: decoded['status']?.toString(),
         service: decoded['service']?.toString(),
       );
     } on Exception catch (e) {
-      return ApiHealth(ok: false, baseUrl: _baseUrl, error: e.toString());
+      return ApiHealth(ok: false, baseUrl: baseUrl, error: e.toString());
     }
   }
 
   Future<EventPageResult> fetchEvents(EventQuery query) async {
-    final uri = Uri.parse('$_baseUrl/events')
-        .replace(queryParameters: query.toQueryParameters());
+    final params = Map<String, String>.from(query.toQueryParameters());
+    params['lang'] = languageCode;
+    final uri = Uri.parse('$_baseUrl/events').replace(queryParameters: params);
 
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events');
+      throw EventsApiException('i18n.eventsListFormatError');
     }
 
     final items = decoded['items'];
@@ -156,10 +215,13 @@ class EventsApi {
   }
 
   Future<Event> fetchById(String id) async {
-    final uri = Uri.parse('$_baseUrl/events/$id');
+    final uri = Uri.parse('$_baseUrl/events/$id')
+        .replace(queryParameters: {'lang': languageCode});
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events/$id');
+      throw EventsApiException(
+        localMessageCode('eventsDetailFormatError', {'id': id}),
+      );
     }
     return Event.fromJson(decoded);
   }
@@ -168,7 +230,7 @@ class EventsApi {
     final uri = Uri.parse('$_baseUrl/events/categories');
     final decoded = await _getJson(uri);
     if (decoded is! Map<String, dynamic>) {
-      throw EventsApiException('Resposta inesperada de /events/categories');
+      throw EventsApiException('i18n.eventsCategoriesFormatError');
     }
     final categories = decoded['categories'];
     if (categories is! List) return const [];
@@ -180,11 +242,16 @@ class EventsApi {
     try {
       response = await _client.get(uri).timeout(const Duration(seconds: 15));
     } on Exception catch (e) {
-      throw EventsApiException('No s\'ha pogut connectar a $_baseUrl ($e)');
+      throw EventsApiException(
+        localMessageCode('eventsConnectionError', {
+          'url': _baseUrl,
+          'detail': e.toString(),
+        }),
+      );
     }
 
     if (response.statusCode == 404) {
-      throw EventsApiException('Esdeveniment no trobat');
+      throw EventsApiException('i18n.eventsNotFound');
     }
 
     if (response.statusCode != 200) {
@@ -197,7 +264,12 @@ class EventsApi {
       } on FormatException {
         // ignore
       }
-      throw EventsApiException('API ${response.statusCode}: $detail');
+      throw EventsApiException(
+        localMessageCode('eventsApiError', {
+          'status': response.statusCode,
+          'detail': detail,
+        }),
+      );
     }
 
     return jsonDecode(response.body);

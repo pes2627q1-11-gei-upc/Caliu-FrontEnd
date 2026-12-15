@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/event.dart';
@@ -7,7 +9,7 @@ import 'package:caliu/widgets/favorite_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Servei controlable: cada petició queda pendent fins que el test la resol.
+/// Controllable service: each request stays pending until the test resolves it.
 class _ControlledApi implements FavoritesApi {
   final List<Completer<void>> calls = [];
   final List<String> log = [];
@@ -40,7 +42,7 @@ const _other = Event(id: 'evt-2', title: 'Fira del Llibre');
 Widget _app(
   FavoritesController controller, {
   List<Event> events = const [_event],
-}) => MaterialApp(
+}) => LocalizedTestApp(
   home: Scaffold(
     body: Column(
       children: [
@@ -163,7 +165,7 @@ void main() {
       final api = _ControlledApi();
       final controller = FavoritesController(api);
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: Column(
               children: [

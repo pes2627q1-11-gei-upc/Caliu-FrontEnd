@@ -1,7 +1,7 @@
 import 'package:caliu/data/auth_session.dart';
 import 'package:http/http.dart' as http;
 
-/// Sessió en memòria per als tests del xat.
+/// In-memory session for the chat tests.
 class MemorySession implements AuthSessionStore {
   MemorySession([this.token]);
 
@@ -26,9 +26,10 @@ const eventJson = {
   'startDate': '2026-11-21T18:00:00.000Z',
 };
 
-/// En obrir el xat es recupera l'última conversa (`GET /chat/sessions`,
-/// tasca #164). Aquest embolcall hi respon amb un historial buit i passa la
-/// resta de peticions a [handler], per als tests que només proven missatges.
+/// When opening the chat the last conversation is recovered (`GET
+/// /chat/sessions`, task #164). This wrapper answers it with an empty history
+/// and passes the other requests to [handler], for the tests that only test
+/// messages.
 Future<http.Response> Function(http.Request) withoutHistory(
   Future<http.Response> Function(http.Request) handler,
 ) => (request) {

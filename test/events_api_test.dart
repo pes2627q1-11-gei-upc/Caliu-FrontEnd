@@ -1,8 +1,12 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/event_query.dart';
 import 'package:caliu/data/events_api.dart';
+import 'package:caliu/l10n/resolve_app_locale.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -94,7 +98,7 @@ void main() {
         api.fetchEvents(const EventQuery()),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'API 500: fallada interna',
           ),
@@ -106,13 +110,13 @@ void main() {
       final client = MockClient((_) async => http.Response('{}', 404));
       final api = EventsApi(client: client, baseUrl: _baseUrl);
 
-      // Comportament real: el 404 de _getJson sempre diu
-      // "Esdeveniment no trobat", també a GET /events.
+      // Real behavior: the 404 of _getJson always says
+      // "Esdeveniment no trobat", also in GET /events.
       await expectLater(
         api.fetchEvents(const EventQuery()),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'Esdeveniment no trobat',
           ),
@@ -124,7 +128,7 @@ void main() {
       final client = MockClient((_) async => http.Response('no-és-json{', 200));
       final api = EventsApi(client: client, baseUrl: _baseUrl);
 
-      // jsonDecode després del 200 no es captura a _getJson.
+      // jsonDecode after the 200 is not caught in _getJson.
       await expectLater(
         api.fetchEvents(const EventQuery()),
         throwsA(isA<FormatException>()),
@@ -166,7 +170,7 @@ void main() {
         expect(seen.queryParameters['limit'], '10');
         expect(seen.queryParameters['from'], from.toUtc().toIso8601String());
         expect(seen.queryParameters['to'], to.toUtc().toIso8601String());
-        // Sense price al query: no ha d'aparèixer a la URL.
+        // Without price in the query: it must not appear in the URL.
         expect(seen.queryParameters.containsKey('price'), isFalse);
       },
     );
@@ -227,7 +231,7 @@ void main() {
         api.fetchById('inexistent'),
         throwsA(
           isA<EventsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             'Esdeveniment no trobat',
           ),
@@ -254,12 +258,84 @@ void main() {
 
       expect(items, hasLength(1));
       expect(items.single.id, 'evt-1');
-      // Documenta el path real: avui va a /events (no a /events/nearby).
+      // Documents the real path: today it goes to /events (not to
+      // /events/nearby).
       expect(seen.path, '/events');
       expect(seen.queryParameters['lat'], '41.39');
       expect(seen.queryParameters['lng'], '2.17');
       expect(seen.queryParameters['radiusKm'], '8.0');
       expect(seen.queryParameters['limit'], '25');
+    });
+  });
+
+  group('EventsApi lang (#378)', () {
+    test('fetchEvents i fetchById envien lang=ca|es|en', () async {
+      for (final code in ['ca', 'es', 'en']) {
+        late Uri listUri;
+        late Uri detailUri;
+        final client = MockClient((request) async {
+          if (request.url.path == '/events') {
+            listUri = request.url;
+            return http.Response(_pageBody(), 200);
+          }
+          detailUri = request.url;
+          return http.Response(jsonEncode(_eventJson(id: 'evt-1')), 200);
+        });
+        final api = EventsApi(
+          client: client,
+          baseUrl: _baseUrl,
+          languageCode: () => code,
+        );
+
+        await api.fetchEvents(const EventQuery());
+        await api.fetchById('evt-1');
+
+        expect(listUri.queryParameters['lang'], code);
+        expect(detailUri.queryParameters['lang'], code);
+        expect(listUri.queryParameters['lang'], isNot(contains('-')));
+        expect(detailUri.queryParameters['lang'], isNot(contains('-')));
+      }
+    });
+
+    test('mode sistema: resol com resolveAppLocale, mai es-ES', () async {
+      late Uri seen;
+      final client = MockClient((request) async {
+        seen = request.url;
+        return http.Response(_pageBody(), 200);
+      });
+      final expected = resolveAppLocale(
+        PlatformDispatcher.instance.locale,
+        eventsApiLocales,
+      ).languageCode;
+      final api = EventsApi(
+        client: client,
+        baseUrl: _baseUrl,
+        languageCode: defaultEventsLanguageCode,
+      );
+
+      await api.fetchEvents(const EventQuery());
+
+      expect(seen.queryParameters['lang'], expected);
+      expect(['ca', 'es', 'en'], contains(seen.queryParameters['lang']));
+      expect(seen.queryParameters['lang'], isNot('es-ES'));
+    });
+
+    test('normalitza un codi amb regió a ca|es|en', () async {
+      late Uri seen;
+      final client = MockClient((request) async {
+        seen = request.url;
+        return http.Response(jsonEncode(_eventJson()), 200);
+      });
+      final api = EventsApi(
+        client: client,
+        baseUrl: _baseUrl,
+        languageCode: () => 'es-ES',
+      );
+
+      await api.fetchById('evt-1');
+
+      expect(seen.queryParameters['lang'], 'es');
+      expect(seen.queryParameters['lang'], isNot('es-ES'));
     });
   });
 }

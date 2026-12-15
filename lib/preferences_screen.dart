@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_api.dart';
@@ -17,11 +21,11 @@ class PreferencesScreen extends StatefulWidget {
   final String token;
   final VoidCallback? onSessionExpired;
 
-  /// On es publica el radi desat perquè el mapa i la cerca el facin servir
-  /// (tasca #125). Per defecte, [PreferredRadius.shared].
+  /// Where the saved radius is published so the map and the search use it
+  /// (task #125). By default, [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Límits del slider de radi: els mateixos que el filtre de la cerca.
+  /// Radius slider limits: the same as the search filter.
   static const minRadiusKm = 1.0;
   static const maxRadiusKm = 50.0;
   static const defaultRadiusKm = 10.0;
@@ -34,7 +38,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   List<String>? _categories;
   Set<String> _selected = {};
 
-  /// Radi d'activitat (tasca #124). Si està desactivat, es desa `null`.
+  /// Activity radius (task #124). If it is disabled, `null` is saved.
   bool _radiusEnabled = false;
   double _radiusKm = PreferencesScreen.defaultRadiusKm;
   String? _errorMessage;
@@ -90,7 +94,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     } on Exception {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'No s’han pogut carregar les categories o preferències. Torna-ho a provar.';
+        _errorMessage = 'i18n.preferencesLoadError';
         _loading = false;
       });
     }
@@ -128,8 +132,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _errorMessage =
-            'No s’han pogut desar les preferències. Torna-ho a provar.';
+        _errorMessage = 'i18n.preferencesSaveError';
       });
     }
   }
@@ -141,7 +144,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Preferències culturals'),
+        title: Text(AppLocalizations.of(context).preferencesTitle),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -167,7 +170,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             OutlinedButton.icon(
               onPressed: _load,
               icon: const Icon(Icons.refresh),
-              label: const Text('Torna-ho a provar'),
+              label: Text(AppLocalizations.of(context).preferencesRetry),
             ),
           ],
         ),
@@ -175,8 +178,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     );
   }
 
-  /// Radi d'activitat (H.U #9, tasca #124): s'aplica per defecte al mapa i a
-  /// la cerca, al voltant de la ubicació de l'usuari.
+  /// Activity radius (H.U #9, task #124): applied by default to the map and to
+  /// the search, around the user's location.
   Widget _radiusSection() {
     return Column(
       key: const ValueKey('preferences-radius'),
@@ -191,7 +194,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               ? null
               : (value) => setState(() => _radiusEnabled = value),
           title: Text(
-            'Radi d’activitat',
+            AppLocalizations.of(context).preferencesRadius,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w600,
@@ -199,9 +202,10 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
           ),
           subtitle: Text(
             _radiusEnabled
-                ? 'El mapa i la cerca mostraran els esdeveniments a menys de '
-                      '${_radiusKm.toStringAsFixed(0)} km de la teva ubicació.'
-                : 'Sense límit de distància.',
+                ? AppLocalizations.of(context).preferencesRadiusDescription(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  )
+                : AppLocalizations.of(context).preferencesNoDistanceLimit,
           ),
         ),
         if (_radiusEnabled)
@@ -214,7 +218,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   max: PreferencesScreen.maxRadiusKm,
                   divisions: 49,
                   value: _radiusKm,
-                  label: '${_radiusKm.toStringAsFixed(0)} km',
+                  label: AppLocalizations.of(context).eventKilometers(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  ),
                   activeColor: CaliuColors.maroon,
                   onChanged: _saving
                       ? null
@@ -225,7 +231,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               SizedBox(
                 width: 56,
                 child: Text(
-                  '${_radiusKm.toStringAsFixed(0)} km',
+                  AppLocalizations.of(context).eventKilometers(
+                    localizedNumber(_radiusKm, AppLocalizations.of(context)),
+                  ),
                   textAlign: TextAlign.end,
                   style: const TextStyle(
                     color: CaliuColors.maroon,
@@ -249,10 +257,10 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               padding: const EdgeInsets.all(20),
               children: [
                 if (categories.isEmpty)
-                  const Text('Ara mateix no hi ha categories disponibles.')
+                  Text(AppLocalizations.of(context).preferencesNoCategories)
                 else ...[
                   Text(
-                    'Tria les categories que t’interessen',
+                    AppLocalizations.of(context).preferencesChooseCategories,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: CaliuColors.maroon,
                       fontWeight: FontWeight.w600,
@@ -265,7 +273,12 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     children: categories
                         .map(
                           (category) => FilterChip(
-                            label: Text(category),
+                            label: Text(
+                              eventLabel(
+                                category,
+                                AppLocalizations.of(context),
+                              ),
+                            ),
                             selected: _selected.contains(category),
                             onSelected: _saving
                                 ? null
@@ -297,7 +310,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
-                message,
+                localizeMessage(AppLocalizations.of(context), message),
                 style: const TextStyle(color: CaliuColors.red),
               ),
             ),
@@ -320,7 +333,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : const Text('Desa preferències'),
+                    : Text(AppLocalizations.of(context).preferencesSave),
               ),
             ),
           ),

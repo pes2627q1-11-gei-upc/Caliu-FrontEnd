@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -6,7 +8,6 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/avatar_api.dart';
 import 'package:caliu/data/avatar_controller.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/profile_screen.dart';
 import 'package:caliu/square_crop_screen.dart';
@@ -17,7 +18,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker/image_picker.dart';
 
-/// PNG vàlid d'1x1 píxel.
+import 'support/favorites_mocks.dart';
+
+/// Valid 1x1 pixel PNG.
 final _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
 );
@@ -45,18 +48,19 @@ class _FailingApi implements AvatarApi {
 MockAvatarApi _api({Uint8List? initial}) =>
     MockAvatarApi(initial: initial, latency: Duration.zero);
 
-Widget _app(AvatarController controller, {AvatarPicker? picker}) => MaterialApp(
-  home: Scaffold(
-    body: Center(
-      child: ProfileAvatar(
-        username: 'Nuria_42',
-        controller: controller,
-        picker: picker,
-        radius: 30,
+Widget _app(AvatarController controller, {AvatarPicker? picker}) =>
+    LocalizedTestApp(
+      home: Scaffold(
+        body: Center(
+          child: ProfileAvatar(
+            username: 'Nuria_42',
+            controller: controller,
+            picker: picker,
+            radius: 30,
+          ),
+        ),
       ),
-    ),
-  ),
-);
+    );
 
 Future<void> _chooseGallery(WidgetTester tester) async {
   await tester.tap(find.byType(ProfileAvatar));
@@ -65,7 +69,7 @@ Future<void> _chooseGallery(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Sessió en memòria per simular el canvi de compte.
+/// In-memory session to simulate the account change.
 class _MemorySession implements AuthSessionStore {
   _MemorySession(this.token);
 
@@ -81,7 +85,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Cada compte (token) té la seva foto, com faria el backend.
+/// Each account (token) has its own photo, as the backend would.
 class _PerAccountAvatarApi implements AvatarApi {
   _PerAccountAvatarApi(this.session, this.photos);
 
@@ -129,7 +133,7 @@ void main() {
     }) async {
       final session = _MemorySession('token-a');
       final avatar = AvatarController(_PerAccountAvatarApi(session, photos));
-      await avatar.load(); // com fa main() en obrir l'app
+      await avatar.load(); // as main() does when opening the app
       final authApi = AuthApi(
         client: MockClient((request) async {
           if (request.url.path == '/users/me') {
@@ -154,7 +158,7 @@ void main() {
         baseUrl: 'http://localhost:3000',
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ProfileScreen(
             authApi: authApi,
             authSession: session,
@@ -418,7 +422,7 @@ void main() {
       );
       await _chooseGallery(tester);
 
-      // Capturar la imatge retallada necessita el motor real.
+      // Capturing the cropped image needs the real engine.
       await tester.runAsync(() async {
         await tester.tap(find.text('Fet'));
         for (var i = 0; i < 20 && controller.bytes == null; i++) {

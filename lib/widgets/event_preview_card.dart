@@ -1,13 +1,17 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
 import '../data/event_when.dart';
 import '../theme/caliu_colors.dart';
 
-/// Previsualització ràpida d'un esdeveniment en tocar un marcador del mapa (H.U #44).
+/// Quick preview of an event when tapping a map marker (H.U #44).
 ///
-/// Mostra imatge, categoria, títol, data i lloc. Tocar la targeta o el botó de la
-/// fletxa obre la fitxa (`onOpen`). Lliscar avall la nansa la tanca (`onClose`).
+/// It shows image, category, title, date and place. Tapping the card or the
+/// arrow button opens the detail (`onOpen`). Swiping the handle down closes it
+/// (`onClose`).
 class EventPreviewCard extends StatelessWidget {
   const EventPreviewCard({
     super.key,
@@ -21,7 +25,7 @@ class EventPreviewCard extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback? onClose;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   static const handleKey = Key('event-preview-handle');
@@ -32,7 +36,7 @@ class EventPreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = event.categories.isNotEmpty
-        ? event.categories.first
+        ? eventLabel(event.categories.first, AppLocalizations.of(context))
         : null;
     final place = event.placeLine;
 
@@ -47,7 +51,7 @@ class EventPreviewCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Nansa: zona àmplia perquè sigui fàcil d'arrossegar.
+              // Handle: wide area so it is easy to drag.
               GestureDetector(
                 key: handleKey,
                 behavior: HitTestBehavior.opaque,
@@ -118,7 +122,10 @@ class EventPreviewCard extends StatelessWidget {
                                   ),
                                 ),
                               Text(
-                                event.title,
+                                localizeMessage(
+                                  AppLocalizations.of(context),
+                                  event.title,
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -130,7 +137,11 @@ class EventPreviewCard extends StatelessWidget {
                               const SizedBox(height: 6),
                               _InfoLine(
                                 icon: Icons.calendar_today_outlined,
-                                text: previewWhen(event, now ?? DateTime.now()),
+                                text: previewWhen(
+                                  event,
+                                  now ?? DateTime.now(),
+                                  strings: AppLocalizations.of(context),
+                                ),
                               ),
                               if (place.isNotEmpty) ...[
                                 const SizedBox(height: 2),
@@ -145,7 +156,8 @@ class EventPreviewCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         IconButton.filled(
                           key: openButtonKey,
-                          tooltip: 'Veure fitxa',
+                          tooltip: AppLocalizations.of(context)
+                              .eventViewDetails,
                           onPressed: onOpen,
                           style: IconButton.styleFrom(
                             backgroundColor: CaliuColors.red,

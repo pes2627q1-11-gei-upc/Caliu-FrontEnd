@@ -1,9 +1,12 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/activity_api.dart';
 import 'package:caliu/data/activity_http_api.dart';
 import 'package:caliu/data/attended_api.dart';
 import 'package:caliu/data/auth_session.dart';
+import 'package:caliu/data/events_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -76,7 +79,10 @@ void main() {
       expect(entries.map((e) => e.id), ['a1', 'a2']);
       expect(entries.first.event.title, 'Concert');
       expect(entries.first.at.toUtc(), DateTime.utc(2026, 11, 20, 19));
-      expect(requests.single.url.toString(), '$_baseUrl/users/me/activity');
+      expect(requests.single.url.path, '/users/me/activity');
+      expect(requests.single.url.queryParameters, {
+        'lang': defaultEventsLanguageCode(),
+      });
       expect(requests.single.headers['authorization'], 'Bearer jwt-prova');
     });
 
@@ -127,7 +133,7 @@ void main() {
           isA<ActivityApiException>()
               .having((e) => e.statusCode, 'statusCode', 500)
               .having(
-                (e) => e.message,
+                (e) => displayedMessage(e.message),
                 'message',
                 'No s\'ha pogut carregar l\'activitat',
               ),
@@ -155,6 +161,9 @@ void main() {
       expect(events.map((e) => e.title), ['Concert', 'Fira']);
       expect(events.last.startDate?.year, 2025);
       expect(requests.single.url.path, '/users/me/attended');
+      expect(requests.single.url.queryParameters, {
+        'lang': defaultEventsLanguageCode(),
+      });
     });
 
     test('llista buida', () async {
@@ -184,7 +193,7 @@ void main() {
         HttpAttendedApi(client).fetchAttended(),
         throwsA(
           isA<AttendedApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('No s\'ha pogut connectar'),
           ),
@@ -198,7 +207,7 @@ void main() {
         HttpAttendedApi(client).fetchAttended(),
         throwsA(
           isA<AttendedApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('format esperat'),
           ),

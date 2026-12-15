@@ -6,6 +6,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Push notifications (#272): the Firebase configuration is not in the repository.
+// Without android/app/google-services.json the app still compiles, without push.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 val localProperties = Properties().apply {
     val localPropertiesFile = rootProject.file("local.properties")
     if (localPropertiesFile.exists()) {
@@ -13,6 +19,8 @@ val localProperties = Properties().apply {
     }
 }
 val mapsApiKey: String = localProperties.getProperty("MAPS_API_KEY") ?: ""
+// Domain of the shared /s/{code} links (#346): that of the deployed API.
+val shareLinkHost: String = localProperties.getProperty("SHARE_LINK_HOST") ?: "caliu-api.onrender.com"
 
 android {
     namespace = "com.example.caliu"
@@ -38,6 +46,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        manifestPlaceholders["SHARE_LINK_HOST"] = shareLinkHost
     }
 
     buildTypes {

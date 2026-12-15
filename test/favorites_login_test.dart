@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
@@ -11,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 
@@ -29,7 +33,8 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Login fals: "Entra" desa un token i torna `true`; "Enrere" torna `false`.
+/// Fake login: "Entra" saves a token and returns `true`; "Enrere" returns
+/// `false`.
 class _FakeLogin extends StatelessWidget {
   const _FakeLogin(this.session);
 
@@ -73,7 +78,7 @@ class _Setup {
   late final MockFavoritesApi api;
   late final FavoritesController favorites;
 
-  Widget button() => MaterialApp(
+  Widget button() => LocalizedTestApp(
     home: Scaffold(
       body: Center(
         child: FavoriteButton(
@@ -211,7 +216,7 @@ void main() {
         session: setup.session,
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: FavoriteButton(
               event: _concert,
@@ -233,7 +238,7 @@ void main() {
   ) async {
     final setup = _Setup(serverFavorites: const [_concert]);
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Scaffold(
           body: FavoritesList(
             favorites: setup.favorites,
@@ -286,7 +291,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,

@@ -1,3 +1,4 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/chat_message.dart';
@@ -6,10 +7,12 @@ import '../../theme/caliu_colors.dart';
 import 'chat_event_card.dart';
 import 'chat_filters_row.dart';
 import 'chat_itinerary_card.dart';
+import 'chat_markdown.dart';
 
-/// Bombolla d'un missatge. Les respostes de l'assistent poden portar a sota
-/// els filtres interpretats (tasca #138), un itinerari (tasca #141) i
-/// targetes d'esdeveniment (tasca #134).
+/// Bubble of a message. Assistant answers are shown with
+/// Markdown format (issue #385) and may carry below the interpreted
+/// filters (task #138), an itinerary (task #141) and event
+/// cards (task #134). User messages are plain text.
 class ChatBubble extends StatelessWidget {
   const ChatBubble({
     super.key,
@@ -17,6 +20,7 @@ class ChatBubble extends StatelessWidget {
     required this.onOpenEvent,
     this.onRetry,
     this.onOpenRoute,
+    this.onOpenLink,
     this.now,
   });
 
@@ -24,12 +28,15 @@ class ChatBubble extends StatelessWidget {
   final ValueChanged<Event> onOpenEvent;
   final VoidCallback? onRetry;
 
-  /// Com obrir la ruta d'un itinerari. Per defecte, Google Maps.
+  /// How to open an itinerary route. By default, Google Maps.
   final Future<void> Function(Uri uri)? onOpenRoute;
+
+  /// How to open a link of the answer. By default, outside the app.
+  final Future<void> Function(Uri uri)? onOpenLink;
   final DateTime? now;
 
-  /// Amb itinerari, el widget ja mostra els passos: de la resposta només
-  /// es mostra la introducció (la primera línia).
+  /// With an itinerary, the widget already shows the steps: from the answer
+  /// only the introduction (the first line) is shown.
   String get _text {
     if (message.plan == null) return message.text;
     final intro = message.text.split('\n').first.trim();
@@ -55,14 +62,20 @@ class ChatBubble extends StatelessWidget {
             ? null
             : Border.all(color: CaliuColors.maroon.withValues(alpha: 0.1)),
       ),
-      child: SelectableText(
-        _text,
-        style: TextStyle(
-          color: isUser ? Colors.white : CaliuColors.maroonDeep,
-          fontSize: 15,
-          height: 1.35,
-        ),
-      ),
+      child: isUser
+          ? SelectableText(
+              _text,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                height: 1.35,
+              ),
+            )
+          : ChatMarkdown(
+              _text,
+              key: ValueKey('chat-markdown-${message.id}'),
+              onOpenLink: onOpenLink,
+            ),
     );
 
     return Padding(
@@ -82,11 +95,11 @@ class ChatBubble extends StatelessWidget {
             TextButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('No enviat · Tornar a provar'),
+              label: Text(AppLocalizations.of(context).chatNotSent),
               style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
             ),
-          // Resposta alternativa (tasca #144): l'assistent no ha pogut
-          // respondre del tot. El botó només surt a l'última resposta.
+          // Alternative answer (task #144): the assistant could not
+          // fully answer. The button only appears on the last answer.
           if (message.isFallback && !isUser)
             _FallbackNotice(
               key: ValueKey('chat-fallback-${message.id}'),
@@ -146,16 +159,16 @@ class _FallbackNotice extends StatelessWidget {
             size: 16,
             color: CaliuColors.textMuted,
           ),
-          const Text(
-            'L\'assistent no ha pogut respondre del tot.',
-            style: TextStyle(color: CaliuColors.textMuted, fontSize: 13),
+          Text(
+            AppLocalizations.of(context).chatIncompleteReply,
+            style: const TextStyle(color: CaliuColors.textMuted, fontSize: 13),
           ),
           if (onRetry != null)
             TextButton.icon(
               key: const ValueKey('chat-fallback-retry'),
               onPressed: onRetry,
               icon: const Icon(Icons.refresh, size: 16),
-              label: const Text('Tornar a provar'),
+              label: Text(AppLocalizations.of(context).chatRetry),
               style: TextButton.styleFrom(foregroundColor: CaliuColors.red),
             ),
         ],

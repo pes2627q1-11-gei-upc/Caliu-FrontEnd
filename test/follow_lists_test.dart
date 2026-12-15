@@ -1,7 +1,8 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/auth_api.dart';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/events_api.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/users_api.dart';
 import 'package:caliu/follow_lists_screen.dart';
@@ -12,12 +13,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'support/favorites_mocks.dart';
+
 const _me = PublicUser(id: 'me', username: 'jo');
 const _laia = PublicUser(id: 'u1', username: 'laia_museus');
 const _pau = PublicUser(id: 'u2', username: 'pau.fires');
 const _marta = PublicUser(id: 'u3', username: 'marta_concerts');
 
-/// jo → laia; laia → jo, pau; pau → laia; marta → laia. Ningú segueix marta.
+/// me → laia; laia → me, pau; pau → laia; marta → laia. Nobody follows marta.
 MockUsersApi _api({String? currentUserId = 'me'}) => MockUsersApi(
   seed: const [_me, _laia, _pau, _marta],
   follows: const {
@@ -39,7 +42,7 @@ Future<void> _pumpLists(
   FollowList initialList = FollowList.followers,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
+    LocalizedTestApp(
       home: FollowListsScreen(
         userId: userId,
         title: '@laia_museus',
@@ -121,8 +124,8 @@ void main() {
     });
 
     test('un id desconegut és sempre un 404, també sense id propi', () async {
-      // Abans, sense currentUserId, un id desconegut es tractava com el
-      // compte propi (revisió de la PR #32).
+      // Before, without currentUserId, an unknown id was treated as the
+      // own account (review of PR #32).
       final api = MockUsersApi(latency: Duration.zero);
       for (final call in [api.fetchFollowers, api.fetchFollowing]) {
         await expectLater(
@@ -186,7 +189,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: PublicProfileScreen(username: 'laia_museus', api: _api()),
         ),
       );
@@ -205,7 +208,7 @@ void main() {
 
     testWidgets('seguir suma un seguidor al recompte', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: PublicProfileScreen(username: 'marta_concerts', api: _api()),
         ),
       );
@@ -247,7 +250,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: _MemorySession(),

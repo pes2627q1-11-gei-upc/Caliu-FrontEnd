@@ -6,6 +6,12 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ca</string>
+		<string>es</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Caliu</string>
 	<key>CFBundleExecutable</key>
@@ -66,6 +72,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Caliu fa servir la teva ubicació per centrar el mapa i mostrar esdeveniments a prop.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Caliu fa servir la càmera per fer-te la foto de perfil.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

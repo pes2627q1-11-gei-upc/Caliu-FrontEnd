@@ -1,9 +1,12 @@
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../data/auth_session.dart';
 import '../data/event.dart';
+import '../data/locale_controller.dart';
 import '../data/favorites_controller.dart';
 import '../data/recommendations_api.dart';
 import '../data/recommendations_location.dart';
@@ -11,14 +14,15 @@ import '../event_detail_screen.dart';
 import '../theme/caliu_colors.dart';
 import 'recommendation_card.dart';
 
-/// Secció «Recomanacions» de la pàgina d'Inici (H.U #8).
+/// «Recomanacions» section of the Home page (H.U #8).
 ///
-/// Mostra un carrusel horitzontal amb les primeres [maxItems] recomanacions
-/// i, al final, una targeta que porta a la pestanya «Per a tu» ([onSeeAll]).
+/// It shows a horizontal carousel with the first [maxItems] recommendations
+/// and, at the end, a card leading to the «Per a tu» tab ([onSeeAll]).
 ///
-/// Només es dibuixa si hi ha recomanacions per ensenyar: sense sessió, mentre
-/// carrega, si falla o si la llista és buida no ocupa cap espai (la pestanya
-/// «Per a tu» ja s'encarrega de demanar login i d'explicar els errors).
+/// It is only drawn if there are recommendations to show: without a session,
+/// while loading, if it fails or if the list is empty it takes no space (the
+/// «Per a tu» tab already takes care of asking for login and explaining
+/// errors).
 class HomeRecommendations extends StatefulWidget {
   const HomeRecommendations({
     super.key,
@@ -33,31 +37,31 @@ class HomeRecommendations extends StatefulWidget {
     this.now,
   });
 
-  /// Obre la pestanya «Per a tu» amb totes les recomanacions.
+  /// Opens the «Per a tu» tab with all the recommendations.
   final VoidCallback onSeeAll;
 
-  /// Per defecte, [RecommendationsApi].
+  /// By default, [RecommendationsApi].
   final RecommendationsApi? api;
 
-  /// Per defecte, [AuthSession].
+  /// By default, [AuthSession].
   final AuthSessionStore? session;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Per defecte, la ubicació del GPS si ja hi ha permís.
+  /// By default, the GPS location if there is already permission.
   final Future<RecommendationsLocation?> Function()? locate;
 
-  /// Si la pestanya d'Inici és la visible: en tornar-hi es recarrega.
+  /// Whether the Home tab is the visible one: it reloads when returning to it.
   final bool isActive;
 
-  /// Quantes recomanacions es mostren al carrusel.
+  /// How many recommendations are shown in the carousel.
   final int maxItems;
 
-  /// Espera abans de recarregar quan canvien els preferits.
+  /// Wait before reloading when the favorites change.
   final Duration refreshDelay;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   static const defaultMaxItems = 6;
@@ -81,17 +85,20 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
 
   List<Event> _events = const [];
 
-  /// Token del compte al qual pertanyen [_events]. Si la sessió canvia, les
-  /// recomanacions de l'anterior es descarten abans de demanar-ne de noves.
+  /// Token of the account [_events] belongs to. If the session changes, the
+  /// previous one's recommendations are discarded before requesting new ones.
   String? _eventsToken;
 
   int _request = 0;
   Timer? _refreshTimer;
   Set<String> _favoriteIds = {};
 
+  final LocaleController _locales = LocaleController.shared;
+
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
     _favoriteIds = _currentFavoriteIds();
     _favorites.addListener(_favoritesChanged);
     if (widget.isActive) _load();
@@ -105,17 +112,24 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
 
   @override
   void dispose() {
+    _locales.removeListener(_localeChanged);
     _refreshTimer?.cancel();
     _favorites.removeListener(_favoritesChanged);
     super.dispose();
   }
 
+  void _localeChanged() {
+    if (!mounted || !widget.isActive) return;
+    _refreshTimer?.cancel();
+    _load();
+  }
+
   Set<String> _currentFavoriteIds() =>
       _favorites.favorites.map((event) => event.id).toSet();
 
-  /// El marcat desapareix a l'instant (filtre de [_visible]) i poc després es
-  /// tornen a demanar. Com a «Per a tu», només es recarrega si els preferits
-  /// han canviat de veritat: el controlador notifica també en carregar.
+  /// The marked one disappears instantly (filter of [_visible]) and shortly
+  /// after they are requested again. As in «Per a tu», it only reloads if the
+  /// favorites have really changed: the controller also notifies when loading.
   void _favoritesChanged() {
     if (!mounted) return;
     final ids = _currentFavoriteIds();
@@ -128,22 +142,22 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
     _refreshTimer = Timer(widget.refreshDelay, _load);
   }
 
-  /// Buida la secció i desvincula les dades de qualsevol compte.
+  /// Clears the section and unlinks the data from any account.
   void _clear() {
     _eventsToken = null;
     setState(() => _events = const []);
   }
 
-  /// Els preferits ja marcats no es recomanen (com a «Per a tu»).
+  /// Already marked favorites are not recommended (as in «Per a tu»).
   List<Event> get _visible => _events
       .where((event) => !_favorites.isFavorite(event.id))
       .take(widget.maxItems)
       .toList();
 
-  /// Recàrrega silenciosa. Les dades queden vinculades al token amb què
-  /// s'han demanat: si la sessió ha canviat, es buiden abans de la petició i
-  /// les respostes del compte anterior es descarten. Si falla, només es manté
-  /// el que hi havia quan és del mateix compte.
+  /// Silent reload. The data stays linked to the token it was
+  /// requested with: if the session has changed, it is cleared before the
+  /// request and the previous account's responses are discarded. If it fails,
+  /// what there was is only kept when it belongs to the same account.
   Future<void> _load() async {
     final request = ++_request;
     try {
@@ -163,7 +177,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
         position = null;
       }
       if (!mounted || request != _request) return;
-      // Se'n demanen més de les que es mostren per si n'hi ha de preferides.
+      // More than those shown are requested in case some are favorites.
       final page = await _api.fetchRecommendations(
         token: token,
         lat: position?.lat,
@@ -171,7 +185,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
         limit: widget.maxItems * 2,
       );
       if (!mounted || request != _request) return;
-      // La sessió pot haver canviat mentre esperàvem la resposta.
+      // The session may have changed while we were waiting for the response.
       if (await _session.readToken() != token) {
         if (mounted && request == _request) _clear();
         return;
@@ -181,11 +195,11 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
       setState(() => _events = page.items);
     } on RecommendationsApiException catch (e) {
       if (!mounted || request != _request) return;
-      // Sessió caducada: la secció s'amaga; «Per a tu» gestiona el login.
+      // Expired session: the section hides; «Per a tu» handles the login.
       if (e.isUnauthorized) _clear();
     } catch (_) {
-      // P. ex. si falla el secure storage: no podem saber de qui són les
-      // dades, així que no se'n mostra cap.
+      // E.g. if secure storage fails: we cannot know whose the
+      // data is, so none is shown.
       if (mounted && request == _request) _clear();
     }
   }
@@ -218,23 +232,23 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'PER A TU',
-                        style: TextStyle(
+                        AppLocalizations.of(context).homeForYou,
+                        style: const TextStyle(
                           color: CaliuColors.red,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        'Recomanacions',
-                        style: TextStyle(
+                        AppLocalizations.of(context).homeRecommendations,
+                        style: const TextStyle(
                           color: CaliuColors.maroonDeep,
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -253,7 +267,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  child: const Text('Veure tot'),
+                  child: Text(AppLocalizations.of(context).homeSeeAll),
                 ),
               ],
             ),
@@ -263,7 +277,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
             child: ListView.separated(
               key: HomeRecommendations.listKey,
               scrollDirection: Axis.horizontal,
-              // Marge vertical perquè no es retalli l'ombra de les targetes.
+              // Vertical margin so the card shadows are not clipped.
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
               itemCount: visible.length + 1,
               separatorBuilder: (context, index) => const SizedBox(width: 14),
@@ -291,7 +305,7 @@ class _HomeRecommendationsState extends State<HomeRecommendations> {
   }
 }
 
-/// Última targeta del carrusel: porta a la pestanya «Per a tu».
+/// Last card of the carousel: leads to the «Per a tu» tab.
 class _SeeAllCard extends StatelessWidget {
   const _SeeAllCard({required this.onTap});
 
@@ -308,22 +322,22 @@ class _SeeAllCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: const Padding(
-            padding: EdgeInsets.all(20),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 26,
                   backgroundColor: CaliuColors.red,
                   foregroundColor: Colors.white,
                   child: Icon(Icons.arrow_forward),
                 ),
-                SizedBox(height: 14),
+                const SizedBox(height: 14),
                 Text(
-                  'Veure totes les recomanacions',
+                  AppLocalizations.of(context).homeSeeAllRecommendations,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 
 import 'package:caliu/data/auth_api.dart';
@@ -16,10 +18,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'support/favorites_mocks.dart';
+
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 const _fira = Event(id: 'evt-2', title: 'Fira del Llibre');
 
-/// Sessió sense token, per provar el 401.
+/// Session without a token, to test the 401.
 class _MemorySession implements AuthSessionStore {
   String? token;
 
@@ -33,7 +37,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Servei on cada canvi queda pendent fins que el test el resol.
+/// Service where each change stays pending until the test resolves it.
 class _ControlledAlertsApi implements FavoriteAlertsApi {
   final List<String> log = [];
   final List<Completer<void>> calls = [];
@@ -65,7 +69,7 @@ Widget _button(
   FavoriteAlertsController alerts,
   FavoritesController favorites, {
   Event event = _concert,
-}) => MaterialApp(
+}) => LocalizedTestApp(
   home: Scaffold(
     body: Center(
       child: AlertsToggleButton(
@@ -91,12 +95,12 @@ class _TokenSession implements AuthSessionStore {
 }
 
 void main() {
-  group('Campana amagada fins que hi hagi notificacions (revisió PR #29)', () {
-    test('per defecte, les alertes no estan disponibles', () {
-      expect(favoriteAlertsAvailable, isFalse);
+  group('Campana activa per defecte (#399)', () {
+    test('per defecte, les alertes estan disponibles', () {
+      expect(favoriteAlertsAvailable, isTrue);
     });
 
-    testWidgets('la pestanya Guardats del perfil no mostra la campana', (
+    testWidgets('la pestanya Guardats del perfil mostra la campana', (
       tester,
     ) async {
       final authApi = AuthApi(
@@ -121,7 +125,7 @@ void main() {
       final alerts = FavoriteAlertsController(_alertsApi());
 
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ProfileScreen(
             authApi: authApi,
             authSession: _TokenSession(),
@@ -136,7 +140,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Concert al Parc'), findsOneWidget);
-      expect(find.byType(AlertsToggleButton), findsNothing);
+      expect(find.byType(AlertsToggleButton), findsOneWidget);
     });
   });
 
@@ -289,7 +293,7 @@ void main() {
       FavoriteAlertsController alerts,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(
             body: FavoritesList(favorites: favorites, alerts: alerts),
           ),
@@ -341,7 +345,7 @@ void main() {
       await tester.tap(find.byTooltip('Silenciar alertes'));
       await tester.pumpAndSettle();
 
-      // Pantalla nova, controladors nous: l'estat ve del servidor.
+      // New screen, new controllers: the state comes from the server.
       await tester.pumpWidget(const SizedBox());
       await pumpList(
         tester,
@@ -357,7 +361,7 @@ void main() {
     ) async {
       final favorites = await _favorites(const [_concert]);
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: Scaffold(body: FavoritesList(favorites: favorites)),
         ),
       );

@@ -3,32 +3,54 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'event_query.dart';
+import 'location_preference.dart';
 
-/// Estat compartit per la cerca i el mapa; no modifica les preferències.
+/// State shared by the search and the map; it does not modify the preferences.
 class SearchRadius extends ChangeNotifier {
-  SearchRadius({Future<LatLng> Function()? locate})
-    : _locate = locate ?? _currentPosition;
+  SearchRadius({
+    Future<LatLng> Function()? locate,
+    LocationPreference? preference,
+    bool followPreference = true,
+  }) : _preference = preference ?? LocationPreference.shared,
+       _locate =
+           locate ??
+           (() => _currentPosition(preference ?? LocationPreference.shared)) {
+    if (followPreference) _preference.addListener(_preferenceChanged);
+  }
 
   static const minKm = 0.1;
   static const maxKm = 500.0;
-  static const unavailableMessage =
-      'No podem aplicar el radi sense la teva ubicació. Activa-la i torna-ho a provar.';
+  static const unavailableMessage = 'i18n.searchLocationRequired';
+  static const disabledMessage = 'i18n.mapBannerDisabledByUser';
+  final LocationPreference _preference;
   final Future<LatLng> Function() _locate;
   LatLng? center;
   double? radiusKm;
 
-  /// Filtre de preu confirmat (#157): `free` | `paid` | null.
+  /// Confirmed price filter (#157): `free` | `paid` | null.
   String? price;
   bool locating = false;
   String? error;
   bool _disposed = false;
   int _generation = 0;
 
-  /// Còpia d'edició: comparteix el proveïdor de GPS, però no notifica el mapa.
-  SearchRadius fork() => SearchRadius(locate: _locate)
-    ..center = center
-    ..radiusKm = radiusKm
-    ..price = price;
+  /// Editing copy: it shares the GPS provider, but does not notify the map.
+  SearchRadius fork() =>
+      SearchRadius(
+          locate: _locate,
+          preference: _preference,
+          followPreference: false,
+        )
+        ..center = center
+        ..radiusKm = radiusKm
+        ..price = price;
+
+  /// #301: without location, filtering with the last position cannot continue.
+  void _preferenceChanged() {
+    if (_preference.enabled || _disposed) return;
+    if (center == null && radiusKm == null && !locating) return;
+    clear();
+  }
 
   void adopt(SearchRadius draft) {
     ++_generation;
@@ -40,7 +62,7 @@ class SearchRadius extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Actualitza el preu provisional (draft) o confirmat i notifica.
+  /// Updates the provisional (draft) or confirmed price and notifies.
   void updatePrice(String? value) {
     assert(
       EventPriceFilter.isValid(value),
@@ -74,14 +96,14 @@ class SearchRadius extends ChangeNotifier {
       radiusKm = km;
     } catch (_) {
       if (_disposed || generation != _generation) return;
-      error = unavailableMessage;
+      error = _preference.enabled ? unavailableMessage : disabledMessage;
     }
     if (_disposed || generation != _generation) return;
     locating = false;
     notifyListeners();
   }
 
-  /// Treu el radi i cancel·la la localització pendent.
+  /// Removes the radius and cancels the pending location lookup.
   void clear() {
     ++_generation;
     radiusKm = null;
@@ -96,7 +118,11 @@ class SearchRadius extends ChangeNotifier {
     clear();
   }
 
-  static Future<LatLng> _currentPosition() async {
+  static Future<LatLng> _currentPosition(LocationPreference preference) async {
+    await preference.load();
+    if (!preference.enabled) {
+      throw StateError('Location denied');
+    }
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw StateError('Location disabled');
     }
@@ -119,6 +145,7 @@ class SearchRadius extends ChangeNotifier {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
+    _preference.removeListener(_preferenceChanged);
     super.dispose();
   }
 }

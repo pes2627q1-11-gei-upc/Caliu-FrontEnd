@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+
 import 'dart:typed_data';
 
 import 'auth_session.dart';
@@ -15,13 +18,13 @@ class AvatarApiException implements Exception {
   String toString() => message;
 }
 
-/// Regles del fitxer **original** que tria l'usuari (abans de retallar-lo).
+/// Rules for the **original** file the user picks (before cropping it).
 ///
-/// El que es puja al backend és sempre el retall en PNG de 512×512 de
-/// `SquareCropScreen`, que compleix les regles del servidor (JPEG o PNG, fins
-/// a 2 MiB) encara que l'original sigui un WebP o pesi més de 2 MiB.
+/// What is uploaded to the backend is always the 512×512 PNG crop from
+/// `SquareCropScreen`, which meets the server rules (JPEG or PNG, up
+/// to 2 MiB) even if the original is a WebP or weighs more than 2 MiB.
 abstract final class AvatarRules {
-  /// Mida màxima del fitxer original que tria l'usuari.
+  /// Maximum size of the original file the user picks.
   static const maxBytes = 5 * 1024 * 1024;
 
   static const allowedContentTypes = {'image/jpeg', 'image/png', 'image/webp'};
@@ -33,45 +36,51 @@ abstract final class AvatarRules {
     'webp': 'image/webp',
   };
 
-  /// Tipus MIME a partir del nom del fitxer, o null si no és permès.
+  /// MIME type from the file name, or null if it is not allowed.
   static String? contentTypeFor(String fileName) {
     final dot = fileName.lastIndexOf('.');
     if (dot < 0) return null;
     return _extensions[fileName.substring(dot + 1).toLowerCase()];
   }
 
-  /// Missatge d'error si el fitxer no compleix les regles; null si és vàlid.
-  static String? validate({required String fileName, required int sizeBytes}) {
+  /// Error message if the file does not meet the rules; null if it is valid.
+  static String? validate({
+    required String fileName,
+    required int sizeBytes,
+    AppLocalizations? strings,
+  }) {
+    strings ??= defaultAppLocalizations;
     if (contentTypeFor(fileName) == null) {
-      return 'Format no permès. Tria una imatge JPG, PNG o WebP.';
+      return strings.profilePhotoFormatInvalid;
     }
     if (sizeBytes > maxBytes) {
-      return 'La imatge és massa gran. La mida màxima és de 5 MB.';
+      return strings.profilePhotoOriginalTooLarge;
     }
     return null;
   }
 }
 
-/// Foto de perfil de l'usuari autenticat (H.U #35).
+/// Profile photo of the authenticated user (H.U #35).
 ///
-/// Endpoints del backend (OpenAPI), vegeu [HttpAvatarApi]:
-/// - `PUT /users/me/avatar` (multipart, camp `avatar`, JPEG o PNG fins a
-///   2 MiB) → `{ "avatarUrl" }`; substitueix l'anterior. 400 si la imatge no
-///   és vàlida, 413 si és massa gran, 401 sense JWT vàlid
-/// - `GET /users/me` inclou `avatarUrl`
+/// Backend endpoints (OpenAPI), see [HttpAvatarApi]:
+/// - `PUT /users/me/avatar` (multipart, `avatar` field, JPEG or PNG up to
+///   2 MiB) → `{ "avatarUrl" }`; replaces the previous one. 400 if the image is
+///   not
+///   valid, 413 if it is too large, 401 without a valid JWT
+/// - `GET /users/me` includes `avatarUrl`
 abstract interface class AvatarApi {
-  /// Foto actual, o null si encara no en té.
+  /// Current photo, or null if there is none yet.
   Future<Uint8List?> fetchAvatar();
 
-  /// Puja [bytes] (ja retallada en quadrat) i substitueix l'anterior.
+  /// Uploads [bytes] (already cropped square) and replaces the previous one.
   Future<void> uploadAvatar(Uint8List bytes, {required String contentType});
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #231).
+/// Instance used by the app: the real backend (task #231).
 AvatarApi createAvatarApi({AuthSessionStore? session}) =>
     HttpAvatarApi(session: session);
 
-/// Implementació en memòria, per als tests.
+/// In-memory implementation, for tests.
 class MockAvatarApi implements AvatarApi {
   MockAvatarApi({
     this.session,
@@ -79,10 +88,10 @@ class MockAvatarApi implements AvatarApi {
     this.latency = const Duration(milliseconds: 500),
   }) : _avatar = initial;
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la pujada (zero als tests).
+  /// Artificial delay to simulate the upload (zero in tests).
   final Duration latency;
 
   Uint8List? _avatar;

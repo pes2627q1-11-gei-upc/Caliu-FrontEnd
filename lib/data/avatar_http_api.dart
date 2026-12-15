@@ -8,13 +8,13 @@ import '../config.dart';
 import 'auth_session.dart';
 import 'avatar_api.dart';
 
-/// Foto de perfil contra el backend real (tasca #231), substitueix
+/// Profile photo against the real backend (task #231), replaces
 /// [MockAvatarApi].
 ///
-/// - `PUT /users/me/avatar` (multipart, camp `avatar`, `image/jpeg` o
-///   `image/png`, fins a 2 MiB) → `{ avatarUrl }`
-/// - `GET /users/me` → `avatarUrl` (absent si no té foto)
-/// - La imatge es baixa d'`avatarUrl` (`/users/{id}/avatar/{version}`)
+/// - `PUT /users/me/avatar` (multipart, `avatar` field, `image/jpeg` or
+///   `image/png`, up to 2 MiB) → `{ avatarUrl }`
+/// - `GET /users/me` → `avatarUrl` (absent if there is no photo)
+/// - The image is downloaded from `avatarUrl` (`/users/{id}/avatar/{version}`)
 class HttpAvatarApi implements AvatarApi {
   HttpAvatarApi({
     http.Client? client,
@@ -31,14 +31,11 @@ class HttpAvatarApi implements AvatarApi {
   static const _timeout = Duration(seconds: 30);
 
   static const _unauthorized = AvatarApiException(
-    'Cal iniciar sessió per canviar la foto de perfil',
+    'i18n.profilePhotoSessionRequired',
     statusCode: 401,
   );
 
-  static const _offline = AvatarApiException(
-    'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-    'torna-ho a provar.',
-  );
+  static const _offline = AvatarApiException('i18n.profilePhotoNetworkError');
 
   @override
   Future<Uint8List?> fetchAvatar() async {
@@ -57,7 +54,7 @@ class HttpAvatarApi implements AvatarApi {
     if (profile.statusCode == 401) throw _unauthorized;
     if (profile.statusCode != 200) {
       throw AvatarApiException(
-        'No s\'ha pogut carregar la foto de perfil',
+        'i18n.profilePhotoLoadError',
         statusCode: profile.statusCode,
       );
     }
@@ -70,11 +67,11 @@ class HttpAvatarApi implements AvatarApi {
     } on Exception {
       throw _offline;
     }
-    // 404: la foto s'ha substituït o esborrat; es queda sense foto.
+    // 404: the photo has been replaced or deleted; it stays without a photo.
     if (image.statusCode == 404) return null;
     if (image.statusCode != 200) {
       throw AvatarApiException(
-        'No s\'ha pogut carregar la foto de perfil',
+        'i18n.profilePhotoLoadError',
         statusCode: image.statusCode,
       );
     }
@@ -97,7 +94,8 @@ class HttpAvatarApi implements AvatarApi {
               filename: contentType == 'image/png'
                   ? 'avatar.png'
                   : 'avatar.jpg',
-              // El backend rebutja la imatge si la part no porta el tipus.
+              // The backend rejects the image if the part does not carry the
+              // type.
               contentType: MediaType.parse(contentType),
             ),
           );
@@ -116,19 +114,19 @@ class HttpAvatarApi implements AvatarApi {
         return;
       case 400:
         throw const AvatarApiException(
-          'La imatge no és vàlida. Tria una foto JPG o PNG.',
+          'i18n.profilePhotoInvalid',
           statusCode: 400,
         );
       case 401:
         throw _unauthorized;
       case 413:
         throw const AvatarApiException(
-          'La imatge és massa gran. La mida màxima és de 2 MB.',
+          'i18n.profilePhotoTooLarge',
           statusCode: 413,
         );
     }
     throw AvatarApiException(
-      'No s\'ha pogut pujar la foto',
+      'i18n.profilePhotoUploadError',
       statusCode: response.statusCode,
     );
   }
@@ -140,20 +138,19 @@ class HttpAvatarApi implements AvatarApi {
     } on Exception {
       throw _unauthorized;
     }
-    // Sense sessió no cal ni fer la petició.
+    // Without a session there is no need to even make the request.
     if (token == null || token.isEmpty) throw _unauthorized;
     return token;
   }
 
-  /// `avatarUrl` de `GET /users/me`, completat amb el servidor si és relatiu.
+  /// `avatarUrl` from `GET /users/me`, completed with the server if it is
+  /// relative.
   String? _avatarUrl(String body) {
     final dynamic decoded;
     try {
       decoded = jsonDecode(body);
     } on FormatException {
-      throw const AvatarApiException(
-        'La resposta del servidor no té el format esperat',
-      );
+      throw const AvatarApiException('i18n.profilePhotoResponseError');
     }
     final url = decoded is Map<String, dynamic> ? decoded['avatarUrl'] : null;
     if (url is! String || url.isEmpty) return null;

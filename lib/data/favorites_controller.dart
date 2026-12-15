@@ -6,16 +6,16 @@ import 'auth_session.dart';
 import 'event.dart';
 import 'favorites_api.dart';
 
-/// Estat compartit dels preferits perquè el cor de la fitxa, el de les
-/// targetes de la llista i la pantalla de Preferits estiguin sempre
-/// sincronitzats (H.U #16).
+/// Shared state of the favorites so the detail heart, the one on the
+/// list cards and the Favorites screen are always
+/// in sync (H.U #16).
 ///
-/// Els canvis són optimistes: el cor canvia a l'instant i, si la petició
-/// falla, es desfà el canvi i es rellança l'error perquè la UI l'expliqui.
+/// Changes are optimistic: the heart changes instantly and, if the request
+/// fails, the change is undone and the error is rethrown so the UI explains it.
 class FavoritesController extends ChangeNotifier {
   FavoritesController(this._api, {this.session});
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final FavoritesController shared = () {
     final session = AuthSession();
     return FavoritesController(
@@ -26,40 +26,45 @@ class FavoritesController extends ChangeNotifier {
 
   final FavoritesApi _api;
 
-  /// Si és null, es considera que sempre hi ha sessió (tests).
+  /// If null, there is always considered to be a session (tests).
   final AuthSessionStore? session;
 
-  /// Ordre d'inserció: l'últim és el preferit més recent.
+  /// Insertion order: the last one is the most recent favorite.
   final Map<String, Event> _events = {};
 
-  /// Peticions en curs: es completen (sense error) quan acaben.
+  /// Ongoing requests: they complete (without error) when they finish.
   final Map<String, Future<void>> _inFlight = {};
   bool _loaded = false;
   bool _loading = false;
   FavoritesApiException? _error;
 
+  /// Changes on every load and on clear: a response from a previous load
+  /// (e.g. from before signing out) must not write anything.
+  int _generation = 0;
+
   bool get isLoaded => _loaded;
 
   bool get isLoading => _loading;
 
-  /// Error de l'última càrrega (null si ha anat bé).
+  /// Error of the last load (null if it went fine).
   FavoritesApiException? get error => _error;
 
-  /// Preferits, el més recent primer.
+  /// Favorites, most recent first.
   List<Event> get favorites =>
       List.unmodifiable(_events.values.toList().reversed);
 
   bool isFavorite(String eventId) => _events.containsKey(eventId);
 
-  /// Hi ha una petició en curs per a aquest esdeveniment.
+  /// There is an ongoing request for this event.
   bool isPending(String eventId) => _inFlight.containsKey(eventId);
 
-  /// Espera que acabi la petició en curs per a aquest esdeveniment, si n'hi
-  /// ha (p. ex. "Desfer" just després de treure'l, tasca #167).
+  /// Waits for the ongoing request for this event to finish, if there
+  /// is one (e.g. "Desfer" right after removing it, task #167).
   Future<void> settled(String eventId) =>
       _inFlight[eventId] ?? Future<void>.value();
 
-  /// Hi ha un token desat? Si no, cal demanar login abans de marcar (#191).
+  /// Is there a saved token? If not, login must be requested before marking
+  /// (#191).
   Future<bool> hasSession() async {
     final session = this.session;
     if (session == null) return true;
@@ -71,8 +76,10 @@ class FavoritesController extends ChangeNotifier {
     }
   }
 
-  /// Oblida els preferits locals (en tancar o caducar la sessió).
+  /// Forgets the favorites loaded in memory (on sign-out or session expiry).
   void clear() {
+    ++_generation;
+    _loading = false;
     _events.clear();
     _inFlight.clear();
     _loaded = false;
@@ -80,36 +87,40 @@ class FavoritesController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Carrega els preferits del servidor. Si falla, la llista queda buida i
-  /// l'error es guarda a [error] perquè la pantalla de Preferits l'expliqui.
+  /// Loads the favorites from the server. If it fails, the list stays empty and
+  /// the error is stored in [error] so the Favorites screen explains it.
   Future<void> load() async {
+    final generation = ++_generation;
     _loading = true;
     notifyListeners();
     try {
       final favorites = await _api.fetchFavorites();
+      if (generation != _generation) return;
       _events
         ..clear()
         ..addEntries(favorites.reversed.map((e) => MapEntry(e.id, e)));
       _loaded = true;
       _error = null;
     } on FavoritesApiException catch (e) {
+      if (generation != _generation) return;
       _events.clear();
       _error = e;
     } catch (_) {
+      if (generation != _generation) return;
       _events.clear();
-      _error = const FavoritesApiException(
-        'No s\'han pogut carregar els preferits',
-      );
+      _error = const FavoritesApiException('i18n.favoritesControllerLoadError');
     } finally {
-      _loading = false;
-      notifyListeners();
+      if (generation == _generation) {
+        _loading = false;
+        notifyListeners();
+      }
     }
   }
 
-  /// Afegeix o treu [event] dels preferits i retorna el nou estat.
+  /// Adds or removes [event] from the favorites and returns the new state.
   ///
-  /// Mentre hi ha una petició en curs per al mateix esdeveniment, els tocs
-  /// repetits s'ignoren i es retorna l'estat actual.
+  /// While there is an ongoing request for the same event, repeated
+  /// taps are ignored and the current state is returned.
   Future<bool> toggle(Event event) async {
     final id = event.id;
     final wasFavorite = _events.containsKey(id);

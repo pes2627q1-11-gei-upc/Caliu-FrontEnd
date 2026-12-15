@@ -1,78 +1,120 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'data/event.dart';
+import 'data/event_chat_api.dart';
+import 'data/event_mobility.dart';
+import 'data/event_sharing.dart';
+import 'data/event_when.dart';
 import 'data/events_api.dart';
 import 'data/favorite_alerts_controller.dart';
 import 'data/favorites_controller.dart';
+import 'data/going_controller.dart';
+import 'data/locale_controller.dart';
 import 'map_view.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/alerts_toggle_button.dart';
 import 'widgets/caliu_chip.dart';
+import 'widgets/check_in_button.dart';
+import 'widgets/event_chat_button.dart';
+import 'widgets/event_mobility_section.dart';
+import 'widgets/finished_badge.dart';
 import 'widgets/favorite_button.dart';
+import 'widgets/going_button.dart';
 
 class EventDetailScreen extends StatefulWidget {
   const EventDetailScreen({
     super.key,
     required this.eventId,
     this.initialEvent,
+    this.api,
+    this.localeController,
     this.favorites,
     this.alerts,
+    this.going,
+    this.chatApi,
     this.showAlerts = favoriteAlertsAvailable,
+    this.mobilityApi,
+    this.shareEvent = shareEventText,
+    this.now,
+    this.openChat = false,
   });
 
   final String eventId;
   final Event? initialEvent;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// For tests; by default, [EventsApi] with the app language.
+  final EventsApi? api;
+
+  /// By default, [LocaleController.shared].
+  final LocaleController? localeController;
+
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Per defecte, [FavoriteAlertsController.shared].
+  /// By default, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
-  /// ja funcionen ([favoriteAlertsAvailable]).
+  /// «Hi aniré» (H.U #17). By default, [GoingController.shared].
+  final GoingController? going;
+
+  /// Event chat (H.U #63). By default, [createEventChatApi].
+  final EventChatApi? chatApi;
+
+  /// Show the alerts bell. By default, only if notifications
+  /// already work ([favoriteAlertsAvailable]).
   final bool showAlerts;
+
+  final ShareEventText shareEvent;
+
+  /// WayGo sustainable mobility. By default, the configured backend.
+  final EventMobilityApi? mobilityApi;
+
+  /// For tests; by default, the current time.
+  final DateTime? now;
+
+  /// Enter the chat when opening the detail, as if «Xat» were tapped (#401):
+  /// the new message notification does it.
+  final bool openChat;
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
-  final EventsApi _api = EventsApi();
+  late final EventsApi _api = widget.api ?? EventsApi();
+  late final LocaleController _locales =
+      widget.localeController ?? LocaleController.shared;
 
   late Event? _event = widget.initialEvent;
+
+  /// Pending [EventDetailScreen.openChat]: it is used only once, even if
+  /// the detail is reloaded.
+  late bool _pendingChat = widget.openChat;
   bool _loading = true;
   String? _error;
-
-  static const _weekdays = [
-    'Dilluns',
-    'Dimarts',
-    'Dimecres',
-    'Dijous',
-    'Divendres',
-    'Dissabte',
-    'Diumenge',
-  ];
-  static const _months = [
-    'gener',
-    'febrer',
-    'març',
-    'abril',
-    'maig',
-    'juny',
-    'juliol',
-    'agost',
-    'setembre',
-    'octubre',
-    'novembre',
-    'desembre',
-  ];
+  bool _sharing = false;
 
   @override
   void initState() {
     super.initState();
+    _locales.addListener(_localeChanged);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _locales.removeListener(_localeChanged);
+    super.dispose();
+  }
+
+  void _localeChanged() {
+    if (!mounted) return;
     _load();
   }
 
@@ -96,46 +138,57 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         if (_event == null) _error = e.message;
       });
       if (_event != null) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(e.message)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              localizeMessage(AppLocalizations.of(context), e.message),
+            ),
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        if (_event == null) _error = 'Error carregant l\'esdeveniment';
+        if (_event == null) _error = 'i18n.eventLoadError';
       });
     }
   }
 
-  String _formatWhen(Event event) {
-    final start = event.startDate?.toLocal();
-    if (start == null) {
-      return event.schedule?.trim().isNotEmpty == true
-          ? event.schedule!.trim()
-          : 'Data per confirmar';
-    }
-
-    final day = _weekdays[start.weekday - 1];
-    final date = '$day, ${start.day} de ${_months[start.month - 1]}';
-    final time =
-        '${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}';
-    final schedule = event.schedule?.trim();
-    if (schedule != null && schedule.isNotEmpty) {
-      return '$date · $schedule';
-    }
-    return '$date · $time';
-  }
-
   String? _priceLabel(Event event) {
     if (event.price == null) return null;
-    if (event.price == 0) return 'Gratuït';
-    return '${event.price!.toStringAsFixed(event.price! % 1 == 0 ? 0 : 2)} €';
+    if (event.price == 0) return AppLocalizations.of(context).eventFree;
+    return NumberFormat.currency(
+      locale: AppLocalizations.of(context).localeName,
+      symbol: '€',
+      decimalDigits: event.price! % 1 == 0 ? 0 : 2,
+    ).format(event.price);
   }
 
-  void _stub(String label) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('$label (properament)')));
+  Future<void> _shareEvent(Event event, BuildContext buttonContext) async {
+    if (_sharing) return;
+    _sharing = true;
+    try {
+      final box = buttonContext.findRenderObject() as RenderBox;
+      await widget.shareEvent(
+        formatEventShareText(event, AppLocalizations.of(context)),
+        box.localToGlobal(Offset.zero) & box.size,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizeMessage(
+              AppLocalizations.of(context),
+              'i18n.eventShareError',
+            ),
+          ),
+        ),
+      );
+    } finally {
+      _sharing = false;
+    }
   }
 
   Future<void> _openOfficialUrl(String rawUrl) async {
@@ -150,37 +203,49 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (uri == null || !(uri.isScheme('http') || uri.isScheme('https'))) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('L’enllaç oficial no és vàlid')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).eventInvalidOfficialUrl),
+        ),
       );
       return;
     }
 
-    await _launchExternalUrl(uri, 'No s’ha pogut obrir l’enllaç');
+    await _launchExternalUrl(
+      uri,
+      AppLocalizations.of(context).eventOpenUrlError,
+    );
   }
 
   Future<void> _openRoute(Event event) async {
     final uri = event.googleMapsDirectionsUri;
     if (uri == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('La ubicació de l’esdeveniment no està disponible'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).eventLocationUnavailable),
         ),
       );
       return;
     }
 
-    await _launchExternalUrl(uri, 'No s’ha pogut obrir la ruta a Google Maps');
+    await _launchExternalUrl(uri, AppLocalizations.of(context).eventRouteError);
   }
 
   Future<void> _launchExternalUrl(Uri uri, String errorMessage) async {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } on PlatformException {
-      // El dispositiu no ha pogut obrir l'enllaç.
+      // The device could not open the link.
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(errorMessage)));
+  }
+
+  /// Only called when building the «Xat» button, once the event is there.
+  bool _takePendingChat() {
+    final pending = _pendingChat;
+    _pendingChat = false;
+    return pending;
   }
 
   @override
@@ -205,14 +270,17 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(_error!, textAlign: TextAlign.center),
+                Text(
+                  localizeMessage(AppLocalizations.of(context), _error!),
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: _load,
                   style: FilledButton.styleFrom(
                     backgroundColor: CaliuColors.red,
                   ),
-                  child: const Text('Tornar a provar'),
+                  child: Text(AppLocalizations.of(context).eventRetry),
                 ),
               ],
             ),
@@ -222,13 +290,30 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
 
     final event = _event!;
+    final strings = AppLocalizations.of(context);
     final categoryLabel = event.categories.isNotEmpty
-        ? event.categories.join(' | ').toUpperCase()
+        ? eventLabels(event.categories, strings).join(' | ').toUpperCase()
         : null;
-    final chips = <String>{...event.categories, ...event.tags}.toList();
+    final chips = eventLabels([...event.categories, ...event.tags], strings);
     final price = _priceLabel(event);
     final place = event.placeLine;
-    final calendarUri = event.googleCalendarUri();
+    final now = widget.now ?? DateTime.now();
+    // Ended event (#288): a notice is shown and actions that no longer
+    // make sense are hidden (alerts, add to calendar; «Hi aniré» hides by
+    // itself).
+    final finished = eventHasEnded(event, now);
+    // Same window as the backend (#397): without a valid end, the button shows
+    // until the end of the day it starts.
+    final closesAt = checkInClosesAt(event);
+    final canCheckIn = closesAt == null
+        ? event.archivedAt == null
+        : closesAt.isAfter(now);
+    final calendarUri = finished
+        ? null
+        : event.googleCalendarUri(
+            now: now,
+            strings: AppLocalizations.of(context),
+          );
 
     return Scaffold(
       backgroundColor: CaliuColors.beige,
@@ -265,7 +350,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         right: 12,
                         child: Row(
                           children: [
-                            // Campana d'alertes: només si és un preferit.
+                            // Alerts bell: only if it is a favorite.
                             ListenableBuilder(
                               listenable:
                                   widget.favorites ??
@@ -275,6 +360,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     widget.favorites ??
                                     FavoritesController.shared;
                                 if (!widget.showAlerts ||
+                                    finished ||
                                     !favorites.isFavorite(event.id)) {
                                   return const SizedBox.shrink();
                                 }
@@ -295,9 +381,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 );
                               },
                             ),
-                            _roundIconButton(
-                              icon: Icons.ios_share,
-                              onPressed: () => _stub('Compartir'),
+                            Builder(
+                              builder: (buttonContext) => Tooltip(
+                                message: AppLocalizations.of(context)
+                                    .eventShare,
+                                child: _roundIconButton(
+                                  icon: Icons.share,
+                                  onPressed: () =>
+                                      _shareEvent(event, buttonContext),
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -340,7 +433,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             const SizedBox(height: 8),
                           ],
                           Text(
-                            event.title,
+                            localizeMessage(
+                              AppLocalizations.of(context),
+                              event.title,
+                            ),
                             style: const TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
@@ -349,15 +445,37 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          _infoRow(Icons.schedule, _formatWhen(event)),
+                          _infoRow(
+                            Icons.schedule,
+                            detailWhen(event, AppLocalizations.of(context)),
+                          ),
+                          if (finished) ...[
+                            const SizedBox(height: 10),
+                            const _FinishedNotice(),
+                          ],
+                          const SizedBox(height: 14),
+                          GoingButton(
+                            event: event,
+                            controller: widget.going,
+                            now: now,
+                          ),
+                          if (canCheckIn) CheckInButton(eventId: event.id),
+                          EventChatButton(
+                            event: event,
+                            api: widget.chatApi,
+                            autoOpen: _takePendingChat(),
+                          ),
+                          const SizedBox(height: 6),
                           if (calendarUri != null)
                             TextButton.icon(
                               onPressed: () => _launchExternalUrl(
                                 calendarUri,
-                                'No s’ha pogut obrir Google Calendar',
+                                AppLocalizations.of(context).eventCalendarError,
                               ),
                               icon: const Icon(Icons.event_available_outlined),
-                              label: const Text('Afegir al calendari'),
+                              label: Text(
+                                AppLocalizations.of(context).eventAddToCalendar,
+                              ),
                               style: TextButton.styleFrom(
                                 foregroundColor: CaliuColors.red,
                               ),
@@ -375,7 +493,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 ),
                               ),
                               icon: const Icon(Icons.map_outlined),
-                              label: const Text('Veure al mapa'),
+                              label: Text(
+                                AppLocalizations.of(context).eventShowOnMap,
+                              ),
                               style: TextButton.styleFrom(
                                 foregroundColor: CaliuColors.red,
                               ),
@@ -397,9 +517,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           if (event.description != null &&
                               event.description!.trim().isNotEmpty) ...[
                             const SizedBox(height: 28),
-                            const Text(
-                              'SOBRE L\'ESDEVENIMENT',
-                              style: TextStyle(
+                            Text(
+                              AppLocalizations.of(context).eventAbout,
+                              style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.8,
@@ -416,6 +536,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               ),
                             ),
                           ],
+                          // How to get there (WayGo): it hides by itself if there
+                          // is no data or if WayGo fails; outside Barcelona it
+                          // explains so.
+                          if (event.hasLocation)
+                            EventMobilitySection(
+                              eventId: event.id,
+                              municipality: event.municipality,
+                              api: widget.mobilityApi,
+                            ),
                           if (event.url != null &&
                               event.url!.trim().isNotEmpty) ...[
                             const SizedBox(height: 24),
@@ -424,7 +553,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               child: OutlinedButton.icon(
                                 onPressed: () => _openOfficialUrl(event.url!),
                                 icon: const Icon(Icons.open_in_new),
-                                label: const Text('Web oficial'),
+                                label: Text(
+                                  AppLocalizations.of(context)
+                                      .eventOfficialWebsite,
+                                ),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: CaliuColors.red,
                                   side: const BorderSide(
@@ -472,7 +604,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text('Veure ruta'),
+                    child: Text(AppLocalizations.of(context).eventDirections),
                   ),
                 ),
               ],
@@ -524,6 +656,27 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               color: CaliuColors.textMuted,
               height: 1.3,
             ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Detail notice when the event has already ended (task #288).
+class _FinishedNotice extends StatelessWidget {
+  const _FinishedNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const FinishedBadge(),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            AppLocalizations.of(context).eventFinishedNotice,
+            style: const TextStyle(fontSize: 13, color: CaliuColors.textMuted),
           ),
         ),
       ],

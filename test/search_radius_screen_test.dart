@@ -1,3 +1,7 @@
+import 'package:caliu/l10n/app_localizations_ca.dart';
+
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -48,12 +52,12 @@ void main() {
         return http.Response('{"items":[],"categories":[],"total":0}', 200);
       }),
     );
-    await tester.pumpWidget(MaterialApp(home: SearchScreen(api: api)));
+    await tester.pumpWidget(LocalizedTestApp(home: SearchScreen(api: api)));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Filtres'));
     await _settleCount(tester);
 
-    // Simula valors guardats amb un catàleg anterior, ara absents.
+    // Simulates values saved with a previous catalog, now missing.
     for (final label in ['Comarca', 'Municipi']) {
       final field = find.widgetWithText(DropdownButtonFormField<String>, label);
       tester.widget<DropdownButtonFormField<String>>(field).onChanged!(
@@ -106,13 +110,13 @@ void main() {
         client: MockClient((request) async {
           requests.add(request.url);
           return http.Response(
-            '{"items":[],"categories":["Musica"],"total":18}',
+            '{"items":[],"categories":["Música"],"total":18}',
             200,
           );
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -120,7 +124,7 @@ void main() {
       await tester.tap(find.byTooltip('Filtres'));
       await _settleCount(tester);
       await tester.enterText(find.byType(TextField).first, 'provisional');
-      await tester.tap(find.text('Musica'));
+      await tester.tap(find.text('Música'));
       await tester.ensureVisible(find.text('Demà'));
       await tester.tap(find.text('Demà'));
       final slider = tester.widget<Slider>(find.byType(Slider));
@@ -169,7 +173,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -207,7 +211,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -245,7 +249,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -304,7 +308,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -340,7 +344,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -386,7 +390,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -430,7 +434,7 @@ void main() {
             );
           }
           if (request.url.path.endsWith('categories')) {
-            return http.Response('{"categories":["Musica"]}', 200);
+            return http.Response('{"categories":["Música"]}', 200);
           }
           final query = request.url.queryParameters;
           final total = query.containsKey('radiusKm')
@@ -444,7 +448,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -464,7 +468,7 @@ void main() {
         greaterThanOrEqualTo(20),
       );
 
-      await tester.tap(find.text('Musica'));
+      await tester.tap(find.text('Música'));
       await tester.pump();
       expect(_countLabel(tester), 'Comptant…');
       await _settleCount(tester);
@@ -490,7 +494,7 @@ void main() {
       await _settleCount(tester);
       expect(_countLabel(tester), '2 esdeveniments');
       expect(requests.last.queryParameters['radiusKm'], '3.0');
-      expect(requests.last.queryParameters['category'], 'Musica');
+      expect(requests.last.queryParameters['category'], 'Música');
       expect(requests.last.queryParameters['municipality'], 'Olot');
       expect(requests.last.queryParameters['limit'], '1');
 
@@ -520,7 +524,7 @@ void main() {
         ),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(
               textScaler: const TextScaler.linear(1.3),
@@ -598,7 +602,7 @@ void main() {
         }),
       );
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -630,7 +634,7 @@ void main() {
           jsonEncode(
             request.url.path.endsWith('categories')
                 ? {
-                    'categories': ['Musica'],
+                    'categories': ['Música'],
                   }
                 : {'items': [], 'total': 0},
           ),
@@ -639,7 +643,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -651,7 +655,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Filtres'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Musica'));
+    await tester.tap(find.text('Música'));
     await _chooseLocation(tester, 'Comarca', 'Garrotxa');
     await tester.ensureVisible(
       find.widgetWithText(DropdownButtonFormField<String>, 'Municipi'),
@@ -680,7 +684,7 @@ void main() {
     expect(query['lat'], '42.0');
     expect(query['lng'], '1.0');
     expect(query['radiusKm'], '5.0');
-    expect(query['category'], 'Musica');
+    expect(query['category'], 'Música');
     expect(query['comarca'], 'Garrotxa');
     expect(query['municipality'], 'Olot');
     expect(query['from'], isNotNull);
@@ -711,7 +715,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -724,7 +728,10 @@ void main() {
     expect(tester.widget<Slider>(find.byType(Slider)).onChanged, isNull);
     pending.completeError(TimeoutException('location'));
     await tester.pumpAndSettle();
-    expect(find.text(SearchRadius.unavailableMessage), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsCa().searchLocationRequired),
+      findsOneWidget,
+    );
     expect(
       requests.every((uri) => !uri.queryParameters.containsKey('lat')),
       isTrue,
@@ -744,7 +751,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -779,7 +786,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );

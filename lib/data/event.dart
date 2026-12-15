@@ -1,4 +1,9 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+import 'package:caliu/l10n/app_messages.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import 'madrid_time.dart';
 
 class Event {
   const Event({
@@ -19,6 +24,7 @@ class Event {
     this.url,
     this.images = const [],
     this.distanceMeters,
+    this.archivedAt,
   });
 
   final String id;
@@ -39,6 +45,11 @@ class Event {
   final List<String> images;
   final int? distanceMeters;
 
+  /// When the backend archived it because it has already ended (tasks
+  /// #285/#286). It only reaches favorites, the history and the detail: the
+  /// lists do not return archived events.
+  final DateTime? archivedAt;
+
   bool get hasLocation => location != null;
 
   String? get imageUrl => images.isNotEmpty ? images.first : null;
@@ -56,8 +67,9 @@ class Event {
     return parts.join(', ');
   }
 
-  /// Lloc en una línia curta (espai i municipi), per al popup del marcador.
-  /// No repeteix el municipi si ja surt al nom de l'espai o a l'adreça.
+  /// Place on a short line (venue and municipality), for the marker popup.
+  /// It does not repeat the municipality if it already appears in the venue
+  /// name or the address.
   String get shortPlace {
     String? clean(String? value) =>
         value == null || value.trim().isEmpty ? null : value.trim();
@@ -70,7 +82,7 @@ class Event {
     return '$where, $town';
   }
 
-  /// Enllaç per obrir la ubicació a Google Maps (null si no té coordenades).
+  /// Link to open the location in Google Maps (null if it has no coordinates).
   Uri? get googleMapsUri {
     final point = location;
     if (point == null) return null;
@@ -94,7 +106,7 @@ class Event {
     });
   }
 
-  Uri? googleCalendarUri({DateTime? now}) {
+  Uri? googleCalendarUri({DateTime? now, AppLocalizations? strings}) {
     final start = startDate;
     final end = endDate;
     if (start == null || (end != null && end.isBefore(start))) return null;
@@ -108,23 +120,23 @@ class Event {
         date.toIso8601String().split('T').first.replaceAll('-', '');
 
     const maxSpan = Duration(days: 14);
-    final startInMadrid = _madridDateTime(start);
+    final startInMadrid = madridWallClock(start);
     final firstDay = DateTime.utc(
       startInMadrid.year,
       startInMadrid.month,
       startInMadrid.day,
     );
     final referenceNow = now ?? DateTime.now();
-    final todayInMadrid = _madridDateTime(referenceNow);
+    final todayInMadrid = madridWallClock(referenceNow);
     final today = DateTime.utc(
       todayInMadrid.year,
       todayInMadrid.month,
       todayInMadrid.day,
     );
     final String dates;
-    // L’agenda representa els dies sense hora d’inici amb la mitjanit local.
+    // The agenda represents days without a start time with local midnight.
     if (startInMadrid == firstDay) {
-      final lastDay = _madridDateTime(end ?? start);
+      final lastDay = madridWallClock(end ?? start);
       final exclusiveEnd = DateTime.utc(
         lastDay.year,
         lastDay.month,
@@ -134,13 +146,13 @@ class Event {
       var dayEnd = exclusiveEnd;
       if (exclusiveEnd.difference(firstDay) >= maxSpan) {
         if (!today.isBefore(exclusiveEnd)) return null;
-        // Una exposició en curs es pot visitar avui, no el dia d’inauguració.
+        // An ongoing exhibition can be visited today, not on the opening day.
         if (today.isAfter(firstDay)) dayStart = today;
         dayEnd = DateTime.utc(dayStart.year, dayStart.month, dayStart.day + 1);
       }
       dates = '${formatDay(dayStart)}/${formatDay(dayEnd)}';
     } else {
-      // El backend també pot repetir l’inici quan no disposa de data de fi.
+      // The backend may also repeat the start when it has no end date.
       final calendarEnd = end == null || end.isAtSameMomentAs(start)
           ? start.add(const Duration(hours: 2))
           : end;
@@ -149,7 +161,7 @@ class Event {
       if (calendarEnd.difference(start) >= maxSpan) {
         if (referenceNow.isAfter(calendarEnd)) return null;
         if (today.isAfter(firstDay)) {
-          eventStart = _utcFromMadrid(
+          eventStart = utcFromMadrid(
             DateTime.utc(
               today.year,
               today.month,
@@ -162,7 +174,7 @@ class Event {
             ),
           );
         }
-        // Proposta de 2 h, sense sobrepassar el final real de l’activitat.
+        // 2 h proposal, without going past the real end of the activity.
         eventEnd = eventStart.add(const Duration(hours: 2));
         if (eventEnd.isAfter(calendarEnd)) eventEnd = calendarEnd;
         if (!eventEnd.isAfter(eventStart)) return null;
@@ -172,11 +184,12 @@ class Event {
 
     final place = placeLine;
     final officialUrl = Uri.tryParse(url?.trim() ?? '');
-    // `/calendar/render` (no `/r/eventedit`): a Android l’app de Calendar
-    // intercepta eventedit sense passar el TEMPLATE i obre la vista buida.
+    // `/calendar/render` (not `/r/eventedit`): on Android the Calendar app
+    // intercepts eventedit without passing the TEMPLATE and opens the empty
+    // view.
     return Uri.https('calendar.google.com', '/calendar/render', {
       'action': 'TEMPLATE',
-      'text': title,
+      'text': localizeMessage(strings ?? defaultAppLocalizations, title),
       'dates': dates,
       'stz': 'Europe/Madrid',
       'etz': 'Europe/Madrid',
@@ -186,30 +199,6 @@ class Event {
           (officialUrl.isScheme('https') || officialUrl.isScheme('http')))
         'details': officialUrl.toString(),
     });
-  }
-
-  // Mateixa regla que el sincronitzador de l’agenda. Emprem un DateTime UTC
-  // per llegir els components de Madrid sense dependre de la zona del mòbil.
-  static DateTime _madridDateTime(DateTime date) {
-    final utc = date.toUtc();
-    DateTime clockChange(int month) {
-      final lastDay = DateTime.utc(utc.year, month + 1, 0, 1);
-      return lastDay.subtract(Duration(days: lastDay.weekday % 7));
-    }
-
-    final summerTime =
-        !utc.isBefore(clockChange(3)) && utc.isBefore(clockChange(10));
-    return utc.add(Duration(hours: summerTime ? 2 : 1));
-  }
-
-  // Converteix components locals de Madrid sense usar la zona del dispositiu.
-  static DateTime _utcFromMadrid(DateTime local) {
-    for (final offset in [2, 1]) {
-      final utc = local.subtract(Duration(hours: offset));
-      if (_madridDateTime(utc) == local) return utc;
-    }
-    // Al salt de primavera, una hora inexistent es desplaça una hora endavant.
-    return local.subtract(const Duration(hours: 1));
   }
 
   factory Event.fromJson(Map<String, dynamic> json) {
@@ -245,7 +234,7 @@ class Event {
 
     return Event(
       id: json['id']?.toString() ?? '',
-      title: json['title']?.toString() ?? 'Sense títol',
+      title: json['title']?.toString() ?? 'i18n.eventUntitled',
       description: json['description']?.toString(),
       startDate: parseDate(json['startDate']),
       endDate: parseDate(json['endDate']),
@@ -263,6 +252,7 @@ class Event {
       distanceMeters: json['distanceMeters'] is num
           ? (json['distanceMeters'] as num).toInt()
           : null,
+      archivedAt: parseDate(json['archivedAt']),
     );
   }
 }

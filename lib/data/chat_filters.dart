@@ -1,9 +1,13 @@
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+
 import 'chat_dates.dart';
 
-/// Filtres que l'assistent ha interpretat del missatge (H.U #12, tasca #138).
+/// Filters the assistant interpreted from the message (H.U #12, task #138).
 ///
-/// Arriben al camp `filters` de `POST /chat/messages` (null si no n'hi ha cap).
-/// Tots els camps són opcionals: el que no es reconeix s'ignora.
+/// They arrive in the `filters` field of `POST /chat/messages` (null if there
+/// are none). All fields are optional: whatever is not recognized is ignored.
 class ChatFilters {
   const ChatFilters({
     this.from,
@@ -20,22 +24,22 @@ class ChatFilters {
   final DateTime? from;
   final DateTime? to;
 
-  /// `mati`, `migdia`, `tarda`, `vespre` o `nit`.
+  /// `mati`, `migdia`, `tarda`, `vespre` or `nit`.
   final String? timeOfDay;
   final List<String> categories;
 
-  /// `familiar` o `infantil`.
+  /// `familiar` or `infantil`.
   final String? audience;
 
-  /// 0 = només gratuïts.
+  /// 0 = free only.
   final double? maxPrice;
   final String? municipality;
   final String? comarca;
 
-  /// La data demanada ja ha passat.
+  /// The requested date has already passed.
   final bool datePassed;
 
-  /// Null si el JSON no és un objecte o no conté cap filtre.
+  /// Null if the JSON is not an object or contains no filter.
   static ChatFilters? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
 
@@ -73,39 +77,60 @@ class ChatFilters {
       comarca == null &&
       !datePassed;
 
-  /// Etiquetes curtes per mostrar sota la resposta, p. ex.
+  /// Short labels to show under the answer, e.g.
   /// `[Avui, Tarda, Infantil, Gratuït, Girona]`.
-  List<String> labels(DateTime now) => [
-    ?_dateLabel(now),
-    if (timeOfDay case final slot?) _timeOfDayLabels[slot] ?? _capitalize(slot),
-    ...categories,
-    if (audience case final audience?)
-      _audienceLabels[audience] ?? _capitalize(audience),
-    ?_priceLabel(),
-    ?municipality,
-    if (municipality == null) ?comarca,
-  ];
+  List<String> labels(DateTime now, {AppLocalizations? strings}) {
+    strings ??= defaultAppLocalizations;
+    return [
+      ?_dateLabel(now, strings),
+      if (timeOfDay case final slot?)
+        switch (slot) {
+          'mati' => strings.chatMorning,
+          'migdia' => strings.chatMidday,
+          'tarda' => strings.chatAfternoon,
+          'vespre' => strings.chatEvening,
+          'nit' => strings.chatNight,
+          _ => _capitalize(slot),
+        },
+      ...categories,
+      if (audience case final value?)
+        switch (value) {
+          'familiar' => strings.chatFamily,
+          'infantil' => strings.chatChildren,
+          _ => _capitalize(value),
+        },
+      ?_priceLabel(strings),
+      ?municipality,
+      if (municipality == null) ?comarca,
+    ];
+  }
 
-  String? _dateLabel(DateTime now) {
-    if (datePassed) return 'Data ja passada';
+  String? _dateLabel(DateTime now, AppLocalizations strings) {
+    if (datePassed) return strings.chatDatePassed;
     final start = from?.toLocal();
     if (start == null) return null;
     final end = to?.toLocal() ?? start;
     final startDay = DateTime(start.year, start.month, start.day);
     final endDay = DateTime(end.year, end.month, end.day);
-    if (!endDay.isAfter(startDay)) return chatDayLabel(start, now);
-    if (_isWeekend(startDay, endDay)) return 'Cap de setmana';
-    return 'Del ${chatDayMonth(start)} al ${chatDayMonth(end)}';
+    if (!endDay.isAfter(startDay))
+      return chatDayLabel(start, now, strings: strings);
+    if (_isWeekend(startDay, endDay)) return strings.chatWeekend;
+    return strings.chatDateRange(
+      chatDayMonth(start, strings: strings),
+      chatDayMonth(end, strings: strings),
+    );
   }
 
-  String? _priceLabel() {
+  String? _priceLabel(AppLocalizations strings) {
     final price = maxPrice;
     if (price == null) return null;
-    if (price == 0) return 'Gratuït';
-    final amount = price == price.roundToDouble()
-        ? price.toInt().toString()
-        : price.toStringAsFixed(2).replaceAll('.', ',');
-    return 'Fins a $amount €';
+    if (price == 0) return strings.chatFree;
+    final amount = localizedNumber(
+      price,
+      strings,
+      decimals: price == price.roundToDouble() ? 0 : 2,
+    );
+    return strings.chatPriceUpTo(amount);
   }
 
   static bool _isWeekend(DateTime startDay, DateTime endDay) =>
@@ -114,17 +139,4 @@ class ChatFilters {
 
   static String _capitalize(String value) =>
       value[0].toUpperCase() + value.substring(1);
-
-  static const _timeOfDayLabels = {
-    'mati': 'Matí',
-    'migdia': 'Migdia',
-    'tarda': 'Tarda',
-    'vespre': 'Vespre',
-    'nit': 'Nit',
-  };
-
-  static const _audienceLabels = {
-    'familiar': 'Familiar',
-    'infantil': 'Infantil',
-  };
 }

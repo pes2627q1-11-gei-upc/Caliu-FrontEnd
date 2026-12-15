@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'chat_history_screen.dart';
@@ -11,10 +14,18 @@ import 'theme/caliu_colors.dart';
 import 'widgets/chat/chat_bubble.dart';
 import 'widgets/chat/typing_indicator.dart';
 
-/// Pantalla de l'assistent de Caliu (H.U #11, tasques #131 i #134).
-/// Botons de "Nova conversa" (#162) i d'historial (#164) a la barra.
+/// "Nova conversa" notice when the previous one is in the history.
+const newConversationSaved = 'i18n.chatNewSaved';
+
+/// "Nova conversa" notice when the previous one could not be saved (issue
+/// #362).
+const newConversationNotSaved = 'i18n.chatNewNotSaved';
+
+/// Caliu assistant screen (H.U #11, tasks #131 and #134).
+/// "Nova conversa" (#162) and history (#164) buttons in the bar.
 ///
-/// Només pinta l'estat de [ChatController]; tota la lògica és al controlador.
+/// It only paints the state of [ChatController]; all the logic is in the
+/// controller.
 class ChatScreen extends StatefulWidget {
   const ChatScreen({
     super.key,
@@ -24,23 +35,27 @@ class ChatScreen extends StatefulWidget {
     this.openLogin,
   });
 
-  /// Injectable per als tests; per defecte se'n crea un.
+  /// Injectable for tests; by default one is created.
   final ChatController? controller;
 
-  /// Si la pestanya Xat és la visible: en tornar-hi es revisa la sessió
-  /// (p. ex. si s'ha iniciat sessió des de Perfil).
+  /// Whether the Chat tab is the visible one: when returning to it the session
+  /// is checked (e.g. if the user signed in from Profile).
   final bool isActive;
 
-  /// Com obrir la fitxa d'un esdeveniment. Per defecte, `EventDetailScreen`.
+  /// How to open an event detail. By default, `EventDetailScreen`.
   final void Function(BuildContext context, Event event)? openEvent;
 
-  /// Com obrir el login. Per defecte, `LoginScreen` (retorna true si s'entra).
+  /// How to open the login. By default, `LoginScreen` (returns true if signed
+  /// in).
   final Future<bool?> Function(BuildContext context)? openLogin;
 
-  static const suggestions = [
-    'Què puc fer avui a Barcelona?',
-    'Plans amb nens aquest cap de setmana',
-    'Concerts gratuïts aquesta setmana',
+  static List<String> get suggestions =>
+      suggestionsFor(defaultAppLocalizations);
+
+  static List<String> suggestionsFor(AppLocalizations strings) => [
+    strings.chatSuggestionToday,
+    strings.chatSuggestionFamily,
+    strings.chatSuggestionConcerts,
   ];
 
   @override
@@ -105,21 +120,28 @@ class _ChatScreenState extends State<ChatScreen> {
     if (loggedIn == true && mounted) await _chat.checkSession();
   }
 
-  /// "Nova conversa" (tasca #162): l'anterior queda a l'historial.
+  /// "Nova conversa" (task #162): the previous one stays in the history. If it
+  /// could not be saved, a warning is shown instead of saying it is there
+  /// (issue #362).
   Future<void> _newConversation() async {
-    await _chat.startNewConversation();
+    final previousSaved = await _chat.startNewConversation();
     if (!mounted || _chat.error != null || _chat.messages.isNotEmpty) return;
     _input.clear();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('Conversa nova. L\'anterior és a l\'historial.'),
+        SnackBar(
+          content: Text(
+            localizeMessage(
+              AppLocalizations.of(context),
+              previousSaved ? newConversationSaved : newConversationNotSaved,
+            ),
+          ),
         ),
       );
   }
 
-  /// Historial (tasca #164): si se'n tria una conversa, es reobre.
+  /// History (task #164): if a conversation is chosen, it is reopened.
   Future<void> _openHistory() async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute<String>(
@@ -139,16 +161,16 @@ class _ChatScreenState extends State<ChatScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_awesome, size: 20),
-            SizedBox(width: 8),
-            Text('Assistent Caliu'),
-            // Respostes d'exemple sense backend (--dart-define=CHAT_DEMO=true).
+            const Icon(Icons.auto_awesome, size: 20),
+            const SizedBox(width: 8),
+            Text(AppLocalizations.of(context).chatTitle),
+            // Example answers without a backend (--dart-define=CHAT_DEMO=true).
             if (chatDemoMode) ...[
-              SizedBox(width: 8),
-              Text('· demo', style: TextStyle(fontSize: 14)),
+              const SizedBox(width: 8),
+              const Text('· demo', style: TextStyle(fontSize: 14)),
             ],
           ],
         ),
@@ -169,7 +191,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     key: const ValueKey('chat-history'),
                     color: Colors.white,
                     disabledColor: Colors.white38,
-                    tooltip: 'Historial de converses',
+                    tooltip: AppLocalizations.of(context).chatHistory,
                     onPressed: ready && idle ? _openHistory : null,
                     icon: const Icon(Icons.history),
                   ),
@@ -177,7 +199,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     key: const ValueKey('chat-new'),
                     color: Colors.white,
                     disabledColor: Colors.white38,
-                    tooltip: 'Nova conversa',
+                    tooltip: AppLocalizations.of(context).chatNewConversation,
                     onPressed: canStartNew ? _newConversation : null,
                     icon: const Icon(Icons.add_comment_outlined),
                   ),
@@ -209,8 +231,8 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: _chat.messages.isEmpty
                     ? _EmptyState(
-                        // Sense sessió o mentre es crea una conversa nova, els
-                        // suggeriments no es poden enviar.
+                        // Without a session or while a new conversation is
+                        // being created, the suggestions cannot be sent.
                         onSuggestion: _chat.needsLogin || _chat.creatingSession
                             ? null
                             : _send,
@@ -248,7 +270,8 @@ class _MessageList extends StatelessWidget {
   Widget build(BuildContext context) {
     final messages = chat.messages;
     final typing = chat.isTyping ? 1 : 0;
-    // `reverse`: l'últim missatge queda a baix i la llista hi baixa sola.
+    // `reverse`: the last message stays at the bottom and the list scrolls down
+    // by itself.
     return ListView.builder(
       key: const ValueKey('chat-messages'),
       reverse: true,
@@ -259,7 +282,7 @@ class _MessageList extends StatelessWidget {
           return const TypingIndicator(key: ValueKey('chat-typing'));
         }
         final message = messages[messages.length - 1 - (index - typing)];
-        // Una resposta alternativa només es pot reintentar si és l'última.
+        // An alternative answer can only be retried if it is the last one.
         final isLast = identical(message, messages.last);
         final VoidCallback? onRetry;
         if (chat.isTyping || (message.isFallback && !isLast)) {
@@ -294,20 +317,20 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: 24),
           const Icon(Icons.auto_awesome, size: 48, color: CaliuColors.red),
           const SizedBox(height: 12),
-          const Text(
-            'Hola! Sóc l\'assistent de Caliu',
+          Text(
+            AppLocalizations.of(context).chatWelcome,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: CaliuColors.maroonDeep,
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Pregunta\'m què fer, on i quan, i et proposaré plans culturals.',
+          Text(
+            AppLocalizations.of(context).chatIntro,
             textAlign: TextAlign.center,
-            style: TextStyle(color: CaliuColors.textMuted),
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 20),
           Wrap(
@@ -315,7 +338,9 @@ class _EmptyState extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final suggestion in ChatScreen.suggestions)
+              for (final suggestion in ChatScreen.suggestionsFor(
+                AppLocalizations.of(context),
+              ))
                 ActionChip(
                   label: Text(suggestion),
                   onPressed: onSuggestion == null
@@ -349,10 +374,10 @@ class _LoginPrompt extends StatelessWidget {
           children: [
             const Icon(Icons.lock_outline, size: 48, color: CaliuColors.maroon),
             const SizedBox(height: 12),
-            const Text(
-              'Inicia sessió per parlar amb l\'assistent',
+            Text(
+              AppLocalizations.of(context).chatLoginTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: CaliuColors.maroonDeep,
@@ -362,7 +387,7 @@ class _LoginPrompt extends StatelessWidget {
             FilledButton(
               onPressed: onLogin,
               style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-              child: const Text('Inicia sessió'),
+              child: Text(AppLocalizations.of(context).chatSignIn),
             ),
           ],
         ),
@@ -394,17 +419,17 @@ class _ErrorBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                message,
+                localizeMessage(AppLocalizations.of(context), message),
                 style: const TextStyle(color: CaliuColors.red, fontSize: 13),
               ),
             ),
             if (onLogin != null)
               TextButton(
                 onPressed: onLogin,
-                child: const Text('Inicia sessió'),
+                child: Text(AppLocalizations.of(context).chatSignIn),
               ),
             IconButton(
-              tooltip: 'Tancar',
+              tooltip: AppLocalizations.of(context).chatClose,
               onPressed: onClose,
               icon: const Icon(Icons.close, size: 18),
             ),
@@ -455,7 +480,7 @@ class _InputBar extends StatelessWidget {
                       minLines: 1,
                       maxLines: 4,
                       maxLength: ChatApi.maxMessageLength,
-                      // Comptador només quan s'acosta al límit.
+                      // Counter only when getting close to the limit.
                       buildCounter:
                           (
                             context, {
@@ -463,12 +488,17 @@ class _InputBar extends StatelessWidget {
                             required isFocused,
                             maxLength,
                           }) => currentLength > 400
-                          ? Text('$currentLength/$maxLength')
+                          ? Text(
+                              AppLocalizations.of(context).chatCharacterCount(
+                                currentLength,
+                                maxLength ?? ChatApi.maxMessageLength,
+                              ),
+                            )
                           : null,
                       textInputAction: TextInputAction.send,
                       onSubmitted: canSend ? (_) => onSend() : null,
                       decoration: InputDecoration(
-                        hintText: 'Pregunta què fer, on i quan…',
+                        hintText: AppLocalizations.of(context).chatInputHint,
                         filled: true,
                         fillColor: CaliuColors.beige,
                         contentPadding: const EdgeInsets.symmetric(
@@ -485,7 +515,7 @@ class _InputBar extends StatelessWidget {
                   const SizedBox(width: 6),
                   IconButton.filled(
                     key: const ValueKey('chat-send'),
-                    tooltip: 'Enviar',
+                    tooltip: AppLocalizations.of(context).chatSend,
                     onPressed: canSend ? () => onSend() : null,
                     style: IconButton.styleFrom(
                       backgroundColor: CaliuColors.red,

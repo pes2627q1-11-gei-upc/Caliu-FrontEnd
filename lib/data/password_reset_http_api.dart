@@ -5,14 +5,15 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'password_reset_api.dart';
 
-/// Recuperació de contrasenya contra el backend real (tasca #232), substitueix
-/// [MockPasswordResetApi]. No cal sessió: és precisament per qui no pot entrar.
+/// Password recovery against the real backend (task #232), replaces
+/// [MockPasswordResetApi]. No session needed: it is precisely for those who
+/// cannot sign in.
 ///
-/// - `POST /auth/forgot-password` → `{ email }`, 202 (existeixi o no el
-///   compte). 503 si el servei de correu no està configurat.
-/// - `POST /auth/reset-password` → `{ token, password }`, 204. 400 si el codi
-///   és invàlid o ha caducat, o si la contrasenya no és vàlida.
-/// - Tots dos: 429 en superar 5 intents per IP en 15 minuts.
+/// - `POST /auth/forgot-password` → `{ email }`, 202 (whether or not the
+///   account exists). 503 if the email service is not configured.
+/// - `POST /auth/reset-password` → `{ token, password }`, 204. 400 if the code
+///   is invalid or has expired, or if the password is not valid.
+/// - Both: 429 when exceeding 5 attempts per IP in 15 minutes.
 class HttpPasswordResetApi implements PasswordResetApi {
   HttpPasswordResetApi({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
@@ -22,7 +23,7 @@ class HttpPasswordResetApi implements PasswordResetApi {
   final String _baseUrl;
 
   static const _rateLimited = PasswordResetException(
-    'Massa intents. Espera uns minuts i torna-ho a provar.',
+    'i18n.passwordResetRateLimited',
     statusCode: 429,
   );
 
@@ -38,18 +39,17 @@ class HttpPasswordResetApi implements PasswordResetApi {
         throw _rateLimited;
       case 503:
         throw const PasswordResetException(
-          'La recuperació de contrasenya no està disponible ara mateix. '
-          'Torna-ho a provar més tard.',
+          'i18n.passwordResetUnavailable',
           statusCode: 503,
         );
       case 400:
         throw const PasswordResetException(
-          'Revisa el correu electrònic i torna-ho a provar.',
+          'i18n.passwordResetReviewEmail',
           statusCode: 400,
         );
     }
     throw PasswordResetException(
-      'No s\'ha pogut enviar el correu. Torna-ho a provar.',
+      'i18n.passwordResetApiSendError',
       statusCode: response.statusCode,
     );
   }
@@ -60,7 +60,7 @@ class HttpPasswordResetApi implements PasswordResetApi {
     required String password,
   }) async {
     final response = await _post('/auth/reset-password', {
-      // El codi del correu és hexadecimal en minúscules.
+      // The email code is lowercase hexadecimal.
       'token': token.trim().toLowerCase(),
       'password': password,
     });
@@ -71,13 +71,12 @@ class HttpPasswordResetApi implements PasswordResetApi {
         throw _rateLimited;
       case 400:
         throw PasswordResetException(
-          _serverMessage(response) ??
-              'El codi no és vàlid o ha caducat. Demana\'n un de nou.',
+          _serverMessage(response) ?? 'i18n.passwordResetInvalidCode',
           statusCode: 400,
         );
     }
     throw PasswordResetException(
-      'No s\'ha pogut canviar la contrasenya. Torna-ho a provar.',
+      'i18n.passwordResetApiChangeError',
       statusCode: response.statusCode,
     );
   }
@@ -92,21 +91,18 @@ class HttpPasswordResetApi implements PasswordResetApi {
           )
           .timeout(const Duration(seconds: 15));
     } on Exception {
-      throw const PasswordResetException(
-        'No s\'ha pogut connectar amb el servidor. Comprova la connexió i '
-        'torna-ho a provar.',
-      );
+      throw const PasswordResetException('i18n.passwordResetNetworkError');
     }
   }
 
-  /// Missatge d'error del backend (`{ "error": "..." }`), si n'hi ha.
+  /// Backend error message (`{ "error": "..." }`), if any.
   String? _serverMessage(http.Response response) {
     try {
       final decoded = jsonDecode(response.body);
       final error = decoded is Map<String, dynamic> ? decoded['error'] : null;
       if (error is String && error.trim().isNotEmpty) return error.trim();
     } on FormatException {
-      // Sense missatge llegible.
+      // Without a readable message.
     }
     return null;
   }

@@ -13,7 +13,7 @@ class AchievementsApiException implements Exception {
   String toString() => message;
 }
 
-/// Una medalla del catàleg amb el progrés de l'usuari (H.U #59).
+/// A catalog medal with the user's progress (H.U #59).
 class Achievement {
   const Achievement({
     required this.id,
@@ -28,26 +28,26 @@ class Achievement {
   final String id;
   final String title;
 
-  /// Regla per aconseguir-la, p. ex. "Assisteix a 5 actes".
+  /// Rule to get it, e.g. "Assisteix a 5 actes".
   final String description;
 
-  /// Límit definit a les regles.
+  /// Limit defined in the rules.
   final int target;
 
-  /// Progrés acumulat de l'usuari.
+  /// The user's accumulated progress.
   final int progress;
 
-  /// Clau de la icona (vegeu `achievementIcon` a la pantalla).
+  /// Icon key (see `achievementIcon` in the screen).
   final String icon;
 
-  /// Estat que envia el backend (`unlocked`), si n'hi ha. Mana sobre el
-  /// càlcul local, per si el servidor aplica altres regles.
+  /// State sent by the backend (`unlocked`), if any. It overrides the
+  /// local calculation, in case the server applies other rules.
   final bool? unlockedByServer;
 
-  /// Desbloquejada en arribar al límit (o segons el backend).
+  /// Unlocked when reaching the limit (or according to the backend).
   bool get unlocked => unlockedByServer ?? progress >= target;
 
-  /// Fracció de 0 a 1 per a la barra de progrés.
+  /// Fraction from 0 to 1 for the progress bar.
   double get fraction => target <= 0 ? 1 : (progress / target).clamp(0, 1);
 
   factory Achievement.fromJson(Map<String, dynamic> json) {
@@ -55,9 +55,7 @@ class Achievement {
     final title = json['title'];
     final target = json['target'];
     if (id is! String || title is! String || target is! num) {
-      throw const AchievementsApiException(
-        'L\'assoliment rebut no té el format esperat.',
-      );
+      throw const AchievementsApiException('i18n.achievementsModelFormatError');
     }
     final progress = json['progress'];
     return Achievement(
@@ -74,27 +72,20 @@ class Achievement {
   }
 }
 
-/// El progrés real depèn de les assistències validades per GPS, que encara no
-/// existeixen: amb dades simulades es podrien confondre amb assoliments reals.
-/// Per això l'accés des del perfil s'amaga fins que es pugui carregar el
-/// progrés real del compte (revisió de la PR #34). Per provar-lo:
-/// `flutter run --dart-define=ACHIEVEMENTS=true`.
-const achievementsAvailable = bool.fromEnvironment('ACHIEVEMENTS');
-
-/// Catàleg d'assoliments amb el progrés de l'usuari autenticat.
+/// Achievement catalog with the authenticated user's progress.
 ///
-/// Endpoint del backend (OpenAPI), vegeu [HttpAchievementsApi]:
+/// Backend endpoint (OpenAPI), see [HttpAchievementsApi]:
 /// - `GET /achievements` → `{ "items": [{ "id", "title", "description",
-///   "icon", "target", "progress", "unlocked" }] }`; 401 sense JWT vàlid
+///   "icon", "target", "progress", "unlocked" }] }`; 401 without a valid JWT
 abstract interface class AchievementsApi {
   Future<List<Achievement>> fetchAchievements();
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #230).
+/// Instance used by the app: the real backend (task #230).
 AchievementsApi createAchievementsApi({AuthSessionStore? session}) =>
     HttpAchievementsApi(session: session);
 
-/// Implementació amb dades simulades, per als tests.
+/// Implementation with mocked data, for tests.
 class MockAchievementsApi implements AchievementsApi {
   MockAchievementsApi({
     this.session,
@@ -102,10 +93,10 @@ class MockAchievementsApi implements AchievementsApi {
     this.latency = const Duration(milliseconds: 300),
   }) : _achievements = List.unmodifiable(seed ?? sampleAchievements);
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
   final List<Achievement> _achievements;
@@ -127,7 +118,7 @@ class MockAchievementsApi implements AchievementsApi {
   }
 }
 
-/// Catàleg simulat. El nombre i les regles reals els ha de definir l'equip.
+/// Mocked catalog. The real number and rules must be defined by the team.
 const sampleAchievements = [
   Achievement(
     id: 'first-event',

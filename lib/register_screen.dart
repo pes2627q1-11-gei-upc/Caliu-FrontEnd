@@ -1,21 +1,52 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/google_identity.dart';
+import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/google_sign_in_section.dart';
+import 'widgets/terms_loading.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key, this.authApi, this.authSession});
+  const RegisterScreen({
+    super.key,
+    this.authApi,
+    this.authSession,
+    this.onOpenTerms,
+    this.openUrl,
+    this.userData,
+    this.googleIdentity,
+  });
 
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
+
+  /// Opens the text of the terms and privacy policy (task #298).
+  /// By default, it opens the page returned by `GET /auth/terms`.
+  final VoidCallback? onOpenTerms;
+
+  /// Opens a URL outside the app. By default, [launchUrl]; tests
+  /// pass their own.
+  final Future<bool> Function(Uri url)? openUrl;
+
+  /// Account data to load on sign-in. By default, [UserDataSync.shared].
+  final UserDataSync? userData;
+
+  /// For the «Continua amb Google» tests (task #315). By default, the
+  /// real picker if the app has the Google client; otherwise, there is no
+  /// button.
+  final GoogleIdentity? googleIdentity;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _RegisterScreenState extends State<RegisterScreen>
+    with TermsLoading<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -31,6 +62,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String? _errorMessage;
 
   @override
+  AuthApi get termsApi => _authApi;
+
+  @override
+  Future<bool> Function(Uri url)? get termsUrlOpener => widget.openUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    loadTerms();
+  }
+
+  @override
   void dispose() {
     _usernameController.dispose();
     _emailController.dispose();
@@ -42,6 +85,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _register() async {
     if (_isSubmitting) return;
     if (!_formKey.currentState!.validate()) return;
+    final acceptedTermsVersion = this.acceptedTermsVersion;
+    if (acceptedTermsVersion == null) {
+      setState(() => _errorMessage = 'i18n.registerTermsRequired');
+      return;
+    }
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
@@ -52,11 +100,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
         username: _usernameController.text,
         email: _emailController.text,
         password: _passwordController.text,
+        acceptedTermsVersion: acceptedTermsVersion,
       );
       await _authSession.saveToken(result.token);
+      // Favorites and preferences of the account that has just signed in
+      // (#291).
+      (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (mounted) Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
       if (!mounted) return;
+      if (error.code == termsVersionMismatchCode) {
+        // There is a new version: it is loaded and must be accepted again.
+        rejectTerms();
+        loadTerms();
+      }
       setState(() {
         _errorMessage = error.message;
         _isSubmitting = false;
@@ -64,7 +121,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } on Exception {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'El compte s’ha creat, però no s’ha pogut desar la sessió de forma segura. Inicia sessió per continuar.';
+        _errorMessage = 'i18n.registerSessionSaveError';
         _isSubmitting = false;
       });
     }
@@ -77,7 +134,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Crear compte'),
+        title: Text(AppLocalizations.of(context).registerTitle),
       ),
       body: SafeArea(
         child: Center(
@@ -100,7 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Uneix-te a Caliu',
+            AppLocalizations.of(context).registerWelcome,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w700,
@@ -108,31 +165,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Crea el teu compte per accedir a les funcionalitats personalitzades.',
-            style: TextStyle(color: CaliuColors.textMuted),
+            AppLocalizations.of(context).registerIntro,
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 24),
           TextFormField(
             controller: _usernameController,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              labelText: 'Nom d’usuari',
-              prefixIcon: Icon(Icons.person_outline),
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).registerUsername,
+              prefixIcon: const Icon(Icons.person_outline),
+              border: const OutlineInputBorder(),
             ),
-            validator: AuthValidators.username,
+            validator: (value) => AuthValidators.username(
+              value,
+              strings: AppLocalizations.of(context),
+            ),
           ),
           const SizedBox(height: 12),
           TextFormField(
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              labelText: 'Correu electrònic',
-              prefixIcon: Icon(Icons.email_outlined),
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).registerEmail,
+              prefixIcon: const Icon(Icons.email_outlined),
+              border: const OutlineInputBorder(),
             ),
-            validator: AuthValidators.email,
+            validator: (value) => AuthValidators.email(
+              value,
+              strings: AppLocalizations.of(context),
+            ),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -140,14 +203,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             obscureText: _obscurePassword,
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(
-              labelText: 'Contrasenya',
-              helperText: 'Mínim 8 caràcters Unicode i màxim 72 bytes UTF-8.',
+              labelText: AppLocalizations.of(context).registerPassword,
+              helperText: AppLocalizations.of(context).registerPasswordHelp,
               prefixIcon: const Icon(Icons.lock_outline),
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 tooltip: _obscurePassword
-                    ? 'Mostra la contrasenya'
-                    : 'Amaga la contrasenya',
+                    ? AppLocalizations.of(context).registerShowPassword
+                    : AppLocalizations.of(context).registerHidePassword,
                 onPressed: () =>
                     setState(() => _obscurePassword = !_obscurePassword),
                 icon: Icon(
@@ -155,7 +218,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
             ),
-            validator: AuthValidators.password,
+            validator: (value) => AuthValidators.password(
+              value,
+              strings: AppLocalizations.of(context),
+            ),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -164,13 +230,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _isSubmitting ? null : _register(),
             decoration: InputDecoration(
-              labelText: 'Repeteix la contrasenya',
+              labelText: AppLocalizations.of(context).registerConfirmPassword,
               prefixIcon: const Icon(Icons.lock_outline),
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 tooltip: _obscureConfirmation
-                    ? 'Mostra la contrasenya'
-                    : 'Amaga la contrasenya',
+                    ? AppLocalizations.of(context).registerShowPassword
+                    : AppLocalizations.of(context).registerHidePassword,
                 onPressed: () => setState(
                   () => _obscureConfirmation = !_obscureConfirmation,
                 ),
@@ -184,7 +250,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             validator: (value) => AuthValidators.passwordConfirmation(
               value,
               _passwordController.text,
+              strings: AppLocalizations.of(context),
             ),
+          ),
+          const SizedBox(height: 12),
+          // Only loaded terms can be accepted: which version is saved.
+          termsSection(
+            enabled: !_isSubmitting,
+            onOpenTerms: widget.onOpenTerms,
           ),
           if (_errorMessage case final message?) ...[
             const SizedBox(height: 16),
@@ -207,7 +280,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       color: Colors.white,
                     ),
                   )
-                : const Text('Crear compte'),
+                : Text(AppLocalizations.of(context).registerTitle),
+          ),
+          // Task #315: the first access with Google creates the account (#316).
+          GoogleSignInSection(
+            identity: widget.googleIdentity,
+            enabled: !_isSubmitting,
+            authApi: _authApi,
+            authSession: _authSession,
+            userData: widget.userData,
+            onSignedIn: () => Navigator.of(context).pop(true),
+            onError: (message) => setState(() => _errorMessage = message),
+            onCancelled: () => setState(() => _errorMessage = null),
           ),
         ],
       ),
@@ -236,7 +320,7 @@ class _RegistrationError extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              message,
+              localizeMessage(AppLocalizations.of(context), message),
               style: const TextStyle(color: CaliuColors.red),
             ),
           ),

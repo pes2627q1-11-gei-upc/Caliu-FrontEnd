@@ -1,0 +1,4783 @@
+{
+  "@@locale": "ca",
+  "notificationSettingsTitle": "Notificacions",
+  "@notificationSettingsTitle": {
+    "description": "Title of the profile's notification preferences section"
+  },
+  "notificationSettingsNearbyEvents": "Esdeveniments propers",
+  "@notificationSettingsNearbyEvents": {
+    "description": "Nearby events notifications switch"
+  },
+  "notificationSettingsChatMessages": "Missatges del xat",
+  "@notificationSettingsChatMessages": {
+    "description": "Chat messages notifications switch"
+  },
+  "notificationSettingsEventReminders": "Recordatoris de «Hi aniré»",
+  "@notificationSettingsEventReminders": {
+    "description": "Switch for the reminders before marked events"
+  },
+  "notificationSettingsLoadError": "No s’han pogut carregar les preferències de notificació. Torna-ho a provar.",
+  "@notificationSettingsLoadError": {
+    "description": "Error loading the notification preferences"
+  },
+  "notificationSettingsSaveError": "No s’ha pogut desar la preferència de notificació. S’ha desfet el canvi. Torna-ho a provar.",
+  "@notificationSettingsSaveError": {
+    "description": "Error saving a notification after reverting the optimistic change"
+  },
+  "appTitle": "Caliu",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "navHome": "Inici",
+  "@navHome": {
+    "description": "Label of the Home tab in the bottom bar"
+  },
+  "navMap": "Mapa",
+  "@navMap": {
+    "description": "Label of the Map tab in the bottom bar"
+  },
+  "navProfile": "Perfil",
+  "@navProfile": {
+    "description": "Label of the Profile tab in the bottom bar"
+  },
+  "navChat": "Xat",
+  "@navChat": {
+    "description": "Label of the Chat tab in the bottom bar"
+  },
+  "languageTitle": "Idioma",
+  "@languageTitle": {
+    "description": "Title of the language selector in the profile"
+  },
+  "languageDevice": "Dispositiu",
+  "@languageDevice": {
+    "description": "Option to follow the device language"
+  },
+  "languageSaveError": "No s’ha pogut desar l’idioma. Torna-ho a provar.",
+  "@languageSaveError": {
+    "description": "Error saving the language selector choice"
+  },
+  "locationPrefTitle": "Usar la meva ubicació",
+  "@locationPrefTitle": {
+    "description": "Title of the location switch in the profile (#301)"
+  },
+  "locationPrefOnSubtitle": "El mapa es centra on ets.",
+  "@locationPrefOnSubtitle": {
+    "description": "Subtitle when location use is enabled"
+  },
+  "locationPrefOffSubtitle": "Desactivada: el mapa funciona sense ubicació.",
+  "@locationPrefOffSubtitle": {
+    "description": "Subtitle when location use is disabled"
+  },
+  "locationPrefOsNote": "Caliu no pot retirar el permís del sistema. Si vols revocar-lo del tot, fes-ho a la configuració del dispositiu.",
+  "@locationPrefOsNote": {
+    "description": "Notice that the location permission is managed by the operating system"
+  },
+  "locationPrefOpenSettings": "Obrir configuració del sistema",
+  "@locationPrefOpenSettings": {
+    "description": "Button to open the system settings from the profile"
+  },
+  "locationSaveError": "No s’ha pogut desar la preferència d’ubicació. Torna-ho a provar.",
+  "@locationSaveError": {
+    "description": "Error saving the location switch"
+  },
+  "mapBannerDisabledByUser": "Has desactivat la ubicació. Pots tornar-la a activar al Perfil.",
+  "@mapBannerDisabledByUser": {
+    "description": "Map banner when the user has disabled location in the app"
+  },
+  "profileSessionReadError": "No s’ha pogut llegir la sessió desada al dispositiu.",
+  "@profileSessionReadError": {
+    "description": "Interface text: profileSessionReadError."
+  },
+  "profileSessionExpired": "La sessió ha caducat. Inicia sessió de nou.",
+  "@profileSessionExpired": {
+    "description": "Interface text: profileSessionExpired."
+  },
+  "profileSessionClearError": "No s’ha pogut esborrar la sessió desada al dispositiu.",
+  "@profileSessionClearError": {
+    "description": "Interface text: profileSessionClearError."
+  },
+  "profileUpdateError": "No s’ha pogut actualitzar el perfil. Torna-ho a provar.",
+  "@profileUpdateError": {
+    "description": "Interface text: profileUpdateError."
+  },
+  "profileUnknownError": "Error desconegut",
+  "@profileUnknownError": {
+    "description": "Interface text: profileUnknownError."
+  },
+  "profileCatalan": "Català",
+  "@profileCatalan": {
+    "description": "Interface text: profileCatalan."
+  },
+  "profileSpanish": "Español",
+  "@profileSpanish": {
+    "description": "Interface text: profileSpanish."
+  },
+  "profileEnglish": "English",
+  "@profileEnglish": {
+    "description": "Interface text: profileEnglish."
+  },
+  "profileOwnTitle": "El meu perfil",
+  "@profileOwnTitle": {
+    "description": "Interface text: profileOwnTitle."
+  },
+  "profileLogoutTitle": "Tancar sessió?",
+  "@profileLogoutTitle": {
+    "description": "Interface text: profileLogoutTitle."
+  },
+  "profileLogoutBody": "Hauràs de tornar a iniciar sessió per accedir a les dades del teu perfil.",
+  "@profileLogoutBody": {
+    "description": "Interface text: profileLogoutBody."
+  },
+  "profileCancel": "Cancel·la",
+  "@profileCancel": {
+    "description": "Interface text: profileCancel."
+  },
+  "profileLogout": "Tanca la sessió",
+  "@profileLogout": {
+    "description": "Interface text: profileLogout."
+  },
+  "profileLogoutUnconfirmedTitle": "No s’ha pogut confirmar el tancament",
+  "@profileLogoutUnconfirmedTitle": {
+    "description": "Interface text: profileLogoutUnconfirmedTitle."
+  },
+  "profileLogoutUnconfirmedBody": "El servidor pot mantenir activa aquesta sessió. Pots reintentar o tancar-la només en aquest dispositiu; en aquest cas el token remot podria continuar vàlid fins que caduqui.",
+  "@profileLogoutUnconfirmedBody": {
+    "description": "Interface text: profileLogoutUnconfirmedBody."
+  },
+  "profileKeepSession": "Mantén la sessió",
+  "@profileKeepSession": {
+    "description": "Interface text: profileKeepSession."
+  },
+  "profileRetry": "Reintenta",
+  "@profileRetry": {
+    "description": "Interface text: profileRetry."
+  },
+  "profileLogoutLocal": "Tanca només aquí",
+  "@profileLogoutLocal": {
+    "description": "Interface text: profileLogoutLocal."
+  },
+  "profileTitle": "Perfil",
+  "@profileTitle": {
+    "description": "Interface text: profileTitle."
+  },
+  "profileAccountTab": "Compte",
+  "@profileAccountTab": {
+    "description": "Interface text: profileAccountTab."
+  },
+  "profileSavedTab": "Guardats",
+  "@profileSavedTab": {
+    "description": "Interface text: profileSavedTab."
+  },
+  "profileActivityTab": "Activitat",
+  "@profileActivityTab": {
+    "description": "Interface text: profileActivityTab."
+  },
+  "profileHistoryTab": "Historial",
+  "@profileHistoryTab": {
+    "description": "Interface text: profileHistoryTab."
+  },
+  "profileServerTitle": "Estat del servidor",
+  "@profileServerTitle": {
+    "description": "Interface text: profileServerTitle."
+  },
+  "profileServerInstructions": "Comprova que el mòbil arriba a l’API ({url}). Estira cap avall per tornar a provar.",
+  "@profileServerInstructions": {
+    "description": "Interface text: profileServerInstructions.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "profileChatbotServerInstructions": "Comprova, a través de l’API, que el xatbot respon ({url}). Si el servei estava adormit, pot trigar uns segons.",
+  "@profileChatbotServerInstructions": {
+    "description": "Interface text: profileChatbotServerInstructions.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCheckAgain": "Tornar a comprovar",
+  "@profileCheckAgain": {
+    "description": "Interface text: profileCheckAgain."
+  },
+  "profileUnnamedUser": "Sense nom d’usuari",
+  "@profileUnnamedUser": {
+    "description": "Interface text: profileUnnamedUser."
+  },
+  "profileEditUsername": "Edita el nom d’usuari",
+  "@profileEditUsername": {
+    "description": "Interface text: profileEditUsername."
+  },
+  "profileFollowers": "Seguidors",
+  "@profileFollowers": {
+    "description": "Interface text: profileFollowers."
+  },
+  "profileFollowing": "Seguits",
+  "@profileFollowing": {
+    "description": "Interface text: profileFollowing."
+  },
+  "profileNoPreferences": "Encara no tens preferències desades.",
+  "@profileNoPreferences": {
+    "description": "Interface text: profileNoPreferences."
+  },
+  "profilePreferences": "Preferències: {categories}",
+  "@profilePreferences": {
+    "description": "Interface text: profilePreferences.",
+    "placeholders": {
+      "categories": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEditPreferences": "Edita les preferències",
+  "@profileEditPreferences": {
+    "description": "Interface text: profileEditPreferences."
+  },
+  "profileAchievements": "Assoliments",
+  "@profileAchievements": {
+    "description": "Interface text: profileAchievements."
+  },
+  "profileSigningOut": "Tancant sessió…",
+  "@profileSigningOut": {
+    "description": "Interface text: profileSigningOut."
+  },
+  "profileDeleteAccount": "Elimina el compte",
+  "@profileDeleteAccount": {
+    "description": "Button to delete the account (H.U #33)."
+  },
+  "profileDeletingAccount": "Eliminant el compte…",
+  "@profileDeletingAccount": {
+    "description": "Button text while the account is being deleted."
+  },
+  "profileDeleteAccountTitle": "Vols eliminar el compte?",
+  "@profileDeleteAccountTitle": {
+    "description": "Title of the first confirmation to delete the account."
+  },
+  "profileDeleteAccountBody": "S’esborraran el teu perfil, els preferits, els plans i tot l’historial. Aquesta acció no es pot desfer.",
+  "@profileDeleteAccountBody": {
+    "description": "Text of the first confirmation to delete the account."
+  },
+  "profileDeleteAccountContinue": "Continua",
+  "@profileDeleteAccountContinue": {
+    "description": "Button to go to the second confirmation."
+  },
+  "profileDeleteAccountConfirmTitle": "N’estàs segur?",
+  "@profileDeleteAccountConfirmTitle": {
+    "description": "Title of the second confirmation to delete the account."
+  },
+  "deleteAccountWithGoogle": "Confirma la identitat amb la contrasenya o amb el compte de Google vinculat. Prem el botó d’eliminació per esborrar definitivament el compte i les dades.",
+  "profileDeleteAccountConfirmBody": "És l’última confirmació. Escriu la teva contrasenya per eliminar el compte. Un cop eliminat, no podràs recuperar el compte ni les dades.",
+  "@profileDeleteAccountConfirmBody": {
+    "description": "Text of the second confirmation to delete the account."
+  },
+  "profileDeleteAccountConfirm": "Elimina definitivament",
+  "@profileDeleteAccountConfirm": {
+    "description": "Final button to delete the account."
+  },
+  "profileAccountDeleted": "S’ha eliminat el compte",
+  "@profileAccountDeleted": {
+    "description": "Notice after deleting the account."
+  },
+  "profileAccessAccount": "Accedeix al teu compte",
+  "@profileAccessAccount": {
+    "description": "Interface text: profileAccessAccount."
+  },
+  "profileSignIn": "Inicia sessió",
+  "@profileSignIn": {
+    "description": "Interface text: profileSignIn."
+  },
+  "profileRegisterPrompt": "Encara no tens compte? Registra’t",
+  "@profileRegisterPrompt": {
+    "description": "Interface text: profileRegisterPrompt."
+  },
+  "profileChangeUsername": "Canvia el nom d’usuari",
+  "@profileChangeUsername": {
+    "description": "Interface text: profileChangeUsername."
+  },
+  "profileUsername": "Nom d’usuari",
+  "@profileUsername": {
+    "description": "Interface text: profileUsername."
+  },
+  "profileSave": "Desa",
+  "@profileSave": {
+    "description": "Interface text: profileSave."
+  },
+  "profileConnected": "Connectat",
+  "@profileConnected": {
+    "description": "Interface text: profileConnected."
+  },
+  "profileDisconnected": "No es pot connectar",
+  "@profileDisconnected": {
+    "description": "Interface text: profileDisconnected."
+  },
+  "profileServerStatus": "estat: {status}",
+  "@profileServerStatus": {
+    "description": "Interface text: profileServerStatus.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "navForYou": "Per a tu",
+  "@navForYou": {
+    "description": "Interface text: navForYou."
+  },
+  "profileChangePhoto": "Canvia la foto de perfil",
+  "@profileChangePhoto": {
+    "description": "Interface text: profileChangePhoto."
+  },
+  "profileTakePhoto": "Fes una foto",
+  "@profileTakePhoto": {
+    "description": "Interface text: profileTakePhoto."
+  },
+  "profileChoosePhoto": "Tria de la galeria",
+  "@profileChoosePhoto": {
+    "description": "Interface text: profileChoosePhoto."
+  },
+  "profilePickerError": "No s'ha pogut obrir la càmera o la galeria",
+  "@profilePickerError": {
+    "description": "Interface text: profilePickerError."
+  },
+  "profilePhotoUpdated": "Foto de perfil actualitzada",
+  "@profilePhotoUpdated": {
+    "description": "Interface text: profilePhotoUpdated."
+  },
+  "profileUploadError": "No s'ha pogut pujar la foto",
+  "@profileUploadError": {
+    "description": "Interface text: profileUploadError."
+  },
+  "profileCropError": "No s'ha pogut retallar la imatge",
+  "@profileCropError": {
+    "description": "Interface text: profileCropError."
+  },
+  "profileCropTitle": "Retalla la foto",
+  "@profileCropTitle": {
+    "description": "Interface text: profileCropTitle."
+  },
+  "profileCropInstructions": "Mou i amplia la foto perquè quedi dins del quadrat.",
+  "@profileCropInstructions": {
+    "description": "Interface text: profileCropInstructions."
+  },
+  "profileCropCancel": "Cancel·la",
+  "@profileCropCancel": {
+    "description": "Interface text: profileCropCancel."
+  },
+  "profileCropping": "Retallant…",
+  "@profileCropping": {
+    "description": "Interface text: profileCropping."
+  },
+  "profileCropDone": "Fet",
+  "@profileCropDone": {
+    "description": "Interface text: profileCropDone."
+  },
+  "authUsernameRequired": "El nom d’usuari és obligatori.",
+  "@authUsernameRequired": {
+    "description": "Interface text: authUsernameRequired."
+  },
+  "authUsernameLength": "El nom d’usuari ha de tenir entre 3 i 30 caràcters.",
+  "@authUsernameLength": {
+    "description": "Interface text: authUsernameLength."
+  },
+  "authUsernameCharacters": "Utilitza només lletres, números, punt, guió o guió baix.",
+  "@authUsernameCharacters": {
+    "description": "Interface text: authUsernameCharacters."
+  },
+  "authEmailRequired": "El correu electrònic és obligatori.",
+  "@authEmailRequired": {
+    "description": "Interface text: authEmailRequired."
+  },
+  "authEmailInvalid": "Introdueix un correu electrònic vàlid.",
+  "@authEmailInvalid": {
+    "description": "Interface text: authEmailInvalid."
+  },
+  "authPasswordRequired": "La contrasenya és obligatòria.",
+  "@authPasswordRequired": {
+    "description": "Interface text: authPasswordRequired."
+  },
+  "authPasswordShort": "La contrasenya ha de tenir almenys 8 caràcters.",
+  "@authPasswordShort": {
+    "description": "Interface text: authPasswordShort."
+  },
+  "authPasswordLong": "La contrasenya no pot superar els 72 bytes UTF-8.",
+  "@authPasswordLong": {
+    "description": "Interface text: authPasswordLong."
+  },
+  "authPasswordControls": "La contrasenya no pot contenir caràcters de control.",
+  "@authPasswordControls": {
+    "description": "Interface text: authPasswordControls."
+  },
+  "authPasswordMismatch": "Les contrasenyes no coincideixen.",
+  "@authPasswordMismatch": {
+    "description": "Interface text: authPasswordMismatch."
+  },
+  "loginPasswordChanged": "Contrasenya canviada. Ja pots iniciar sessió amb la nova.",
+  "@loginPasswordChanged": {
+    "description": "Interface text: loginPasswordChanged."
+  },
+  "loginSessionSaveError": "No s’ha pogut desar la sessió de forma segura. Torna-ho a provar.",
+  "@loginSessionSaveError": {
+    "description": "Interface text: loginSessionSaveError."
+  },
+  "loginTitle": "Inicia sessió",
+  "@loginTitle": {
+    "description": "Interface text: loginTitle."
+  },
+  "loginWelcome": "Benvingut/da de nou",
+  "@loginWelcome": {
+    "description": "Interface text: loginWelcome."
+  },
+  "loginIntro": "Inicia sessió per accedir al teu perfil i les teves preferències.",
+  "@loginIntro": {
+    "description": "Interface text: loginIntro."
+  },
+  "loginEmail": "Correu electrònic",
+  "@loginEmail": {
+    "description": "Interface text: loginEmail."
+  },
+  "loginPassword": "Contrasenya",
+  "@loginPassword": {
+    "description": "Interface text: loginPassword."
+  },
+  "loginShowPassword": "Mostra la contrasenya",
+  "@loginShowPassword": {
+    "description": "Interface text: loginShowPassword."
+  },
+  "loginHidePassword": "Amaga la contrasenya",
+  "@loginHidePassword": {
+    "description": "Interface text: loginHidePassword."
+  },
+  "loginForgotPassword": "He oblidat la contrasenya",
+  "@loginForgotPassword": {
+    "description": "Interface text: loginForgotPassword."
+  },
+  "registerSessionSaveError": "El compte s’ha creat, però no s’ha pogut desar la sessió de forma segura. Inicia sessió per continuar.",
+  "@registerSessionSaveError": {
+    "description": "Interface text: registerSessionSaveError."
+  },
+  "registerTitle": "Crear compte",
+  "@registerTitle": {
+    "description": "Interface text: registerTitle."
+  },
+  "registerWelcome": "Uneix-te a Caliu",
+  "@registerWelcome": {
+    "description": "Interface text: registerWelcome."
+  },
+  "registerIntro": "Crea el teu compte per accedir a les funcionalitats personalitzades.",
+  "@registerIntro": {
+    "description": "Interface text: registerIntro."
+  },
+  "registerUsername": "Nom d’usuari",
+  "@registerUsername": {
+    "description": "Interface text: registerUsername."
+  },
+  "registerEmail": "Correu electrònic",
+  "@registerEmail": {
+    "description": "Interface text: registerEmail."
+  },
+  "registerPassword": "Contrasenya",
+  "@registerPassword": {
+    "description": "Interface text: registerPassword."
+  },
+  "registerPasswordHelp": "Mínim 8 caràcters Unicode i màxim 72 bytes UTF-8.",
+  "@registerPasswordHelp": {
+    "description": "Interface text: registerPasswordHelp."
+  },
+  "registerShowPassword": "Mostra la contrasenya",
+  "@registerShowPassword": {
+    "description": "Interface text: registerShowPassword."
+  },
+  "registerHidePassword": "Amaga la contrasenya",
+  "@registerHidePassword": {
+    "description": "Interface text: registerHidePassword."
+  },
+  "registerConfirmPassword": "Repeteix la contrasenya",
+  "@registerConfirmPassword": {
+    "description": "Interface text: registerConfirmPassword."
+  },
+  "passwordResetSendError": "No s'ha pogut enviar el correu. Torna-ho a provar.",
+  "@passwordResetSendError": {
+    "description": "Interface text: passwordResetSendError."
+  },
+  "passwordResetTitle": "He oblidat la contrasenya",
+  "@passwordResetTitle": {
+    "description": "Interface text: passwordResetTitle."
+  },
+  "passwordResetRecover": "Recupera el teu compte",
+  "@passwordResetRecover": {
+    "description": "Interface text: passwordResetRecover."
+  },
+  "passwordResetIntro": "Escriu el correu del teu compte i t'enviarem un codi per establir una contrasenya nova.",
+  "@passwordResetIntro": {
+    "description": "Interface text: passwordResetIntro."
+  },
+  "passwordResetEmail": "Correu electrònic",
+  "@passwordResetEmail": {
+    "description": "Interface text: passwordResetEmail."
+  },
+  "passwordResetSend": "Envia les instruccions",
+  "@passwordResetSend": {
+    "description": "Interface text: passwordResetSend."
+  },
+  "passwordResetHaveCode": "Ja tinc un codi",
+  "@passwordResetHaveCode": {
+    "description": "Interface text: passwordResetHaveCode."
+  },
+  "passwordResetCheckEmail": "Revisa el teu correu",
+  "@passwordResetCheckEmail": {
+    "description": "Interface text: passwordResetCheckEmail."
+  },
+  "passwordResetEmailSent": "Si {email} correspon a un compte de Caliu, rebràs un correu amb un codi per canviar la contrasenya. El codi caduca d’aquí a una estona.",
+  "@passwordResetEmailSent": {
+    "description": "Interface text: passwordResetEmailSent.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordResetEnterCode": "Introdueix el codi",
+  "@passwordResetEnterCode": {
+    "description": "Interface text: passwordResetEnterCode."
+  },
+  "passwordResetResend": "No l'he rebut: torna a enviar",
+  "@passwordResetResend": {
+    "description": "Interface text: passwordResetResend."
+  },
+  "passwordResetChangeError": "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
+  "@passwordResetChangeError": {
+    "description": "Interface text: passwordResetChangeError."
+  },
+  "newPasswordTitle": "Nova contrasenya",
+  "@newPasswordTitle": {
+    "description": "Interface text: newPasswordTitle."
+  },
+  "newPasswordIntro": "Escriu el codi que t'hem enviat per correu i la contrasenya nova.",
+  "@newPasswordIntro": {
+    "description": "Interface text: newPasswordIntro."
+  },
+  "newPasswordCode": "Codi del correu",
+  "@newPasswordCode": {
+    "description": "Interface text: newPasswordCode."
+  },
+  "newPasswordCodeRequired": "Escriu el codi del correu.",
+  "@newPasswordCodeRequired": {
+    "description": "Interface text: newPasswordCodeRequired."
+  },
+  "newPasswordLabel": "Contrasenya nova",
+  "@newPasswordLabel": {
+    "description": "Interface text: newPasswordLabel."
+  },
+  "newPasswordShow": "Mostra la contrasenya",
+  "@newPasswordShow": {
+    "description": "Interface text: newPasswordShow."
+  },
+  "newPasswordHide": "Amaga la contrasenya",
+  "@newPasswordHide": {
+    "description": "Interface text: newPasswordHide."
+  },
+  "newPasswordConfirm": "Repeteix la contrasenya nova",
+  "@newPasswordConfirm": {
+    "description": "Interface text: newPasswordConfirm."
+  },
+  "newPasswordSave": "Canvia la contrasenya",
+  "@newPasswordSave": {
+    "description": "Interface text: newPasswordSave."
+  },
+  "eventDatePending": "Data per confirmar",
+  "@eventDatePending": {
+    "description": "Interface text: eventDatePending."
+  },
+  "eventToday": "Avui",
+  "@eventToday": {
+    "description": "Interface text: eventToday."
+  },
+  "eventTomorrow": "Demà",
+  "@eventTomorrow": {
+    "description": "Interface text: eventTomorrow."
+  },
+  "eventUntil": "Fins al {date}",
+  "@eventUntil": {
+    "description": "Interface text: eventUntil.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDateTime": "{date} · {time} h",
+  "@eventDateTime": {
+    "description": "Interface text: eventDateTime.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventKilometers": "{distance} km",
+  "@eventKilometers": {
+    "description": "Interface text: eventKilometers.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFree": "Gratuït",
+  "@eventFree": {
+    "description": "Interface text: eventFree."
+  },
+  "eventLoadError": "Error carregant l'esdeveniment",
+  "@eventLoadError": {
+    "description": "Interface text: eventLoadError."
+  },
+  "eventInvalidOfficialUrl": "L’enllaç oficial no és vàlid",
+  "@eventInvalidOfficialUrl": {
+    "description": "Interface text: eventInvalidOfficialUrl."
+  },
+  "eventOpenUrlError": "No s’ha pogut obrir l’enllaç",
+  "@eventOpenUrlError": {
+    "description": "Interface text: eventOpenUrlError."
+  },
+  "eventLocationUnavailable": "La ubicació de l’esdeveniment no està disponible",
+  "@eventLocationUnavailable": {
+    "description": "Interface text: eventLocationUnavailable."
+  },
+  "eventRouteError": "No s’ha pogut obrir la ruta a Google Maps",
+  "@eventRouteError": {
+    "description": "Interface text: eventRouteError."
+  },
+  "eventRetry": "Tornar a provar",
+  "@eventRetry": {
+    "description": "Interface text: eventRetry."
+  },
+  "eventShare": "Compartir",
+  "@eventShare": {
+    "description": "Interface text: eventShare."
+  },
+  "eventShareDate": "Data",
+  "@eventShareDate": {
+    "description": "Date label in the shared text of an event."
+  },
+  "eventSharePlace": "Lloc",
+  "@eventSharePlace": {
+    "description": "Place label in the shared text of an event."
+  },
+  "eventShareError": "No s’ha pogut compartir l’esdeveniment. Torna-ho a provar.",
+  "@eventShareError": {
+    "description": "Notice when the device share menu fails."
+  },
+  "eventCalendarError": "No s’ha pogut obrir Google Calendar",
+  "@eventCalendarError": {
+    "description": "Interface text: eventCalendarError."
+  },
+  "eventAddToCalendar": "Afegir al calendari",
+  "@eventAddToCalendar": {
+    "description": "Interface text: eventAddToCalendar."
+  },
+  "eventShowOnMap": "Veure al mapa",
+  "@eventShowOnMap": {
+    "description": "Interface text: eventShowOnMap."
+  },
+  "eventAbout": "SOBRE L'ESDEVENIMENT",
+  "@eventAbout": {
+    "description": "Interface text: eventAbout."
+  },
+  "eventOfficialWebsite": "Web oficial",
+  "@eventOfficialWebsite": {
+    "description": "Interface text: eventOfficialWebsite."
+  },
+  "eventDirections": "Veure ruta",
+  "@eventDirections": {
+    "description": "Interface text: eventDirections."
+  },
+  "eventViewDetails": "Veure fitxa",
+  "@eventViewDetails": {
+    "description": "Interface text: eventViewDetails."
+  },
+  "mapRationaleTitle": "Ubicació",
+  "@mapRationaleTitle": {
+    "description": "Interface text: mapRationaleTitle."
+  },
+  "mapRationaleBody": "Caliu fa servir la teva ubicació per centrar el mapa i mostrar-te esdeveniments a prop. No la compartim amb tercers.",
+  "@mapRationaleBody": {
+    "description": "Interface text: mapRationaleBody."
+  },
+  "mapRationaleContinue": "Continuar",
+  "@mapRationaleContinue": {
+    "description": "Interface text: mapRationaleContinue."
+  },
+  "mapRationaleNotNow": "Ara no",
+  "@mapRationaleNotNow": {
+    "description": "Interface text: mapRationaleNotNow."
+  },
+  "mapBannerDenied": "Sense ubicació: explora Catalunya o cerca per comarca i municipi.",
+  "@mapBannerDenied": {
+    "description": "Interface text: mapBannerDenied."
+  },
+  "mapBannerDeniedForever": "Permís d'ubicació bloquejat. Obre la configuració per activar-lo.",
+  "@mapBannerDeniedForever": {
+    "description": "Interface text: mapBannerDeniedForever."
+  },
+  "mapBannerServiceOff": "Els serveis d'ubicació estan desactivats.",
+  "@mapBannerServiceOff": {
+    "description": "Interface text: mapBannerServiceOff."
+  },
+  "mapBannerGpsFailed": "No s'ha pogut obtenir el GPS.",
+  "@mapBannerGpsFailed": {
+    "description": "Interface text: mapBannerGpsFailed."
+  },
+  "mapSettings": "Configuració",
+  "@mapSettings": {
+    "description": "Interface text: mapSettings."
+  },
+  "mapRetry": "Reintentar",
+  "@mapRetry": {
+    "description": "Interface text: mapRetry."
+  },
+  "mapOpenSettingsTitle": "Permís d'ubicació",
+  "@mapOpenSettingsTitle": {
+    "description": "Interface text: mapOpenSettingsTitle."
+  },
+  "mapOpenSettingsBody": "Has bloquejat l'accés a la ubicació. Sense aquest permís no podem centrar el mapa a la teva posició.\n\nVols obrir la configuració de l'app per activar-lo?",
+  "@mapOpenSettingsBody": {
+    "description": "Interface text: mapOpenSettingsBody."
+  },
+  "mapOpenSettingsConfirm": "Obrir configuració",
+  "@mapOpenSettingsConfirm": {
+    "description": "Interface text: mapOpenSettingsConfirm."
+  },
+  "locationHelpTitle": "Activa la ubicació al navegador",
+  "@locationHelpTitle": {
+    "description": "Interface text: locationHelpTitle."
+  },
+  "locationHelpBody": "Des del navegador, Caliu no pot obrir la configuració del mòbil. Per activar la ubicació:\n\n• iPhone: Configuració › Privadesa i seguretat › Localització. Activa-la i, a la llista, toca el navegador (Llocs web de Safari o Chrome) i tria «Mentre s'utilitza l'app». Si encara no funciona, a Safari: Configuració › Apps › Safari › Ubicació › Preguntar.\n\nA Safari, obre Caliu i toca Menú de pàgina › Configuració del lloc web › Ubicació. Tria «Preguntar» o «Permetre».\n\n• Android: toca la icona de l'esquerra de l'adreça › Permisos › Ubicació › Permet.\n\n• Ordinador: fes clic a la icona de l'esquerra de l'adreça i permet la ubicació.\n\nDesprés, torna a carregar la pàgina.",
+  "@locationHelpBody": {
+    "description": "Interface text: locationHelpBody."
+  },
+  "locationAppTitle": "Activa la ubicació per a Caliu",
+  "@locationAppTitle": {
+    "description": "Interface text: locationAppTitle."
+  },
+  "locationAppBody": "Android › Configuració › Aplicacions › Caliu › Permisos › Ubicació › Permet mentre s’utilitza l’app.\n\niPhone › Configuració › Privadesa i seguretat › Localització › Caliu › Mentre s’utilitza l’app.\n\nTorna a Caliu i prova-ho de nou.",
+  "@locationAppBody": {
+    "description": "Interface text: locationAppBody."
+  },
+  "locationHelpOk": "Entesos",
+  "@locationHelpOk": {
+    "description": "Interface text: locationHelpOk."
+  },
+  "mapComarcaLabel": "Comarca",
+  "@mapComarcaLabel": {
+    "description": "Interface text: mapComarcaLabel."
+  },
+  "mapLocalityHint": "Comarca o municipi",
+  "@mapLocalityHint": {
+    "description": "Interface text: mapLocalityHint."
+  },
+  "mapMunicipalityLabel": "Municipi",
+  "@mapMunicipalityLabel": {
+    "description": "Interface text: mapMunicipalityLabel."
+  },
+  "mapAllComarques": "Totes les comarques",
+  "@mapAllComarques": {
+    "description": "Interface text: mapAllComarques."
+  },
+  "mapAllMunicipalities": "Tots els municipis",
+  "@mapAllMunicipalities": {
+    "description": "Interface text: mapAllMunicipalities."
+  },
+  "mapLocationsLoadError": "No s'han pogut carregar les comarques i els municipis.",
+  "@mapLocationsLoadError": {
+    "description": "Interface text: mapLocationsLoadError."
+  },
+  "mapNoEventsForPlace": "No hi ha esdeveniments en aquesta localitat.",
+  "mapNoCoordinatesForPlace": "Els esdeveniments d'aquesta localitat no tenen coordenades per mostrar-los al mapa.",
+  "@mapNoCoordinatesForPlace": {
+    "description": "Empty map state when there are events but none has coordinates."
+  },
+  "@mapNoEventsForPlace": {
+    "description": "Interface text: mapNoEventsForPlace."
+  },
+  "mapEventsLoadError": "No s'han pogut carregar els esdeveniments.",
+  "@mapEventsLoadError": {
+    "description": "Interface text: mapEventsLoadError."
+  },
+  "mapNoEventsInRadius": "Cap esdeveniment amb ubicació en aquest radi.",
+  "@mapNoEventsInRadius": {
+    "description": "Interface text: mapNoEventsInRadius."
+  },
+  "mapOpenMapsError": "No s'ha pogut obrir Google Maps",
+  "@mapOpenMapsError": {
+    "description": "Interface text: mapOpenMapsError."
+  },
+  "mapTitle": "Mapa",
+  "@mapTitle": {
+    "description": "Interface text: mapTitle."
+  },
+  "mapRecenter": "Centrar a la meva ubicació",
+  "@mapRecenter": {
+    "description": "Interface text: mapRecenter."
+  },
+  "mapEnableLocation": "Activar ubicació",
+  "@mapEnableLocation": {
+    "description": "Interface text: mapEnableLocation."
+  },
+  "mapSearch": "Cerca",
+  "@mapSearch": {
+    "description": "Interface text: mapSearch."
+  },
+  "mapRefresh": "Actualitzar",
+  "@mapRefresh": {
+    "description": "Interface text: mapRefresh."
+  },
+  "mapOpenInMaps": "Obrir a Google Maps ↗",
+  "@mapOpenInMaps": {
+    "description": "Interface text: mapOpenInMaps."
+  },
+  "searchLoadError": "Error cercant esdeveniments",
+  "@searchLoadError": {
+    "description": "Interface text: searchLoadError."
+  },
+  "searchLocationsError": "No s’han pogut carregar les comarques i els municipis.",
+  "@searchLocationsError": {
+    "description": "Interface text: searchLocationsError."
+  },
+  "searchFilter": "Filtrar",
+  "@searchFilter": {
+    "description": "Interface text: searchFilter."
+  },
+  "searchCloseFilters": "Tancar filtres",
+  "@searchCloseFilters": {
+    "description": "Interface text: searchCloseFilters."
+  },
+  "searchReset": "Restablir tot",
+  "@searchReset": {
+    "description": "Interface text: searchReset."
+  },
+  "searchHint": "Cerca esdeveniments, llocs…",
+  "@searchHint": {
+    "description": "Interface text: searchHint."
+  },
+  "searchClear": "Esborrar cerca",
+  "@searchClear": {
+    "description": "Interface text: searchClear."
+  },
+  "searchCategories": "CATEGORIES",
+  "@searchCategories": {
+    "description": "Interface text: searchCategories."
+  },
+  "searchAllCounties": "Totes les comarques",
+  "@searchAllCounties": {
+    "description": "Interface text: searchAllCounties."
+  },
+  "searchAllMunicipalities": "Tots els municipis",
+  "@searchAllMunicipalities": {
+    "description": "Interface text: searchAllMunicipalities."
+  },
+  "searchCounty": "Comarca",
+  "@searchCounty": {
+    "description": "Interface text: searchCounty."
+  },
+  "searchMunicipality": "Municipi",
+  "@searchMunicipality": {
+    "description": "Interface text: searchMunicipality."
+  },
+  "searchNoLocations": "No hi ha localitats disponibles.",
+  "@searchNoLocations": {
+    "description": "Interface text: searchNoLocations."
+  },
+  "searchReloadLocations": "Tornar a carregar localitats",
+  "@searchReloadLocations": {
+    "description": "Interface text: searchReloadLocations."
+  },
+  "searchPrice": "PREU",
+  "@searchPrice": {
+    "description": "Interface text: searchPrice."
+  },
+  "searchAnyPrice": "Tots",
+  "@searchAnyPrice": {
+    "description": "Interface text: searchAnyPrice."
+  },
+  "searchFree": "Gratuïts",
+  "@searchFree": {
+    "description": "Interface text: searchFree."
+  },
+  "searchPaid": "De pagament",
+  "@searchPaid": {
+    "description": "Interface text: searchPaid."
+  },
+  "searchDateTime": "DATA I HORA",
+  "@searchDateTime": {
+    "description": "Interface text: searchDateTime."
+  },
+  "searchCounting": "Comptant…",
+  "@searchCounting": {
+    "description": "Interface text: searchCounting."
+  },
+  "searchUnavailable": "No disponible",
+  "@searchUnavailable": {
+    "description": "Interface text: searchUnavailable."
+  },
+  "searchApply": "Aplicar filtres",
+  "@searchApply": {
+    "description": "Interface text: searchApply."
+  },
+  "searchRadius": "RADI DE DISTÀNCIA",
+  "@searchRadius": {
+    "description": "Interface text: searchRadius."
+  },
+  "searchLocating": "Obtenint ubicació…",
+  "@searchLocating": {
+    "description": "Interface text: searchLocating."
+  },
+  "searchRemoveRadius": "Treure radi",
+  "@searchRemoveRadius": {
+    "description": "Interface text: searchRemoveRadius."
+  },
+  "searchTitle": "Cerca",
+  "@searchTitle": {
+    "description": "Interface text: searchTitle."
+  },
+  "searchFilters": "Filtres",
+  "@searchFilters": {
+    "description": "Interface text: searchFilters."
+  },
+  "searchSearching": "Cercant…",
+  "@searchSearching": {
+    "description": "Interface text: searchSearching."
+  },
+  "searchSubmit": "Cercar",
+  "@searchSubmit": {
+    "description": "Interface text: searchSubmit."
+  },
+  "searchRetry": "Tornar a provar",
+  "@searchRetry": {
+    "description": "Interface text: searchRetry."
+  },
+  "searchEmpty": "Cap esdeveniment amb aquests criteris",
+  "@searchEmpty": {
+    "description": "Interface text: searchEmpty."
+  },
+  "searchEventCount": "{count, plural, one{{count} esdeveniment} other{{count} esdeveniments}}",
+  "@searchEventCount": {
+    "description": "Interface text: searchEventCount.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "searchToday": "Avui",
+  "@searchToday": {
+    "description": "Interface text: searchToday."
+  },
+  "searchTomorrow": "Demà",
+  "@searchTomorrow": {
+    "description": "Interface text: searchTomorrow."
+  },
+  "searchWeekend": "Cap de setmana",
+  "@searchWeekend": {
+    "description": "Interface text: searchWeekend."
+  },
+  "searchLocationRequired": "No podem aplicar el radi sense la teva ubicació. Activa-la i torna-ho a provar.",
+  "@searchLocationRequired": {
+    "description": "Interface text: searchLocationRequired."
+  },
+  "searchCountError": "No s’ha pogut calcular el recompte.",
+  "@searchCountError": {
+    "description": "Interface text: searchCountError."
+  },
+  "preferencesLoadError": "No s’han pogut carregar les categories o preferències. Torna-ho a provar.",
+  "@preferencesLoadError": {
+    "description": "Interface text: preferencesLoadError."
+  },
+  "preferencesSaveError": "No s’han pogut desar les preferències. Torna-ho a provar.",
+  "@preferencesSaveError": {
+    "description": "Interface text: preferencesSaveError."
+  },
+  "preferencesTitle": "Preferències culturals",
+  "@preferencesTitle": {
+    "description": "Interface text: preferencesTitle."
+  },
+  "preferencesRetry": "Torna-ho a provar",
+  "@preferencesRetry": {
+    "description": "Interface text: preferencesRetry."
+  },
+  "preferencesRadius": "Radi d’activitat",
+  "@preferencesRadius": {
+    "description": "Interface text: preferencesRadius."
+  },
+  "preferencesRadiusDescription": "El mapa i la cerca mostraran els esdeveniments a menys de {distance} km de la teva ubicació.",
+  "@preferencesRadiusDescription": {
+    "description": "Interface text: preferencesRadiusDescription.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "preferencesNoDistanceLimit": "Sense límit de distància.",
+  "@preferencesNoDistanceLimit": {
+    "description": "Interface text: preferencesNoDistanceLimit."
+  },
+  "preferencesNoCategories": "Ara mateix no hi ha categories disponibles.",
+  "@preferencesNoCategories": {
+    "description": "Interface text: preferencesNoCategories."
+  },
+  "preferencesChooseCategories": "Tria les categories que t’interessen",
+  "@preferencesChooseCategories": {
+    "description": "Interface text: preferencesChooseCategories."
+  },
+  "preferencesSave": "Desa preferències",
+  "@preferencesSave": {
+    "description": "Interface text: preferencesSave."
+  },
+  "publicSharedEvents": "{count, plural, =0{Cap acte compartit} one{1 acte compartit} other{{count} actes compartits}}",
+  "@publicSharedEvents": {
+    "description": "Interface text: publicSharedEvents.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "publicFollowersNoun": "{count, plural, one{seguidor} other{seguidors}}",
+  "@publicFollowersNoun": {
+    "description": "Interface text: publicFollowersNoun.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publicFollowingNoun": "{count, plural, one{seguit} other{seguits}}",
+  "@publicFollowingNoun": {
+    "description": "Interface text: publicFollowingNoun.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publicLoadError": "No s'ha pogut carregar el perfil",
+  "@publicLoadError": {
+    "description": "Interface text: publicLoadError."
+  },
+  "publicFollowError": "No s'ha pogut actualitzar el seguiment",
+  "@publicFollowError": {
+    "description": "Interface text: publicFollowError."
+  },
+  "publicUnfollowed": "Has deixat de seguir {username}",
+  "@publicUnfollowed": {
+    "description": "Interface text: publicUnfollowed.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "publicFollowed": "Ara segueixes {username}",
+  "@publicFollowed": {
+    "description": "Interface text: publicFollowed.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "publicLoginNotice": "Inicia sessió per veure perfils d'altres usuaris.",
+  "@publicLoginNotice": {
+    "description": "Interface text: publicLoginNotice."
+  },
+  "publicLoginTitle": "Inicia sessió per veure perfils d'altres usuaris",
+  "@publicLoginTitle": {
+    "description": "Interface text: publicLoginTitle."
+  },
+  "publicSignIn": "Inicia sessió",
+  "@publicSignIn": {
+    "description": "Interface text: publicSignIn."
+  },
+  "publicNotFound": "Aquest usuari no existeix",
+  "@publicNotFound": {
+    "description": "Interface text: publicNotFound."
+  },
+  "publicNotFoundBody": "Potser ha canviat de nom o ha eliminat el compte. Comprova l'enllaç i torna-ho a provar.",
+  "@publicNotFoundBody": {
+    "description": "Interface text: publicNotFoundBody."
+  },
+  "publicRetry": "Tornar a provar",
+  "@publicRetry": {
+    "description": "Interface text: publicRetry."
+  },
+  "publicSharedEventsHelp": "Esdeveniments als quals heu anat tots dos",
+  "@publicSharedEventsHelp": {
+    "description": "Interface text: publicSharedEventsHelp."
+  },
+  "publicFollowing": "Seguint",
+  "@publicFollowing": {
+    "description": "Interface text: publicFollowing."
+  },
+  "publicFollow": "Seguir",
+  "@publicFollow": {
+    "description": "Interface text: publicFollow."
+  },
+  "followListCount": "{label} · {count}",
+  "@followListCount": {
+    "description": "Interface text: followListCount.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "followListLoadError": "No s'han pogut carregar les llistes",
+  "@followListLoadError": {
+    "description": "Interface text: followListLoadError."
+  },
+  "followListFollowers": "Seguidors",
+  "@followListFollowers": {
+    "description": "Interface text: followListFollowers."
+  },
+  "followListFollowing": "Seguits",
+  "@followListFollowing": {
+    "description": "Interface text: followListFollowing."
+  },
+  "followListRetry": "Tornar a provar",
+  "@followListRetry": {
+    "description": "Interface text: followListRetry."
+  },
+  "followListNoFollowers": "Encara no té seguidors",
+  "@followListNoFollowers": {
+    "description": "Interface text: followListNoFollowers."
+  },
+  "followListNoFollowing": "Encara no segueix ningú",
+  "@followListNoFollowing": {
+    "description": "Interface text: followListNoFollowing."
+  },
+  "followListYouFollow": "El segueixes",
+  "@followListYouFollow": {
+    "description": "Interface text: followListYouFollow."
+  },
+  "achievementsUnlocked": "Aconseguida",
+  "@achievementsUnlocked": {
+    "description": "Interface text: achievementsUnlocked."
+  },
+  "achievementsFraction": "{progress}/{target}",
+  "@achievementsFraction": {
+    "description": "Interface text: achievementsFraction.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "target": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementsLoadError": "No s'han pogut carregar els assoliments",
+  "@achievementsLoadError": {
+    "description": "Interface text: achievementsLoadError."
+  },
+  "achievementsLoginNotice": "Inicia sessió per veure els teus assoliments.",
+  "@achievementsLoginNotice": {
+    "description": "Interface text: achievementsLoginNotice."
+  },
+  "achievementsTitle": "Assoliments",
+  "@achievementsTitle": {
+    "description": "Interface text: achievementsTitle."
+  },
+  "achievementsLoginTitle": "Inicia sessió per veure els teus assoliments",
+  "@achievementsLoginTitle": {
+    "description": "Interface text: achievementsLoginTitle."
+  },
+  "achievementsSignIn": "Inicia sessió",
+  "@achievementsSignIn": {
+    "description": "Interface text: achievementsSignIn."
+  },
+  "achievementsRetry": "Tornar a provar",
+  "@achievementsRetry": {
+    "description": "Interface text: achievementsRetry."
+  },
+  "achievementsRefresh": "Actualitza",
+  "@achievementsRefresh": {
+    "description": "Button to reload the achievements progress (task #251)."
+  },
+  "achievementsEmpty": "Encara no hi ha assoliments disponibles",
+  "@achievementsEmpty": {
+    "description": "Interface text: achievementsEmpty."
+  },
+  "achievementsCollection": "{unlocked} de {total, plural, one{{total} medalla} other{{total} medalles}}",
+  "@achievementsCollection": {
+    "description": "Interface text: achievementsCollection.",
+    "placeholders": {
+      "unlocked": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "achievementsComplete": "Has completat la col·lecció!",
+  "@achievementsComplete": {
+    "description": "Interface text: achievementsComplete."
+  },
+  "achievementsKeepGoing": "Continua participant per completar la col·lecció.",
+  "@achievementsKeepGoing": {
+    "description": "Interface text: achievementsKeepGoing."
+  },
+  "achievementsMedalUnlocked": "Medalla aconseguida",
+  "@achievementsMedalUnlocked": {
+    "description": "Interface text: achievementsMedalUnlocked."
+  },
+  "achievementsMedalLocked": "Medalla bloquejada",
+  "@achievementsMedalLocked": {
+    "description": "Interface text: achievementsMedalLocked."
+  },
+  "achievementsUnlockedExclamation": "Aconseguida!",
+  "@achievementsUnlockedExclamation": {
+    "description": "Interface text: achievementsUnlockedExclamation."
+  },
+  "achievementsProgress": "Progrés: {progress} de {target}",
+  "@achievementsProgress": {
+    "description": "Interface text: achievementsProgress.",
+    "placeholders": {
+      "progress": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "target": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "activityToday": "avui",
+  "@activityToday": {
+    "description": "Interface text: activityToday."
+  },
+  "activityYesterday": "ahir",
+  "@activityYesterday": {
+    "description": "Interface text: activityYesterday."
+  },
+  "activityDaysAgo": "{count, plural, one{fa 1 dia} other{fa {count} dies}}",
+  "@activityDaysAgo": {
+    "description": "Interface text: activityDaysAgo.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "activityRecentPeriod": "{count, plural, one{Darrer mes} other{Darrers {count} mesos}}",
+  "@activityRecentPeriod": {
+    "description": "Interface text: activityRecentPeriod.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "activityLoadError": "No s'ha pogut carregar l'activitat",
+  "@activityLoadError": {
+    "description": "Interface text: activityLoadError."
+  },
+  "activityLoginNotice": "Inicia sessió per veure la teva activitat.",
+  "@activityLoginNotice": {
+    "description": "Interface text: activityLoginNotice."
+  },
+  "activityLoginTitle": "Inicia sessió per veure la teva activitat",
+  "@activityLoginTitle": {
+    "description": "Interface text: activityLoginTitle."
+  },
+  "activitySignIn": "Inicia sessió",
+  "@activitySignIn": {
+    "description": "Interface text: activitySignIn."
+  },
+  "activityRetry": "Tornar a provar",
+  "@activityRetry": {
+    "description": "Interface text: activityRetry."
+  },
+  "activityEmpty": "Encara no hi ha activitat",
+  "@activityEmpty": {
+    "description": "Interface text: activityEmpty."
+  },
+  "activityEmptyBody": "Aquí veuràs els esdeveniments als quals assisteixis.",
+  "@activityEmptyBody": {
+    "description": "Interface text: activityEmptyBody."
+  },
+  "activityNoRecent": "Cap assistència en aquest període.",
+  "@activityNoRecent": {
+    "description": "Interface text: activityNoRecent."
+  },
+  "activityOlder": "Anteriors",
+  "@activityOlder": {
+    "description": "Interface text: activityOlder."
+  },
+  "activitySectionCount": "{title} · {count}",
+  "@activitySectionCount": {
+    "description": "Interface text: activitySectionCount.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "activityAttendedWhen": "Has assistit a · {when}",
+  "@activityAttendedWhen": {
+    "description": "Interface text: activityAttendedWhen.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "attendedYearCount": "{year} · {count, plural, one{{count} esdeveniment} other{{count} esdeveniments}}",
+  "@attendedYearCount": {
+    "description": "Interface text: attendedYearCount.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "attendedLoadError": "No s'ha pogut carregar l'historial",
+  "@attendedLoadError": {
+    "description": "Interface text: attendedLoadError."
+  },
+  "attendedLoginNotice": "Inicia sessió per veure el teu historial.",
+  "@attendedLoginNotice": {
+    "description": "Interface text: attendedLoginNotice."
+  },
+  "attendedLoginTitle": "Inicia sessió per veure el teu historial",
+  "@attendedLoginTitle": {
+    "description": "Interface text: attendedLoginTitle."
+  },
+  "attendedSignIn": "Inicia sessió",
+  "@attendedSignIn": {
+    "description": "Interface text: attendedSignIn."
+  },
+  "attendedRetry": "Tornar a provar",
+  "@attendedRetry": {
+    "description": "Interface text: attendedRetry."
+  },
+  "attendedEmpty": "Encara no has assistit a cap esdeveniment",
+  "@attendedEmpty": {
+    "description": "Interface text: attendedEmpty."
+  },
+  "attendedEmptyBody": "Quan assisteixis a exposicions, fires o concerts, els trobaràs aquí per recordar-los.",
+  "@attendedEmptyBody": {
+    "description": "Interface text: attendedEmptyBody."
+  },
+  "favoritesRemoveError": "No s'ha pogut treure dels preferits",
+  "@favoritesRemoveError": {
+    "description": "Interface text: favoritesRemoveError."
+  },
+  "favoritesRestoreError": "No s'ha pogut tornar a afegir als preferits",
+  "@favoritesRestoreError": {
+    "description": "Interface text: favoritesRestoreError."
+  },
+  "favoritesRemoved": "\"{title}\" eliminat de preferits",
+  "@favoritesRemoved": {
+    "description": "Interface text: favoritesRemoved.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesUndo": "Desfer",
+  "@favoritesUndo": {
+    "description": "Interface text: favoritesUndo."
+  },
+  "favoritesLoginTitle": "Inicia sessió per veure els teus preferits",
+  "@favoritesLoginTitle": {
+    "description": "Interface text: favoritesLoginTitle."
+  },
+  "favoritesSignIn": "Inicia sessió",
+  "@favoritesSignIn": {
+    "description": "Interface text: favoritesSignIn."
+  },
+  "favoritesRetry": "Tornar a provar",
+  "@favoritesRetry": {
+    "description": "Interface text: favoritesRetry."
+  },
+  "favoritesEmpty": "Encara no tens preferits",
+  "@favoritesEmpty": {
+    "description": "Interface text: favoritesEmpty."
+  },
+  "favoritesEmptyBody": "Toca el cor d'un esdeveniment per guardar-lo aquí i trobar-lo fàcilment.",
+  "@favoritesEmptyBody": {
+    "description": "Interface text: favoritesEmptyBody."
+  },
+  "favoritesRemove": "Treure",
+  "@favoritesRemove": {
+    "description": "Interface text: favoritesRemove."
+  },
+  "favoritesLoginNotice": "Inicia sessió per guardar els teus preferits.",
+  "@favoritesLoginNotice": {
+    "description": "Interface text: favoritesLoginNotice."
+  },
+  "favoritesLoginDialogTitle": "Guarda els teus preferits",
+  "@favoritesLoginDialogTitle": {
+    "description": "Interface text: favoritesLoginDialogTitle."
+  },
+  "favoritesLoginDialogBody": "Inicia sessió per guardar esdeveniments a Preferits i trobar-los des de qualsevol dispositiu.",
+  "@favoritesLoginDialogBody": {
+    "description": "Interface text: favoritesLoginDialogBody."
+  },
+  "favoritesNotNow": "Ara no",
+  "@favoritesNotNow": {
+    "description": "Interface text: favoritesNotNow."
+  },
+  "favoritesLoginAction": "Inicia sessió",
+  "@favoritesLoginAction": {
+    "description": "Interface text: favoritesLoginAction."
+  },
+  "favoritesUpdateError": "No s'han pogut actualitzar els preferits",
+  "@favoritesUpdateError": {
+    "description": "Interface text: favoritesUpdateError."
+  },
+  "favoritesSaved": "Desat",
+  "@favoritesSaved": {
+    "description": "Interface text: favoritesSaved."
+  },
+  "favoritesSave": "Desar",
+  "@favoritesSave": {
+    "description": "Interface text: favoritesSave."
+  },
+  "favoritesRemoveTooltip": "Treure de preferits",
+  "@favoritesRemoveTooltip": {
+    "description": "Interface text: favoritesRemoveTooltip."
+  },
+  "favoritesAddTooltip": "Afegir a preferits",
+  "@favoritesAddTooltip": {
+    "description": "Interface text: favoritesAddTooltip."
+  },
+  "favoritesAdded": "Afegit a preferits",
+  "@favoritesAdded": {
+    "description": "Interface text: favoritesAdded."
+  },
+  "alertsUpdateError": "No s'han pogut actualitzar les alertes",
+  "@alertsUpdateError": {
+    "description": "Interface text: alertsUpdateError."
+  },
+  "alertsMute": "Silenciar alertes",
+  "@alertsMute": {
+    "description": "Interface text: alertsMute."
+  },
+  "alertsEnable": "Activar alertes",
+  "@alertsEnable": {
+    "description": "Interface text: alertsEnable."
+  },
+  "alertsEnabledFor": "Alertes activades per a \"{title}\"",
+  "@alertsEnabledFor": {
+    "description": "Interface text: alertsEnabledFor.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsMutedFor": "Alertes silenciades per a \"{title}\"",
+  "@alertsMutedFor": {
+    "description": "Interface text: alertsMutedFor.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "publicViewProfile": "Veure el perfil de {username}",
+  "@publicViewProfile": {
+    "description": "Interface text: publicViewProfile.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationsLoadError": "No s'han pogut carregar les recomanacions. Torna-ho a provar.",
+  "@recommendationsLoadError": {
+    "description": "Interface text: recommendationsLoadError."
+  },
+  "recommendationsLoginNotice": "Inicia sessió per veure les teves recomanacions.",
+  "@recommendationsLoginNotice": {
+    "description": "Interface text: recommendationsLoginNotice."
+  },
+  "recommendationsTitle": "Per a tu",
+  "@recommendationsTitle": {
+    "description": "Interface text: recommendationsTitle."
+  },
+  "recommendationsLoading": "Carregant recomanacions…",
+  "@recommendationsLoading": {
+    "description": "Interface text: recommendationsLoading."
+  },
+  "recommendationsRefresh": "Actualitzar",
+  "@recommendationsRefresh": {
+    "description": "Interface text: recommendationsRefresh."
+  },
+  "recommendationsLoginTitle": "Inicia sessió per veure recomanacions per a tu",
+  "@recommendationsLoginTitle": {
+    "description": "Interface text: recommendationsLoginTitle."
+  },
+  "recommendationsLoginBody": "Les fem a partir dels teus preferits, les teves preferències i la teva ubicació.",
+  "@recommendationsLoginBody": {
+    "description": "Interface text: recommendationsLoginBody."
+  },
+  "recommendationsSignIn": "Inicia sessió",
+  "@recommendationsSignIn": {
+    "description": "Interface text: recommendationsSignIn."
+  },
+  "recommendationsRetry": "Tornar a provar",
+  "@recommendationsRetry": {
+    "description": "Interface text: recommendationsRetry."
+  },
+  "recommendationsEmptyRadius": "No hi ha recomanacions dins del teu radi d'activitat",
+  "@recommendationsEmptyRadius": {
+    "description": "Interface text: recommendationsEmptyRadius."
+  },
+  "recommendationsEmpty": "Encara no tenim recomanacions per a tu",
+  "@recommendationsEmpty": {
+    "description": "Interface text: recommendationsEmpty."
+  },
+  "recommendationsExpandRadius": "Pots ampliar el radi a Perfil → Preferències.",
+  "@recommendationsExpandRadius": {
+    "description": "Interface text: recommendationsExpandRadius."
+  },
+  "recommendationsChoosePreferences": "Marca alguns esdeveniments com a preferits o tria les teves categories a Perfil → Preferències.",
+  "@recommendationsChoosePreferences": {
+    "description": "Interface text: recommendationsChoosePreferences."
+  },
+  "recommendationsCount": "{count, plural, one{{count} recomanació} other{{count} recomanacions}}",
+  "@recommendationsCount": {
+    "description": "Interface text: recommendationsCount.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeForYou": "PER A TU",
+  "@homeForYou": {
+    "description": "Interface text: homeForYou."
+  },
+  "homeRecommendations": "Recomanacions",
+  "@homeRecommendations": {
+    "description": "Interface text: homeRecommendations."
+  },
+  "homeSeeAll": "Veure tot",
+  "@homeSeeAll": {
+    "description": "Interface text: homeSeeAll."
+  },
+  "homeSeeAllRecommendations": "Veure totes les recomanacions",
+  "@homeSeeAllRecommendations": {
+    "description": "Interface text: homeSeeAllRecommendations."
+  },
+  "chatSuggestionToday": "Què puc fer avui a Barcelona?",
+  "@chatSuggestionToday": {
+    "description": "Interface text: chatSuggestionToday."
+  },
+  "chatSuggestionFamily": "Plans amb nens aquest cap de setmana",
+  "@chatSuggestionFamily": {
+    "description": "Interface text: chatSuggestionFamily."
+  },
+  "chatSuggestionConcerts": "Concerts gratuïts aquesta setmana",
+  "@chatSuggestionConcerts": {
+    "description": "Interface text: chatSuggestionConcerts."
+  },
+  "chatNewSaved": "Conversa nova. L'anterior és a l'historial.",
+  "@chatNewSaved": {
+    "description": "Interface text: chatNewSaved."
+  },
+  "chatNewNotSaved": "Conversa nova. L'anterior no s'ha pogut desar a l'historial.",
+  "@chatNewNotSaved": {
+    "description": "Interface text: chatNewNotSaved."
+  },
+  "chatTitle": "Assistent Caliu",
+  "@chatTitle": {
+    "description": "Interface text: chatTitle."
+  },
+  "chatHistory": "Historial de converses",
+  "@chatHistory": {
+    "description": "Interface text: chatHistory."
+  },
+  "chatNewConversation": "Nova conversa",
+  "@chatNewConversation": {
+    "description": "Interface text: chatNewConversation."
+  },
+  "chatWelcome": "Hola! Sóc l'assistent de Caliu",
+  "@chatWelcome": {
+    "description": "Interface text: chatWelcome."
+  },
+  "chatIntro": "Pregunta'm què fer, on i quan, i et proposaré plans culturals.",
+  "@chatIntro": {
+    "description": "Interface text: chatIntro."
+  },
+  "chatLoginTitle": "Inicia sessió per parlar amb l'assistent",
+  "@chatLoginTitle": {
+    "description": "Interface text: chatLoginTitle."
+  },
+  "chatSignIn": "Inicia sessió",
+  "@chatSignIn": {
+    "description": "Interface text: chatSignIn."
+  },
+  "chatClose": "Tancar",
+  "@chatClose": {
+    "description": "Interface text: chatClose."
+  },
+  "chatInputHint": "Pregunta què fer, on i quan…",
+  "@chatInputHint": {
+    "description": "Interface text: chatInputHint."
+  },
+  "chatSend": "Enviar",
+  "@chatSend": {
+    "description": "Interface text: chatSend."
+  },
+  "chatCharacterCount": "{current}/{maximum}",
+  "@chatCharacterCount": {
+    "description": "Interface text: chatCharacterCount.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "maximum": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chatHistoryUnexpectedError": "S'ha produït un error inesperat. Torna-ho a provar.",
+  "@chatHistoryUnexpectedError": {
+    "description": "Interface text: chatHistoryUnexpectedError."
+  },
+  "chatHistoryTitle": "Historial de converses",
+  "@chatHistoryTitle": {
+    "description": "Interface text: chatHistoryTitle."
+  },
+  "chatHistoryLoadError": "No s'ha pogut carregar l'historial",
+  "@chatHistoryLoadError": {
+    "description": "Interface text: chatHistoryLoadError."
+  },
+  "chatHistoryRetry": "Torna-ho a provar",
+  "@chatHistoryRetry": {
+    "description": "Interface text: chatHistoryRetry."
+  },
+  "chatHistoryEmpty": "Encara no tens cap conversa",
+  "@chatHistoryEmpty": {
+    "description": "Interface text: chatHistoryEmpty."
+  },
+  "chatHistoryEmptyBody": "Quan facis una pregunta a l'assistent, la conversa apareixerà aquí perquè la puguis tornar a obrir.",
+  "@chatHistoryEmptyBody": {
+    "description": "Interface text: chatHistoryEmptyBody."
+  },
+  "chatHistoryCurrent": "Conversa actual",
+  "@chatHistoryCurrent": {
+    "description": "Interface text: chatHistoryCurrent."
+  },
+  "chatDatePassed": "Data ja passada",
+  "@chatDatePassed": {
+    "description": "Interface text: chatDatePassed."
+  },
+  "chatWeekend": "Cap de setmana",
+  "@chatWeekend": {
+    "description": "Interface text: chatWeekend."
+  },
+  "chatDateRange": "Del {start} al {end}",
+  "@chatDateRange": {
+    "description": "Interface text: chatDateRange.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "chatFree": "Gratuït",
+  "@chatFree": {
+    "description": "Interface text: chatFree."
+  },
+  "chatPriceUpTo": "Fins a {amount} €",
+  "@chatPriceUpTo": {
+    "description": "Interface text: chatPriceUpTo.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMorning": "Matí",
+  "@chatMorning": {
+    "description": "Interface text: chatMorning."
+  },
+  "chatMidday": "Migdia",
+  "@chatMidday": {
+    "description": "Interface text: chatMidday."
+  },
+  "chatAfternoon": "Tarda",
+  "@chatAfternoon": {
+    "description": "Interface text: chatAfternoon."
+  },
+  "chatEvening": "Vespre",
+  "@chatEvening": {
+    "description": "Interface text: chatEvening."
+  },
+  "chatNight": "Nit",
+  "@chatNight": {
+    "description": "Interface text: chatNight."
+  },
+  "chatFamily": "Familiar",
+  "@chatFamily": {
+    "description": "Interface text: chatFamily."
+  },
+  "chatChildren": "Infantil",
+  "@chatChildren": {
+    "description": "Interface text: chatChildren."
+  },
+  "chatInterpretedFilters": "Filtres interpretats: {filters}",
+  "@chatInterpretedFilters": {
+    "description": "Interface text: chatInterpretedFilters.",
+    "placeholders": {
+      "filters": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnderstood": "He entès:",
+  "@chatUnderstood": {
+    "description": "Interface text: chatUnderstood."
+  },
+  "chatNotSent": "No enviat · Tornar a provar",
+  "@chatNotSent": {
+    "description": "Interface text: chatNotSent."
+  },
+  "chatIncompleteReply": "L'assistent no ha pogut respondre del tot.",
+  "@chatIncompleteReply": {
+    "description": "Interface text: chatIncompleteReply."
+  },
+  "chatRetry": "Tornar a provar",
+  "@chatRetry": {
+    "description": "Interface text: chatRetry."
+  },
+  "chatViewEvent": "Veure fitxa de {title}",
+  "@chatViewEvent": {
+    "description": "Interface text: chatViewEvent.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTyping": "L'assistent està escrivint",
+  "@chatTyping": {
+    "description": "Interface text: chatTyping."
+  },
+  "chatStops": "{count, plural, one{{count} parada} other{{count} parades}}",
+  "@chatStops": {
+    "description": "Interface text: chatStops.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chatMeters": "{distance} m",
+  "@chatMeters": {
+    "description": "Interface text: chatMeters.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWalkingMinutes": "{count, plural, one{{count} min a peu} other{{count} min a peu}}",
+  "@chatWalkingMinutes": {
+    "description": "Interface text: chatWalkingMinutes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chatItinerary": "Itinerari",
+  "@chatItinerary": {
+    "description": "Interface text: chatItinerary."
+  },
+  "chatOpenRoute": "Veure la ruta a Google Maps",
+  "@chatOpenRoute": {
+    "description": "Interface text: chatOpenRoute."
+  },
+  "chatViewStep": "Veure fitxa de {title}",
+  "@chatViewStep": {
+    "description": "Interface text: chatViewStep.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chatConversationMissing": "Aquesta conversa ja no existeix.",
+  "@chatConversationMissing": {
+    "description": "Interface text: chatConversationMissing."
+  },
+  "chatSessionExpired": "La sessió ha caducat. Torna a iniciar sessió.",
+  "@chatSessionExpired": {
+    "description": "Interface text: chatSessionExpired."
+  },
+  "authProfileFormatError": "El perfil rebut no té el format esperat.",
+  "@authProfileFormatError": {
+    "description": "Interface text: authProfileFormatError."
+  },
+  "authCreateAccountError": "No s’ha pogut crear el compte.",
+  "@authCreateAccountError": {
+    "description": "Interface text: authCreateAccountError."
+  },
+  "authAccountConflict": "Aquest correu electrònic o nom d’usuari ja està en ús.",
+  "@authAccountConflict": {
+    "description": "Interface text: authAccountConflict."
+  },
+  "authNetworkError": "No s’ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@authNetworkError": {
+    "description": "Interface text: authNetworkError."
+  },
+  "authSignInError": "No s’ha pogut autenticar.",
+  "@authSignInError": {
+    "description": "Interface text: authSignInError."
+  },
+  "authUnexpectedStatus": "El servidor ha retornat una resposta inesperada ({status}).",
+  "@authUnexpectedStatus": {
+    "description": "Interface text: authUnexpectedStatus.",
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "authInvalidResponse": "El servidor ha retornat una resposta d’autenticació no vàlida.",
+  "@authInvalidResponse": {
+    "description": "Interface text: authInvalidResponse."
+  },
+  "authLoadProfileError": "No s’ha pogut carregar el perfil.",
+  "@authLoadProfileError": {
+    "description": "Interface text: authLoadProfileError."
+  },
+  "authUpdateProfileError": "No s’ha pogut actualitzar el perfil.",
+  "@authUpdateProfileError": {
+    "description": "Interface text: authUpdateProfileError."
+  },
+  "authUsernameConflict": "Aquest nom d’usuari ja està en ús.",
+  "@authUsernameConflict": {
+    "description": "Interface text: authUsernameConflict."
+  },
+  "authLoadPreferencesError": "No s’han pogut carregar les preferències.",
+  "@authLoadPreferencesError": {
+    "description": "Interface text: authLoadPreferencesError."
+  },
+  "authSavePreferencesError": "No s’han pogut desar les preferències.",
+  "@authSavePreferencesError": {
+    "description": "Interface text: authSavePreferencesError."
+  },
+  "authPreferencesFormatError": "La resposta de categories o preferències no té el format esperat.",
+  "@authPreferencesFormatError": {
+    "description": "Interface text: authPreferencesFormatError."
+  },
+  "authLoadCategoriesError": "No s’han pogut carregar les categories.",
+  "@authLoadCategoriesError": {
+    "description": "Interface text: authLoadCategoriesError."
+  },
+  "authReviewInput": "Revisa les dades introduïdes.",
+  "@authReviewInput": {
+    "description": "Interface text: authReviewInput."
+  },
+  "authSessionInvalid": "La sessió o les credencials no són vàlides. Inicia sessió de nou.",
+  "@authSessionInvalid": {
+    "description": "Interface text: authSessionInvalid."
+  },
+  "authTooManyAttempts": "S’han fet massa intents. Espera una estona i torna-ho a provar.",
+  "@authTooManyAttempts": {
+    "description": "Interface text: authTooManyAttempts."
+  },
+  "authServerError": "El servidor ha tingut un problema. Torna-ho a provar més tard.",
+  "@authServerError": {
+    "description": "Interface text: authServerError."
+  },
+  "authLogoutError": "No s’ha pogut tancar la sessió.",
+  "@authLogoutError": {
+    "description": "Interface text: authLogoutError."
+  },
+  "authDeleteAccountError": "No s’ha pogut eliminar el compte. Torna-ho a provar.",
+  "@authDeleteAccountError": {
+    "description": "Error deleting the account."
+  },
+  "authDeleteAccountWrongPassword": "La contrasenya no és correcta.",
+  "@authDeleteAccountWrongPassword": {
+    "description": "Error deleting the account with a wrong password (403)."
+  },
+  "eventsLocationsFormatError": "Resposta inesperada del catàleg de localitats",
+  "@eventsLocationsFormatError": {
+    "description": "Interface text: eventsLocationsFormatError."
+  },
+  "eventsHttpStatus": "HTTP {status}",
+  "@eventsHttpStatus": {
+    "description": "Interface text: eventsHttpStatus.",
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsUnexpectedResponse": "Resposta inesperada",
+  "@eventsUnexpectedResponse": {
+    "description": "Interface text: eventsUnexpectedResponse."
+  },
+  "eventsListFormatError": "Resposta inesperada de /events",
+  "@eventsListFormatError": {
+    "description": "Interface text: eventsListFormatError."
+  },
+  "eventsDetailFormatError": "Resposta inesperada de /events/{id}",
+  "@eventsDetailFormatError": {
+    "description": "Interface text: eventsDetailFormatError.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsCategoriesFormatError": "Resposta inesperada de /events/categories",
+  "@eventsCategoriesFormatError": {
+    "description": "Interface text: eventsCategoriesFormatError."
+  },
+  "eventsConnectionError": "No s'ha pogut connectar a {url} ({detail})",
+  "@eventsConnectionError": {
+    "description": "Interface text: eventsConnectionError.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsNotFound": "Esdeveniment no trobat",
+  "@eventsNotFound": {
+    "description": "Interface text: eventsNotFound."
+  },
+  "eventsApiError": "API {status}: {detail}",
+  "@eventsApiError": {
+    "description": "Interface text: eventsApiError.",
+    "placeholders": {
+      "status": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRequestTimeout": "L'assistent està trigant massa a respondre. Torna-ho a provar.",
+  "@chatRequestTimeout": {
+    "description": "Interface text: chatRequestTimeout."
+  },
+  "chatConnectionError": "No s'ha pogut connectar amb l'assistent. Comprova la connexió.",
+  "@chatConnectionError": {
+    "description": "Interface text: chatConnectionError."
+  },
+  "chatUnexpectedResponse": "L'assistent ha retornat una resposta inesperada.",
+  "@chatUnexpectedResponse": {
+    "description": "Interface text: chatUnexpectedResponse."
+  },
+  "chatUnavailable": "L'assistent no està disponible ara mateix. Torna-ho a provar d'aquí a una estona.",
+  "@chatUnavailable": {
+    "description": "Interface text: chatUnavailable."
+  },
+  "chatResponseTimeout": "L'assistent ha tardat massa a respondre. Torna-ho a provar.",
+  "@chatResponseTimeout": {
+    "description": "Interface text: chatResponseTimeout."
+  },
+  "chatEventsUnavailable": "Ara mateix no es poden consultar els esdeveniments. Torna-ho a provar d'aquí a una estona.",
+  "@chatEventsUnavailable": {
+    "description": "Interface text: chatEventsUnavailable."
+  },
+  "chatSessionMissing": "Aquesta conversa ja no existeix. Torna a enviar el missatge per començar-ne una de nova.",
+  "@chatSessionMissing": {
+    "description": "Interface text: chatSessionMissing."
+  },
+  "chatInvalidMessage": "El missatge no és vàlid.",
+  "@chatInvalidMessage": {
+    "description": "Interface text: chatInvalidMessage."
+  },
+  "chatApiSessionExpired": "La sessió ha caducat. Torna a iniciar sessió.",
+  "@chatApiSessionExpired": {
+    "description": "Interface text: chatApiSessionExpired."
+  },
+  "chatRouteUnavailable": "El servidor no té el servei de xat disponible (ruta no trobada).",
+  "@chatRouteUnavailable": {
+    "description": "Interface text: chatRouteUnavailable."
+  },
+  "chatRateLimited": "Has enviat massa missatges. Espera un minut i torna-ho a provar.",
+  "@chatRateLimited": {
+    "description": "Interface text: chatRateLimited."
+  },
+  "chatHttpError": "Error inesperat de l'assistent (HTTP {status}).",
+  "@chatHttpError": {
+    "description": "Interface text: chatHttpError.",
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMessageTooLong": "El missatge és massa llarg (màxim {maximum} caràcters).",
+  "@chatMessageTooLong": {
+    "description": "Interface text: chatMessageTooLong.",
+    "placeholders": {
+      "maximum": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "recommendationsTimeout": "Les recomanacions estan trigant massa. Torna-ho a provar.",
+  "@recommendationsTimeout": {
+    "description": "Interface text: recommendationsTimeout."
+  },
+  "recommendationsConnectionError": "No s'han pogut carregar les recomanacions. Comprova la connexió.",
+  "@recommendationsConnectionError": {
+    "description": "Interface text: recommendationsConnectionError."
+  },
+  "recommendationsResponseError": "El servidor ha retornat una resposta inesperada.",
+  "@recommendationsResponseError": {
+    "description": "Interface text: recommendationsResponseError."
+  },
+  "recommendationsSessionExpired": "La sessió ha caducat. Torna a iniciar sessió.",
+  "@recommendationsSessionExpired": {
+    "description": "Interface text: recommendationsSessionExpired."
+  },
+  "recommendationsUnavailable": "No s'han pogut carregar les recomanacions ara mateix. Torna-ho a provar d'aquí a una estona.",
+  "@recommendationsUnavailable": {
+    "description": "Interface text: recommendationsUnavailable."
+  },
+  "favoritesLoadError": "No s'han pogut carregar els preferits",
+  "@favoritesLoadError": {
+    "description": "Interface text: favoritesLoadError."
+  },
+  "favoritesResponseError": "El servidor ha retornat una resposta inesperada",
+  "@favoritesResponseError": {
+    "description": "Interface text: favoritesResponseError."
+  },
+  "favoritesFormatError": "La llista de preferits no té el format esperat",
+  "@favoritesFormatError": {
+    "description": "Interface text: favoritesFormatError."
+  },
+  "favoritesAddError": "No s'ha pogut afegir als preferits",
+  "@favoritesAddError": {
+    "description": "Interface text: favoritesAddError."
+  },
+  "favoritesEventMissing": "Aquest esdeveniment ja no existeix",
+  "@favoritesEventMissing": {
+    "description": "Interface text: favoritesEventMissing."
+  },
+  "favoritesApiRemoveError": "No s'ha pogut treure dels preferits",
+  "@favoritesApiRemoveError": {
+    "description": "Interface text: favoritesApiRemoveError."
+  },
+  "favoritesApiAlertsError": "No s'han pogut actualitzar les alertes",
+  "@favoritesApiAlertsError": {
+    "description": "Interface text: favoritesApiAlertsError."
+  },
+  "favoritesEventNotSaved": "Aquest esdeveniment ja no és als teus preferits",
+  "@favoritesEventNotSaved": {
+    "description": "Interface text: favoritesEventNotSaved."
+  },
+  "favoritesNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@favoritesNetworkError": {
+    "description": "Interface text: favoritesNetworkError."
+  },
+  "favoritesSessionRequired": "Cal iniciar sessió per gestionar els preferits",
+  "@favoritesSessionRequired": {
+    "description": "Interface text: favoritesSessionRequired."
+  },
+  "favoritesControllerLoadError": "No s'han pogut carregar els preferits",
+  "@favoritesControllerLoadError": {
+    "description": "Interface text: favoritesControllerLoadError."
+  },
+  "profilePhotoSessionRequired": "Cal iniciar sessió per canviar la foto de perfil",
+  "@profilePhotoSessionRequired": {
+    "description": "Interface text: profilePhotoSessionRequired."
+  },
+  "profilePhotoNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@profilePhotoNetworkError": {
+    "description": "Interface text: profilePhotoNetworkError."
+  },
+  "profilePhotoLoadError": "No s'ha pogut carregar la foto de perfil",
+  "@profilePhotoLoadError": {
+    "description": "Interface text: profilePhotoLoadError."
+  },
+  "profilePhotoInvalid": "La imatge no és vàlida. Tria una foto JPG o PNG.",
+  "@profilePhotoInvalid": {
+    "description": "Interface text: profilePhotoInvalid."
+  },
+  "profilePhotoTooLarge": "La imatge és massa gran. La mida màxima és de 2 MB.",
+  "@profilePhotoTooLarge": {
+    "description": "Interface text: profilePhotoTooLarge."
+  },
+  "profilePhotoUploadError": "No s'ha pogut pujar la foto",
+  "@profilePhotoUploadError": {
+    "description": "Interface text: profilePhotoUploadError."
+  },
+  "profilePhotoResponseError": "La resposta del servidor no té el format esperat",
+  "@profilePhotoResponseError": {
+    "description": "Interface text: profilePhotoResponseError."
+  },
+  "publicSessionRequired": "Cal iniciar sessió per veure perfils d'altres usuaris",
+  "@publicSessionRequired": {
+    "description": "Interface text: publicSessionRequired."
+  },
+  "publicApiLoadError": "No s'ha pogut carregar el perfil",
+  "@publicApiLoadError": {
+    "description": "Interface text: publicApiLoadError."
+  },
+  "publicProfileFormatError": "El perfil rebut no té el format esperat.",
+  "@publicProfileFormatError": {
+    "description": "Interface text: publicProfileFormatError."
+  },
+  "publicFollowSessionRequired": "Cal iniciar sessió per seguir altres usuaris",
+  "@publicFollowSessionRequired": {
+    "description": "Interface text: publicFollowSessionRequired."
+  },
+  "publicCannotFollowSelf": "No et pots seguir a tu mateix",
+  "@publicCannotFollowSelf": {
+    "description": "Interface text: publicCannotFollowSelf."
+  },
+  "publicApiFollowError": "No s'ha pogut actualitzar el seguiment",
+  "@publicApiFollowError": {
+    "description": "Interface text: publicApiFollowError."
+  },
+  "followListSessionRequired": "Cal iniciar sessió per veure les llistes",
+  "@followListSessionRequired": {
+    "description": "Interface text: followListSessionRequired."
+  },
+  "followListApiLoadError": "No s'han pogut carregar les llistes",
+  "@followListApiLoadError": {
+    "description": "Interface text: followListApiLoadError."
+  },
+  "followListFormatError": "La llista no té el format esperat.",
+  "@followListFormatError": {
+    "description": "Interface text: followListFormatError."
+  },
+  "publicOwnProfileLoadError": "No s'ha pogut carregar el teu perfil",
+  "@publicOwnProfileLoadError": {
+    "description": "Interface text: publicOwnProfileLoadError."
+  },
+  "publicApiUserMissing": "Aquest usuari no existeix",
+  "@publicApiUserMissing": {
+    "description": "Interface text: publicApiUserMissing."
+  },
+  "publicSignInRequired": "Cal iniciar sessió",
+  "@publicSignInRequired": {
+    "description": "Interface text: publicSignInRequired."
+  },
+  "publicNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@publicNetworkError": {
+    "description": "Interface text: publicNetworkError."
+  },
+  "publicModelFormatError": "El perfil rebut no té el format esperat.",
+  "@publicModelFormatError": {
+    "description": "Interface text: publicModelFormatError."
+  },
+  "achievementsSessionRequired": "Cal iniciar sessió per veure els teus assoliments",
+  "@achievementsSessionRequired": {
+    "description": "Interface text: achievementsSessionRequired."
+  },
+  "achievementsNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@achievementsNetworkError": {
+    "description": "Interface text: achievementsNetworkError."
+  },
+  "achievementsApiLoadError": "No s'han pogut carregar els assoliments",
+  "@achievementsApiLoadError": {
+    "description": "Interface text: achievementsApiLoadError."
+  },
+  "achievementsResponseError": "La resposta del servidor no té el format esperat",
+  "@achievementsResponseError": {
+    "description": "Interface text: achievementsResponseError."
+  },
+  "achievementsModelFormatError": "L'assoliment rebut no té el format esperat.",
+  "@achievementsModelFormatError": {
+    "description": "Interface text: achievementsModelFormatError."
+  },
+  "activityNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@activityNetworkError": {
+    "description": "Interface text: activityNetworkError."
+  },
+  "activityResponseError": "La resposta del servidor no té el format esperat",
+  "@activityResponseError": {
+    "description": "Interface text: activityResponseError."
+  },
+  "activitySessionRequired": "Cal iniciar sessió per veure la teva activitat",
+  "@activitySessionRequired": {
+    "description": "Interface text: activitySessionRequired."
+  },
+  "activityApiLoadError": "No s'ha pogut carregar l'activitat",
+  "@activityApiLoadError": {
+    "description": "Interface text: activityApiLoadError."
+  },
+  "attendedSessionRequired": "Cal iniciar sessió per veure el teu historial",
+  "@attendedSessionRequired": {
+    "description": "Interface text: attendedSessionRequired."
+  },
+  "attendedApiLoadError": "No s'ha pogut carregar l'historial",
+  "@attendedApiLoadError": {
+    "description": "Interface text: attendedApiLoadError."
+  },
+  "passwordResetRateLimited": "Massa intents. Espera uns minuts i torna-ho a provar.",
+  "@passwordResetRateLimited": {
+    "description": "Interface text: passwordResetRateLimited."
+  },
+  "passwordResetUnavailable": "La recuperació de contrasenya no està disponible ara mateix. Torna-ho a provar més tard.",
+  "@passwordResetUnavailable": {
+    "description": "Interface text: passwordResetUnavailable."
+  },
+  "passwordResetReviewEmail": "Revisa el correu electrònic i torna-ho a provar.",
+  "@passwordResetReviewEmail": {
+    "description": "Interface text: passwordResetReviewEmail."
+  },
+  "passwordResetApiSendError": "No s'ha pogut enviar el correu. Torna-ho a provar.",
+  "@passwordResetApiSendError": {
+    "description": "Interface text: passwordResetApiSendError."
+  },
+  "passwordResetInvalidCode": "El codi no és vàlid o ha caducat. Demana'n un de nou.",
+  "@passwordResetInvalidCode": {
+    "description": "Interface text: passwordResetInvalidCode."
+  },
+  "passwordResetApiChangeError": "No s'ha pogut canviar la contrasenya. Torna-ho a provar.",
+  "@passwordResetApiChangeError": {
+    "description": "Interface text: passwordResetApiChangeError."
+  },
+  "passwordResetNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@passwordResetNetworkError": {
+    "description": "Interface text: passwordResetNetworkError."
+  },
+  "profilePhotoFormatInvalid": "Format no permès. Tria una imatge JPG, PNG o WebP.",
+  "@profilePhotoFormatInvalid": {
+    "description": "Interface text: profilePhotoFormatInvalid."
+  },
+  "profilePhotoOriginalTooLarge": "La imatge és massa gran. La mida màxima és de 5 MB.",
+  "@profilePhotoOriginalTooLarge": {
+    "description": "Interface text: profilePhotoOriginalTooLarge."
+  },
+  "eventUntitled": "Sense títol",
+  "@eventUntitled": {
+    "description": "Interface text: eventUntitled."
+  },
+  "eventDetailsLine": "{date} · {details}",
+  "@eventDetailsLine": {
+    "description": "Interface text: eventDetailsLine.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "chatHistoryDateTime": "{date} · {time}",
+  "@chatHistoryDateTime": {
+    "description": "Interface text: chatHistoryDateTime.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSocialTab": "Social",
+  "@profileSocialTab": {
+    "description": "Interface text: profileSocialTab."
+  },
+  "socialSearchHint": "Cerca usuaris pel nom",
+  "@socialSearchHint": {
+    "description": "Interface text: socialSearchHint."
+  },
+  "socialSearchClear": "Esborra la cerca",
+  "@socialSearchClear": {
+    "description": "Interface text: socialSearchClear."
+  },
+  "socialSearchIdleTitle": "Troba altres usuaris",
+  "@socialSearchIdleTitle": {
+    "description": "Interface text: socialSearchIdleTitle."
+  },
+  "socialSearchIdleBody": "Escriu un nom d'usuari per veure'n el perfil i seguir-lo.",
+  "@socialSearchIdleBody": {
+    "description": "Interface text: socialSearchIdleBody."
+  },
+  "socialSearchTooShort": "Escriu almenys 2 caràcters",
+  "@socialSearchTooShort": {
+    "description": "Interface text: socialSearchTooShort."
+  },
+  "socialSearchNoResults": "No s'ha trobat cap usuari",
+  "@socialSearchNoResults": {
+    "description": "Interface text: socialSearchNoResults."
+  },
+  "socialSearchNoResultsBody": "Prova amb una altra part del nom d'usuari.",
+  "@socialSearchNoResultsBody": {
+    "description": "Interface text: socialSearchNoResultsBody."
+  },
+  "socialSearchSignInTitle": "Inicia sessió per cercar usuaris",
+  "@socialSearchSignInTitle": {
+    "description": "Interface text: socialSearchSignInTitle."
+  },
+  "socialSearchLoadMoreError": "No s'han pogut carregar més resultats",
+  "@socialSearchLoadMoreError": {
+    "description": "Interface text: socialSearchLoadMoreError."
+  },
+  "socialSearchError": "No s'ha pogut fer la cerca",
+  "@socialSearchError": {
+    "description": "Interface text: socialSearchError."
+  },
+  "socialSearchSessionRequired": "Cal iniciar sessió per cercar usuaris",
+  "@socialSearchSessionRequired": {
+    "description": "Interface text: socialSearchSessionRequired."
+  },
+  "socialSearchApiError": "No s'ha pogut fer la cerca. Torna-ho a provar.",
+  "@socialSearchApiError": {
+    "description": "Interface text: socialSearchApiError."
+  },
+  "socialSearchFormatError": "La resposta de la cerca no té el format esperat.",
+  "@socialSearchFormatError": {
+    "description": "Interface text: socialSearchFormatError."
+  },
+  "followListYou": "Tu",
+  "@followListYou": {
+    "description": "Interface text: followListYou."
+  },
+  "publicFavoritesTitle": "Preferits",
+  "@publicFavoritesTitle": {
+    "description": "Interface text: publicFavoritesTitle."
+  },
+  "publicFavoritesEmpty": "Encara no té cap preferit",
+  "@publicFavoritesEmpty": {
+    "description": "Interface text: publicFavoritesEmpty."
+  },
+  "publicFavoritesError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesError": {
+    "description": "Interface text: publicFavoritesError."
+  },
+  "publicFavoritesApiLoadError": "No s'han pogut carregar els preferits",
+  "@publicFavoritesApiLoadError": {
+    "description": "Interface text: publicFavoritesApiLoadError."
+  },
+  "publicFavoritesFormatError": "Els preferits no tenen el format esperat.",
+  "@publicFavoritesFormatError": {
+    "description": "Interface text: publicFavoritesFormatError."
+  },
+  "goingButtonInactive": "Hi aniré",
+  "@goingButtonInactive": {
+    "description": "Interface text: goingButtonInactive."
+  },
+  "goingButtonActive": "Hi aniràs",
+  "@goingButtonActive": {
+    "description": "Interface text: goingButtonActive."
+  },
+  "goingLoginDialogTitle": "Hi aniràs?",
+  "@goingLoginDialogTitle": {
+    "description": "Interface text: goingLoginDialogTitle."
+  },
+  "goingLoginDialogBody": "Inicia sessió per marcar «Hi aniré» i tenir els teus plans a qualsevol dispositiu.",
+  "@goingLoginDialogBody": {
+    "description": "Interface text: goingLoginDialogBody."
+  },
+  "goingLoginNotice": "Inicia sessió per marcar «Hi aniré».",
+  "@goingLoginNotice": {
+    "description": "Interface text: goingLoginNotice."
+  },
+  "goingUpdateError": "No s'ha pogut actualitzar «Hi aniré»",
+  "@goingUpdateError": {
+    "description": "Interface text: goingUpdateError."
+  },
+  "goingSessionRequired": "Cal iniciar sessió per marcar «Hi aniré»",
+  "@goingSessionRequired": {
+    "description": "Interface text: goingSessionRequired."
+  },
+  "goingEventMissing": "Esdeveniment sense identificador",
+  "@goingEventMissing": {
+    "description": "Interface text: goingEventMissing."
+  },
+  "profileGoingTab": "Hi aniré",
+  "@profileGoingTab": {
+    "description": "Interface text: profileGoingTab."
+  },
+  "goingListLoginNotice": "Inicia sessió per veure els teus plans.",
+  "@goingListLoginNotice": {
+    "description": "Interface text: goingListLoginNotice."
+  },
+  "goingListLoginTitle": "Inicia sessió per veure els teus plans",
+  "@goingListLoginTitle": {
+    "description": "Interface text: goingListLoginTitle."
+  },
+  "goingRemoved": "Ja no hi aniràs",
+  "@goingRemoved": {
+    "description": "Interface text: goingRemoved."
+  },
+  "goingRemoveTooltip": "Ja no hi aniré",
+  "@goingRemoveTooltip": {
+    "description": "Interface text: goingRemoveTooltip."
+  },
+  "goingRestoreError": "No s'ha pogut tornar a marcar «Hi aniré»",
+  "@goingRestoreError": {
+    "description": "Interface text: goingRestoreError."
+  },
+  "goingLoadError": "No s'han pogut carregar els teus plans",
+  "@goingLoadError": {
+    "description": "Interface text: goingLoadError."
+  },
+  "goingNetworkError": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.",
+  "@goingNetworkError": {
+    "description": "Interface text: goingNetworkError."
+  },
+  "goingEventNotFound": "Aquest esdeveniment ja no existeix",
+  "@goingEventNotFound": {
+    "description": "Interface text: goingEventNotFound."
+  },
+  "goingEventEnded": "Aquest esdeveniment ja ha acabat o s'ha arxivat",
+  "@goingEventEnded": {
+    "description": "Interface text: goingEventEnded."
+  },
+  "goingEmptyTitle": "Encara no tens cap pla",
+  "@goingEmptyTitle": {
+    "description": "Interface text: goingEmptyTitle."
+  },
+  "goingEmptyBody": "Toca «Hi aniré» a la fitxa d'un esdeveniment i el trobaràs aquí per tenir els teus plans a mà.",
+  "@goingEmptyBody": {
+    "description": "Interface text: goingEmptyBody."
+  },
+  "registerTermsRequired": "Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.",
+  "@registerTermsRequired": {
+    "description": "Interface text: registerTermsRequired."
+  },
+  "registerTermsPrefix": "He llegit i accepto els ",
+  "@registerTermsPrefix": {
+    "description": "Interface text: registerTermsPrefix."
+  },
+  "registerTermsOfUse": "termes d’ús",
+  "@registerTermsOfUse": {
+    "description": "Interface text: registerTermsOfUse."
+  },
+  "registerTermsAnd": " i la ",
+  "@registerTermsAnd": {
+    "description": "Interface text: registerTermsAnd."
+  },
+  "registerPrivacyPolicy": "política de privacitat",
+  "@registerPrivacyPolicy": {
+    "description": "Interface text: registerPrivacyPolicy."
+  },
+  "registerTermsSuffix": ".",
+  "@registerTermsSuffix": {
+    "description": "Interface text: registerTermsSuffix."
+  },
+  "registerTermsUnavailable": "No s’han pogut carregar els termes d’ús.",
+  "@registerTermsUnavailable": {
+    "description": "Sign-up: GET /auth/terms failed or the backend has no terms configured."
+  },
+  "registerTermsOutdated": "Els termes d’ús s’han actualitzat. Revisa’ls i torna’ls a acceptar per crear el compte.",
+  "@registerTermsOutdated": {
+    "description": "Sign-up: the backend responded TERMS_VERSION_MISMATCH."
+  },
+  "registerTermsOpenError": "No s’han pogut obrir els termes d’ús.",
+  "@registerTermsOpenError": {
+    "description": "Sign-up: the terms page could not be opened."
+  },
+  "registerTermsRetry": "Tornar a provar",
+  "@registerTermsRetry": {
+    "description": "Sign-up: requests GET /auth/terms again."
+  },
+  "calendarTitle": "Calendari",
+  "calendarLogin": "Inicia sessió per veure el teu calendari",
+  "calendarLoadError": "No s’ha pogut carregar el calendari. Torna-ho a provar.",
+  "calendarEmptyMonth": "Aquest mes no tens cap esdeveniment preferit ni cap pla «Hi aniré».",
+  "calendarEmptyDay": "No tens esdeveniments per a aquest dia.",
+  "calendarEventSource": "Preferits i «Hi aniré»",
+  "calendarEventCount": "{count, plural, =0{Cap esdeveniment} =1{1 esdeveniment} other{{count} esdeveniments}}",
+  "@calendarTitle": {
+    "description": "Interactions calendar: calendarTitle."
+  },
+  "@calendarLogin": {
+    "description": "Interactions calendar: calendarLogin."
+  },
+  "@calendarLoadError": {
+    "description": "Interactions calendar: calendarLoadError."
+  },
+  "@calendarEmptyMonth": {
+    "description": "Interactions calendar: calendarEmptyMonth."
+  },
+  "@calendarEmptyDay": {
+    "description": "Interactions calendar: calendarEmptyDay."
+  },
+  "@calendarEventSource": {
+    "description": "Interactions calendar: calendarEventSource."
+  },
+  "@calendarEventCount": {
+    "description": "Interactions calendar: calendarEventCount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInButton": "Fer check-in",
+  "@checkInButton": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInDone": "Check-in fet",
+  "@checkInDone": {
+    "description": "Check-in button when the user has already done it (#434)."
+  },
+  "checkInLoading": "Verificant assistència…",
+  "@checkInLoading": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInConfirmed": "Assistència confirmada!",
+  "@checkInConfirmed": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "achievementUnlockedTitle": "{count, plural, one{Has aconseguit una medalla!} other{Has aconseguit {count} medalles!}}",
+  "@achievementUnlockedTitle": {
+    "description": "Unlocked medals notice after the check-in (#250).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementUnlockedView": "Veure assoliments",
+  "@achievementUnlockedView": {
+    "description": "Unlocked medals notice after the check-in (#250)."
+  },
+  "achievementUnlockedClose": "Tancar",
+  "@achievementUnlockedClose": {
+    "description": "Unlocked medals notice after the check-in (#250)."
+  },
+  "checkInAlreadyConfirmed": "La teva assistència ja estava confirmada.",
+  "@checkInAlreadyConfirmed": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInTooFar": "Ets massa lluny. Apropa’t a menys de {meters} m de l’esdeveniment i torna-ho a provar.",
+  "@checkInTooFar": {
+    "description": "Event check-in (#246 / #247). Figures from the app constants (#414).",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInOutsideTimeWindow": "El check-in només està disponible durant l’esdeveniment, amb {minutes} minuts de marge abans i després.",
+  "@checkInOutsideTimeWindow": {
+    "description": "Event check-in (#246 / #247). Figures from the app constants (#414).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInLowAccuracy": "La ubicació no és prou precisa. Busca un lloc amb millor senyal GPS i torna-ho a provar.",
+  "@checkInLowAccuracy": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInNoLocation": "Aquest esdeveniment no té ubicació i no s’hi pot fer check-in.",
+  "@checkInNoLocation": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInInvalidRequest": "Les dades del check-in no són vàlides. Torna-ho a provar.",
+  "@checkInInvalidRequest": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInSessionRequired": "Inicia sessió per confirmar la teva assistència.",
+  "@checkInSessionRequired": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInNotFound": "No s’ha trobat l’esdeveniment. Torna a obrir-ne la fitxa.",
+  "@checkInNotFound": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInNetworkError": "No s’ha pogut connectar per confirmar l’assistència. Torna-ho a provar.",
+  "@checkInNetworkError": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInResponseError": "No s’ha pogut interpretar la resposta del check-in. Torna-ho a provar.",
+  "@checkInResponseError": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInError": "No s’ha pogut confirmar l’assistència. Torna-ho a provar.",
+  "@checkInError": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "checkInLocationRequired": "Cal la ubicació del dispositiu per fer check-in. Permet l’accés a la ubicació als ajustos del dispositiu i torna-ho a provar. Només s’enviarà al servidor quan confirmis l’assistència.",
+  "@checkInLocationRequired": {
+    "description": "Event check-in (#246 / #247)."
+  },
+  "eventChatSessionRequired": "Inicia sessió per entrar al xat de l’esdeveniment.",
+  "@eventChatSessionRequired": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatNotMember": "Només qui ha marcat «Hi aniré» o hi ha fet check-in pot entrar al xat.",
+  "@eventChatNotMember": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatNotFound": "Aquest esdeveniment o missatge ja no existeix.",
+  "@eventChatNotFound": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatInvalidText": "El missatge ha de tenir entre 1 i 1.000 caràcters.",
+  "@eventChatInvalidText": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatRateLimited": "Has enviat massa missatges seguits. Espera un moment i torna-ho a provar.",
+  "@eventChatRateLimited": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatNotOwner": "Només pots esborrar els teus missatges.",
+  "@eventChatNotOwner": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatNetworkError": "No s’ha pogut connectar amb el xat. Comprova la connexió i torna-ho a provar.",
+  "@eventChatNetworkError": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatResponseError": "No s’ha pogut llegir la resposta del xat. Torna-ho a provar.",
+  "@eventChatResponseError": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatError": "Hi ha hagut un error al xat. Torna-ho a provar.",
+  "@eventChatError": {
+    "description": "Event chat (H.U #63–#65): repository errors (#259)."
+  },
+  "eventChatTitle": "Xat de l’esdeveniment",
+  "@eventChatTitle": {
+    "description": "Event chat: room screen (#255)."
+  },
+  "eventChatMembers": "Participants: {count}",
+  "@eventChatMembers": {
+    "description": "Event chat: room screen (#255).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventChatEmptyTitle": "Encara no hi ha missatges",
+  "@eventChatEmptyTitle": {
+    "description": "Event chat: room screen (#255)."
+  },
+  "eventChatEmptyBody": "Saluda i coordina’t amb la resta d’assistents abans de l’acte.",
+  "@eventChatEmptyBody": {
+    "description": "Event chat: room screen (#255)."
+  },
+  "eventChatButton": "Xat",
+  "@eventChatButton": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatLoginTitle": "Vols entrar al xat?",
+  "@eventChatLoginTitle": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatLoginBody": "Inicia sessió per parlar amb la resta d’assistents de l’esdeveniment.",
+  "@eventChatLoginBody": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatMembersOnlyTitle": "Xat només per a assistents",
+  "@eventChatMembersOnlyTitle": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatMembersOnlyBody": "Marca «Hi aniré» per entrar al xat i coordinar-te amb la resta d’assistents.",
+  "@eventChatMembersOnlyBody": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatOk": "D’acord",
+  "@eventChatOk": {
+    "description": "Event chat: «Xat» button of the detail (#254)."
+  },
+  "eventChatDeletedUser": "Usuari eliminat",
+  "@eventChatDeletedUser": {
+    "description": "Event chat: message list (#261)."
+  },
+  "eventChatToday": "Avui",
+  "@eventChatToday": {
+    "description": "Event chat: message list (#261)."
+  },
+  "eventChatYesterday": "Ahir",
+  "@eventChatYesterday": {
+    "description": "Event chat: message list (#261)."
+  },
+  "eventChatRetry": "Tornar a provar",
+  "@eventChatRetry": {
+    "description": "Event chat: message list (#261)."
+  },
+  "eventChatSentAt": "Enviat a les {time}",
+  "@eventChatSentAt": {
+    "description": "Event chat: message list (#261).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventChatInputHint": "Escriu un missatge…",
+  "@eventChatInputHint": {
+    "description": "Event chat: sending messages (#260)."
+  },
+  "eventChatSend": "Enviar",
+  "@eventChatSend": {
+    "description": "Event chat: sending messages (#260)."
+  },
+  "eventChatSending": "Enviant…",
+  "@eventChatSending": {
+    "description": "Event chat: sending messages (#260)."
+  },
+  "eventChatNotSent": "No enviat · Tornar a provar",
+  "@eventChatNotSent": {
+    "description": "Event chat: sending messages (#260)."
+  },
+  "eventChatGifButton": "Enviar un GIF",
+  "@eventChatGifButton": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifSearchHint": "Cerca a KLIPY",
+  "@eventChatGifSearchHint": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifError": "No s’han pogut carregar els GIFs.",
+  "@eventChatGifError": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifEmpty": "No s’ha trobat cap GIF.",
+  "@eventChatGifEmpty": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifAttribution": "Amb la tecnologia de KLIPY",
+  "@eventChatGifAttribution": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifLabel": "GIF",
+  "@eventChatGifLabel": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatGifUnavailable": "GIF no disponible",
+  "@eventChatGifUnavailable": {
+    "description": "Event chat: KLIPY GIFs."
+  },
+  "eventChatCharacterCount": "{current}/{maximum}",
+  "@eventChatCharacterCount": {
+    "description": "Event chat: sending messages (#260).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "eventChatReconnecting": "S’ha perdut la connexió. Reconnectant…",
+  "@eventChatReconnecting": {
+    "description": "Event chat: reconnection (#265)."
+  },
+  "eventChatSessionExpired": "La sessió ha caducat. Torna a iniciar sessió per continuar xatejant.",
+  "@eventChatSessionExpired": {
+    "description": "Event chat: reconnection (#265)."
+  },
+  "eventChatMessageRemoved": "Missatge retirat per l’autor",
+  "@eventChatMessageRemoved": {
+    "description": "Event chat: deleted message (#269)."
+  },
+  "eventChatDeleteAction": "Esborrar el missatge",
+  "@eventChatDeleteAction": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "eventChatDeleteTitle": "Vols esborrar el missatge?",
+  "@eventChatDeleteTitle": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "eventChatDeleteBody": "Tothom veurà «Missatge retirat per l’autor» al seu lloc. No es pot desfer.",
+  "@eventChatDeleteBody": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "eventChatDeleteConfirm": "Esborrar",
+  "@eventChatDeleteConfirm": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "eventChatCancel": "Cancel·lar",
+  "@eventChatCancel": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "eventChatMessageOptions": "opcions del missatge",
+  "@eventChatMessageOptions": {
+    "description": "Event chat: deleting an own message (#268)."
+  },
+  "pendingWarningTitle": "Avís de l'equip de Caliu",
+  "@pendingWarningTitle": {
+    "description": "Dialog of pending moderation warnings when opening the app (#327): title."
+  },
+  "pendingWarningCounter": "{position} de {total}",
+  "@pendingWarningCounter": {
+    "description": "Warnings dialog (#327): position when there is more than one.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingWarningSentOn": "Enviat el {date}",
+  "@pendingWarningSentOn": {
+    "description": "Warnings dialog (#327): date of the warning.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingWarningAccept": "Entesos",
+  "@pendingWarningAccept": {
+    "description": "Warnings dialog (#327): button that marks it as read."
+  },
+  "loginIdentifier": "Nom d’usuari o correu",
+  "@loginIdentifier": {
+    "description": "Label of the login identity field."
+  },
+  "authIdentifierRequired": "El nom d’usuari o correu és obligatori.",
+  "@authIdentifierRequired": {
+    "description": "Empty field validation in the login."
+  },
+  "authIncorrectCredentials": "Credencials incorrectes",
+  "@authIncorrectCredentials": {
+    "description": "Login error for HTTP statuses 400 and 401."
+  },
+  "adminPanelTitle": "Panell d'administració",
+  "@adminPanelTitle": {
+    "description": "Admin panel (H.U #237): title and profile button to open it."
+  },
+  "adminSectionSummary": "Resum",
+  "@adminSectionSummary": {
+    "description": "Admin panel: system summary section."
+  },
+  "adminSectionUsers": "Usuaris",
+  "@adminSectionUsers": {
+    "description": "Admin panel: users section."
+  },
+  "adminSectionHistory": "Historial",
+  "@adminSectionHistory": {
+    "description": "Admin panel: moderation history section."
+  },
+  "adminSignInTitle": "Accés d'administració",
+  "@adminSignInTitle": {
+    "description": "Admin panel without a session: title."
+  },
+  "adminSignInMessage": "Inicia sessió amb un compte d'administrador per gestionar Caliu.",
+  "@adminSignInMessage": {
+    "description": "Admin panel without a session: explanation."
+  },
+  "adminSignInAction": "Inicia sessió",
+  "@adminSignInAction": {
+    "description": "Admin panel without a session: button to sign in."
+  },
+  "adminForbiddenTitle": "Accés restringit",
+  "@adminForbiddenTitle": {
+    "description": "Admin panel with an account without the administrator role: title."
+  },
+  "adminForbiddenMessage": "Aquest compte no té permisos d'administrador.",
+  "@adminForbiddenMessage": {
+    "description": "Admin panel with an account without the administrator role: explanation."
+  },
+  "adminSwitchAccount": "Canvia de compte",
+  "@adminSwitchAccount": {
+    "description": "Admin panel: sign out and sign in with another account."
+  },
+  "adminBack": "Torna",
+  "@adminBack": {
+    "description": "Admin panel: go back to the previous screen."
+  },
+  "adminSignOut": "Tanca la sessió",
+  "@adminSignOut": {
+    "description": "Web admin panel: sign out."
+  },
+  "adminAccessCheckError": "No s'ha pogut comprovar l'accés. Torna-ho a provar.",
+  "@adminAccessCheckError": {
+    "description": "Admin panel: error checking access."
+  },
+  "adminRetry": "Torna-ho a provar",
+  "@adminRetry": {
+    "description": "Admin panel: retry a failed load."
+  },
+  "adminSignedInAs": "Sessió de {username}",
+  "@adminSignedInAs": {
+    "description": "Admin panel: account used to sign in.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersSearchHint": "Cerca per nom d'usuari o correu",
+  "@adminUsersSearchHint": {
+    "description": "Admin panel, users: search field hint."
+  },
+  "adminUsersFilterAll": "Tots",
+  "@adminUsersFilterAll": {
+    "description": "Admin panel, users: filter without status."
+  },
+  "adminUsersFilterActive": "Actius",
+  "@adminUsersFilterActive": {
+    "description": "Admin panel, users: active accounts filter."
+  },
+  "adminUsersFilterBlocked": "Bloquejats",
+  "@adminUsersFilterBlocked": {
+    "description": "Admin panel, users: blocked accounts filter."
+  },
+  "adminUsersTotal": "Resultats: {count}",
+  "@adminUsersTotal": {
+    "description": "Admin panel, users: number of results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersEmpty": "Cap usuari coincideix amb la cerca.",
+  "@adminUsersEmpty": {
+    "description": "Admin panel, users: no results."
+  },
+  "adminUsersLoadError": "No s'han pogut carregar els usuaris.",
+  "@adminUsersLoadError": {
+    "description": "Admin panel, users: load error."
+  },
+  "adminLoadMore": "Carrega'n més",
+  "@adminLoadMore": {
+    "description": "Admin panel: load the next page of a list."
+  },
+  "adminUserStatusActive": "Actiu",
+  "@adminUserStatusActive": {
+    "description": "Admin panel: status of an active account."
+  },
+  "adminUserStatusBlocked": "Bloquejat",
+  "@adminUserStatusBlocked": {
+    "description": "Admin panel: status of a blocked account."
+  },
+  "adminUserRoleAdmin": "Administrador",
+  "@adminUserRoleAdmin": {
+    "description": "Admin panel: label of an administrator account."
+  },
+  "adminUserUnnamed": "Sense nom d'usuari",
+  "@adminUserUnnamed": {
+    "description": "Admin panel: account without a username."
+  },
+  "adminUserBlockedReason": "Motiu: {reason}",
+  "@adminUserBlockedReason": {
+    "description": "Admin panel: reason for an account block.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserActions": "Accions",
+  "@adminUserActions": {
+    "description": "Admin panel: actions menu of a user."
+  },
+  "adminActionWarn": "Envia un avís",
+  "@adminActionWarn": {
+    "description": "Admin panel: send a warning to a user."
+  },
+  "adminActionBlock": "Bloqueja",
+  "@adminActionBlock": {
+    "description": "Admin panel: block a user."
+  },
+  "adminActionUnblock": "Desbloqueja",
+  "@adminActionUnblock": {
+    "description": "Admin panel: unblock a user."
+  },
+  "adminBlockTitle": "Vols bloquejar {user}?",
+  "@adminBlockTitle": {
+    "description": "Block confirmation: title with the user's name.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminBlockMessage": "No podrà iniciar sessió i es tancaran totes les seves sessions. El podràs desbloquejar més endavant.",
+  "@adminBlockMessage": {
+    "description": "Block confirmation: consequences."
+  },
+  "adminUnblockTitle": "Vols desbloquejar {user}?",
+  "@adminUnblockTitle": {
+    "description": "Unblock: title with the user's name.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockMessage": "Podrà tornar a iniciar sessió.",
+  "@adminUnblockMessage": {
+    "description": "Unblock: explanation."
+  },
+  "adminWarnTitle": "Avís per a {user}",
+  "@adminWarnTitle": {
+    "description": "Send a warning: title with the user's name.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarnMessage": "L'usuari el veurà la propera vegada que obri l'app.",
+  "@adminWarnMessage": {
+    "description": "Send a warning: explanation."
+  },
+  "adminReasonLabel": "Motiu",
+  "@adminReasonLabel": {
+    "description": "Block or unblock: reason field (required)."
+  },
+  "adminWarningTextLabel": "Text de l'avís",
+  "@adminWarningTextLabel": {
+    "description": "Send a warning: text field."
+  },
+  "adminFieldRequired": "Aquest camp és obligatori.",
+  "@adminFieldRequired": {
+    "description": "Admin panel: empty required field."
+  },
+  "adminCancel": "Cancel·la",
+  "@adminCancel": {
+    "description": "Admin panel: cancel an action."
+  },
+  "adminSend": "Envia",
+  "@adminSend": {
+    "description": "Send a warning: confirmation button."
+  },
+  "adminBlockedDone": "S'ha bloquejat {user}.",
+  "@adminBlockedDone": {
+    "description": "Block done.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUnblockedDone": "S'ha desbloquejat {user}.",
+  "@adminUnblockedDone": {
+    "description": "Unblock done.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWarningSent": "S'ha enviat l'avís a {user}.",
+  "@adminWarningSent": {
+    "description": "Warning sent.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminActionError": "No s'ha pogut completar l'acció. Torna-ho a provar.",
+  "@adminActionError": {
+    "description": "Admin panel: generic action error."
+  },
+  "adminAlreadyBlocked": "Aquest usuari ja estava bloquejat.",
+  "@adminAlreadyBlocked": {
+    "description": "Block: the account was already blocked (409)."
+  },
+  "adminNotBlocked": "Aquest usuari ja no estava bloquejat.",
+  "@adminNotBlocked": {
+    "description": "Unblock: the account was not blocked (409)."
+  },
+  "adminCannotBlockAdmin": "No es pot bloquejar un administrador.",
+  "@adminCannotBlockAdmin": {
+    "description": "Block: an administrator cannot be blocked (409)."
+  },
+  "adminUserNotFound": "Aquest usuari ja no existeix.",
+  "@adminUserNotFound": {
+    "description": "Admin panel: the user no longer exists (404)."
+  },
+  "adminHistoryFilterAll": "Totes",
+  "@adminHistoryFilterAll": {
+    "description": "Moderation history: filter without type."
+  },
+  "adminHistoryFilterBlock": "Bloquejos",
+  "@adminHistoryFilterBlock": {
+    "description": "Moderation history: blocks filter."
+  },
+  "adminHistoryFilterUnblock": "Desbloquejos",
+  "@adminHistoryFilterUnblock": {
+    "description": "Moderation history: unblocks filter."
+  },
+  "adminHistoryFilterWarning": "Avisos",
+  "@adminHistoryFilterWarning": {
+    "description": "Moderation history: warnings filter."
+  },
+  "adminHistoryBlock": "{admin} ha bloquejat {user}",
+  "@adminHistoryBlock": {
+    "description": "Moderation history: an administrator has blocked a user.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryUnblock": "{admin} ha desbloquejat {user}",
+  "@adminHistoryUnblock": {
+    "description": "Moderation history: an administrator has unblocked a user.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryWarning": "{admin} ha enviat un avís a {user}",
+  "@adminHistoryWarning": {
+    "description": "Moderation history: an administrator has sent a warning.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryDeletedUser": "un compte eliminat",
+  "@adminHistoryDeletedUser": {
+    "description": "Moderation history: account that no longer exists."
+  },
+  "adminHistoryDate": "{date} a les {time}",
+  "@adminHistoryDate": {
+    "description": "Moderation history: date and time of an action.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryEmpty": "No hi ha cap acció de moderació.",
+  "@adminHistoryEmpty": {
+    "description": "Moderation history: no actions."
+  },
+  "adminHistoryLoadError": "No s'ha pogut carregar l'historial.",
+  "@adminHistoryLoadError": {
+    "description": "Moderation history: load error."
+  },
+  "adminActionHistory": "Historial de moderació",
+  "@adminActionHistory": {
+    "description": "User list: open the moderation history of a user."
+  },
+  "adminUserHistoryTitle": "Historial de {user}",
+  "@adminUserHistoryTitle": {
+    "description": "User page: title with their name.",
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSummaryTitle": "Estat del sistema",
+  "@adminSummaryTitle": {
+    "description": "Panel summary: title."
+  },
+  "adminSummaryRefresh": "Actualitza",
+  "@adminSummaryRefresh": {
+    "description": "Panel summary: reload the data."
+  },
+  "adminSummaryLoadError": "No s'han pogut carregar les dades del sistema.",
+  "@adminSummaryLoadError": {
+    "description": "Panel summary: load error."
+  },
+  "adminSummaryGeneratedAt": "Dades de les {time}",
+  "@adminSummaryGeneratedAt": {
+    "description": "Panel summary: time of the data.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatUsers": "Usuaris registrats",
+  "@adminStatUsers": {
+    "description": "Panel summary: total number of users."
+  },
+  "adminStatUsersDetail": "{admins} administradors · {blocked} bloquejats",
+  "@adminStatUsersDetail": {
+    "description": "Panel summary: administrators and blocked accounts.",
+    "placeholders": {
+      "admins": {
+        "type": "String"
+      },
+      "blocked": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatEvents": "Esdeveniments al catàleg",
+  "@adminStatEvents": {
+    "description": "Panel summary: events in the catalog (not archived)."
+  },
+  "adminStatEventsDetail": "{archived} arxivats",
+  "@adminStatEventsDetail": {
+    "description": "Panel summary: archived events.",
+    "placeholders": {
+      "archived": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncTitle": "Última sincronització de l'Agenda Cultural",
+  "@adminSyncTitle": {
+    "description": "Panel summary: last sync of the Agenda Cultural."
+  },
+  "adminSyncNever": "Encara no s'ha fet cap sincronització.",
+  "@adminSyncNever": {
+    "description": "Panel summary: the sync has never run."
+  },
+  "adminSyncSuccess": "Correcta",
+  "@adminSyncSuccess": {
+    "description": "Sync result: successful."
+  },
+  "adminSyncRetryScheduled": "Pendent de reintent",
+  "@adminSyncRetryScheduled": {
+    "description": "Sync result: it failed and will be retried."
+  },
+  "adminSyncFailed": "Ha fallat",
+  "@adminSyncFailed": {
+    "description": "Sync result: it failed."
+  },
+  "adminSyncUnknown": "Estat desconegut",
+  "@adminSyncUnknown": {
+    "description": "Sync result: unknown status."
+  },
+  "adminSyncNextRetry": "Proper intent: {date}",
+  "@adminSyncNextRetry": {
+    "description": "Sync: when it will be retried.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSyncCounts": "{read} llegits · {inserted} nous · {updated} actualitzats · {errors} errors",
+  "@adminSyncCounts": {
+    "description": "Sync: counters of the last run.",
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "inserted": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearchHint": "Cerca esdeveniments, llocs",
+  "@homeSearchHint": {
+    "description": "Placeholder of the Home header search field"
+  },
+  "homeOpenProfile": "Obrir el perfil",
+  "@homeOpenProfile": {
+    "description": "Tooltip of the Home header profile button"
+  },
+  "homeClearSearch": "Esborrar la cerca",
+  "@homeClearSearch": {
+    "description": "Tooltip to clear the Home header search field"
+  },
+  "eventFinished": "Finalitzat",
+  "@eventFinished": {
+    "description": "Label of events that have already ended (favorites, activity, history and detail)."
+  },
+  "eventFinishedNotice": "Aquest esdeveniment ja ha acabat.",
+  "@eventFinishedNotice": {
+    "description": "Detail notice of an event that has already ended."
+  },
+  "googleUsernameTitle": "Tria el teu nom d'usuari",
+  "@googleUsernameTitle": {
+    "description": "Google sign-in (H.U #233, #316/#317): title of the first access screen."
+  },
+  "googleUsernameIntro": "És el primer cop que entres amb Google. Tria el nom amb què et veuran els altres usuaris i accepta els termes.",
+  "@googleUsernameIntro": {
+    "description": "Google sign-in (H.U #233, #316/#317): text of the first access screen."
+  },
+  "googleUsernameSubmit": "Crea el compte",
+  "@googleUsernameSubmit": {
+    "description": "Google sign-in (H.U #233, #316/#317): button that creates the account."
+  },
+  "googleLinkTitle": "Ja tens un compte amb aquest correu",
+  "@googleLinkTitle": {
+    "description": "Google sign-in (H.U #233, #316/#317): title of the dialog to link an existing account."
+  },
+  "googleLinkBody": "Escriu la contrasenya del teu compte de Caliu per vincular-hi Google. Després podràs entrar de les dues maneres.",
+  "@googleLinkBody": {
+    "description": "Google sign-in (H.U #233, #316/#317): text of the linking dialog."
+  },
+  "googleLinkSubmit": "Vincula",
+  "@googleLinkSubmit": {
+    "description": "Google sign-in (H.U #233, #316/#317): button of the linking dialog."
+  },
+  "googleSignInFailed": "No s'ha pogut iniciar sessió amb Google. Torna-ho a provar.",
+  "@googleSignInFailed": {
+    "description": "Google sign-in (H.U #233, #316/#317): Google error when choosing the account."
+  },
+  "googleTokenRejected": "No s'ha pogut confirmar el compte de Google. Torna-ho a provar.",
+  "@googleTokenRejected": {
+    "description": "Google sign-in (H.U #233, #316/#317): the backend does not accept the token (401)."
+  },
+  "googleUnavailable": "L'accés amb Google no està disponible ara mateix.",
+  "@googleUnavailable": {
+    "description": "Google sign-in (H.U #233, #316/#317): the backend does not have Google configured (503)."
+  },
+  "googleLinkWrongPassword": "La contrasenya no és correcta.",
+  "@googleLinkWrongPassword": {
+    "description": "Google sign-in (H.U #233, #316/#317): wrong password when linking (403)."
+  },
+  "googleRegistrationRequired": "Tria un nom d'usuari per crear el compte.",
+  "@googleRegistrationRequired": {
+    "description": "Google sign-in (H.U #233, #316/#317): first access: a username must be chosen (409)."
+  },
+  "authAccountBlocked": "El teu compte està bloquejat. Si creus que és un error, posa't en contacte amb l'equip de Caliu.",
+  "@authAccountBlocked": {
+    "description": "Sign-in (with password or with Google) of an account blocked by an administrator (H.U #235, task #325)."
+  },
+  "googleContinue": "Continua amb Google",
+  "@googleContinue": {
+    "description": "Google sign-in button on the login screen (H.U #233, task #315)."
+  },
+  "loginOr": "o",
+  "@loginOr": {
+    "description": "Separator between the password login and the Google one (task #315)."
+  },
+  "mobilityTitle": "COM ARRIBAR-HI",
+  "@mobilityTitle": {
+    "description": "Interface text: mobilityTitle."
+  },
+  "mobilityShow": "Veure mobilitat",
+  "@mobilityShow": {
+    "description": "Interface text: mobilityShow."
+  },
+  "mobilityScreenTitle": "Mobilitat sostenible",
+  "@mobilityScreenTitle": {
+    "description": "Interface text: mobilityScreenTitle."
+  },
+  "mobilityRoute": "Ruta",
+  "@mobilityRoute": {
+    "description": "Interface text: mobilityRoute."
+  },
+  "mobilitySource": "Dades de mobilitat de WayGo",
+  "@mobilitySource": {
+    "description": "Interface text: mobilitySource."
+  },
+  "mobilityOutOfArea": "Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) de moment només estan disponibles per als esdeveniments de Barcelona.",
+  "@mobilityOutOfArea": {
+    "description": "Detail: explains that mobility is only available in Barcelona."
+  },
+  "mobilityBikeStation": "Estació de bici",
+  "@mobilityBikeStation": {
+    "description": "Interface text: mobilityBikeStation."
+  },
+  "mobilityChargingPoint": "Punt de recàrrega",
+  "@mobilityChargingPoint": {
+    "description": "Interface text: mobilityChargingPoint."
+  },
+  "mobilityBikeStationsWithin": "{count, plural, one{1 estació de bici a menys de {meters} m} other{{count} estacions de bici a menys de {meters} m}}",
+  "@mobilityBikeStationsWithin": {
+    "description": "Interface text: mobilityBikeStationsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityFreeSlots": "{count, plural, =0{Cap ancoratge lliure} one{1 ancoratge lliure} other{{count} ancoratges lliures}}",
+  "@mobilityFreeSlots": {
+    "description": "Interface text: mobilityFreeSlots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargingPointsWithin": "{count, plural, one{1 punt de recàrrega a menys de {meters} m} other{{count} punts de recàrrega a menys de {meters} m}}",
+  "@mobilityChargingPointsWithin": {
+    "description": "Interface text: mobilityChargingPointsWithin.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityNearbyPoints": "{count, plural, one{1 punt de mobilitat sostenible a la zona} other{{count} punts de mobilitat sostenible a la zona}}",
+  "@mobilityNearbyPoints": {
+    "description": "Interface text: mobilityNearbyPoints.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityDistance": "a {meters} m",
+  "@mobilityDistance": {
+    "description": "Interface text: mobilityDistance.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityBikeDetails": "{electric} elèctriques · {mechanical} mecàniques · {slots} ancoratges",
+  "@mobilityBikeDetails": {
+    "description": "Interface text: mobilityBikeDetails.",
+    "placeholders": {
+      "electric": {
+        "type": "int"
+      },
+      "mechanical": {
+        "type": "int"
+      },
+      "slots": {
+        "type": "int"
+      }
+    }
+  },
+  "mobilityChargerDetails": "{available} de {total} connectors lliures",
+  "@mobilityChargerDetails": {
+    "description": "Interface text: mobilityChargerDetails.",
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "googleSignInCancelled": "Has cancel·lat l'accés amb Google. Pots tornar-ho a provar quan vulguis.",
+  "@googleSignInCancelled": {
+    "description": "Google sign-in (H.U #233, task #317): notice when the user cancels the flow."
+  },
+  "favoritesSelect": "Selecciona",
+  "@favoritesSelect": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "favoritesSelectedCount": "{count, plural, =0{Cap seleccionat} one{1 seleccionat} other{{count} seleccionats}}",
+  "@favoritesSelectedCount": {
+    "description": "Multiple selection and shared link (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesSelectAll": "Selecciona-ho tot",
+  "@favoritesSelectAll": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "favoritesCancelSelection": "Cancel·la la selecció",
+  "@favoritesCancelSelection": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "favoritesShareSelected": "Comparteix",
+  "@favoritesShareSelected": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "favoritesSelectionLimit": "Pots compartir fins a {max} esdeveniments en un enllaç.",
+  "@favoritesSelectionLimit": {
+    "description": "Multiple selection and shared link (#345, HU #238).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shareLinkCreating": "Creant l’enllaç…",
+  "@shareLinkCreating": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkText": "{count, plural, one{Mira aquest esdeveniment a Caliu: {url}} other{Mira aquests {count} esdeveniments a Caliu: {url}}}",
+  "@shareLinkText": {
+    "description": "Multiple selection and shared link (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "shareLinkDropped": "{count, plural, one{1 esdeveniment ja no existeix i no s’ha inclòs a l’enllaç.} other{{count} esdeveniments ja no existeixen i no s’han inclòs a l’enllaç.}}",
+  "@shareLinkDropped": {
+    "description": "Multiple selection and shared link (#345, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareLinkLoginTitle": "Comparteix els teus plans",
+  "@shareLinkLoginTitle": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkLoginBody": "Inicia sessió per crear un enllaç amb els esdeveniments que triïs.",
+  "@shareLinkLoginBody": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkSessionExpired": "La sessió ha caducat. Torna a iniciar sessió per compartir.",
+  "@shareLinkSessionExpired": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkInvalidEvents": "No s’ha pogut crear l’enllaç amb aquesta selecció. Revisa-la i torna-ho a provar.",
+  "@shareLinkInvalidEvents": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkEventsNotFound": "Els esdeveniments triats ja no existeixen.",
+  "@shareLinkEventsNotFound": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkRateLimited": "Has creat massa enllaços en poc temps. Espera un minut i torna-ho a provar.",
+  "@shareLinkRateLimited": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkUnavailable": "Ara mateix no es pot crear l’enllaç. Torna-ho a provar.",
+  "@shareLinkUnavailable": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkNetworkError": "No s’ha pogut connectar per crear l’enllaç. Revisa la connexió i torna-ho a provar.",
+  "@shareLinkNetworkError": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "shareLinkError": "No s’ha pogut crear l’enllaç. Torna-ho a provar.",
+  "@shareLinkError": {
+    "description": "Multiple selection and shared link (#345, HU #238)."
+  },
+  "sharedPlanTitle": "Pla compartit",
+  "@sharedPlanTitle": {
+    "description": "Shared plan opened from a link (#346, HU #238)."
+  },
+  "sharedPlanCount": "{count, plural, one{1 esdeveniment} other{{count} esdeveniments}}",
+  "@sharedPlanCount": {
+    "description": "Shared plan opened from a link (#346, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedPlanMissing": "{count, plural, one{1 esdeveniment ja no existeix.} other{{count} esdeveniments ja no existeixen.}}",
+  "@sharedPlanMissing": {
+    "description": "Shared plan opened from a link (#346, HU #238).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedPlanNotFound": "Aquest enllaç no existeix",
+  "@sharedPlanNotFound": {
+    "description": "Shared plan opened from a link (#346, HU #238)."
+  },
+  "sharedPlanNotFoundBody": "Comprova que l’enllaç estigui sencer o demana’n un de nou.",
+  "@sharedPlanNotFoundBody": {
+    "description": "Shared plan opened from a link (#346, HU #238)."
+  },
+  "sharedPlanEmpty": "Aquest pla ja no està disponible",
+  "@sharedPlanEmpty": {
+    "description": "Shared plan opened from a link (#346, HU #238)."
+  },
+  "sharedPlanError": "No s’ha pogut carregar el pla. Comprova la connexió i torna-ho a provar.",
+  "@sharedPlanError": {
+    "description": "Shared plan opened from a link (#346, HU #238)."
+  },
+  "achievementFirstEventTitle": "Primeres passes",
+  "@achievementFirstEventTitle": {
+    "description": "Name of the «first-event» medal of the achievements catalog."
+  },
+  "achievementFirstEventDescription": "{target, plural, one{Assisteix al teu primer acte cultural.} other{Assisteix a {target} actes culturals.}}",
+  "@achievementFirstEventDescription": {
+    "description": "Rule of the «first-event» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementExplorerTitle": "Explorador cultural",
+  "@achievementExplorerTitle": {
+    "description": "Name of the «explorer» medal of the achievements catalog."
+  },
+  "achievementExplorerDescription": "{target, plural, one{Assisteix a {target} acte cultural.} other{Assisteix a {target} actes culturals.}}",
+  "@achievementExplorerDescription": {
+    "description": "Rule of the «explorer» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementMuseumsTitle": "Amant dels museus",
+  "@achievementMuseumsTitle": {
+    "description": "Name of the «museums» medal of the achievements catalog."
+  },
+  "achievementMuseumsDescription": "{target, plural, one{Assisteix a {target} exposició.} other{Assisteix a {target} exposicions.}}",
+  "@achievementMuseumsDescription": {
+    "description": "Rule of the «museums» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementFairsTitle": "Fira rere fira",
+  "@achievementFairsTitle": {
+    "description": "Name of the «fairs» medal of the achievements catalog."
+  },
+  "achievementFairsDescription": "{target, plural, one{Assisteix a {target} fira.} other{Assisteix a {target} fires.}}",
+  "@achievementFairsDescription": {
+    "description": "Rule of the «fairs» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementCollectorTitle": "Col·leccionista",
+  "@achievementCollectorTitle": {
+    "description": "Name of the «collector» medal of the achievements catalog."
+  },
+  "achievementCollectorDescription": "{target, plural, one{Desa {target} esdeveniment a Preferits.} other{Desa {target} esdeveniments a Preferits.}}",
+  "@achievementCollectorDescription": {
+    "description": "Rule of the «collector» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementSocialTitle": "Ànima social",
+  "@achievementSocialTitle": {
+    "description": "Name of the «social» medal of the achievements catalog."
+  },
+  "achievementSocialDescription": "{target, plural, one{Segueix {target} persona de la comunitat.} other{Segueix {target} persones de la comunitat.}}",
+  "@achievementSocialDescription": {
+    "description": "Rule of the «social» medal. target: number to reach.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "eventLabelMusic": "Música",
+  "@eventLabelMusic": {
+    "description": "Event category or tag «Música» (the backend sends it in Catalan)."
+  },
+  "eventLabelTheater": "Teatre",
+  "@eventLabelTheater": {
+    "description": "Event category or tag «Teatre» (the backend sends it in Catalan)."
+  },
+  "eventLabelGastronomy": "Gastronomia",
+  "@eventLabelGastronomy": {
+    "description": "Event category or tag «Gastronomia» (the backend sends it in Catalan)."
+  },
+  "eventLabelArts": "Arts",
+  "@eventLabelArts": {
+    "description": "Event category or tag «Arts» (the backend sends it in Catalan)."
+  },
+  "eventLabelSports": "Esports",
+  "@eventLabelSports": {
+    "description": "Event category or tag «Esports» (the backend sends it in Catalan)."
+  },
+  "eventLabelFoodAndDrink": "Menjar i beguda",
+  "@eventLabelFoodAndDrink": {
+    "description": "Event category or tag «Menjar i beguda» (the backend sends it in Catalan)."
+  },
+  "eventLabelNightlife": "Nit",
+  "@eventLabelNightlife": {
+    "description": "Event category or tag «Nit» (the backend sends it in Catalan)."
+  },
+  "eventLabelWorkshops": "Tallers",
+  "@eventLabelWorkshops": {
+    "description": "Event category or tag «Tallers» (the backend sends it in Catalan)."
+  },
+  "eventLabelComedy": "Comèdia",
+  "@eventLabelComedy": {
+    "description": "Event category or tag «Comèdia» (the backend sends it in Catalan)."
+  },
+  "eventLabelOutdoors": "A l’aire lliure",
+  "@eventLabelOutdoors": {
+    "description": "Event category or tag «A l’aire lliure» (the backend sends it in Catalan)."
+  },
+  "eventLabelKids": "Infantil",
+  "@eventLabelKids": {
+    "description": "Event category or tag «Infantil» (the backend sends it in Catalan)."
+  },
+  "eventLabelConcerts": "Concerts",
+  "@eventLabelConcerts": {
+    "description": "Event category or tag «Concerts» (the backend sends it in Catalan)."
+  },
+  "eventLabelExhibitions": "Exposicions",
+  "@eventLabelExhibitions": {
+    "description": "Event category or tag «Exposicions» (the backend sends it in Catalan)."
+  },
+  "eventLabelChristmas": "Nadal",
+  "@eventLabelChristmas": {
+    "description": "Event category or tag «Nadal» (the backend sends it in Catalan)."
+  },
+  "eventLabelCommemorations": "Commemoracions",
+  "@eventLabelCommemorations": {
+    "description": "Event category or tag «Commemoracions» (the backend sends it in Catalan)."
+  },
+  "eventLabelToursAndVisits": "Rutes i visites",
+  "@eventLabelToursAndVisits": {
+    "description": "Event category or tag «Rutes i visites» (the backend sends it in Catalan)."
+  },
+  "eventLabelDance": "Dansa",
+  "@eventLabelDance": {
+    "description": "Event category or tag «Dansa» (the backend sends it in Catalan)."
+  },
+  "eventLabelFestivals": "Festivals i mostres",
+  "@eventLabelFestivals": {
+    "description": "Event category or tag «Festivals i mostres» (the backend sends it in Catalan)."
+  },
+  "eventLabelTalks": "Conferències",
+  "@eventLabelTalks": {
+    "description": "Event category or tag «Conferències» (the backend sends it in Catalan)."
+  },
+  "eventLabelFairsAndMarkets": "Fires i mercats",
+  "@eventLabelFairsAndMarkets": {
+    "description": "Event category or tag «Fires i mercats» (the backend sends it in Catalan)."
+  },
+  "eventLabelCircus": "Circ",
+  "@eventLabelCircus": {
+    "description": "Event category or tag «Circ» (the backend sends it in Catalan)."
+  },
+  "eventLabelGaudiYear": "Any Gaudí",
+  "@eventLabelGaudiYear": {
+    "description": "Event category or tag «Any Gaudí» (the backend sends it in Catalan)."
+  },
+  "eventLabelFestivities": "Festes",
+  "@eventLabelFestivities": {
+    "description": "Event category or tag «Festes» (the backend sends it in Catalan)."
+  },
+  "eventLabelSeries": "Cicles",
+  "@eventLabelSeries": {
+    "description": "Event category or tag «Cicles» (the backend sends it in Catalan)."
+  },
+  "eventLabelOpera": "Òpera",
+  "@eventLabelOpera": {
+    "description": "Event category or tag «Òpera» (the backend sends it in Catalan)."
+  },
+  "eventLabelCourses": "Cursos",
+  "@eventLabelCourses": {
+    "description": "Event category or tag «Cursos» (the backend sends it in Catalan)."
+  },
+  "eventLabelDigitalCulture": "Cultura digital",
+  "@eventLabelDigitalCulture": {
+    "description": "Event category or tag «Cultura digital» (the backend sends it in Catalan)."
+  },
+  "eventLabelMagic": "Màgia",
+  "@eventLabelMagic": {
+    "description": "Event category or tag «Màgia» (the backend sends it in Catalan)."
+  },
+  "eventLabelGiants": "Gegants",
+  "@eventLabelGiants": {
+    "description": "Event category or tag «Gegants» (the backend sends it in Catalan)."
+  },
+  "eventLabelSardanas": "Sardanes",
+  "@eventLabelSardanas": {
+    "description": "Event category or tag «Sardanes» (the backend sends it in Catalan)."
+  },
+  "eventLabelVirtualActivities": "Activitats virtuals",
+  "@eventLabelVirtualActivities": {
+    "description": "Event category or tag «Activitats virtuals» (the backend sends it in Catalan)."
+  },
+  "eventLabelClassicalMusic": "Música clàssica",
+  "@eventLabelClassicalMusic": {
+    "description": "Event category or tag «Música clàssica» (the backend sends it in Catalan)."
+  },
+  "eventLabelJazz": "Jazz",
+  "@eventLabelJazz": {
+    "description": "Event category or tag «Jazz» (the backend sends it in Catalan)."
+  },
+  "eventLabelCinema": "Cinema",
+  "@eventLabelCinema": {
+    "description": "Event category or tag «Cinema» (the backend sends it in Catalan)."
+  },
+  "eventLabelPopularFestivals": "Festes populars",
+  "@eventLabelPopularFestivals": {
+    "description": "Event category or tag «Festes populars» (the backend sends it in Catalan)."
+  },
+  "eventLabelFamily": "Família",
+  "@eventLabelFamily": {
+    "description": "Event category or tag «Família» (the backend sends it in Catalan)."
+  },
+  "eventLabelFolkCulture": "Cultura popular",
+  "@eventLabelFolkCulture": {
+    "description": "Event category or tag «Cultura popular» (the backend sends it in Catalan)."
+  },
+  "eventLabelLiterature": "Literatura",
+  "@eventLabelLiterature": {
+    "description": "Event category or tag «Literatura» (the backend sends it in Catalan)."
+  },
+  "eventLabelFairs": "Fires",
+  "@eventLabelFairs": {
+    "description": "Event category or tag «Fires» (the backend sends it in Catalan)."
+  },
+  "eventLabelShows": "Espectacles",
+  "@eventLabelShows": {
+    "description": "Event category or tag «Espectacles» (the backend sends it in Catalan)."
+  },
+  "eventLabelOutreach": "Divulgació",
+  "@eventLabelOutreach": {
+    "description": "Event category or tag «Divulgació» (the backend sends it in Catalan)."
+  },
+  "helpGuidesTitle": "Guies d’ús",
+  "@helpGuidesTitle": {
+    "description": "Title of the Help usage guides screen (#413, HU #412)."
+  },
+  "helpGuideSearchTitle": "Trobar esdeveniments",
+  "@helpGuideSearchTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchSubtitle": "Cerca, filtres i mapa",
+  "@helpGuideSearchSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep1Title": "Cerca per paraules",
+  "@helpGuideSearchStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep1Body": "A l’Inici, escriu al camp «Cerca esdeveniments, llocs» el nom d’un acte, d’un lloc o d’un artista.",
+  "@helpGuideSearchStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep2Title": "Obre els filtres",
+  "@helpGuideSearchStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep2Body": "Toca «Filtrar» per triar categories, preu, data i hora, comarca o municipi i un radi de distància.",
+  "@helpGuideSearchStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep3Title": "Aplica els filtres",
+  "@helpGuideSearchStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep3Body": "Toca «Aplicar filtres» per veure els resultats. Amb «Restablir tot» els treus tots alhora.",
+  "@helpGuideSearchStep3Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep4Title": "Explora el mapa",
+  "@helpGuideSearchStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep4Body": "A la pestanya «Mapa», toca un grup de marcadors per apropar-t’hi i «Centrar a la meva ubicació» per tornar on ets.",
+  "@helpGuideSearchStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep5Title": "Obre la fitxa",
+  "@helpGuideSearchStep5Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideSearchStep5Body": "Toca un marcador o un resultat per veure’n la previsualització i, després, la fitxa completa de l’esdeveniment.",
+  "@helpGuideSearchStep5Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesTitle": "Preferits i enllaços compartits",
+  "@helpGuideFavoritesTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesSubtitle": "Desa esdeveniments i comparteix-los amb un enllaç",
+  "@helpGuideFavoritesSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep1Title": "Desa un esdeveniment",
+  "@helpGuideFavoritesStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep1Body": "Toca el cor d’una targeta o de la fitxa. Si el tornes a tocar, el treus dels preferits.",
+  "@helpGuideFavoritesStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep2Title": "Consulta els preferits",
+  "@helpGuideFavoritesStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep2Body": "Ves a Perfil, pestanya «Guardats». Llisca un esdeveniment cap al costat per treure’l.",
+  "@helpGuideFavoritesStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep3Title": "Tria’n uns quants",
+  "@helpGuideFavoritesStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep3Body": "A «Guardats», toca «Selecciona» o mantén premut un esdeveniment, i marca’n fins a {max}.",
+  "@helpGuideFavoritesStep3Body": {
+    "description": "Help usage guides (#414, HU #412).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "helpGuideFavoritesStep4Title": "Comparteix l’enllaç",
+  "@helpGuideFavoritesStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep4Body": "Toca «Comparteix» per crear un enllaç i envia’l per l’app que vulguis.",
+  "@helpGuideFavoritesStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep5Title": "Obre un pla compartit",
+  "@helpGuideFavoritesStep5Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideFavoritesStep5Body": "Qui obri l’enllaç veurà el «Pla compartit» amb els esdeveniments que has triat.",
+  "@helpGuideFavoritesStep5Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingTitle": "«Hi aniré» i check-in",
+  "@helpGuideGoingTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingSubtitle": "Planifica els teus plans i confirma que hi has anat",
+  "@helpGuideGoingSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep1Title": "Marca «Hi aniré»",
+  "@helpGuideGoingStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep1Body": "A la fitxa de l’esdeveniment, toca «Hi aniré». El botó passa a dir «Hi aniràs».",
+  "@helpGuideGoingStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep2Title": "Revisa els teus plans",
+  "@helpGuideGoingStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep2Body": "Els trobaràs a Perfil, pestanya «Hi aniré», i al «Calendari» de la pestanya «Compte».",
+  "@helpGuideGoingStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep3Title": "Fes check-in",
+  "@helpGuideGoingStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep3Body": "Quan hi siguis, toca «Fer check-in» a la fitxa. Has d’estar a menys de {meters} m, des de {minutes} minuts abans de l’inici fins a {minutes} minuts després de la fi.",
+  "@helpGuideGoingStep3Body": {
+    "description": "Help usage guides (#414, HU #412).",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpGuideGoingStep4Title": "Consulta l’historial",
+  "@helpGuideGoingStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideGoingStep4Body": "Els esdeveniments on has fet check-in queden a Perfil, pestanya «Historial», quan s’acaben.",
+  "@helpGuideGoingStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatTitle": "Xat de l’esdeveniment",
+  "@helpGuideEventChatTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatSubtitle": "Parla amb la resta d’assistents",
+  "@helpGuideEventChatSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep1Title": "Qui hi pot entrar",
+  "@helpGuideEventChatStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep1Body": "Qui ha marcat «Hi aniré» o hi ha fet check-in. S’obre amb el botó «Xat» de la fitxa.",
+  "@helpGuideEventChatStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep2Title": "Missatges",
+  "@helpGuideEventChatStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep2Body": "Escriu a «Escriu un missatge…» i toca «Enviar». Si un missatge no surt, toca «No enviat · Tornar a provar».",
+  "@helpGuideEventChatStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep3Title": "Esborrar un missatge",
+  "@helpGuideEventChatStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep3Body": "Mantén premut un missatge teu i tria «Esborrar el missatge». La resta veurà «Missatge retirat per l’autor».",
+  "@helpGuideEventChatStep3Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep4Title": "Avisos de missatges",
+  "@helpGuideEventChatStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideEventChatStep4Body": "Amb «Missatges del xat» activat a les notificacions del Perfil, t’avisem dels missatges nous. Si toques l’avís, s’obre el xat.",
+  "@helpGuideEventChatStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantTitle": "Assistent de plans",
+  "@helpGuideAssistantTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantSubtitle": "Demana plans al xatbot de Caliu",
+  "@helpGuideAssistantSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep1Title": "Preguntes",
+  "@helpGuideAssistantStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep1Body": "A la pestanya «Xat», pregunta què fer, on i quan amb les teves paraules, per exemple «Concerts gratuïts aquesta setmana».",
+  "@helpGuideAssistantStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep2Title": "Filtres entesos",
+  "@helpGuideAssistantStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep2Body": "Sota la resposta, «He entès:» mostra la data, el preu o el públic que l’assistent ha tret de la pregunta.",
+  "@helpGuideAssistantStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep3Title": "Itineraris",
+  "@helpGuideAssistantStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep3Body": "Si demanes un pla amb diverses parades, l’assistent proposa un «Itinerari». Toca «Veure la ruta a Google Maps» per seguir-lo.",
+  "@helpGuideAssistantStep3Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep4Title": "Converses",
+  "@helpGuideAssistantStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAssistantStep4Body": "Amb «Nova conversa» en comences una altra. Les anteriors són a l’«Historial de converses».",
+  "@helpGuideAssistantStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsTitle": "Assoliments",
+  "@helpGuideAchievementsTitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsSubtitle": "Medalles per anar a esdeveniments",
+  "@helpGuideAchievementsSubtitle": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep1Title": "Medalles",
+  "@helpGuideAchievementsStep1Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep1Body": "Les trobaràs a «Assoliments», a la pestanya «Compte» del Perfil: de color les aconseguides i en gris les que encara no.",
+  "@helpGuideAchievementsStep1Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep2Title": "Progrés",
+  "@helpGuideAchievementsStep2Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep2Body": "Toca una medalla per veure què demana i quant et falta per aconseguir-la.",
+  "@helpGuideAchievementsStep2Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep3Title": "Com es guanyen",
+  "@helpGuideAchievementsStep3Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep3Body": "Només compten les assistències confirmades: cada «Fer check-in» suma al progrés de les medalles.",
+  "@helpGuideAchievementsStep3Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep4Title": "Medalla nova",
+  "@helpGuideAchievementsStep4Title": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpGuideAchievementsStep4Body": "Quan un check-in en desbloqueja una, surt un avís amb «Veure assoliments».",
+  "@helpGuideAchievementsStep4Body": {
+    "description": "Help usage guides (#414, HU #412)."
+  },
+  "helpTitle": "Ajuda",
+  "@helpTitle": {
+    "description": "Title of the Help and of the profile entry."
+  },
+  "helpFaqsTitle": "Preguntes freqüents",
+  "@helpFaqsTitle": {
+    "description": "Title of the FAQ section."
+  },
+  "helpFaqSearchHint": "Busca preguntes",
+  "@helpFaqSearchHint": {
+    "description": "Hint text of the FAQ search field."
+  },
+  "helpFaqEmpty": "No s'ha trobat cap pregunta",
+  "@helpFaqEmpty": {
+    "description": "FAQ: no results."
+  },
+  "helpFaqCategoryAll": "Totes",
+  "@helpFaqCategoryAll": {
+    "description": "Question category: all."
+  },
+  "helpFaqCategoryEvents": "Esdeveniments",
+  "@helpFaqCategoryEvents": {
+    "description": "Question category."
+  },
+  "helpFaqCategoryAgenda": "Agenda i assistència",
+  "@helpFaqCategoryAgenda": {
+    "description": "Question category."
+  },
+  "helpFaqCategoryCommunity": "Comunitat",
+  "@helpFaqCategoryCommunity": {
+    "description": "Question category."
+  },
+  "helpFaqCategoryAchievements": "Check-in i assoliments",
+  "@helpFaqCategoryAchievements": {
+    "description": "Question category."
+  },
+  "helpFaqCategoryAccount": "Compte i privacitat",
+  "@helpFaqCategoryAccount": {
+    "description": "Question category."
+  },
+  "helpFaqCategoryTechnical": "Problemes tècnics",
+  "@helpFaqCategoryTechnical": {
+    "description": "Question category."
+  },
+  "helpFaqFindQuestion": "Com trobo plans que m'interessin?",
+  "@helpFaqFindQuestion": {
+    "description": "Help: helpFaqFindQuestion."
+  },
+  "helpFaqFindAnswer": "A Inici pots buscar per paraula i filtrar per data, lloc o categoria, i a «Per a tu» tens recomanacions segons els teus gustos. A Mapa veus els esdeveniments que tens a prop.",
+  "@helpFaqFindAnswer": {
+    "description": "Help: helpFaqFindAnswer."
+  },
+  "helpFaqMobilityQuestion": "Per què no em surt «Com arribar-hi»?",
+  "@helpFaqMobilityQuestion": {
+    "description": "Help: helpFaqMobilityQuestion."
+  },
+  "helpFaqMobilityAnswer": "Les opcions de mobilitat sostenible (Bicing, AMBici i punts de recàrrega) les dona el servei WayGo i de moment només estan disponibles per als esdeveniments de {area}. També cal que l'esdeveniment tingui la ubicació exacta.",
+  "@helpFaqMobilityAnswer": {
+    "description": "Help: helpFaqMobilityAnswer.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpFaqFinishedQuestion": "Què vol dir «Finalitzat»?",
+  "@helpFaqFinishedQuestion": {
+    "description": "Help: helpFaqFinishedQuestion."
+  },
+  "helpFaqFinishedAnswer": "L'esdeveniment ja s'ha acabat. El pots continuar consultant, però ja no hi pots fer check-in.",
+  "@helpFaqFinishedAnswer": {
+    "description": "Help: helpFaqFinishedAnswer."
+  },
+  "helpFaqDataQuestion": "D'on surten els esdeveniments?",
+  "@helpFaqDataQuestion": {
+    "description": "Help: helpFaqDataQuestion."
+  },
+  "helpFaqDataAnswer": "De l'Agenda Cultural de les dades obertes de la Generalitat de Catalunya. Caliu l'actualitza cada dia; si una dada no és correcta, consulta la web oficial de l'esdeveniment.",
+  "@helpFaqDataAnswer": {
+    "description": "Help: helpFaqDataAnswer."
+  },
+  "helpFaqSaveQuestion": "Com guardo un esdeveniment?",
+  "@helpFaqSaveQuestion": {
+    "description": "Help: helpFaqSaveQuestion."
+  },
+  "helpFaqSaveAnswer": "A la fitxa de l'esdeveniment, toca «Desar». El trobaràs a Perfil › Guardats.",
+  "@helpFaqSaveAnswer": {
+    "description": "Help: helpFaqSaveAnswer."
+  },
+  "helpFaqGoingQuestion": "Què vol dir «Hi aniré»?",
+  "@helpFaqGoingQuestion": {
+    "description": "Help: helpFaqGoingQuestion."
+  },
+  "helpFaqGoingAnswer": "Que penses anar-hi. L'esdeveniment surt a Perfil › Hi aniré, pots entrar al seu xat i reps els recordatoris abans que comenci.",
+  "@helpFaqGoingAnswer": {
+    "description": "Help: helpFaqGoingAnswer."
+  },
+  "helpFaqRemindersQuestion": "Quan rebré els recordatoris?",
+  "@helpFaqRemindersQuestion": {
+    "description": "Help: helpFaqRemindersQuestion."
+  },
+  "helpFaqRemindersAnswer": "Si has marcat «Hi aniré», reps un avís el dia abans a les {dayBeforeHour}:00 i un altre {minutes} minuts abans de començar. Si l'esdeveniment no té hora, el segon avís arriba a les {allDayHour}:00 del mateix dia.",
+  "@helpFaqRemindersAnswer": {
+    "description": "Help: helpFaqRemindersAnswer.",
+    "placeholders": {
+      "dayBeforeHour": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "allDayHour": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqCalendarQuestion": "Com afegeixo un esdeveniment al calendari?",
+  "@helpFaqCalendarQuestion": {
+    "description": "Help: helpFaqCalendarQuestion."
+  },
+  "helpFaqCalendarAnswer": "A la fitxa, toca «Afegir al calendari» per portar-lo al calendari del mòbil. A Perfil › Compte › Calendari tens també el calendari de Caliu amb els teus plans.",
+  "@helpFaqCalendarAnswer": {
+    "description": "Help: helpFaqCalendarAnswer."
+  },
+  "helpFaqShareQuestion": "Com comparteixo plans amb algú?",
+  "@helpFaqShareQuestion": {
+    "description": "Help: helpFaqShareQuestion."
+  },
+  "helpFaqShareAnswer": "Un esdeveniment sol: botó de compartir de la fitxa. Diversos: a Perfil › Guardats, toca «Selecciona», marca'ls i toca «Comparteix». Qui obri l'enllaç els veurà encara que no tingui Caliu.",
+  "@helpFaqShareAnswer": {
+    "description": "Help: helpFaqShareAnswer."
+  },
+  "helpFaqChatQuestion": "Qui pot escriure al xat d'un esdeveniment?",
+  "@helpFaqChatQuestion": {
+    "description": "Help: helpFaqChatQuestion."
+  },
+  "helpFaqChatAnswer": "Les persones que hi han marcat «Hi aniré» o que hi han fet check-in. Pots eliminar els teus missatges mantenint-los premuts.",
+  "@helpFaqChatAnswer": {
+    "description": "Help: helpFaqChatAnswer."
+  },
+  "helpFaqFollowQuestion": "Com segueixo altres persones?",
+  "@helpFaqFollowQuestion": {
+    "description": "Help: helpFaqFollowQuestion."
+  },
+  "helpFaqFollowAnswer": "A Perfil › Social, busca el seu nom d'usuari, obre el perfil i toca «Seguir».",
+  "@helpFaqFollowAnswer": {
+    "description": "Help: helpFaqFollowAnswer."
+  },
+  "helpFaqAssistantQuestion": "Què és l'assistent de la pestanya Xat?",
+  "@helpFaqAssistantQuestion": {
+    "description": "Help: helpFaqAssistantQuestion."
+  },
+  "helpFaqAssistantAnswer": "És un assistent amb intel·ligència artificial que et proposa esdeveniments de Caliu. Demana-li el que vulguis, per exemple «un pla per dissabte a la tarda a prop de Girona».",
+  "@helpFaqAssistantAnswer": {
+    "description": "Help: helpFaqAssistantAnswer."
+  },
+  "helpFaqCheckInQuestion": "Per què no puc fer check-in?",
+  "@helpFaqCheckInQuestion": {
+    "description": "Help: helpFaqCheckInQuestion."
+  },
+  "helpFaqCheckInAnswer": "El check-in comprova que ets a l'esdeveniment. Has de ser a menys de {meters} m del lloc, des de {minutes} minuts abans que comenci fins a {minutes} minuts després que acabi, i amb la ubicació activada i prou precisa. Si ets a dins d'un edifici, prova-ho a prop d'una finestra o a l'entrada.",
+  "@helpFaqCheckInAnswer": {
+    "description": "Help: helpFaqCheckInAnswer.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpFaqAchievementsQuestion": "Com aconsegueixo assoliments?",
+  "@helpFaqAchievementsQuestion": {
+    "description": "Help: helpFaqAchievementsQuestion."
+  },
+  "helpFaqAchievementsAnswer": "Fent check-in als esdeveniments, guardant-ne als preferits i seguint altres persones. A Perfil › Compte › Assoliments veus el progrés de cadascun.",
+  "@helpFaqAchievementsAnswer": {
+    "description": "Help: helpFaqAchievementsAnswer."
+  },
+  "helpFaqLanguageQuestion": "Com canvio l'idioma?",
+  "@helpFaqLanguageQuestion": {
+    "description": "Help: helpFaqLanguageQuestion."
+  },
+  "helpFaqLanguageAnswer": "A Perfil › Compte › Idioma. Pots triar català, castellà, anglès o l'idioma del dispositiu.",
+  "@helpFaqLanguageAnswer": {
+    "description": "Help: helpFaqLanguageAnswer."
+  },
+  "helpFaqPasswordQuestion": "He oblidat la contrasenya",
+  "@helpFaqPasswordQuestion": {
+    "description": "Help: helpFaqPasswordQuestion."
+  },
+  "helpFaqPasswordAnswer": "A la pantalla d'inici de sessió, toca «He oblidat la contrasenya». Rebràs un correu amb un codi que has d'enganxar a l'app abans de 30 minuts per posar-ne una de nova. No el comparteixis amb ningú.",
+  "@helpFaqPasswordAnswer": {
+    "description": "Help: helpFaqPasswordAnswer."
+  },
+  "helpFaqNotificationsQuestion": "Com trio quines notificacions rebo?",
+  "@helpFaqNotificationsQuestion": {
+    "description": "Help: helpFaqNotificationsQuestion."
+  },
+  "helpFaqNotificationsAnswer": "Amb la sessió iniciada, a Perfil › Compte › Notificacions pots activar o desactivar cada tipus d'avís.",
+  "@helpFaqNotificationsAnswer": {
+    "description": "Help: helpFaqNotificationsAnswer."
+  },
+  "helpFaqDeleteQuestion": "Com elimino el meu compte?",
+  "@helpFaqDeleteQuestion": {
+    "description": "Help: helpFaqDeleteQuestion."
+  },
+  "helpFaqDeleteAnswer": "A Perfil › Compte, al final de la targeta del compte, toca «Elimina el compte». S'esborren el perfil i les teves dades, i no es pot desfer.",
+  "@helpFaqDeleteAnswer": {
+    "description": "Help: helpFaqDeleteAnswer."
+  },
+  "helpFaqLocationQuestion": "L'app no troba la meva ubicació",
+  "@helpFaqLocationQuestion": {
+    "description": "Help: helpFaqLocationQuestion."
+  },
+  "helpFaqLocationAnswer": "Comprova que la ubicació del mòbil està activada i que Caliu hi té permís (també a Perfil › Compte › Usar la meva ubicació). Des del navegador, dona permís d'ubicació a la pàgina a la configuració del navegador i torna-la a carregar.",
+  "@helpFaqLocationAnswer": {
+    "description": "Help: helpFaqLocationAnswer."
+  },
+  "helpFaqPushQuestion": "No em arriben les notificacions",
+  "@helpFaqPushQuestion": {
+    "description": "Help: helpFaqPushQuestion."
+  },
+  "helpFaqPushAnswer": "De moment les notificacions només arriben a l'app d'Android, no a la versió web ni a l'iPhone. Comprova que has acceptat el permís de notificacions i que no les tens desactivades a Perfil › Compte › Notificacions.",
+  "@helpFaqPushAnswer": {
+    "description": "Help: helpFaqPushAnswer."
+  },
+  "helpFaqSlowQuestion": "L'app tarda a carregar",
+  "@helpFaqSlowQuestion": {
+    "description": "Help: helpFaqSlowQuestion."
+  },
+  "helpFaqSlowAnswer": "Quan fa estona que ningú la fa servir, el servidor de Caliu s'adorm i la primera càrrega pot trigar fins a un minut. Espera uns segons i torna-ho a provar.",
+  "@helpFaqSlowAnswer": {
+    "description": "Help: helpFaqSlowAnswer."
+  },
+  "helpGlossaryTitle": "Glossari",
+  "@helpGlossaryTitle": {
+    "description": "Help, glossary: helpGlossaryTitle."
+  },
+  "helpGlossarySearchHint": "Busca termes",
+  "@helpGlossarySearchHint": {
+    "description": "Help, glossary: helpGlossarySearchHint."
+  },
+  "helpGlossaryEmpty": "No s'ha trobat cap terme",
+  "@helpGlossaryEmpty": {
+    "description": "Help, glossary: helpGlossaryEmpty."
+  },
+  "helpTermGoingName": "Hi aniré",
+  "@helpTermGoingName": {
+    "description": "Help, glossary: helpTermGoingName."
+  },
+  "helpTermGoingDefinition": "Botó per dir que penses anar a un esdeveniment. Activa els recordatoris i et dona accés al seu xat.",
+  "@helpTermGoingDefinition": {
+    "description": "Help, glossary: helpTermGoingDefinition."
+  },
+  "helpTermCheckInName": "Check-in",
+  "@helpTermCheckInName": {
+    "description": "Help, glossary: helpTermCheckInName."
+  },
+  "helpTermCheckInDefinition": "Confirmació que ets a l'esdeveniment, feta amb la teva ubicació: cal ser a menys de {meters} m del lloc.",
+  "@helpTermCheckInDefinition": {
+    "description": "Help, glossary: helpTermCheckInDefinition.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermAchievementName": "Assoliment",
+  "@helpTermAchievementName": {
+    "description": "Help, glossary: helpTermAchievementName."
+  },
+  "helpTermAchievementDefinition": "Insígnia que guanyes en arribar a un objectiu, com anar a diversos esdeveniments o seguir altres persones.",
+  "@helpTermAchievementDefinition": {
+    "description": "Help, glossary: helpTermAchievementDefinition."
+  },
+  "helpTermSavedName": "Guardats",
+  "@helpTermSavedName": {
+    "description": "Help, glossary: helpTermSavedName."
+  },
+  "helpTermSavedDefinition": "La teva llista d'esdeveniments desats, a Perfil. Des d'aquí en pots compartir diversos alhora.",
+  "@helpTermSavedDefinition": {
+    "description": "Help, glossary: helpTermSavedDefinition."
+  },
+  "helpTermSharedLinkName": "Enllaç compartit",
+  "@helpTermSharedLinkName": {
+    "description": "Help, glossary: helpTermSharedLinkName."
+  },
+  "helpTermSharedLinkDefinition": "Adreça amb un o diversos esdeveniments que pots enviar a qualsevol persona, tingui Caliu o no.",
+  "@helpTermSharedLinkDefinition": {
+    "description": "Help, glossary: helpTermSharedLinkDefinition."
+  },
+  "helpTermEventChatName": "Xat de l'esdeveniment",
+  "@helpTermEventChatName": {
+    "description": "Help, glossary: helpTermEventChatName."
+  },
+  "helpTermEventChatDefinition": "Conversa entre les persones que hi aniran o que hi han fet check-in.",
+  "@helpTermEventChatDefinition": {
+    "description": "Help, glossary: helpTermEventChatDefinition."
+  },
+  "helpTermAssistantName": "Assistent de plans",
+  "@helpTermAssistantName": {
+    "description": "Help, glossary: helpTermAssistantName."
+  },
+  "helpTermAssistantDefinition": "Xat amb intel·ligència artificial, a la pestanya Xat, que et proposa esdeveniments a partir del que li demanes.",
+  "@helpTermAssistantDefinition": {
+    "description": "Help, glossary: helpTermAssistantDefinition."
+  },
+  "helpTermForYouName": "Per a tu",
+  "@helpTermForYouName": {
+    "description": "Help, glossary: helpTermForYouName."
+  },
+  "helpTermForYouDefinition": "Recomanacions d'esdeveniments segons els teus gustos i la teva activitat.",
+  "@helpTermForYouDefinition": {
+    "description": "Help, glossary: helpTermForYouDefinition."
+  },
+  "helpTermReminderName": "Recordatori",
+  "@helpTermReminderName": {
+    "description": "Help, glossary: helpTermReminderName."
+  },
+  "helpTermReminderDefinition": "Notificació que reps el dia abans i {minutes} minuts abans d'un esdeveniment marcat amb «Hi aniré».",
+  "@helpTermReminderDefinition": {
+    "description": "Help, glossary: helpTermReminderDefinition.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTermCalendarName": "Calendari",
+  "@helpTermCalendarName": {
+    "description": "Help, glossary: helpTermCalendarName."
+  },
+  "helpTermCalendarDefinition": "Vista per dies dels teus plans dins de Caliu, a Perfil › Compte › Calendari.",
+  "@helpTermCalendarDefinition": {
+    "description": "Help, glossary: helpTermCalendarDefinition."
+  },
+  "helpTermFollowName": "Seguir",
+  "@helpTermFollowName": {
+    "description": "Help, glossary: helpTermFollowName."
+  },
+  "helpTermFollowDefinition": "Afegir algú a les persones que segueixes per trobar-lo fàcilment i veure quins esdeveniments teniu en comú.",
+  "@helpTermFollowDefinition": {
+    "description": "Help, glossary: helpTermFollowDefinition."
+  },
+  "helpTermGettingThereName": "Com arribar-hi",
+  "@helpTermGettingThereName": {
+    "description": "Help, glossary: helpTermGettingThereName."
+  },
+  "helpTermGettingThereDefinition": "Secció de la fitxa amb les estacions de bici i els punts de recàrrega propers. De moment, només per als esdeveniments de {area}.",
+  "@helpTermGettingThereDefinition": {
+    "description": "Help, glossary: helpTermGettingThereDefinition.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTermFinishedName": "Finalitzat",
+  "@helpTermFinishedName": {
+    "description": "Help, glossary: helpTermFinishedName."
+  },
+  "helpTermFinishedDefinition": "Etiqueta dels esdeveniments que ja s'han acabat.",
+  "@helpTermFinishedDefinition": {
+    "description": "Help, glossary: helpTermFinishedDefinition."
+  },
+  "helpTermAgendaName": "Agenda Cultural",
+  "@helpTermAgendaName": {
+    "description": "Help, glossary: helpTermAgendaName."
+  },
+  "helpTermAgendaDefinition": "Catàleg de dades obertes de la Generalitat de Catalunya d'on surten els esdeveniments de Caliu. S'actualitza cada dia.",
+  "@helpTermAgendaDefinition": {
+    "description": "Help, glossary: helpTermAgendaDefinition."
+  },
+  "helpTermMapName": "Mapa",
+  "@helpTermMapName": {
+    "description": "Help, glossary: helpTermMapName."
+  },
+  "helpTermMapDefinition": "Pestanya amb els esdeveniments situats al voltant de la teva ubicació.",
+  "@helpTermMapDefinition": {
+    "description": "Help, glossary: helpTermMapDefinition."
+  },
+  "helpTermFiltersName": "Filtres",
+  "@helpTermFiltersName": {
+    "description": "Help, glossary: helpTermFiltersName."
+  },
+  "helpTermFiltersDefinition": "Opcions per acotar la cerca per data, categoria o municipi.",
+  "@helpTermFiltersDefinition": {
+    "description": "Help, glossary: helpTermFiltersDefinition."
+  },
+  "helpTermHistoryName": "Historial",
+  "@helpTermHistoryName": {
+    "description": "Help, glossary: helpTermHistoryName."
+  },
+  "helpTermHistoryDefinition": "Pestanya del perfil amb els esdeveniments on has fet check-in.",
+  "@helpTermHistoryDefinition": {
+    "description": "Help, glossary: helpTermHistoryDefinition."
+  },
+  "helpTutorialTitle": "Tutorial ràpid",
+  "@helpTutorialTitle": {
+    "description": "Help, quick tutorial: helpTutorialTitle."
+  },
+  "helpTutorialStepCounter": "Pas {current} de {total}",
+  "@helpTutorialStepCounter": {
+    "description": "Help, quick tutorial: helpTutorialStepCounter.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialTips": "Consells",
+  "@helpTutorialTips": {
+    "description": "Help, quick tutorial: helpTutorialTips."
+  },
+  "helpTutorialPrevious": "Anterior",
+  "@helpTutorialPrevious": {
+    "description": "Help, quick tutorial: helpTutorialPrevious."
+  },
+  "helpTutorialNext": "Següent",
+  "@helpTutorialNext": {
+    "description": "Help, quick tutorial: helpTutorialNext."
+  },
+  "helpTutorialFinish": "Acaba",
+  "@helpTutorialFinish": {
+    "description": "Help, quick tutorial: helpTutorialFinish."
+  },
+  "helpTutorialDoneTitle": "Tutorial completat",
+  "@helpTutorialDoneTitle": {
+    "description": "Help, quick tutorial: helpTutorialDoneTitle."
+  },
+  "helpTutorialDoneBody": "Ja saps el més important de Caliu. Si tens dubtes, consulta les guies i les preguntes freqüents.",
+  "@helpTutorialDoneBody": {
+    "description": "Help, quick tutorial: helpTutorialDoneBody."
+  },
+  "helpTutorialRestart": "Torna a veure'l",
+  "@helpTutorialRestart": {
+    "description": "Help, quick tutorial: helpTutorialRestart."
+  },
+  "helpTutorialWelcomeTitle": "Benvingut a Caliu",
+  "@helpTutorialWelcomeTitle": {
+    "description": "Help, quick tutorial: helpTutorialWelcomeTitle."
+  },
+  "helpTutorialWelcomeBody": "Caliu t'ajuda a trobar plans culturals arreu de Catalunya, guardar-los i compartir-los.",
+  "@helpTutorialWelcomeBody": {
+    "description": "Help, quick tutorial: helpTutorialWelcomeBody."
+  },
+  "helpTutorialWelcomeTip1": "Pots fer servir l'app en català, castellà o anglès.",
+  "@helpTutorialWelcomeTip1": {
+    "description": "Help, quick tutorial: helpTutorialWelcomeTip1."
+  },
+  "helpTutorialWelcomeTip2": "Amb un compte, els teus plans es guarden al núvol.",
+  "@helpTutorialWelcomeTip2": {
+    "description": "Help, quick tutorial: helpTutorialWelcomeTip2."
+  },
+  "helpTutorialWelcomeTip3": "Pots tornar a aquest tutorial des de Perfil › Ajuda.",
+  "@helpTutorialWelcomeTip3": {
+    "description": "Help, quick tutorial: helpTutorialWelcomeTip3."
+  },
+  "helpTutorialDiscoverTitle": "Descobreix plans",
+  "@helpTutorialDiscoverTitle": {
+    "description": "Help, quick tutorial: helpTutorialDiscoverTitle."
+  },
+  "helpTutorialDiscoverBody": "A Inici busques i filtres esdeveniments, i a Mapa veus els que tens a prop.",
+  "@helpTutorialDiscoverBody": {
+    "description": "Help, quick tutorial: helpTutorialDiscoverBody."
+  },
+  "helpTutorialDiscoverTip1": "«Per a tu» et recomana plans segons els teus gustos.",
+  "@helpTutorialDiscoverTip1": {
+    "description": "Help, quick tutorial: helpTutorialDiscoverTip1."
+  },
+  "helpTutorialDiscoverTip2": "Activa la ubicació per veure el que passa al teu voltant.",
+  "@helpTutorialDiscoverTip2": {
+    "description": "Help, quick tutorial: helpTutorialDiscoverTip2."
+  },
+  "helpTutorialDiscoverTip3": "A la pestanya Xat, l'assistent et proposa plans.",
+  "@helpTutorialDiscoverTip3": {
+    "description": "Help, quick tutorial: helpTutorialDiscoverTip3."
+  },
+  "helpTutorialSaveTitle": "Guarda i comparteix",
+  "@helpTutorialSaveTitle": {
+    "description": "Help, quick tutorial: helpTutorialSaveTitle."
+  },
+  "helpTutorialSaveBody": "Desa els esdeveniments que t'agradin i envia'ls a qui vulguis amb un sol enllaç.",
+  "@helpTutorialSaveBody": {
+    "description": "Help, quick tutorial: helpTutorialSaveBody."
+  },
+  "helpTutorialSaveTip1": "Els trobaràs a Perfil › Guardats.",
+  "@helpTutorialSaveTip1": {
+    "description": "Help, quick tutorial: helpTutorialSaveTip1."
+  },
+  "helpTutorialSaveTip2": "Afegeix-los al calendari des de la fitxa.",
+  "@helpTutorialSaveTip2": {
+    "description": "Help, quick tutorial: helpTutorialSaveTip2."
+  },
+  "helpTutorialSaveTip3": "L'enllaç s'obre encara que no tinguin Caliu.",
+  "@helpTutorialSaveTip3": {
+    "description": "Help, quick tutorial: helpTutorialSaveTip3."
+  },
+  "helpTutorialGoingTitle": "Hi aniré i check-in",
+  "@helpTutorialGoingTitle": {
+    "description": "Help, quick tutorial: helpTutorialGoingTitle."
+  },
+  "helpTutorialGoingBody": "Marca «Hi aniré» per rebre recordatoris i, quan hi siguis, fes check-in.",
+  "@helpTutorialGoingBody": {
+    "description": "Help, quick tutorial: helpTutorialGoingBody."
+  },
+  "helpTutorialGoingTip1": "Amb «Hi aniré» entres al xat de l'esdeveniment.",
+  "@helpTutorialGoingTip1": {
+    "description": "Help, quick tutorial: helpTutorialGoingTip1."
+  },
+  "helpTutorialGoingTip2": "Per fer check-in has de ser a menys de {meters} m.",
+  "@helpTutorialGoingTip2": {
+    "description": "Help, quick tutorial: helpTutorialGoingTip2.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "helpTutorialGoingTip3": "Els check-ins queden al teu historial.",
+  "@helpTutorialGoingTip3": {
+    "description": "Help, quick tutorial: helpTutorialGoingTip3."
+  },
+  "helpTutorialCommunityTitle": "Assoliments i comunitat",
+  "@helpTutorialCommunityTitle": {
+    "description": "Help, quick tutorial: helpTutorialCommunityTitle."
+  },
+  "helpTutorialCommunityBody": "Guanya assoliments amb la teva activitat i segueix altres persones per veure què teniu en comú.",
+  "@helpTutorialCommunityBody": {
+    "description": "Help, quick tutorial: helpTutorialCommunityBody."
+  },
+  "helpTutorialCommunityTip1": "Mira el progrés a Perfil › Compte › Assoliments.",
+  "@helpTutorialCommunityTip1": {
+    "description": "Help, quick tutorial: helpTutorialCommunityTip1."
+  },
+  "helpTutorialCommunityTip2": "Busca persones a Perfil › Social.",
+  "@helpTutorialCommunityTip2": {
+    "description": "Help, quick tutorial: helpTutorialCommunityTip2."
+  },
+  "helpTutorialCommunityTip3": "Tria quines notificacions vols a Perfil › Compte.",
+  "@helpTutorialCommunityTip3": {
+    "description": "Help, quick tutorial: helpTutorialCommunityTip3."
+  },
+  "helpContactTitle": "Contacte i suport",
+  "@helpContactTitle": {
+    "description": "Help, contact: helpContactTitle."
+  },
+  "helpContactHeading": "Necessites ajuda?",
+  "@helpContactHeading": {
+    "description": "Help, contact: helpContactHeading."
+  },
+  "helpContactIntro": "Si l'ajuda no resol el teu dubte, escriu a l'equip de Caliu.",
+  "@helpContactIntro": {
+    "description": "Help, contact: helpContactIntro."
+  },
+  "helpContactEmailLabel": "Correu",
+  "@helpContactEmailLabel": {
+    "description": "Help, contact: helpContactEmailLabel."
+  },
+  "helpContactCopied": "No s'ha pogut obrir el correu. Hem copiat l'adreça: {email}",
+  "@helpContactCopied": {
+    "description": "Help, contact: helpContactCopied.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactResponse": "Llegim tots els missatges i et respondrem tan aviat com puguem.",
+  "@helpContactResponse": {
+    "description": "Help, contact: helpContactResponse."
+  },
+  "helpContactTipTitle": "Consell",
+  "@helpContactTipTitle": {
+    "description": "Help, contact: helpContactTipTitle."
+  },
+  "helpContactTip": "Explica què volies fer i què ha passat. Si és d'un esdeveniment, digues-ne el nom i, si pots, adjunta una captura de pantalla.",
+  "@helpContactTip": {
+    "description": "Help, contact: helpContactTip."
+  },
+  "helpContactMailSubject": "Ajuda amb Caliu",
+  "@helpContactMailSubject": {
+    "description": "Help, contact: helpContactMailSubject."
+  },
+  "helpContactMailGreeting": "Hola, necessito ajuda amb Caliu:",
+  "@helpContactMailGreeting": {
+    "description": "Help, contact: helpContactMailGreeting."
+  },
+  "helpContactMailUser": "Usuari: {username}",
+  "@helpContactMailUser": {
+    "description": "Help, contact: helpContactMailUser.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "helpContactMailDevice": "Idioma: {language} · Plataforma: {platform}",
+  "@helpContactMailDevice": {
+    "description": "Help, contact: helpContactMailDevice.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "platform": {
+        "type": "String"
+      }
+    }
+  }
+}

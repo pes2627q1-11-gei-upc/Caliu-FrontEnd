@@ -1,14 +1,16 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/chat_api.dart';
 import 'data/chat_dates.dart';
 import 'theme/caliu_colors.dart';
 
-/// Historial de converses amb l'assistent (H.U #48, tasca #164).
+/// Conversation history with the assistant (H.U #48, task #164).
 ///
-/// Mostra les converses de l'usuari, de la més recent a la més antiga. En
-/// tocar-ne una, la pantalla es tanca i retorna l'id de la sessió perquè el
-/// xat la reobri.
+/// Shows the user's conversations, from most recent to oldest. When
+/// one is tapped, the screen closes and returns the session id so the
+/// chat reopens it.
 class ChatHistoryScreen extends StatefulWidget {
   const ChatHistoryScreen({
     super.key,
@@ -17,13 +19,13 @@ class ChatHistoryScreen extends StatefulWidget {
     this.now,
   });
 
-  /// Normalment `ChatController.loadSessions`.
+  /// Normally `ChatController.loadSessions`.
   final Future<List<ChatSessionSummary>> Function() loadSessions;
 
-  /// Conversa oberta ara mateix al xat (es marca a la llista).
+  /// Conversation currently open in the chat (marked in the list).
   final String? currentSessionId;
 
-  /// Rellotge injectable per als tests.
+  /// Injectable clock for tests.
   final DateTime Function()? now;
 
   @override
@@ -50,8 +52,8 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       final sessions = await widget.loadSessions();
       if (!mounted) return;
       setState(() {
-        // Les converses sense cap missatge (una "Nova conversa" on no s'ha
-        // escrit res) no aporten res a l'historial.
+        // Conversations without any message (a "Nova conversa" where nothing
+        // was written) add nothing to the history.
         _sessions = [
           for (final session in sessions)
             if (!session.isEmpty) session,
@@ -61,15 +63,15 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
     } on ChatApiException catch (e) {
       if (!mounted) return;
       if (e.isUnauthorized) {
-        // Sense sessió, «Torna-ho a provar» no serviria: es torna al xat, que
-        // mostra el botó d'iniciar sessió.
+        // Without a session, «Torna-ho a provar» would not help: it goes back
+        // to the chat, which shows the sign-in button.
         Navigator.of(context).pop();
         return;
       }
       _showError(e.message);
     } catch (_) {
       if (!mounted) return;
-      _showError('S\'ha produït un error inesperat. Torna-ho a provar.');
+      _showError('i18n.chatHistoryUnexpectedError');
     }
   }
 
@@ -87,7 +89,7 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Historial de converses'),
+        title: Text(AppLocalizations.of(context).chatHistoryTitle),
       ),
       body: _body(),
     );
@@ -103,22 +105,20 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
     if (_error != null && sessions == null) {
       return _Message(
         icon: Icons.cloud_off_outlined,
-        title: 'No s\'ha pogut carregar l\'historial',
-        text: _error!,
+        title: AppLocalizations.of(context).chatHistoryLoadError,
+        text: localizeMessage(AppLocalizations.of(context), _error!),
         action: FilledButton(
           onPressed: _load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Torna-ho a provar'),
+          child: Text(AppLocalizations.of(context).chatHistoryRetry),
         ),
       );
     }
     if (sessions == null || sessions.isEmpty) {
-      return const _Message(
+      return _Message(
         icon: Icons.forum_outlined,
-        title: 'Encara no tens cap conversa',
-        text:
-            'Quan facis una pregunta a l\'assistent, la conversa apareixerà '
-            'aquí perquè la puguis tornar a obrir.',
+        title: AppLocalizations.of(context).chatHistoryEmpty,
+        text: AppLocalizations.of(context).chatHistoryEmptyBody,
       );
     }
     final now = (widget.now ?? DateTime.now)();
@@ -154,8 +154,15 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
             subtitle: Text(
               [
                 if (date != null)
-                  '${chatDayLabel(date, now)} · ${chatTime(date)}',
-                if (current) 'Conversa actual',
+                  AppLocalizations.of(context).chatHistoryDateTime(
+                    chatDayLabel(
+                      date,
+                      now,
+                      strings: AppLocalizations.of(context),
+                    ),
+                    chatTime(date, strings: AppLocalizations.of(context)),
+                  ),
+                if (current) AppLocalizations.of(context).chatHistoryCurrent,
               ].join(' · '),
             ),
             onTap: () => Navigator.of(context).pop(session.id),
@@ -190,7 +197,7 @@ class _Message extends StatelessWidget {
             Icon(icon, size: 48, color: CaliuColors.maroon),
             const SizedBox(height: 12),
             Text(
-              title,
+              localizeMessage(AppLocalizations.of(context), title),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 18,

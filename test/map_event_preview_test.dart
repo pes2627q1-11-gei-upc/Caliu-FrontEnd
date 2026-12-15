@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/event.dart';
 import 'package:caliu/widgets/event_preview_card.dart';
 import 'package:caliu/widgets/map_event_preview.dart';
@@ -6,15 +8,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _event = Event(id: 'evt-1', title: 'Festival Sonar Beats');
 
-/// Pantalla inicial amb un botó que obre una segona ruta amb la previsualització,
-/// per poder comprovar què fa el botó enrere.
+/// Initial screen with a button that opens a second route with the preview,
+/// to be able to check what the back button does.
 Widget _app({
   required Event? selected,
   required bool active,
   required ValueChanged<Event> onOpen,
   required VoidCallback onClose,
 }) {
-  return MaterialApp(
+  return LocalizedTestApp(
     home: Builder(
       builder: (context) => Scaffold(
         body: Center(
@@ -52,7 +54,7 @@ Widget _preview({
   required Event? selected,
   required ValueChanged<Event> onOpen,
 }) {
-  return MaterialApp(
+  return LocalizedTestApp(
     home: Scaffold(
       body: Align(
         alignment: Alignment.bottomCenter,
@@ -81,7 +83,7 @@ void main() {
       await tester.pumpWidget(_preview(selected: _event, onOpen: opened.add));
       await tester.pumpAndSettle();
 
-      // Es tanca la selecció: la targeta comença l'animació de sortida.
+      // The selection is closed: the card starts the exit animation.
       await tester.pumpWidget(_preview(selected: null, onOpen: opened.add));
       await tester.pump(const Duration(milliseconds: 40));
       expect(find.byType(EventPreviewCard), findsOneWidget);
@@ -117,7 +119,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(closed, 1);
-      // No s'ha sortit de la pantalla del mapa.
+      // It has not left the map screen.
       expect(find.byType(EventPreviewCard), findsOneWidget);
       expect(find.text('Obrir mapa'), findsNothing);
     });

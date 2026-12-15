@@ -15,21 +15,21 @@ class AttendedApiException implements Exception {
   String toString() => message;
 }
 
-/// Esdeveniments passats als quals ha assistit l'usuari autenticat (H.U #51).
+/// Past events the authenticated user has attended (H.U #51).
 ///
-/// Endpoint del backend (OpenAPI), vegeu [HttpAttendedApi]:
-/// - `GET /users/me/attended` → `{ "items": [Event, ...] }`, només
-///   esdeveniments acabats, del més recent al més antic
+/// Backend endpoint (OpenAPI), see [HttpAttendedApi]:
+/// - `GET /users/me/attended` → `{ "items": [Event, ...] }`, only
+///   ended events, from most recent to oldest
 abstract interface class AttendedApi {
-  /// Esdeveniments passats als quals ha assistit, el més recent primer.
+  /// Past events they have attended, most recent first.
   Future<List<Event>> fetchAttended();
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #229).
+/// Instance used by the app: the real backend (task #229).
 AttendedApi createAttendedApi({AuthSessionStore? session}) =>
     HttpAttendedApi(AttendanceHttpClient(session: session));
 
-/// Implementació amb dades simulades, per als tests.
+/// Implementation with mocked data, for tests.
 class MockAttendedApi implements AttendedApi {
   MockAttendedApi({
     this.session,
@@ -39,10 +39,10 @@ class MockAttendedApi implements AttendedApi {
   }) : _events = List.of(seed ?? sampleAttended()),
        _clock = clock ?? DateTime.now;
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
   final List<Event> _events;
@@ -61,7 +61,7 @@ class MockAttendedApi implements AttendedApi {
         );
       }
     }
-    // Com el backend: només esdeveniments ja passats.
+    // Like the backend: only events that have already passed.
     final now = _clock();
     final past =
         _events
@@ -72,7 +72,7 @@ class MockAttendedApi implements AttendedApi {
   }
 }
 
-/// Historial simulat: els mateixos esdeveniments que l'activitat simulada,
-/// perquè les dues pestanyes del perfil siguin coherents.
+/// Mocked history: the same events as the mocked activity,
+/// so the two profile tabs are consistent.
 List<Event> sampleAttended({DateTime? now}) =>
     sampleActivity(now: now).map((entry) => entry.event).toList();

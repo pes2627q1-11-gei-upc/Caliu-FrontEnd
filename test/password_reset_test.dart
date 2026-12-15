@@ -1,3 +1,6 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/password_reset_api.dart';
 import 'package:caliu/forgot_password_screen.dart';
 import 'package:caliu/login_screen.dart';
@@ -46,17 +49,15 @@ Future<void> _fillNewPassword(
 }
 
 void main() {
-  group('Enllaç amagat fins que hi hagi backend (revisió PR #33)', () {
-    test('per defecte, la recuperació no està disponible', () {
-      expect(passwordResetAvailable, isFalse);
+  group('Recuperació de contrasenya activa per defecte', () {
+    test('per defecte, la recuperació està disponible', () {
+      expect(passwordResetAvailable, isTrue);
     });
 
-    testWidgets('el login no mostra «He oblidat la contrasenya»', (
-      tester,
-    ) async {
-      await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
-      expect(find.text('He oblidat la contrasenya'), findsNothing);
-      expect(find.text('Correu electrònic'), findsOneWidget);
+    testWidgets('el login mostra «He oblidat la contrasenya»', (tester) async {
+      await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
+      expect(find.text('He oblidat la contrasenya'), findsOneWidget);
+      expect(find.text('Nom d’usuari o correu'), findsOneWidget);
     });
   });
 
@@ -110,7 +111,7 @@ void main() {
         api.resetPassword(token: api.lastIssuedToken!, password: 'NovaClau1'),
         throwsA(
           isA<PasswordResetException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             contains('caducat'),
           ),
@@ -139,7 +140,7 @@ void main() {
   group('ForgotPasswordScreen', () {
     testWidgets('valida el correu abans d\'enviar', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(home: ForgotPasswordScreen(api: _api())),
+        LocalizedTestApp(home: ForgotPasswordScreen(api: _api())),
       );
       await tester.enterText(find.byType(TextFormField), 'no-es-un-correu');
       await tester.tap(find.text('Envia les instruccions'));
@@ -151,7 +152,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ForgotPasswordScreen(
             api: _api(),
             initialEmail: 'ningu@example.cat',
@@ -170,7 +171,7 @@ void main() {
 
     testWidgets('rate limit: mostra l\'error a la pantalla', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ForgotPasswordScreen(
             api: _api(maxRequests: 0),
             initialEmail: 'prova@example.cat',
@@ -188,7 +189,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(home: NewPasswordScreen(api: _api())),
+        LocalizedTestApp(home: NewPasswordScreen(api: _api())),
       );
       await _fillNewPassword(tester, token: 'INVENTAT');
       expect(find.textContaining('El codi no és vàlid'), findsOneWidget);
@@ -200,7 +201,9 @@ void main() {
       final api = _api(
         tokens: {'CADUCAT1': _start.subtract(const Duration(minutes: 1))},
       );
-      await tester.pumpWidget(MaterialApp(home: NewPasswordScreen(api: api)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: NewPasswordScreen(api: api)),
+      );
       await _fillNewPassword(tester, token: 'CADUCAT1');
       expect(find.textContaining('ha caducat'), findsOneWidget);
     });
@@ -209,7 +212,9 @@ void main() {
       final api = _api(
         tokens: {'VALID123': _start.add(const Duration(minutes: 10))},
       );
-      await tester.pumpWidget(MaterialApp(home: NewPasswordScreen(api: api)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: NewPasswordScreen(api: api)),
+      );
       await _fillNewPassword(
         tester,
         token: 'VALID123',
@@ -229,19 +234,19 @@ void main() {
   ) async {
     final api = _api();
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: LoginScreen(passwordResetApi: api, showForgotPassword: true),
       ),
     );
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Correu electrònic'),
+      find.widgetWithText(TextFormField, 'Nom d’usuari o correu'),
       'prova@example.cat',
     );
     await tester.tap(find.text('He oblidat la contrasenya'));
     await tester.pumpAndSettle();
 
-    // El correu del login ja ve escrit.
+    // The login email is already filled in.
     expect(find.text('prova@example.cat'), findsOneWidget);
     await tester.tap(find.text('Envia les instruccions'));
     await tester.pumpAndSettle();

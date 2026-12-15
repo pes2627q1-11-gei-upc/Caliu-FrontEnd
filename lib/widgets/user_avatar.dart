@@ -1,13 +1,14 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/users_api.dart';
 import '../public_profile_screen.dart';
 import '../theme/caliu_colors.dart';
 
-/// Foto d'un usuari. En tocar-la s'obre el seu perfil públic (H.U #60).
+/// Photo of a user. Tapping it opens their public profile (H.U #60).
 ///
-/// Es pot fer servir allà on surtin altres usuaris (grups d'esdeveniment,
-/// llistes de seguidors…). Si no té foto, mostra la inicial del nick.
+/// It can be used wherever other users appear (event groups,
+/// follower lists…). If there is no photo, it shows the initial of the nick.
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,
@@ -22,10 +23,10 @@ class UserAvatar extends StatelessWidget {
   final String? avatarUrl;
   final double radius;
 
-  /// Si és cert, tocar l'avatar obre [PublicProfileScreen].
+  /// If true, tapping the avatar opens [PublicProfileScreen].
   final bool openProfileOnTap;
 
-  /// Per als tests; es passa a la pantalla de perfil públic.
+  /// For tests; passed to the public profile screen.
   final UsersApi? api;
 
   @override
@@ -49,7 +50,7 @@ class UserAvatar extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Veure el perfil de $username',
+      label: AppLocalizations.of(context).publicViewProfile(username),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: () => Navigator.of(context).push(

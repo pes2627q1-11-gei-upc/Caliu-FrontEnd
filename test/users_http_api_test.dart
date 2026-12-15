@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
@@ -45,7 +47,11 @@ class _MemorySession implements AuthSessionStore {
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<UsersApiException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 String _list(List<Map<String, String>> items) =>

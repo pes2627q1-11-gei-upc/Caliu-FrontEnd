@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/event_query.dart';
@@ -36,7 +38,7 @@ void main() {
       }),
     );
 
-    await tester.pumpWidget(MaterialApp(home: SearchScreen(api: api)));
+    await tester.pumpWidget(LocalizedTestApp(home: SearchScreen(api: api)));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Filtres'));
@@ -110,7 +112,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: SearchScreen(radius: radius, api: api),
         ),
       );
@@ -164,7 +166,7 @@ void main() {
       }),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: SearchScreen(radius: radius, api: api),
       ),
     );
@@ -224,7 +226,7 @@ void main() {
       }),
     );
 
-    await tester.pumpWidget(MaterialApp(home: SearchScreen(api: api)));
+    await tester.pumpWidget(LocalizedTestApp(home: SearchScreen(api: api)));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Filtres'));
     await _settleCount(tester);

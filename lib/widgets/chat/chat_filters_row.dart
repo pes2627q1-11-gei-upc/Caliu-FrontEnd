@@ -1,38 +1,46 @@
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/chat_filters.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Filtres que l'assistent ha entès del missatge, sota la resposta
-/// (H.U #12, tasca #138). Així l'usuari veu si l'ha interpretat bé.
+/// Filters the assistant understood from the message, under the answer
+/// (H.U #12, task #138). This way the user sees whether it interpreted it well.
 class ChatFiltersRow extends StatelessWidget {
   const ChatFiltersRow({super.key, required this.filters, this.now});
 
   final ChatFilters filters;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
-    final labels = filters.labels(now ?? DateTime.now());
+    final labels = filters.labels(
+      now ?? DateTime.now(),
+      strings: AppLocalizations.of(context),
+    );
     if (labels.isEmpty) return const SizedBox.shrink();
     return Semantics(
-      label: 'Filtres interpretats: ${labels.join(', ')}',
+      label: AppLocalizations.of(context)
+          .chatInterpretedFilters(labels.join(', ')),
       child: ExcludeSemantics(
         child: Wrap(
           spacing: 6,
           runSpacing: 6,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Row(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.tune, size: 14, color: CaliuColors.textMuted),
-                SizedBox(width: 4),
+                const Icon(Icons.tune, size: 14, color: CaliuColors.textMuted),
+                const SizedBox(width: 4),
                 Text(
-                  'He entès:',
-                  style: TextStyle(color: CaliuColors.textMuted, fontSize: 12),
+                  AppLocalizations.of(context).chatUnderstood,
+                  style: const TextStyle(
+                    color: CaliuColors.textMuted,
+                    fontSize: 12,
+                  ),
                 ),
               ],
             ),

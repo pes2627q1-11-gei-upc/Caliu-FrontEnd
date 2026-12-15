@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/achievements_api.dart';
@@ -58,7 +60,11 @@ Map<String, dynamic> _item(
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<AchievementsApiException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 void main() {

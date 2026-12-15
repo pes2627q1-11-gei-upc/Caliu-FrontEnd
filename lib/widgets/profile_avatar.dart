@@ -1,3 +1,6 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -8,15 +11,15 @@ import '../data/avatar_controller.dart';
 import '../square_crop_screen.dart';
 import '../theme/caliu_colors.dart';
 
-/// Tria una imatge de la càmera o de la galeria. Els tests en posen un de fals.
+/// Picks an image from the camera or the gallery. Tests put a fake one.
 typedef AvatarPicker = Future<XFile?> Function(ImageSource source);
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source);
 
-/// Avatar del propi perfil amb opció de canviar la foto (tasca #150,
-/// H.U #35): càmera o galeria, validació de tipus i mida, retall en quadrat
-/// i pujada.
+/// Own profile avatar with the option to change the photo (task #150,
+/// H.U #35): camera or gallery, type and size validation, square crop
+/// and upload.
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
     super.key,
@@ -28,10 +31,10 @@ class ProfileAvatar extends StatelessWidget {
 
   final String? username;
 
-  /// Per defecte, [AvatarController.shared].
+  /// By default, [AvatarController.shared].
   final AvatarController? controller;
 
-  /// Per defecte, `image_picker`.
+  /// By default, `image_picker`.
   final AvatarPicker? picker;
   final double radius;
 
@@ -45,7 +48,7 @@ class ProfileAvatar extends StatelessWidget {
         final name = username?.trim() ?? '';
         return Semantics(
           button: true,
-          label: 'Canvia la foto de perfil',
+          label: AppLocalizations.of(context).profileChangePhoto,
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: avatar.isUploading
@@ -104,6 +107,7 @@ class ProfileAvatar extends StatelessWidget {
     AvatarController avatar,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
 
     final source = await showModalBottomSheet<ImageSource>(
@@ -114,12 +118,12 @@ class ProfileAvatar extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Fes una foto'),
+              title: Text(strings.profileTakePhoto),
               onTap: () => Navigator.of(context).pop(ImageSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Tria de la galeria'),
+              title: Text(strings.profileChoosePhoto),
               onTap: () => Navigator.of(context).pop(ImageSource.gallery),
             ),
           ],
@@ -132,15 +136,19 @@ class ProfileAvatar extends StatelessWidget {
     try {
       file = await (picker ?? _defaultPicker)(source);
     } catch (_) {
-      _show(messenger, 'No s\'ha pogut obrir la càmera o la galeria');
+      _show(messenger, strings, strings.profilePickerError);
       return;
     }
     if (file == null) return;
 
     final size = await file.length();
-    final invalid = AvatarRules.validate(fileName: file.name, sizeBytes: size);
+    final invalid = AvatarRules.validate(
+      fileName: file.name,
+      sizeBytes: size,
+      strings: strings,
+    );
     if (invalid != null) {
-      _show(messenger, invalid);
+      _show(messenger, strings, invalid);
       return;
     }
 
@@ -153,19 +161,25 @@ class ProfileAvatar extends StatelessWidget {
     if (cropped == null) return;
 
     try {
-      // El retall es desa en PNG.
+      // The crop is saved as PNG.
       await avatar.upload(cropped, contentType: 'image/png');
-      _show(messenger, 'Foto de perfil actualitzada');
+      _show(messenger, strings, strings.profilePhotoUpdated);
     } on AvatarApiException catch (e) {
-      _show(messenger, e.message);
+      _show(messenger, strings, e.message);
     } catch (_) {
-      _show(messenger, 'No s\'ha pogut pujar la foto');
+      _show(messenger, strings, strings.profileUploadError);
     }
   }
 
-  void _show(ScaffoldMessengerState messenger, String message) {
+  void _show(
+    ScaffoldMessengerState messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

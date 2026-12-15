@@ -1,10 +1,13 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/event_label_texts.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/event.dart';
 import '../../data/event_when.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Targeta clicable d'un esdeveniment dins del xat (tasca #134).
+/// Tappable card of an event inside the chat (task #134).
 class ChatEventCard extends StatelessWidget {
   const ChatEventCard({
     super.key,
@@ -16,22 +19,28 @@ class ChatEventCard extends StatelessWidget {
   final Event event;
   final VoidCallback onTap;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
     final category = event.categories.isNotEmpty
-        ? event.categories.first
+        ? eventLabel(event.categories.first, AppLocalizations.of(context))
         : null;
     final details = [
-      previewWhen(event, now ?? DateTime.now()),
+      previewWhen(
+        event,
+        now ?? DateTime.now(),
+        strings: AppLocalizations.of(context),
+      ),
       if (event.shortPlace.isNotEmpty) event.shortPlace,
     ].join(' · ');
 
     return Semantics(
       button: true,
-      label: 'Veure fitxa de ${event.title}',
+      label: AppLocalizations.of(context).chatViewEvent(
+        localizeMessage(AppLocalizations.of(context), event.title),
+      ),
       child: Material(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -79,7 +88,10 @@ class ChatEventCard extends StatelessWidget {
                           ),
                         ),
                       Text(
-                        event.title,
+                        localizeMessage(
+                          AppLocalizations.of(context),
+                          event.title,
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

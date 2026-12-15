@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_localizations.dart';
+
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -6,15 +8,15 @@ import 'package:flutter/rendering.dart';
 
 import 'theme/caliu_colors.dart';
 
-/// Retalla una imatge en quadrat abans de pujar-la com a foto de perfil
-/// (tasca #150, H.U #35). L'usuari la mou i hi fa zoom dins del marc; en
-/// prémer "Fet" es retorna el quadrat en PNG.
+/// Crops an image to a square before uploading it as a profile photo
+/// (task #150, H.U #35). The user moves and zooms it inside the frame; on
+/// pressing "Fet" the square is returned as PNG.
 class SquareCropScreen extends StatefulWidget {
   const SquareCropScreen({super.key, required this.imageBytes});
 
   final Uint8List imageBytes;
 
-  /// Costat, en píxels, de la imatge resultant.
+  /// Side, in pixels, of the resulting image.
   static const outputSize = 512.0;
 
   @override
@@ -43,7 +45,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No s\'ha pogut retallar la imatge')),
+        SnackBar(content: Text(AppLocalizations.of(context).profileCropError)),
       );
     }
   }
@@ -55,7 +57,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Retalla la foto'),
+        title: Text(AppLocalizations.of(context).profileCropTitle),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -67,10 +69,10 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
             return Column(
               children: [
                 const SizedBox(height: 16),
-                const Text(
-                  'Mou i amplia la foto perquè quedi dins del quadrat.',
+                Text(
+                  AppLocalizations.of(context).profileCropInstructions,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
+                  style: const TextStyle(color: Colors.white70),
                 ),
                 Expanded(
                   child: Center(
@@ -96,7 +98,8 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                               ),
                             ),
                           ),
-                          // Guia: el cercle és el que es veurà com a avatar.
+                          // Guide: the circle is what will be seen as the
+                          // avatar.
                           IgnorePointer(
                             child: CustomPaint(painter: _CircleGuidePainter()),
                           ),
@@ -119,7 +122,9 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                             side: const BorderSide(color: Colors.white54),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
-                          child: const Text('Cancel·la'),
+                          child: Text(
+                            AppLocalizations.of(context).profileCropCancel,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -130,7 +135,11 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
                             backgroundColor: CaliuColors.red,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
-                          child: Text(_saving ? 'Retallant…' : 'Fet'),
+                          child: Text(
+                            _saving
+                                ? AppLocalizations.of(context).profileCropping
+                                : AppLocalizations.of(context).profileCropDone,
+                          ),
                         ),
                       ),
                     ],
@@ -145,7 +154,7 @@ class _SquareCropScreenState extends State<SquareCropScreen> {
   }
 }
 
-/// Enfosqueix les cantonades i dibuixa el cercle de l'avatar.
+/// Darkens the corners and draws the avatar circle.
 class _CircleGuidePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {

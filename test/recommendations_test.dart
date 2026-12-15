@@ -1,8 +1,10 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
-import 'package:caliu/data/favorites_api.dart';
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/data/recommendations_api.dart';
 import 'package:caliu/recommendations_screen.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 class _Session implements AuthSessionStore {
   _Session([this.token]);
@@ -119,7 +123,7 @@ void main() {
         ).fetchRecommendations(token: 'tok'),
         throwsA(
           isA<RecommendationsApiException>().having(
-            (e) => e.message,
+            (e) => displayedMessage(e.message),
             'message',
             isNot(contains('Paràmetre')),
           ),
@@ -171,7 +175,7 @@ void main() {
       Duration refreshDelay = Duration.zero,
     }) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: RecommendationsScreen(
             api: api,
             session: session ?? _Session('tok'),

@@ -1,0 +1,17 @@
+# App icon on Android, generated from assets/branding/icon.png.
+# If the image changes, generate all the sizes again:
+#   dart pub global activate flutter_launcher_icons 0.14.4
+#   dart pub global run flutter_launcher_icons
+#   python scripts/generate-web-icons.py   (web icons)
+flutter_launcher_icons:
+  image_path: "assets/branding/icon.png"
+
+  android: true
+  min_sdk_android: 21
+  # Same cream as the icon.png background, so the edge is not noticeable.
+  adaptive_icon_background: "#FBF4E4"
+  adaptive_icon_foreground: "assets/branding/icon.png"
+  # 16% margin: flame and text stay inside the mask's safe zone.
+  adaptive_icon_foreground_inset: 16
+
+  ios: false

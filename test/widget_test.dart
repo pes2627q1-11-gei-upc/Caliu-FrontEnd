@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:caliu/data/auth_api.dart';
@@ -34,22 +36,25 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Smoke test sense Google Maps / geolocator (no disponibles al CI headless).
+/// Smoke test without Google Maps / geolocator (not available on headless CI).
 void main() {
   testWidgets('MaterialApp bàsic', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: Text('Caliu'))),
+      const LocalizedTestApp(home: Scaffold(body: Text('Caliu'))),
     );
     expect(find.text('Caliu'), findsOneWidget);
   });
 
   testWidgets('login valida camps abans de cridar l’API', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+    await tester.pumpWidget(const LocalizedTestApp(home: LoginScreen()));
 
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
 
-    expect(find.text('El correu electrònic és obligatori.'), findsOneWidget);
+    expect(
+      find.text('El nom d’usuari o correu és obligatori.'),
+      findsOneWidget,
+    );
     expect(find.text('La contrasenya és obligatòria.'), findsOneWidget);
   });
 
@@ -58,9 +63,15 @@ void main() {
     final api = AuthApi(
       client: MockClient((request) async {
         switch (request.url.path) {
+          case '/auth/terms':
+            return http.Response(
+              '{"version":"1.0","url":"https://example.cat/termes.html"}',
+              200,
+            );
           case '/auth/register':
             expect(request.method, 'POST');
             expect(request.body, contains('"username":"Nuria_42"'));
+            expect(request.body, contains('"acceptedTermsVersion":"1.0"'));
             return http.Response(_authResponse(), 201);
           case '/auth/login':
             expect(request.method, 'POST');
@@ -76,7 +87,7 @@ void main() {
       baseUrl: 'http://localhost:3000',
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -105,7 +116,12 @@ void main() {
     );
     await tester.enterText(find.byType(TextFormField).at(2), 'Exemple42');
     await tester.enterText(find.byType(TextFormField).at(3), 'Exemple42');
-    await tester.tap(find.widgetWithText(FilledButton, 'Crear compte'));
+    // Accepting the terms is mandatory (task #297).
+    await tester.tap(find.byKey(const ValueKey('register-terms')));
+    final submit = find.widgetWithText(FilledButton, 'Crear compte');
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
     await tester.pumpAndSettle();
 
     expect(session.token, 'test-token');
@@ -122,7 +138,7 @@ void main() {
       baseUrl: 'http://localhost:3000',
     );
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -204,7 +220,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,
@@ -255,7 +271,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ProfileScreen(
           authApi: authApi,
           authSession: session,

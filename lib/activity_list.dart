@@ -1,16 +1,23 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
+import 'package:caliu/l10n/localized_formats.dart';
+import 'package:caliu/l10n/default_app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/activity_api.dart';
 import 'data/event.dart';
+import 'data/event_when.dart';
 import 'event_detail_screen.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
+import 'widgets/finished_badge.dart';
+import 'widgets/reload_on_locale_change.dart';
 
-/// Historial d'assistència de l'usuari, per a la pestanya Activitat del
-/// perfil (tasca #152, H.U #36). Separa les assistències dels darrers
-/// [recentMonths] mesos de les anteriors. Es carrega en mostrar-se i estirant
-/// cap avall.
+/// The user's attendance history, for the profile's Activity tab
+/// (task #152, H.U #36). It separates attendances from the last
+/// [recentMonths] months from older ones. It loads when shown and on
+/// pull-to-refresh.
 class ActivityList extends StatefulWidget {
   const ActivityList({
     super.key,
@@ -20,31 +27,33 @@ class ActivityList extends StatefulWidget {
     this.recentMonths = defaultRecentMonths,
   });
 
-  /// Mesos que compten com a "recents". La H.U #36 el deixa a confirmar per
-  /// l'equip: de moment, 3.
+  /// Months that count as "recent". H.U #36 leaves it to be confirmed by
+  /// the team: for now, 3.
   static const defaultRecentMonths = 3;
 
   final int recentMonths;
 
-  /// Per defecte, [createActivityApi].
+  /// By default, [createActivityApi].
   final ActivityApi? api;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
   State<ActivityList> createState() => _ActivityListState();
 }
 
-class _ActivityListState extends State<ActivityList> {
+class _ActivityListState extends State<ActivityList>
+    with ReloadOnLocaleChange<ActivityList> {
   late final ActivityApi _api = widget.api ?? createActivityApi();
 
   List<ActivityEntry>? _entries;
   ActivityApiException? _error;
   bool _loading = true;
+  int _request = 0;
 
   @override
   void initState() {
@@ -52,30 +61,32 @@ class _ActivityListState extends State<ActivityList> {
     _load();
   }
 
+  @override
+  void reloadForLocale() => _load();
+
   Future<void> _load() async {
+    final request = ++_request;
     setState(() => _loading = true);
     try {
       final entries = await _api.fetchActivity();
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = entries;
         _error = null;
         _loading = false;
       });
     } on ActivityApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
         _error = e;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || request != _request) return;
       setState(() {
         _entries = null;
-        _error = const ActivityApiException(
-          'No s\'ha pogut carregar l\'activitat',
-        );
+        _error = const ActivityApiException('i18n.activityLoadError');
         _loading = false;
       });
     }
@@ -87,8 +98,8 @@ class _ActivityListState extends State<ActivityList> {
       MaterialPageRoute<bool>(
         builder: (context) => builder != null
             ? builder(context)
-            : const LoginScreen(
-                notice: 'Inicia sessió per veure la teva activitat.',
+            : LoginScreen(
+                notice: AppLocalizations.of(context).activityLoginNotice,
               ),
       ),
     );
@@ -126,45 +137,51 @@ class _ActivityListState extends State<ActivityList> {
       if (error.isUnauthorized) {
         return CenteredMessage(
           icon: Icons.lock_outline,
-          title: 'Inicia sessió per veure la teva activitat',
+          title: AppLocalizations.of(context).activityLoginTitle,
           action: FilledButton.icon(
             onPressed: _login,
             icon: const Icon(Icons.login),
-            label: const Text('Inicia sessió'),
+            label: Text(AppLocalizations.of(context).activitySignIn),
             style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
           ),
         );
       }
       return CenteredMessage(
         icon: Icons.cloud_off,
-        title: error.message,
+        title: localizeMessage(AppLocalizations.of(context), error.message),
         action: FilledButton(
           onPressed: _load,
           style: FilledButton.styleFrom(backgroundColor: CaliuColors.red),
-          child: const Text('Tornar a provar'),
+          child: Text(AppLocalizations.of(context).activityRetry),
         ),
       );
     }
 
     if (entries == null || entries.isEmpty) {
-      return const CenteredMessage(
+      return CenteredMessage(
         icon: Icons.history,
-        title: 'Encara no hi ha activitat',
-        subtitle: 'Aquí veuràs els esdeveniments als quals assisteixis.',
+        title: AppLocalizations.of(context).activityEmpty,
+        subtitle: AppLocalizations.of(context).activityEmptyBody,
       );
     }
 
     final now = widget.now ?? DateTime.now();
     final (recent, older) = splitActivity(entries, now, widget.recentMonths);
     final months = widget.recentMonths;
-    final recentTitle = months == 1 ? 'Darrer mes' : 'Darrers $months mesos';
+    final recentTitle = AppLocalizations.of(context)
+        .activityRecentPeriod(months);
 
     Widget tile(ActivityEntry entry) => Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: _ActivityTile(
         key: ValueKey(entry.id),
         entry: entry,
-        when: activityWhen(entry.at, now),
+        finished: eventHasEnded(entry.event, now),
+        when: activityWhen(
+          entry.at,
+          now,
+          strings: AppLocalizations.of(context),
+        ),
         onTap: () => _openDetail(entry.event),
       ),
     );
@@ -175,16 +192,19 @@ class _ActivityListState extends State<ActivityList> {
       children: [
         _SectionHeader(title: recentTitle, count: recent.length),
         if (recent.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(bottom: 10),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
             child: Text(
-              'Cap assistència en aquest període.',
-              style: TextStyle(color: CaliuColors.textMuted),
+              AppLocalizations.of(context).activityNoRecent,
+              style: const TextStyle(color: CaliuColors.textMuted),
             ),
           ),
         ...recent.map(tile),
         if (older.isNotEmpty) ...[
-          _SectionHeader(title: 'Anteriors', count: older.length),
+          _SectionHeader(
+            title: AppLocalizations.of(context).activityOlder,
+            count: older.length,
+          ),
           ...older.map(tile),
         ],
       ],
@@ -192,8 +212,8 @@ class _ActivityListState extends State<ActivityList> {
   }
 }
 
-/// Separa les assistències en recents (dins dels darrers [months] mesos
-/// respecte a [now]) i anteriors, mantenint l'ordre.
+/// Splits the attendances into recent (within the last [months] months
+/// relative to [now]) and older, keeping the order.
 (List<ActivityEntry>, List<ActivityEntry>) splitActivity(
   List<ActivityEntry> entries,
   DateTime now,
@@ -219,7 +239,8 @@ class _SectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
       child: Text(
-        '${title.toUpperCase()} · $count',
+        AppLocalizations.of(context)
+            .activitySectionCount(title.toUpperCase(), count),
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w800,
@@ -237,18 +258,23 @@ class _ActivityTile extends StatelessWidget {
     required this.entry,
     required this.when,
     required this.onTap,
+    this.finished = false,
   });
 
   final ActivityEntry entry;
   final String when;
   final VoidCallback onTap;
 
+  /// The event has already ended: it is dimmed and carries the label (#288).
+  final bool finished;
+
   @override
   Widget build(BuildContext context) {
     final place = entry.event.shortPlace;
+    final accent = finished ? CaliuColors.textMuted : CaliuColors.red;
 
     return Material(
-      color: Colors.white,
+      color: finished ? CaliuColors.beigeCard : Colors.white,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -258,8 +284,8 @@ class _ActivityTile extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: CaliuColors.red.withValues(alpha: 0.12),
-                foregroundColor: CaliuColors.red,
+                backgroundColor: accent.withValues(alpha: 0.12),
+                foregroundColor: accent,
                 child: const Icon(Icons.check_circle, size: 20),
               ),
               const SizedBox(width: 12),
@@ -268,7 +294,7 @@ class _ActivityTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Has assistit a · $when',
+                      AppLocalizations.of(context).activityAttendedWhen(when),
                       style: const TextStyle(
                         color: CaliuColors.textMuted,
                         fontSize: 12,
@@ -276,13 +302,18 @@ class _ActivityTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      entry.event.title,
+                      localizeMessage(
+                        AppLocalizations.of(context),
+                        entry.event.title,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
-                        color: CaliuColors.maroonDeep,
+                        color: finished
+                            ? CaliuColors.textMuted
+                            : CaliuColors.maroonDeep,
                       ),
                     ),
                     if (place.isNotEmpty)
@@ -294,6 +325,11 @@ class _ActivityTile extends StatelessWidget {
                           color: CaliuColors.textMuted,
                           fontSize: 13,
                         ),
+                      ),
+                    if (finished)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 6),
+                        child: FinishedBadge(),
                       ),
                   ],
                 ),
@@ -307,31 +343,14 @@ class _ActivityTile extends StatelessWidget {
   }
 }
 
-const _months = [
-  'gen.',
-  'febr.',
-  'març',
-  'abr.',
-  'maig',
-  'juny',
-  'jul.',
-  'ag.',
-  'set.',
-  'oct.',
-  'nov.',
-  'des.',
-];
-
-/// Data relativa curta: "avui", "ahir", "fa 3 dies" o "12 de nov.".
-String activityWhen(DateTime at, DateTime now) {
+/// Relative date; the UI passes the current language.
+String activityWhen(DateTime at, DateTime now, {AppLocalizations? strings}) {
+  strings ??= defaultAppLocalizations;
   final day = DateTime(at.year, at.month, at.day);
   final today = DateTime(now.year, now.month, now.day);
   final days = today.difference(day).inDays;
-  if (days <= 0) return 'avui';
-  if (days == 1) return 'ahir';
-  if (days < 7) return 'fa $days dies';
-  final month = _months[at.month - 1];
-  final sep = month.startsWith(RegExp('[aeiou]')) ? 'd\'' : 'de ';
-  final date = '${at.day} $sep$month';
-  return at.year == now.year ? date : '$date ${at.year}';
+  if (days <= 0) return strings.activityToday;
+  if (days == 1) return strings.activityYesterday;
+  if (days < 7) return strings.activityDaysAgo(days);
+  return localizedShortDate(at, strings, year: at.year != now.year);
 }

@@ -1,10 +1,10 @@
-# Arrenca l'app al mòbil físic per USB.
-# Reenvia el port 3000 del PC al mòbil (no cal IP Wi‑Fi).
+# Starts the app on the physical phone over USB.
+# Forwards port 3000 from the PC to the phone (no Wi‑Fi IP needed).
 #
-# Abans: backend en marxa (docker compose up -d mongo api-node)
-#         i depuració USB activada (adb devices ha de llistar el mòbil).
+# Before: backend running (docker compose up -d mongo api-node)
+#         and USB debugging enabled (adb devices must list the phone).
 #
-# Ús (des de l'arrel del FrontEnd):
+# Usage (from the FrontEnd root):
 #   .\scripts\run-mobil.ps1
 #   .\scripts\run-mobil.ps1 -DeviceId emulator-5554
 

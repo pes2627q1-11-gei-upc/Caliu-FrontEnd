@@ -1,3 +1,5 @@
+import 'dart:ui' show Offset;
+
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/map_event_markers.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,8 +19,8 @@ void main() {
 
   group('buildEventMarkerSet (#114)', () {
     for (final cluster in [false, true]) {
-      test('popup conserva el lloc i el callback (cluster: $cluster)', () {
-        final opened = <Event>[];
+      test('sense popup, conserva la selecció (cluster: $cluster)', () {
+        final tapped = <Event>[];
         const event = Event(
           id: 'popup',
           title: 'Concert',
@@ -30,26 +32,54 @@ void main() {
           [event],
           clusterGeneration: 1,
           cluster: cluster,
-          onTap: (_) {},
-          onInfoWindowTap: opened.add,
+          onTap: tapped.add,
         );
-        final popup = set.markers.single.infoWindow;
-        expect(popup.title, event.title);
-        expect(popup.snippet, '${event.shortPlace} ↗');
-        popup.onTap!();
-        expect(opened, [event]);
+        final marker = set.markers.single;
+        expect(marker.infoWindow, InfoWindow.noText);
+        marker.onTap!();
+        expect(tapped, [event]);
       });
 
-      test('popup sense lloc ofereix Google Maps (cluster: $cluster)', () {
+      test('sense lloc tampoc mostra popup (cluster: $cluster)', () {
         final set = buildEventMarkerSet(
           [_event(id: 'empty', location: const LatLng(42, 2))],
           clusterGeneration: 1,
           cluster: cluster,
           onTap: (_) {},
         );
-        expect(set.markers.single.infoWindow.snippet, 'Obrir a Google Maps ↗');
+        expect(set.markers.single.infoWindow, InfoWindow.noText);
       });
     }
+
+    test('aplica la icona i destaca només el pin seleccionat', () {
+      final icon = BitmapDescriptor.defaultMarkerWithHue(
+        BitmapDescriptor.hueYellow,
+      );
+      final set = buildEventMarkerSet(
+        [
+          _event(id: 'a', location: const LatLng(41, 2)),
+          _event(id: 'b', location: const LatLng(42, 2)),
+        ],
+        clusterGeneration: 1,
+        cluster: false,
+        selectedEventId: 'b',
+        iconForEvent: (_) => icon,
+        onTap: (_) {},
+      );
+      expect(set.markers.every((marker) => marker.icon == icon), isTrue);
+      expect(
+        set.markers.every((marker) => marker.anchor == const Offset(0.5, 0.5)),
+        isTrue,
+      );
+      expect(
+        set.markers.singleWhere((m) => m.markerId.value == 'a').zIndexInt,
+        0,
+      );
+      expect(
+        set.markers.singleWhere((m) => m.markerId.value == 'b').zIndexInt,
+        1,
+      );
+    });
 
     test('amb cluster: vincula els pins al ClusterManager', () {
       final tapped = <String>[];

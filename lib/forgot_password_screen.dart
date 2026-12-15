@@ -1,3 +1,5 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_validators.dart';
@@ -5,16 +7,16 @@ import 'data/password_reset_api.dart';
 import 'new_password_screen.dart';
 import 'theme/caliu_colors.dart';
 
-/// "He oblidat la contrasenya" (tasca #174, H.U #57): demana el correu i
-/// envia les instruccions. Retorna `true` si l'usuari ha acabat canviant la
-/// contrasenya, perquè el login ho pugui dir.
+/// "He oblidat la contrasenya" (task #174, H.U #57): asks for the email and
+/// sends the instructions. Returns `true` if the user ended up changing the
+/// password, so the login can say so.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key, this.initialEmail, this.api});
 
-  /// Correu que ja havia escrit al login.
+  /// Email already typed in the login.
   final String? initialEmail;
 
-  /// Per defecte, [createPasswordResetApi].
+  /// By default, [createPasswordResetApi].
   final PasswordResetApi? api;
 
   @override
@@ -61,7 +63,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'No s\'ha pogut enviar el correu. Torna-ho a provar.';
+        _error = 'i18n.passwordResetSendError';
         _sending = false;
       });
     }
@@ -81,7 +83,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('He oblidat la contrasenya'),
+        title: Text(AppLocalizations.of(context).passwordResetTitle),
       ),
       body: SafeArea(
         child: Center(
@@ -104,17 +106,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Recupera el teu compte',
+            AppLocalizations.of(context).passwordResetRecover,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: CaliuColors.maroon,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Escriu el correu del teu compte i t\'enviarem un codi per '
-            'establir una contrasenya nova.',
-            style: TextStyle(color: CaliuColors.textMuted),
+          Text(
+            AppLocalizations.of(context).passwordResetIntro,
+            style: const TextStyle(color: CaliuColors.textMuted),
           ),
           const SizedBox(height: 24),
           TextFormField(
@@ -122,12 +123,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _send(),
-            decoration: const InputDecoration(
-              labelText: 'Correu electrònic',
-              prefixIcon: Icon(Icons.email_outlined),
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).passwordResetEmail,
+              prefixIcon: const Icon(Icons.email_outlined),
+              border: const OutlineInputBorder(),
             ),
-            validator: AuthValidators.email,
+            validator: (value) => AuthValidators.email(
+              value,
+              strings: AppLocalizations.of(context),
+            ),
           ),
           if (_error case final error?) ...[
             const SizedBox(height: 16),
@@ -150,11 +154,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       color: Colors.white,
                     ),
                   )
-                : const Text('Envia les instruccions'),
+                : Text(AppLocalizations.of(context).passwordResetSend),
           ),
           TextButton(
             onPressed: _openNewPassword,
-            child: const Text('Ja tinc un codi'),
+            child: Text(AppLocalizations.of(context).passwordResetHaveCode),
           ),
         ],
       ),
@@ -172,7 +176,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Revisa el teu correu',
+          AppLocalizations.of(context).passwordResetCheckEmail,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             color: CaliuColors.maroon,
@@ -180,11 +184,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        // No revela si el compte existeix (H.U #57).
+        // It does not reveal whether the account exists (H.U #57).
         Text(
-          'Si ${_emailController.text.trim()} correspon a un compte de '
-          'Caliu, rebràs un correu amb un codi per canviar la contrasenya. '
-          'El codi caduca d\'aquí a una estona.',
+          AppLocalizations.of(context)
+              .passwordResetEmailSent(_emailController.text.trim()),
           textAlign: TextAlign.center,
           style: const TextStyle(color: CaliuColors.textMuted),
         ),
@@ -196,18 +199,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: 15),
           ),
-          child: const Text('Introdueix el codi'),
+          child: Text(AppLocalizations.of(context).passwordResetEnterCode),
         ),
         TextButton(
           onPressed: () => setState(() => _sent = false),
-          child: const Text('No l\'he rebut: torna a enviar'),
+          child: Text(AppLocalizations.of(context).passwordResetResend),
         ),
       ],
     );
   }
 }
 
-/// Caixa d'error compartida per les pantalles de recuperació.
+/// Error box shared by the recovery screens.
 class ResetErrorBox extends StatelessWidget {
   const ResetErrorBox({super.key, required this.message});
 
@@ -229,7 +232,7 @@ class ResetErrorBox extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              message,
+              localizeMessage(AppLocalizations.of(context), message),
               style: const TextStyle(color: CaliuColors.red),
             ),
           ),

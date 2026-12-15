@@ -1,9 +1,11 @@
+import 'support/localized_message.dart';
+import 'support/localized_test_app.dart';
+
 import 'dart:convert';
 
 import 'package:caliu/data/password_reset_api.dart';
 import 'package:caliu/data/password_reset_http_api.dart';
 import 'package:caliu/forgot_password_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -28,7 +30,11 @@ const _token = '0123456789abcdef0123456789abcdef0123456789abcdef';
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<PasswordResetException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 void main() {
@@ -128,7 +134,7 @@ void main() {
   testWidgets('la pantalla mostra el 503 del servidor', (tester) async {
     final (api, _) = _api((_) async => http.Response('', 503));
     await tester.pumpWidget(
-      MaterialApp(
+      LocalizedTestApp(
         home: ForgotPasswordScreen(api: api, initialEmail: 'prova@example.cat'),
       ),
     );

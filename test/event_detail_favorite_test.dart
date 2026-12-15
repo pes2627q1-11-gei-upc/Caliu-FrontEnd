@@ -1,10 +1,13 @@
-import 'package:caliu/data/favorites_api.dart';
+import 'support/localized_test_app.dart';
+
 import 'package:caliu/data/favorites_controller.dart';
 import 'package:caliu/event_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+
+import 'support/favorites_mocks.dart';
 
 void main() {
   testWidgets('Desar amb cor a la barra; sense cor a dalt a la dreta', (
@@ -18,7 +21,7 @@ void main() {
     await http.runWithClient(
       () async {
         await tester.pumpWidget(
-          MaterialApp(
+          LocalizedTestApp(
             home: EventDetailScreen(eventId: 'evt-1', favorites: favorites),
           ),
         );

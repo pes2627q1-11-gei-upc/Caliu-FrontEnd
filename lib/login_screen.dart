@@ -1,11 +1,16 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import 'data/auth_api.dart';
 import 'data/auth_session.dart';
 import 'data/auth_validators.dart';
+import 'data/google_identity.dart';
+import 'data/user_data_sync.dart';
 import 'data/password_reset_api.dart';
 import 'forgot_password_screen.dart';
 import 'theme/caliu_colors.dart';
+import 'widgets/google_sign_in_section.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -13,20 +18,30 @@ class LoginScreen extends StatefulWidget {
     this.notice,
     this.authApi,
     this.authSession,
+    this.userData,
     this.passwordResetApi,
     this.showForgotPassword = passwordResetAvailable,
+    this.googleIdentity,
   });
 
   final String? notice;
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
 
-  /// Per a "He oblidat la contrasenya"; per defecte, [createPasswordResetApi].
+  /// Account data to load on sign-in. By default, [UserDataSync.shared].
+  final UserDataSync? userData;
+
+  /// For "He oblidat la contrasenya"; by default, [createPasswordResetApi].
   final PasswordResetApi? passwordResetApi;
 
-  /// Mostrar l'enllaç «He oblidat la contrasenya». Per defecte, només si el
-  /// backend ja envia el correu ([passwordResetAvailable]).
+  /// Show the «He oblidat la contrasenya» link. Enabled by default according to
+  /// [passwordResetAvailable].
   final bool showForgotPassword;
+
+  /// For the «Continua amb Google» tests (task #315). By default, the
+  /// real picker if the app has the Google client; otherwise, there is no
+  /// button.
+  final GoogleIdentity? googleIdentity;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -34,7 +49,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
   late final AuthSessionStore _authSession =
@@ -44,14 +59,15 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   String? _errorMessage;
 
-  /// Avís després de canviar la contrasenya (tasca #174).
+  /// Notice after changing the password (task #174).
   String? _resetNotice;
 
   Future<void> _openForgotPassword() async {
+    final identifier = _identifierController.text.trim();
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) => ForgotPasswordScreen(
-          initialEmail: _emailController.text,
+          initialEmail: identifier.contains('@') ? identifier : '',
           api: widget.passwordResetApi,
         ),
       ),
@@ -60,15 +76,14 @@ class _LoginScreenState extends State<LoginScreen> {
       setState(() {
         _passwordController.clear();
         _errorMessage = null;
-        _resetNotice =
-            'Contrasenya canviada. Ja pots iniciar sessió amb la nova.';
+        _resetNotice = 'i18n.loginPasswordChanged';
       });
     }
   }
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _identifierController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -83,23 +98,27 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       final result = await _authApi.login(
-        email: _emailController.text,
+        identifier: _identifierController.text,
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
+      // Favorites and preferences of the account that has just signed in
+      // (#291).
+      (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
       if (!mounted) return;
       setState(() {
         _errorMessage = error.message;
+        // Blocked account (task #325): no need to try the password again.
+        if (error.code == accountBlockedCode) _passwordController.clear();
         _isSubmitting = false;
       });
     } on Exception {
       if (!mounted) return;
       setState(() {
-        _errorMessage =
-            'No s’ha pogut desar la sessió de forma segura. Torna-ho a provar.';
+        _errorMessage = 'i18n.loginSessionSaveError';
         _isSubmitting = false;
       });
     }
@@ -112,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         backgroundColor: CaliuColors.maroonDeep,
         foregroundColor: Colors.white,
-        title: const Text('Inicia sessió'),
+        title: Text(AppLocalizations.of(context).loginTitle),
       ),
       body: SafeArea(
         child: Center(
@@ -127,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Benvingut/da de nou',
+                        AppLocalizations.of(context).loginWelcome,
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
                               color: CaliuColors.maroon,
@@ -136,8 +155,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Inicia sessió per accedir al teu perfil i les teves preferències.',
-                        style: TextStyle(color: CaliuColors.textMuted),
+                        AppLocalizations.of(context).loginIntro,
+                        style: const TextStyle(color: CaliuColors.textMuted),
                       ),
                       if (widget.notice case final notice?) ...[
                         const SizedBox(height: 16),
@@ -149,15 +168,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                       const SizedBox(height: 24),
                       TextFormField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
+                        controller: _identifierController,
+                        keyboardType: TextInputType.text,
                         textInputAction: TextInputAction.next,
-                        decoration: const InputDecoration(
-                          labelText: 'Correu electrònic',
-                          prefixIcon: Icon(Icons.email_outlined),
-                          border: OutlineInputBorder(),
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(context)
+                              .loginIdentifier,
+                          prefixIcon: const Icon(Icons.person_outline),
+                          border: const OutlineInputBorder(),
                         ),
-                        validator: AuthValidators.email,
+                        validator: (value) => AuthValidators.loginIdentifier(
+                          value,
+                          strings: AppLocalizations.of(context),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
@@ -167,13 +190,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         onFieldSubmitted: (_) =>
                             _isSubmitting ? null : _login(),
                         decoration: InputDecoration(
-                          labelText: 'Contrasenya',
+                          labelText: AppLocalizations.of(context).loginPassword,
                           prefixIcon: const Icon(Icons.lock_outline),
                           border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             tooltip: _obscurePassword
-                                ? 'Mostra la contrasenya'
-                                : 'Amaga la contrasenya',
+                                ? AppLocalizations.of(context).loginShowPassword
+                                : AppLocalizations.of(context)
+                                      .loginHidePassword,
                             onPressed: () => setState(
                               () => _obscurePassword = !_obscurePassword,
                             ),
@@ -184,7 +208,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                         ),
-                        validator: AuthValidators.password,
+                        validator: (value) => AuthValidators.password(
+                          value,
+                          strings: AppLocalizations.of(context),
+                        ),
                       ),
                       if (widget.showForgotPassword)
                         Align(
@@ -193,12 +220,17 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: _isSubmitting
                                 ? null
                                 : _openForgotPassword,
-                            child: const Text('He oblidat la contrasenya'),
+                            child: Text(
+                              AppLocalizations.of(context).loginForgotPassword,
+                            ),
                           ),
                         ),
                       if (_errorMessage case final message?) ...[
                         const SizedBox(height: 16),
-                        _LoginError(message: message),
+                        _LoginError(
+                          message: message,
+                          blocked: message == 'i18n.authAccountBlocked',
+                        ),
                       ],
                       const SizedBox(height: 20),
                       FilledButton(
@@ -217,7 +249,19 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Inicia sessió'),
+                            : Text(AppLocalizations.of(context).loginTitle),
+                      ),
+                      // Task #315: only if the app has the Google client.
+                      GoogleSignInSection(
+                        identity: widget.googleIdentity,
+                        enabled: !_isSubmitting,
+                        authApi: _authApi,
+                        authSession: _authSession,
+                        userData: widget.userData,
+                        onSignedIn: () => Navigator.of(context).pop(true),
+                        onError: (message) =>
+                            setState(() => _errorMessage = message),
+                        onCancelled: () => setState(() => _errorMessage = null),
                       ),
                     ],
                   ),
@@ -232,13 +276,17 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 class _LoginError extends StatelessWidget {
-  const _LoginError({required this.message});
+  const _LoginError({required this.message, this.blocked = false});
 
   final String message;
+
+  /// Account blocked by an administrator (task #325).
+  final bool blocked;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: blocked ? const ValueKey('login-account-blocked') : null,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: CaliuColors.red.withValues(alpha: 0.08),
@@ -248,11 +296,14 @@ class _LoginError extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.error_outline, color: CaliuColors.red),
+          Icon(
+            blocked ? Icons.block : Icons.error_outline,
+            color: CaliuColors.red,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              message,
+              localizeMessage(AppLocalizations.of(context), message),
               style: const TextStyle(color: CaliuColors.red),
             ),
           ),
@@ -276,7 +327,10 @@ class _LoginNotice extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: CaliuColors.maroon.withValues(alpha: 0.3)),
       ),
-      child: Text(message, style: const TextStyle(color: CaliuColors.maroon)),
+      child: Text(
+        localizeMessage(AppLocalizations.of(context), message),
+        style: const TextStyle(color: CaliuColors.maroon),
+      ),
     );
   }
 }

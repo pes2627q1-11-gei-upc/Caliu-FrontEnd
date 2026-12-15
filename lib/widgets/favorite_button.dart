@@ -1,16 +1,19 @@
+import 'package:caliu/l10n/app_messages.dart';
+import 'package:caliu/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/event.dart';
 import '../data/favorites_api.dart';
 import '../data/favorites_controller.dart';
+import '../data/user_data_sync.dart';
 import '../theme/caliu_colors.dart';
 import 'favorites_login_prompt.dart';
 
-/// Botó per afegir o treure un esdeveniment dels preferits (tasca #189).
+/// Button to add or remove an event from the favorites (task #189).
 ///
-/// Canvia a l'instant (estat optimista) i, si la petició falla, torna a
-/// l'estat anterior i ho explica amb un SnackBar. Sense sessió, demana
-/// iniciar-la i, si l'usuari ho fa, completa l'acció (tasca #191).
+/// It changes instantly (optimistic state) and, if the request fails, goes back
+/// to the previous state and explains it with a SnackBar. Without a session, it
+/// asks to sign in and, if the user does, completes the action (task #191).
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton({
     super.key,
@@ -26,24 +29,25 @@ class FavoriteButton extends StatelessWidget {
 
   final Event event;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? controller;
 
-  /// Color del cor buit.
+  /// Color of the empty heart.
   final Color color;
 
-  /// Color del cor ple.
+  /// Color of the filled heart.
   final Color activeColor;
   final double size;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final FavoritesLoginBuilder? loginBuilder;
 
-  /// Es crida quan l'usuari treu l'esdeveniment dels preferits, just després
-  /// del canvi optimista (p. ex. per oferir "Desfer", tasca #167).
+  /// Called when the user removes the event from the favorites, right after
+  /// the optimistic change (e.g. to offer "Desfer", task #167).
   final VoidCallback? onRemoved;
 
-  /// Mostra el botó amb etiqueta «Desar» / «Desat» (cor) a la barra de la fitxa.
+  /// Shows the button with the «Desar» / «Desat» label (heart) in the detail
+  /// bar.
   final bool showBookmark;
 
   @override
@@ -58,7 +62,11 @@ class FavoriteButton extends StatelessWidget {
           return OutlinedButton.icon(
             onPressed: onPressed,
             icon: Icon(active ? Icons.favorite : Icons.favorite_border),
-            label: Text(active ? 'Desat' : 'Desar'),
+            label: Text(
+              active
+                  ? AppLocalizations.of(context).favoritesSaved
+                  : AppLocalizations.of(context).favoritesSave,
+            ),
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
               side: const BorderSide(color: Colors.white54),
@@ -67,7 +75,9 @@ class FavoriteButton extends StatelessWidget {
           );
         }
         return IconButton(
-          tooltip: active ? 'Treure de preferits' : 'Afegir a preferits',
+          tooltip: active
+              ? AppLocalizations.of(context).favoritesRemoveTooltip
+              : AppLocalizations.of(context).favoritesAddTooltip,
           onPressed: onPressed,
           iconSize: size,
           icon: AnimatedSwitcher(
@@ -90,6 +100,7 @@ class FavoriteButton extends StatelessWidget {
     FavoritesController favorites,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     if (!await favorites.hasSession()) {
       if (context.mounted) await _loginAndAdd(context, favorites);
       return;
@@ -103,52 +114,59 @@ class FavoriteButton extends StatelessWidget {
       await pending;
     } on FavoritesApiException catch (e) {
       if (e.isUnauthorized && context.mounted) {
-        // Token caducat: es demana login de nou.
+        // Expired token: login is requested again.
         await _loginAndAdd(context, favorites);
       } else {
-        _showError(messenger, e.message);
+        _showError(messenger, strings, e.message);
       }
     } catch (_) {
-      _showError(messenger, 'No s\'han pogut actualitzar els preferits');
+      _showError(messenger, strings, 'i18n.favoritesUpdateError');
     }
   }
 
-  /// Demana login i, si va bé, recarrega els preferits del compte i hi
-  /// afegeix l'esdeveniment (si el compte ja el tenia, el deixa marcat).
+  /// Asks for login and, if it succeeds, reloads the account favorites and
+  /// adds the event (if the account already had it, it leaves it marked).
   Future<void> _loginAndAdd(
     BuildContext context,
     FavoritesController favorites,
   ) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final strings = AppLocalizations.of(context);
     final loggedIn = await requestFavoritesLogin(
       context,
       loginBuilder: loginBuilder,
     );
     if (!loggedIn) return;
 
-    await favorites.load();
+    await UserDataSync.reloadFavorites(favorites);
     if (favorites.isFavorite(event.id)) return;
     try {
       await favorites.toggle(event);
-      messenger?.showSnackBar(
-        const SnackBar(content: Text('Afegit a preferits')),
-      );
+      messenger?.showSnackBar(SnackBar(content: Text(strings.favoritesAdded)));
     } on FavoritesApiException catch (e) {
-      messenger?.showSnackBar(SnackBar(content: Text(e.message)));
+      messenger?.showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, e.message))),
+      );
     } catch (_) {
       messenger?.showSnackBar(
-        const SnackBar(
-          content: Text('No s\'han pogut actualitzar els preferits'),
+        SnackBar(
+          content: Text(localizeMessage(strings, 'i18n.favoritesUpdateError')),
         ),
       );
     }
   }
 
-  /// L'error substitueix el SnackBar actual (p. ex. l'avís "Desfer" que
-  /// s'ha mostrat de manera optimista) en lloc de quedar a la cua.
-  void _showError(ScaffoldMessengerState? messenger, String message) {
+  /// The error replaces the current SnackBar (e.g. the "Desfer" notice
+  /// shown optimistically) instead of staying in the queue.
+  void _showError(
+    ScaffoldMessengerState? messenger,
+    AppLocalizations strings,
+    String message,
+  ) {
     messenger
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(content: Text(localizeMessage(strings, message))),
+      );
   }
 }

@@ -1,3 +1,5 @@
+import 'support/localized_message.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -56,7 +58,11 @@ String _me({String? avatarUrl}) => jsonEncode({
 Matcher _error({int? status, Object? message}) => throwsA(
   isA<AvatarApiException>()
       .having((e) => e.statusCode, 'statusCode', status)
-      .having((e) => e.message, 'message', message ?? isA<String>()),
+      .having(
+        (e) => displayedMessage(e.message),
+        'message',
+        message ?? isA<String>(),
+      ),
 );
 
 void main() {
@@ -183,7 +189,7 @@ void main() {
     Uint8List? stored;
     final (api, _) = _api((request) async {
       if (request.method == 'PUT') {
-        stored = _jpeg; // el backend la normalitza a JPEG
+        stored = _jpeg; // the backend normalizes it to JPEG
         return http.Response(jsonEncode({'avatarUrl': _avatarUrl}), 200);
       }
       if (request.url.path == '/users/me') {

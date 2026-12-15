@@ -1,3 +1,5 @@
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -60,7 +62,7 @@ void main() {
   });
 
   Future<void> pumpMap(WidgetTester tester, EventsApi api) async {
-    await tester.pumpWidget(MaterialApp(home: MapView(eventsApi: api)));
+    await tester.pumpWidget(LocalizedTestApp(home: MapView(eventsApi: api)));
     geoReady.complete(false);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -93,7 +95,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
 
-      // L'agrupació visual la fa l'SDK de Google (no verificable aquí).
+      // The visual grouping is done by the Google SDK (not verifiable here).
       expect(find.byType(MapView), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

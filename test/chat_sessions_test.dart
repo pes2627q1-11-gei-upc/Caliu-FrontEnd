@@ -1,3 +1,9 @@
+import 'support/localized_message.dart';
+
+import 'package:caliu/l10n/app_localizations_ca.dart';
+
+import 'support/localized_test_app.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -15,8 +21,8 @@ import 'package:http/testing.dart';
 
 import 'chat_test_helpers.dart';
 
-/// Tests de "Nova conversa" (tasca #162, H.U #47) i de l'historial de
-/// converses (tasca #164, H.U #48).
+/// Tests of "Nova conversa" (task #162, H.U #47) and the conversation
+/// history (task #164, H.U #48).
 
 typedef _Handler = Future<http.Response> Function(http.Request);
 
@@ -66,15 +72,24 @@ Map<String, Object> _messagesJson(String prefix) => {
 http.Response _reply(String reply, {String session = 's-nova'}) =>
     _json({'sessionId': session, 'type': 'text', 'reply': reply});
 
-/// Backend fals: respon segons el mètode i la ruta, i desa les peticions.
+/// Alternative answer of a new conversation: the backend does not save it and
+/// does not return any session (issue #362).
+http.Response _fallback() =>
+    _json({'type': 'fallback', 'reply': 'Ara no puc respondre.'});
+
+/// Fake backend: responds according to the method and the path, and stores the
+/// requests.
 class _Backend {
   _Backend({this.sessions = const {'items': []}, this.onCreate});
 
   Object sessions;
 
-  /// Codi de `GET /chat/sessions` (p. ex. 401 per a una sessió caducada).
+  /// Code of `GET /chat/sessions` (e.g. 401 for an expired session).
   int sessionsStatus = 200;
   _Handler? onCreate;
+
+  /// Response of `POST /chat/messages`; by default, a normal answer.
+  _Handler? onMessage;
   final requests = <http.Request>[];
 
   List<String> get routes => [
@@ -112,6 +127,8 @@ class _Backend {
       }, 201);
     }
     if (request.method == 'POST' && path == '/chat/messages') {
+      final message = onMessage;
+      if (message != null) return message(request);
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       return _reply(
         'Resposta a ${body['message']}',
@@ -154,7 +171,11 @@ void main() {
         throwsA(
           isA<ChatApiException>()
               .having((e) => e.statusCode, 'statusCode', 429)
-              .having((e) => e.message, 'message', 'Massa peticions'),
+              .having(
+                (e) => displayedMessage(e.message),
+                'message',
+                'Massa peticions',
+              ),
         ),
       );
     });
@@ -244,7 +265,7 @@ void main() {
       expect(chat.messages.map((m) => m.text), ['Pregunta s2', 'Resposta s2']);
       expect(chat.loadingConversation, isFalse);
 
-      // Els missatges nous continuen la mateixa sessió.
+      // New messages continue the same session.
       await chat.send('I demà?');
       expect(backend.sentMessages.single['sessionId'], 's2');
     });
@@ -297,7 +318,7 @@ void main() {
 
         await chat.checkSession();
 
-        expect(chat.error, isNull);
+        expect(displayedMessage(chat.error), isNull);
         expect(chat.sessionId, isNull);
         expect(chat.messages, isEmpty);
         expect(chat.loadingConversation, isFalse);
@@ -411,10 +432,49 @@ void main() {
 
       expect(chat.messages, isEmpty);
       expect(chat.sessionId, isNull);
-      expect(chat.error, isNull);
+      expect(displayedMessage(chat.error), isNull);
 
       await chat.send('De nou');
       expect(backend.sentMessages.last.containsKey('sessionId'), isFalse);
+    });
+
+    test('retorna true si l\'anterior s\'havia desat', () async {
+      final backend = _Backend();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+
+      expect(await chat.startNewConversation(), isTrue);
+    });
+
+    test('issue #362: amb només respostes alternatives retorna que no s\'ha '
+        'desat', () async {
+      final backend = _Backend()..onMessage = (_) async => _fallback();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+      expect(chat.messages.last.isFallback, isTrue);
+      expect(chat.sessionId, isNull);
+
+      expect(await chat.startNewConversation(), isFalse);
+      expect(chat.messages, isEmpty);
+    });
+
+    test('issue #362: una sessió sense cap resposta desada tampoc és a '
+        'l\'historial', () async {
+      final backend = _Backend();
+      final chat = backend.controller();
+      addTearDown(chat.dispose);
+
+      await chat.send('Hola');
+      await chat.startNewConversation(); // new session 's-nova', empty
+      backend.onMessage = (_) async => _fallback();
+      await chat.send('Pregunta');
+
+      expect(chat.sessionId, isNotNull);
+      expect(await chat.startNewConversation(), isFalse);
     });
 
     test(
@@ -433,7 +493,10 @@ void main() {
         expect(chat.needsLogin, isTrue);
         expect(session.token, isNull);
         expect(chat.messages, hasLength(2));
-        expect(chat.error, contains('Torna a iniciar sessió'));
+        expect(
+          displayedMessage(chat.error),
+          contains('Torna a iniciar sessió'),
+        );
       },
     );
   });
@@ -479,7 +542,10 @@ void main() {
         final opened = await chat.openSession('perduda');
 
         expect(opened, isFalse);
-        expect(chat.error, 'Aquesta conversa ja no existeix.');
+        expect(
+          displayedMessage(chat.error),
+          'Aquesta conversa ja no existeix.',
+        );
         expect(chat.sessionId, 's-nova');
         expect(chat.messages, hasLength(2));
       },
@@ -493,7 +559,9 @@ void main() {
     ) async {
       final chat = backend.controller();
       addTearDown(chat.dispose);
-      await tester.pumpWidget(MaterialApp(home: ChatScreen(controller: chat)));
+      await tester.pumpWidget(
+        LocalizedTestApp(home: ChatScreen(controller: chat)),
+      );
       await settle(tester);
       return chat;
     }
@@ -532,6 +600,29 @@ void main() {
       },
     );
 
+    testWidgets(
+      'issue #362: si l\'anterior no s\'ha desat, no diu que és a l\'historial',
+      (tester) async {
+        final backend = _Backend()..onMessage = (_) async => _fallback();
+        await pumpChat(tester, backend);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('chat-input')),
+          'Hola',
+        );
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('chat-send')));
+        await settle(tester);
+        expect(find.text('Ara no puc respondre.'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('chat-new')));
+        await settle(tester);
+
+        expect(find.text(AppLocalizationsCa().chatNewNotSaved), findsOneWidget);
+        expect(find.text(AppLocalizationsCa().chatNewSaved), findsNothing);
+      },
+    );
+
     testWidgets('en entrar mostra la conversa anterior', (tester) async {
       await pumpChat(tester, _Backend(sessions: _sessionsJson));
 
@@ -549,7 +640,7 @@ void main() {
       expect(find.text('Historial de converses'), findsOneWidget);
       expect(find.text('plans per avui a Girona?'), findsOneWidget);
       expect(find.text('concerts gratuïts'), findsOneWidget);
-      // Les sessions buides no surten a l'historial.
+      // Empty sessions do not appear in the history.
       expect(find.byKey(const ValueKey('chat-history-s-buida')), findsNothing);
       expect(find.textContaining('Conversa actual'), findsOneWidget);
 
@@ -608,7 +699,7 @@ void main() {
       expect(chat.messages, isEmpty);
       expect(backend.sentMessages, hasLength(1));
 
-      // Ja s'ha creat: ara sí que es poden enviar.
+      // It has been created: now they can be sent.
       await tester.tap(find.text(ChatScreen.suggestions.first));
       await settle(tester);
       expect(backend.sentMessages.last['sessionId'], 's-neta');
@@ -651,14 +742,14 @@ void main() {
       await expectLater(chat.loadSessions(), throwsA(isA<ChatApiException>()));
 
       expect(chat.needsLogin, isTrue);
-      expect(chat.error, contains('Torna a iniciar sessió'));
+      expect(displayedMessage(chat.error), contains('Torna a iniciar sessió'));
       expect(chat.messages, hasLength(2));
       expect(session.token, isNull);
 
-      // En tornar a entrar, l'avís desapareix.
+      // When signing in again, the notice disappears.
       session.token = 'nou';
       await chat.checkSession();
-      expect(chat.error, isNull);
+      expect(displayedMessage(chat.error), isNull);
     });
 
     test(
@@ -720,7 +811,7 @@ void main() {
       Future<List<ChatSessionSummary>> Function() load,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        LocalizedTestApp(
           home: ChatHistoryScreen(
             loadSessions: load,
             now: () => DateTime(2026, 11, 23, 12),
@@ -755,7 +846,7 @@ void main() {
         ],
       );
 
-      expect(find.text('Avui · 09:05'), findsOneWidget);
+      expect(find.text('Avui · 9:05'), findsOneWidget);
     });
 
     testWidgets('si falla, permet tornar-ho a provar', (tester) async {
@@ -808,15 +899,16 @@ void main() {
   });
 }
 
-/// Pumps curts fins que no queda cap petició en curs (la barra de càrrega és
-/// una animació infinita i pumpAndSettle no acabaria mentre es veu).
+/// Short pumps until no request is in progress (the loading bar is
+/// an endless animation and pumpAndSettle would not finish while it is
+/// visible).
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
 
-/// Emmagatzematge segur que falla en llegir el token.
+/// Secure storage that fails when reading the token.
 class _BrokenSession implements AuthSessionStore {
   @override
   Future<String?> readToken() async => throw StateError('keystore');
