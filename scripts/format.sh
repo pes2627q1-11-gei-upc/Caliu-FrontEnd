@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
-# Formata lib/ i test/ com la CI.
-# Ús: ./scripts/format.sh
-# Opcional: ./scripts/format.sh --check
+# Formats lib/ and test/ like CI.
+# Usage: ./scripts/format.sh
+# Optional: ./scripts/format.sh --check
 set -e
 cd "$(dirname "$0")/.."
 

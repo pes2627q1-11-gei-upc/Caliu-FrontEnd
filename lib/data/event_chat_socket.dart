@@ -5,26 +5,26 @@ import 'auth_session.dart';
 import 'event_chat_api.dart';
 import 'realtime/realtime_channel.dart';
 
-/// Esdeveniment del WebSocket del xat (tasca #264).
+/// Chat WebSocket event (task #264).
 sealed class EventChatSocketEvent {
   const EventChatSocketEvent();
 }
 
-/// Connectat i autenticat (`auth_ok`): a partir d'ara arriben missatges.
+/// Connected and authenticated (`auth_ok`): from now on messages arrive.
 class EventChatSocketConnected extends EventChatSocketEvent {
   const EventChatSocketConnected(this.userId);
 
   final String? userId;
 }
 
-/// Missatge nou a una sala de la qual l'usuari és membre.
+/// New message in a room the user is a member of.
 class EventChatSocketMessage extends EventChatSocketEvent {
   const EventChatSocketMessage(this.message);
 
   final EventChatMessage message;
 }
 
-/// L'autor ha esborrat un missatge (#267): es mostra com a retirat.
+/// The author has deleted a message (#267): it is shown as withdrawn.
 class EventChatSocketDeleted extends EventChatSocketEvent {
   const EventChatSocketDeleted({
     required this.eventId,
@@ -37,25 +37,25 @@ class EventChatSocketDeleted extends EventChatSocketEvent {
   final DateTime deletedAt;
 }
 
-/// La connexió s'ha tancat (o no s'ha pogut obrir).
+/// The connection has closed (or could not be opened).
 class EventChatSocketDisconnected extends EventChatSocketEvent {
   const EventChatSocketDisconnected({this.code});
 
-  /// Codi de tancament del servidor, si n'hi ha (4001–4008: autenticació).
+  /// Server close code, if any (4001–4008: authentication).
   final int? code;
 
-  /// El servidor ha rebutjat el token: cal tornar a iniciar sessió.
+  /// The server has rejected the token: the user must sign in again.
   bool get isAuthFailure =>
       code == 4001 || code == 4002 || code == 4003 || code == 4004;
 }
 
-/// Connexió en temps real amb el backend (`/ws`, tasques #262 i #263).
+/// Real-time connection with the backend (`/ws`, tasks #262 and #263).
 ///
-/// Protocol: en obrir, el client envia `{"type":"auth","token":...}` (val
-/// igual per a Android i web, on el navegador no deixa posar capçaleres) i
-/// el servidor respon `{"type":"auth_ok"}`. Després difon
-/// `{"type":"message","message":<EventMessage>}` i
-/// `{"type":"message_deleted",...}` als membres de cada sala.
+/// Protocol: on opening, the client sends `{"type":"auth","token":...}` (it
+/// works the same for Android and web, where the browser does not allow setting
+/// headers) and the server responds `{"type":"auth_ok"}`. Then it broadcasts
+/// `{"type":"message","message":<EventMessage>}` and
+/// `{"type":"message_deleted",...}` to the members of each room.
 class EventChatSocket {
   EventChatSocket({
     AuthSessionStore? session,
@@ -70,7 +70,7 @@ class EventChatSocket {
   final RealtimeConnector _connector;
   final Uri _uri;
 
-  /// Temps màxim per rebre `auth_ok` després d'obrir la connexió.
+  /// Maximum time to receive `auth_ok` after opening the connection.
   final Duration authTimeout;
 
   final StreamController<EventChatSocketEvent> _events =
@@ -85,13 +85,13 @@ class EventChatSocket {
 
   Stream<EventChatSocketEvent> get events => _events.stream;
 
-  /// Connectat i autenticat.
+  /// Connected and authenticated.
   bool get isConnected => _authenticated;
 
-  /// Hi ha una connexió oberta o en curs.
+  /// There is an open or ongoing connection.
   bool get isActive => _connecting || _channel != null;
 
-  /// Obre la connexió si no n'hi ha cap. Si falla, emet
+  /// Opens the connection if there is none. If it fails, it emits
   /// [EventChatSocketDisconnected].
   Future<void> connect() async {
     if (_closed || isActive) return;
@@ -175,7 +175,7 @@ class EventChatSocket {
     _emit(EventChatSocketDisconnected(code: code));
   }
 
-  /// Tanca la connexió actual (sense tancar el socket per sempre).
+  /// Closes the current connection (without closing the socket forever).
   void _drop() {
     final channel = _channel;
     _reset();
@@ -196,7 +196,7 @@ class EventChatSocket {
     if (!_closed) _events.add(event);
   }
 
-  /// Tanca la connexió i deixa de reconnectar-se.
+  /// Closes the connection and stops reconnecting.
   Future<void> close() async {
     if (_closed) return;
     _closed = true;

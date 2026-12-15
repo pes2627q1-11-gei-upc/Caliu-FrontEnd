@@ -5,8 +5,8 @@ import '../theme/caliu_colors.dart';
 import 'help_scaffold.dart';
 import 'help_tutorial.dart';
 
-/// Tutorial ràpid de Caliu en 5 passos (HU #426). L'estat és local: no es
-/// guarda enlloc.
+/// Quick 5-step Caliu tutorial (HU #426). The state is local: it is not
+/// saved anywhere.
 class HelpTutorialScreen extends StatefulWidget {
   const HelpTutorialScreen({super.key});
 
@@ -80,8 +80,8 @@ class _TutorialPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _ProgressBar(index: index, count: count),
-          // El contingut ocupa tot l'espai que queda: els botons no es mouen
-          // d'un pas a l'altre.
+          // The content takes all the remaining space: the buttons do not move
+          // from one step to another.
           Expanded(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
@@ -151,7 +151,8 @@ class _TutorialPage extends StatelessWidget {
   }
 }
 
-/// Barra de progrés amb un segment per pas; els fets i l'actual, plens.
+/// Progress bar with one segment per step; done ones and the current one,
+/// filled.
 class _ProgressBar extends StatelessWidget {
   const _ProgressBar({required this.index, required this.count});
 

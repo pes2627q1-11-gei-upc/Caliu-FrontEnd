@@ -5,25 +5,25 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'auth_session.dart';
 
-/// Llargada màxima d'un missatge del xat d'un esdeveniment (backend #256).
+/// Maximum length of an event chat message (backend #256).
 const maxEventChatMessageLength = 1000;
 
-/// Missatges per pàgina de l'historial (per defecte del backend, #257).
+/// Messages per history page (backend default, #257).
 const eventChatPageSize = 30;
 
-/// Respostes d'exemple sense backend: `--dart-define=EVENT_CHAT_DEMO=true`.
+/// Example answers without a backend: `--dart-define=EVENT_CHAT_DEMO=true`.
 const eventChatDemoMode = bool.fromEnvironment('EVENT_CHAT_DEMO');
 
-/// Autor d'un missatge: només el perfil públic, mai el correu.
+/// Author of a message: only the public profile, never the email.
 class EventChatSender {
   const EventChatSender({required this.id, this.username, this.avatarUrl});
 
   final String id;
 
-  /// null si l'autor ha esborrat el compte.
+  /// null if the author has deleted the account.
   final String? username;
 
-  /// URL de la foto de perfil, o null si no en té.
+  /// Profile photo URL, or null if there is none.
   final String? avatarUrl;
 
   static EventChatSender? fromJson(Object? json) {
@@ -43,7 +43,7 @@ class EventChatSender {
   }
 }
 
-/// Missatge del xat d'un esdeveniment (`EventMessage` de l'OpenAPI).
+/// Event chat message (`EventMessage` in the OpenAPI).
 class EventChatMessage {
   const EventChatMessage({
     required this.id,
@@ -58,16 +58,16 @@ class EventChatMessage {
   final String eventId;
   final EventChatSender sender;
 
-  /// null si l'autor l'ha esborrat (#266).
+  /// null if the author has deleted it (#266).
   final String? text;
   final DateTime createdAt;
 
-  /// Quan l'ha esborrat l'autor, o null si no està esborrat.
+  /// When the author deleted it, or null if it is not deleted.
   final DateTime? deletedAt;
 
   bool get isDeleted => deletedAt != null;
 
-  /// Còpia esborrada: es conserva al seu lloc, però sense el text.
+  /// Deleted copy: it is kept in its place, but without the text.
   EventChatMessage markDeleted(DateTime at) => EventChatMessage(
     id: id,
     eventId: eventId,
@@ -77,7 +77,7 @@ class EventChatMessage {
     deletedAt: deletedAt ?? at,
   );
 
-  /// null si el JSON no té el format esperat.
+  /// null if the JSON does not have the expected format.
   static EventChatMessage? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
     final id = json['id'];
@@ -105,7 +105,7 @@ class EventChatMessage {
       value is String ? DateTime.tryParse(value)?.toLocal() : null;
 }
 
-/// Sala de xat d'un esdeveniment (`EventChat`, #253).
+/// Chat room of an event (`EventChat`, #253).
 class EventChatRoom {
   const EventChatRoom({
     required this.id,
@@ -116,37 +116,37 @@ class EventChatRoom {
   final String id;
   final String eventId;
 
-  /// Persones que han marcat «Hi aniré» o hi han fet check-in.
+  /// People who have marked «Hi aniré» or have checked in.
   final int memberCount;
 }
 
-/// Pàgina de l'historial, en ordre cronològic (del més antic al més nou).
+/// History page, in chronological order (from oldest to newest).
 class EventChatPage {
   const EventChatPage({required this.items, this.nextCursor});
 
   final List<EventChatMessage> items;
 
-  /// Valor de `before` per demanar els anteriors; null si no n'hi ha més.
+  /// Value of `before` to request the earlier ones; null if there are no more.
   final String? nextCursor;
 }
 
 enum EventChatFailure {
-  /// No hi ha sessió o ha caducat.
+  /// There is no session or it has expired.
   unauthorized,
 
-  /// No ha marcat «Hi aniré» ni ha fet check-in (`NOT_A_MEMBER`).
+  /// Has not marked «Hi aniré» nor checked in (`NOT_A_MEMBER`).
   notMember,
 
-  /// L'esdeveniment (o el missatge) no existeix.
+  /// The event (or the message) does not exist.
   notFound,
 
-  /// Text buit, massa llarg o amb caràcters de control (`INVALID_TEXT`).
+  /// Empty text, too long or with control characters (`INVALID_TEXT`).
   invalidText,
 
-  /// Massa missatges en poc temps (`RATE_LIMITED`).
+  /// Too many messages in a short time (`RATE_LIMITED`).
   rateLimited,
 
-  /// Esborrar un missatge d'una altra persona (`NOT_MESSAGE_OWNER`).
+  /// Deleting another person's message (`NOT_MESSAGE_OWNER`).
   notOwner,
   network,
   invalidResponse,
@@ -160,7 +160,7 @@ class EventChatException implements Exception {
 
   bool get isUnauthorized => failure == EventChatFailure.unauthorized;
 
-  /// Codi del text per a la UI (vegeu `localizeMessage`).
+  /// Text code for the UI (see `localizeMessage`).
   String get message => switch (failure) {
     EventChatFailure.unauthorized => 'i18n.eventChatSessionRequired',
     EventChatFailure.notMember => 'i18n.eventChatNotMember',
@@ -177,35 +177,35 @@ class EventChatException implements Exception {
   String toString() => 'EventChatException($failure)';
 }
 
-/// Repositori del xat d'un esdeveniment (H.U #63, #64 i #65, tasca #259).
+/// Event chat repository (H.U #63, #64 and #65, task #259).
 ///
-/// Només els membres de la sala (qui ha marcat «Hi aniré» o hi ha fet
-/// check-in) hi poden entrar, llegir i escriure. Els missatges nous dels
-/// altres arriben pel WebSocket (tasca #264).
+/// Only room members (those who have marked «Hi aniré» or have checked
+/// in) can enter, read and write. New messages from the
+/// others arrive through the WebSocket (task #264).
 abstract interface class EventChatApi {
-  /// `GET /events/{id}/chat`: comprova l'accés i retorna la sala.
+  /// `GET /events/{id}/chat`: checks access and returns the room.
   Future<EventChatRoom> fetchRoom(String eventId);
 
-  /// `GET /events/{id}/messages`: sense [before], els més recents.
+  /// `GET /events/{id}/messages`: without [before], the most recent ones.
   Future<EventChatPage> fetchMessages(
     String eventId, {
     String? before,
     int limit = eventChatPageSize,
   });
 
-  /// `POST /events/{id}/messages`: desa i difon el missatge.
+  /// `POST /events/{id}/messages`: saves and broadcasts the message.
   Future<EventChatMessage> sendMessage(String eventId, String text);
 
-  /// `DELETE /events/{id}/messages/{messageId}`: esborrat lògic d'un propi.
+  /// `DELETE /events/{id}/messages/{messageId}`: soft delete of an own message.
   Future<void> deleteMessage(String eventId, String messageId);
 
-  /// Id de l'usuari amb sessió, per saber quins missatges són seus.
+  /// Id of the signed-in user, to know which messages are theirs.
   Future<String?> currentUserId();
 }
 
-/// Instància de l'app: la del backend, o la simulada amb `EVENT_CHAT_DEMO`.
-/// En mode demo és sempre la mateixa, perquè els missatges es mantinguin en
-/// sortir i tornar a entrar a la sala.
+/// App instance: the backend one, or the mocked one with `EVENT_CHAT_DEMO`.
+/// In demo mode it is always the same, so messages are kept when
+/// leaving and re-entering the room.
 EventChatApi createEventChatApi({AuthSessionStore? session}) =>
     eventChatDemoMode
     ? _demoApi ??= MockEventChatApi.demo(session: session ?? AuthSession())
@@ -213,8 +213,8 @@ EventChatApi createEventChatApi({AuthSessionStore? session}) =>
 
 MockEventChatApi? _demoApi;
 
-/// Id de l'usuari (`sub`) d'un JWT, sense validar-ne la signatura: només
-/// serveix per pintar quins missatges són propis.
+/// User id (`sub`) of a JWT, without validating its signature: it only
+/// serves to paint which messages are own ones.
 String? userIdFromToken(String token) {
   final parts = token.split('.');
   if (parts.length != 3) return null;
@@ -289,7 +289,7 @@ class HttpEventChatApi implements EventChatApi {
       final body = jsonDecode(response.body);
       return body is Map<String, dynamic> ? body : <String, dynamic>{};
     } on FormatException {
-      // Un error HTTP pot arribar sense JSON (p. ex., un proxy).
+      // An HTTP error may arrive without JSON (e.g. a proxy).
       return <String, dynamic>{};
     }
   }
@@ -354,7 +354,7 @@ class HttpEventChatApi implements EventChatApi {
     }
     final messages = <EventChatMessage>[];
     for (final item in items) {
-      // Un missatge mal format no ha de tombar tot l'historial.
+      // A malformed message must not bring down the whole history.
       final message = EventChatMessage.fromJson(item);
       if (message != null) messages.add(message);
     }
@@ -408,8 +408,8 @@ class HttpEventChatApi implements EventChatApi {
   }
 }
 
-/// Implementació en memòria (sense backend). La fan servir els tests i el
-/// mode demo (`--dart-define=EVENT_CHAT_DEMO=true`).
+/// In-memory implementation (without backend). Used by the tests and the
+/// demo mode (`--dart-define=EVENT_CHAT_DEMO=true`).
 class MockEventChatApi implements EventChatApi {
   MockEventChatApi({
     this.session,
@@ -424,8 +424,9 @@ class MockEventChatApi implements EventChatApi {
     seed.forEach((eventId, messages) => _rooms[eventId] = [...messages]);
   }
 
-  /// Sala amb missatges d'exemple de dues persones més: l'Anna té foto de
-  /// perfil i en Pau no (es veu la inicial). No cal haver marcat «Hi aniré».
+  /// Room with example messages from two other people: Anna has a profile
+  /// photo and Pau does not (the initial is shown). No need to have marked «Hi
+  /// aniré».
   factory MockEventChatApi.demo({AuthSessionStore? session}) {
     final now = DateTime.now();
     const avatars = {'anna': 'https://i.pravatar.cc/150?img=47'};
@@ -459,31 +460,31 @@ class MockEventChatApi implements EventChatApi {
     );
   }
 
-  /// Si és null no es comprova la sessió (tests).
+  /// If null, the session is not checked (tests).
   final AuthSessionStore? session;
   final String userId;
   final String username;
   final String? avatarUrl;
   final int memberCount;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
-  /// Sales on l'usuari és membre. Si és null, ho és de totes.
+  /// Rooms where the user is a member. If null, they are a member of all.
   final Set<String>? _memberOf;
 
-  /// Missatges de cada sala en ordre cronològic. La clau `*` és la sala
-  /// d'exemple, que fan servir tots els esdeveniments sense sala pròpia.
+  /// Messages of each room in chronological order. The `*` key is the example
+  /// room, used by all events without their own room.
   final Map<String, List<EventChatMessage>> _rooms = {};
 
   int _nextId = 0;
 
-  /// Desa un missatge d'una altra persona, com si l'hagués enviat mentre
-  /// l'app no estava connectada (tests).
+  /// Saves a message from another person, as if they had sent it while
+  /// the app was not connected (tests).
   void addMessage(EventChatMessage message) =>
       _room(message.eventId).add(message);
 
-  /// Marca o desmarca l'usuari com a membre d'una sala (tests).
+  /// Marks or unmarks the user as a member of a room (tests).
   void setMember(String eventId, {required bool member}) {
     final members = _memberOf;
     if (members == null) return;

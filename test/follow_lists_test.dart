@@ -20,7 +20,7 @@ const _laia = PublicUser(id: 'u1', username: 'laia_museus');
 const _pau = PublicUser(id: 'u2', username: 'pau.fires');
 const _marta = PublicUser(id: 'u3', username: 'marta_concerts');
 
-/// jo → laia; laia → jo, pau; pau → laia; marta → laia. Ningú segueix marta.
+/// me → laia; laia → me, pau; pau → laia; marta → laia. Nobody follows marta.
 MockUsersApi _api({String? currentUserId = 'me'}) => MockUsersApi(
   seed: const [_me, _laia, _pau, _marta],
   follows: const {
@@ -124,8 +124,8 @@ void main() {
     });
 
     test('un id desconegut és sempre un 404, també sense id propi', () async {
-      // Abans, sense currentUserId, un id desconegut es tractava com el
-      // compte propi (revisió de la PR #32).
+      // Before, without currentUserId, an unknown id was treated as the
+      // own account (review of PR #32).
       final api = MockUsersApi(latency: Duration.zero);
       for (final call in [api.fetchFollowers, api.fetchFollowing]) {
         await expectLater(

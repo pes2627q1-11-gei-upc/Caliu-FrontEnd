@@ -4,8 +4,8 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 
-/// Error de `/users/me/location`. Mai porta la ubicació: no ha d'acabar als
-/// logs.
+/// Error of `/users/me/location`. It never carries the location: it must not
+/// end up in the logs.
 class ApproxLocationException implements Exception {
   const ApproxLocationException({this.statusCode});
 
@@ -15,16 +15,16 @@ class ApproxLocationException implements Exception {
   String toString() => 'ApproxLocationException(statusCode: $statusCode)';
 }
 
-/// Ubicació aproximada per als avisos d'esdeveniments propers (H.U #20, #401).
+/// Approximate location for nearby event notifications (H.U #20, #401).
 abstract interface class ApproxLocationApi {
-  /// `PUT /users/me/location`: desa la ubicació (el backend l'arrodoneix).
+  /// `PUT /users/me/location`: saves the location (the backend rounds it).
   Future<void> save({
     required String authToken,
     required double lat,
     required double lng,
   });
 
-  /// `DELETE /users/me/location`: l'esborra. Idempotent.
+  /// `DELETE /users/me/location`: deletes it. Idempotent.
   Future<void> remove({required String authToken});
 }
 

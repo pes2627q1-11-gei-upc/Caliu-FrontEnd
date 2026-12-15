@@ -36,7 +36,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Smoke test sense Google Maps / geolocator (no disponibles al CI headless).
+/// Smoke test without Google Maps / geolocator (not available on headless CI).
 void main() {
   testWidgets('MaterialApp bàsic', (tester) async {
     await tester.pumpWidget(
@@ -116,7 +116,7 @@ void main() {
     );
     await tester.enterText(find.byType(TextFormField).at(2), 'Exemple42');
     await tester.enterText(find.byType(TextFormField).at(3), 'Exemple42');
-    // Acceptar els termes és obligatori (tasca #297).
+    // Accepting the terms is mandatory (task #297).
     await tester.tap(find.byKey(const ValueKey('register-terms')));
     final submit = find.widgetWithText(FilledButton, 'Crear compte');
     await tester.ensureVisible(submit);

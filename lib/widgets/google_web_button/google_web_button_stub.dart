@@ -1,4 +1,4 @@
 import 'package:flutter/widgets.dart';
 
-/// Fora del web no hi ha botó de Google: el nostre obre el selector natiu.
+/// Outside the web there is no Google button: ours opens the native picker.
 Widget googleWebButton() => const SizedBox.shrink();

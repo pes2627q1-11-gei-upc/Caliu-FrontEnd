@@ -1,11 +1,11 @@
 import '../data/achievements_api.dart';
 import 'app_localizations.dart';
 
-/// Nom de la medalla en l'idioma de l'app.
+/// Medal name in the app language.
 ///
-/// El backend envia el catàleg en català; les medalles conegudes es
-/// tradueixen pel seu `id`. Si n'arriba una de nova, es mostra el text del
-/// servidor tal com ve.
+/// The backend sends the catalog in Catalan; known medals are
+/// translated by their `id`. If a new one arrives, the server text
+/// is shown as it comes.
 String achievementTitle(Achievement achievement, AppLocalizations strings) =>
     switch (achievement.id) {
       'first-event' => strings.achievementFirstEventTitle,
@@ -17,8 +17,8 @@ String achievementTitle(Achievement achievement, AppLocalizations strings) =>
       _ => achievement.title,
     };
 
-/// Regla per aconseguir la medalla en l'idioma de l'app, amb el límit
-/// ([Achievement.target]) que envia el backend.
+/// Rule to get the medal in the app language, with the limit
+/// ([Achievement.target]) sent by the backend.
 String achievementDescription(
   Achievement achievement,
   AppLocalizations strings,

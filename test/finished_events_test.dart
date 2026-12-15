@@ -21,7 +21,7 @@ import 'package:http/testing.dart';
 
 import 'support/favorites_mocks.dart';
 
-// Tasca #288 (H.U #55): esdeveniments finalitzats a preferits i historial.
+// Task #288 (H.U #55): finished events in favorites and history.
 
 final _now = DateTime(2026, 12, 7, 12);
 
@@ -54,7 +54,7 @@ Map<String, dynamic> _json(Event event) => {
     'endDate': event.endDate!.toUtc().toIso8601String(),
 };
 
-/// Respon a `GET /events/:id` amb l'esdeveniment demanat.
+/// Responds to `GET /events/:id` with the requested event.
 MockClient _eventsClient(List<Event> events) => MockClient((request) async {
   final id = request.url.pathSegments.last;
   final event = events.where((e) => e.id == id).firstOrNull;
@@ -83,7 +83,7 @@ class _AttendedApi implements AttendedApi {
 FavoritesController _favorites(List<Event> seed) =>
     FavoritesController(MockFavoritesApi(seed: seed, latency: Duration.zero));
 
-/// Fila (Row) de la targeta que conté [title].
+/// Row of the card containing [title].
 Finder _tileOf(String title) =>
     find.ancestor(of: find.text(title), matching: find.byType(EventListTile));
 
@@ -185,7 +185,7 @@ void main() {
         find.descendant(of: _tileOf('Concert de Nadal'), matching: _badge),
         findsNothing,
       );
-      // Miniatura en grisos només a la targeta finalitzada.
+      // Grayscale thumbnail only on the finished card.
       expect(
         find.descendant(
           of: _tileOf('Mercat de novembre'),
@@ -332,7 +332,7 @@ void main() {
       expect(find.text('Fer check-in'), findsNothing);
       expect(find.text('Afegir al calendari'), findsNothing);
       expect(find.byTooltip('Silenciar alertes'), findsNothing);
-      // Es pot continuar traient dels preferits.
+      // It can still be removed from the favorites.
       expect(find.text('Desat'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());

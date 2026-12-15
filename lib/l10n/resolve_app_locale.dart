@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Triï un locale suportat a partir del demanat; si no n'hi ha, català.
+/// Picks a supported locale from the requested one; if there is none, Catalan.
 Locale resolveAppLocale(Locale? locale, Iterable<Locale> supportedLocales) {
   if (locale != null) {
     for (final supported in supportedLocales) {

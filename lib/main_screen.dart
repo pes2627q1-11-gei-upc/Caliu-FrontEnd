@@ -15,11 +15,11 @@ import 'widgets/pending_warnings.dart';
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key, this.preferredRadius, this.warnings});
 
-  /// Radi de les preferències que fan servir per defecte el mapa i la cerca
-  /// (H.U #9, tasca #125). Per defecte, [PreferredRadius.shared].
+  /// Preferences radius used by default by the map and the search
+  /// (H.U #9, task #125). By default, [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Avisos de moderació pendents (tasca #327). Per defecte,
+  /// Pending moderation warnings (task #327). By default,
   /// [WarningsController.shared].
   final WarningsController? warnings;
 
@@ -54,11 +54,12 @@ class _MainScreenState extends State<MainScreen> {
     super.dispose();
   }
 
-  // MapView rep si és la pestanya visible: fora d'ella no ha d'interceptar el
-  // botó enrere (#44). L'IndexedStack conserva l'estat de cada pantalla.
+  // MapView receives whether it is the visible tab: outside it, it must not
+  // intercept the back button (#44). The IndexedStack keeps the state of each
+  // screen.
   List<Widget> get _screens => [
-    // Inici: la cerca amb les recomanacions a dalt (només aquí, no a la
-    // cerca que s'obre des del mapa). «Veure tot» porta a «Per a tu».
+    // Home: the search with the recommendations on top (only here, not in the
+    // search opened from the map). «Veure tot» goes to «Per a tu».
     SearchScreen(
       radius: _radius,
       onOpenProfile: () => setState(() => _selectedIndex = _profileTabIndex),
@@ -67,21 +68,21 @@ class _MainScreenState extends State<MainScreen> {
         onSeeAll: () => setState(() => _selectedIndex = 1),
       ),
     ),
-    // H.U #8: recomanacions. En tornar-hi es recarreguen.
+    // H.U #8: recommendations. They reload when returning.
     RecommendationsScreen(isActive: _selectedIndex == 1),
     MapView(
       isActive: _selectedIndex == 2,
       radius: _radius,
       requestPermissionOnStart: false,
     ),
-    // Issue #360: en tornar-hi revisa la sessió (iniciada potser des del Xat
-    // o de «Per a tu»).
-    // Tasca #309: després d'eliminar el compte, torna a Inici.
+    // Issue #360: when returning it checks the session (maybe started from the
+    // Chat or from «Per a tu»).
+    // Task #309: after deleting the account, it goes back to Home.
     ProfileScreen(
       isActive: _selectedIndex == _profileTabIndex,
       onAccountDeleted: () => setState(() => _selectedIndex = 0),
     ),
-    // H.U #11: assistent. `isActive` fa que revisi la sessió en tornar-hi.
+    // H.U #11: assistant. `isActive` makes it check the session when returning.
     ChatScreen(isActive: _selectedIndex == 4),
   ];
 

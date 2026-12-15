@@ -7,9 +7,9 @@ import '../../data/chat_dates.dart';
 import '../../data/chat_plan.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Widget d'itinerari dins del xat (H.U #13, tasca #141): els passos del pla
-/// en ordre, amb l'hora, el lloc i el desplaçament entre ells. Cada pas que
-/// té esdeveniment obre la seva fitxa.
+/// Itinerary widget inside the chat (H.U #13, task #141): the plan steps
+/// in order, with the time, the place and the travel between them. Each step
+/// that has an event opens its detail.
 class ChatItineraryCard extends StatelessWidget {
   const ChatItineraryCard({
     super.key,
@@ -22,10 +22,10 @@ class ChatItineraryCard extends StatelessWidget {
   final ChatPlan plan;
   final ValueChanged<ChatPlanStep> onOpenStep;
 
-  /// Com obrir la ruta a Google Maps. Per defecte, el navegador o l'app.
+  /// How to open the route in Google Maps. By default, the browser or the app.
   final Future<void> Function(Uri uri)? onOpenRoute;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   @override
@@ -119,7 +119,7 @@ class ChatItineraryCard extends StatelessWidget {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
-  /// "400 m · 5 min a peu", "1,2 km · 15 min a peu". Null si no se sap.
+  /// "400 m · 5 min a peu", "1,2 km · 15 min a peu". Null if unknown.
   static String? _travelText(ChatPlanStep step, AppLocalizations strings) {
     final km = step.distanceKm;
     final minutes = step.travelMinutes;

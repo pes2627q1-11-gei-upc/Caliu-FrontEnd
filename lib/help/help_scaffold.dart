@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Estructura comuna de les pantalles d'ajuda: fons beix i barra granat.
+/// Common structure of the help screens: beige background and maroon bar.
 class HelpScaffold extends StatelessWidget {
   const HelpScaffold({super.key, required this.title, required this.body});
 

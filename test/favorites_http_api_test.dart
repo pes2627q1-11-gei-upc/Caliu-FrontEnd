@@ -46,7 +46,8 @@ Map<String, dynamic> _favoriteJson(String id, String title, {bool? alerts}) => {
 String _listBody(List<Map<String, dynamic>> items) =>
     jsonEncode({'items': items});
 
-/// Client que respon segons [handler] i guarda les peticions rebudes.
+/// Client that responds according to [handler] and stores the received
+/// requests.
 (FavoritesHttpClient, List<http.Request>) _client(
   Future<http.Response> Function(http.Request request) handler, {
   AuthSessionStore? session,
@@ -295,7 +296,7 @@ void main() {
   });
 }
 
-/// Error de xarxa simulat (com un `SocketException`).
+/// Mocked network error (like a `SocketException`).
 class SocketExceptionLike implements Exception {
   const SocketExceptionLike();
 }

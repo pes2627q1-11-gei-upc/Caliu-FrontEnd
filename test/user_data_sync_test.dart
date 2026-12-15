@@ -35,7 +35,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Compta les peticions de preferits per veure si es repeteixen.
+/// Counts the favorites requests to see whether they are repeated.
 class _CountingFavoritesApi extends MockFavoritesApi {
   _CountingFavoritesApi({super.session, super.seed})
     : super(latency: Duration.zero);
@@ -49,8 +49,8 @@ class _CountingFavoritesApi extends MockFavoritesApi {
   }
 }
 
-/// Preferits que només responen quan es deixa anar [release], i retornen els
-/// del compte amb què s'ha fet la petició (el token d'aquell moment).
+/// Favorites that only respond when [release] is called, and return those
+/// of the account the request was made with (the token at that moment).
 class _GatedFavoritesApi extends MockFavoritesApi {
   _GatedFavoritesApi(this._session, this._byToken)
     : super(latency: Duration.zero);
@@ -61,7 +61,7 @@ class _GatedFavoritesApi extends MockFavoritesApi {
 
   int get pending => _gates.where((g) => !g.isCompleted).length;
 
-  /// Deixa respondre la petició número [index] (en ordre d'arribada).
+  /// Lets request number [index] respond (in arrival order).
   void release(int index) => _gates[index].complete();
 
   @override
@@ -74,7 +74,7 @@ class _GatedFavoritesApi extends MockFavoritesApi {
   }
 }
 
-/// Foto que només respon quan es deixa anar [gate].
+/// Photo that only responds when [gate] is released.
 class _GatedAvatarApi extends MockAvatarApi {
   _GatedAvatarApi() : super(latency: Duration.zero);
 
@@ -132,7 +132,7 @@ AuthApi _authApi() => AuthApi(
   baseUrl: 'http://localhost:3000',
 );
 
-/// Obre [screen] des d'un botó, com fan les pantalles de l'app.
+/// Opens [screen] from a button, as the app screens do.
 Widget _opener(Widget screen) => LocalizedTestApp(
   home: Builder(
     builder: (context) => Scaffold(
@@ -175,7 +175,7 @@ void main() {
       await Future.wait([setup.sync.load(), setup.sync.load()]);
       expect(setup.favoritesApi.fetches, 1);
 
-      // Acabada la càrrega, una de nova torna a demanar-ho al servidor.
+      // Once the load has finished, a new one asks the server again.
       await setup.sync.load();
       expect(setup.favoritesApi.fetches, 2);
     });
@@ -188,7 +188,7 @@ void main() {
       );
       final own = FavoritesController(MockFavoritesApi(latency: Duration.zero));
       expect(UserDataSync.of(favorites: own), isNot(same(UserDataSync.shared)));
-      // Amb controladors injectats (tests) no es toca Firebase.
+      // With injected controllers (tests) Firebase is not touched.
       expect(UserDataSync.of(favorites: own).push, isNull);
     });
 
@@ -208,7 +208,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         expect(favorites.isLoading, isTrue);
 
-        // Es tanca la sessió abans que responguin.
+        // The session is closed before they respond.
         session.token = null;
         sync.clear();
         favoritesApi.release(0);
@@ -230,17 +230,17 @@ void main() {
       final favorites = FavoritesController(favoritesApi, session: session);
       final sync = UserDataSync(favorites: favorites);
 
-      // Càrrega d'arrencada, sense sessió, encara en curs.
+      // Startup load, without a session, still in progress.
       final startup = sync.load();
       await Future<void>.delayed(Duration.zero);
 
-      // Login: ja hi ha token i es torna a demanar.
+      // Login: there is a token now and it is requested again.
       session.token = 'token-b';
       final login = sync.reload();
       await Future<void>.delayed(Duration.zero);
       expect(favoritesApi.pending, 2);
 
-      // La petició nova acaba primer i l'antiga (buida) després.
+      // The new request finishes first and the old (empty) one afterwards.
       favoritesApi.release(1);
       await login;
       favoritesApi.release(0);
@@ -315,7 +315,7 @@ void main() {
       await tester.enterText(fields.at(1), 'nuria@example.cat');
       await tester.enterText(fields.at(2), 'Exemple42');
       await tester.enterText(fields.at(3), 'Exemple42');
-      // Termes obligatoris (tasca #297).
+      // Mandatory terms (task #297).
       final terms = find.byKey(const ValueKey('register-terms'));
       await tester.ensureVisible(terms);
       await tester.tap(terms);

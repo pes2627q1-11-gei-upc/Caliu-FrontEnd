@@ -133,7 +133,7 @@ void main() {
     expect(chat.messages.single.text, isNull);
     expect(chat.messages.single.deletedAt, DateTime(2026, 12, 6, 18, 10));
 
-    // Una còpia posterior sense esborrar tampoc el recupera.
+    // A later non-deleted copy does not recover it either.
     chat.merge([chatMessage('m1', text: 'Telèfon equivocat')]);
     expect(chat.messages.single.isDeleted, isTrue);
   });
@@ -155,7 +155,8 @@ void main() {
       );
       addTearDown(chat.dispose);
 
-      // L'historial tarda: mentrestant arriba l'esborrat pel WebSocket.
+      // The history takes a while: meanwhile the deletion arrives through the
+      // WebSocket.
       final loading = chat.load();
       await chat.startRealtime();
       connector.last
@@ -179,7 +180,7 @@ void main() {
   );
 }
 
-/// Repositori on l'historial no respon fins que el test ho diu.
+/// Repository where the history does not respond until the test says so.
 class _GatedHistoryApi extends MockEventChatApi {
   _GatedHistoryApi(this._gate, {super.seed});
 

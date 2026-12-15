@@ -3,22 +3,22 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-/// Clau de l'API de KLIPY per als GIFs del xat d'esdeveniment. Es passa en
-/// compilar (també amb `--dart-define-from-file=.env`):
+/// KLIPY API key for the event chat GIFs. It is passed at
+/// compile time (also with `--dart-define-from-file=.env`):
 ///   flutter run --dart-define=KLIPY_API_KEY=xxxx
 ///
-/// Sense clau, el botó de GIF no es mostra. Els missatges amb GIF que ja hi
-/// hagi a la sala es continuen veient igualment.
+/// Without a key, the GIF button is not shown. GIF messages already
+/// in the room are still shown anyway.
 const klipyApiKey = String.fromEnvironment('KLIPY_API_KEY');
 
-/// API de KLIPY compatible amb Tenor (v2): `featured` (tendències) i `search`.
+/// KLIPY API compatible with Tenor (v2): `featured` (trending) and `search`.
 const klipyApiUrl = 'https://api.klipy.com/v2/';
 
-/// GIFs per pàgina del selector.
+/// GIFs per picker page.
 const gifPageSize = 24;
 
-/// Un GIF de KLIPY: la vista prèvia (petita, per a la graella) i l'URL que
-/// s'envia al xat.
+/// A KLIPY GIF: the preview (small, for the grid) and the URL that
+/// is sent to the chat.
 class Gif {
   const Gif({
     required this.id,
@@ -31,12 +31,12 @@ class Gif {
   final String previewUrl;
   final String url;
 
-  /// Descripció per a l'accessibilitat (pot ser buida).
+  /// Accessibility description (may be empty).
   final String description;
 }
 
-/// Una pàgina de resultats. [next] és el cursor de la pàgina següent, o null
-/// si ja no n'hi ha més.
+/// A results page. [next] is the cursor of the next page, or null
+/// if there are no more.
 class GifPage {
   const GifPage(this.items, {this.next});
 
@@ -44,8 +44,8 @@ class GifPage {
   final String? next;
 }
 
-/// No s'han pogut obtenir els GIFs (xarxa, clau no vàlida o resposta
-/// inesperada). El selector mostra un error genèric amb «Tornar a provar».
+/// The GIFs could not be fetched (network, invalid key or unexpected
+/// response). The picker shows a generic error with «Tornar a provar».
 class GifApiException implements Exception {
   const GifApiException(this.reason);
 
@@ -55,17 +55,17 @@ class GifApiException implements Exception {
   String toString() => 'GifApiException: $reason';
 }
 
-/// Cerca de GIFs per al xat d'esdeveniment. Es fa directament des de l'app,
-/// sense passar pel backend: el missatge que s'envia és només l'URL del GIF.
+/// GIF search for the event chat. It is done directly from the app,
+/// without going through the backend: the message sent is only the GIF URL.
 abstract class GifApi {
-  /// GIFs en tendència (quan el camp de cerca és buit).
+  /// Trending GIFs (when the search field is empty).
   Future<GifPage> trending({String? pos});
 
-  /// GIFs que coincideixen amb [query].
+  /// GIFs matching [query].
   Future<GifPage> search(String query, {String? pos});
 }
 
-/// Instància de l'app, o null si no s'ha configurat la clau de KLIPY.
+/// App instance, or null if the KLIPY key has not been configured.
 GifApi? createGifApi({String localeName = 'ca'}) => klipyApiKey.isEmpty
     ? null
     : KlipyGifApi(apiKey: klipyApiKey, localeName: localeName);
@@ -82,7 +82,7 @@ class KlipyGifApi implements GifApi {
   final String apiKey;
   final http.Client _client;
 
-  /// Idioma dels resultats en format `xx_YY` (vegeu [klipyLocale]).
+  /// Results language in `xx_YY` format (see [klipyLocale]).
   final String locale;
   final Duration timeout;
 
@@ -118,8 +118,8 @@ class KlipyGifApi implements GifApi {
     } on http.ClientException {
       throw const GifApiException('network');
     } catch (_) {
-      // Qualsevol altre error de connexió (p. ex. TLS al mòbil): sense això
-      // el selector es quedaria carregant per sempre.
+      // Any other connection error (e.g. TLS on the phone): without this
+      // the picker would keep loading forever.
       throw const GifApiException('network');
     }
     if (response.statusCode != 200) {
@@ -128,15 +128,15 @@ class KlipyGifApi implements GifApi {
     try {
       return parseGifPage(jsonDecode(utf8.decode(response.bodyBytes)));
     } catch (_) {
-      // JSON mal format o amb tipus inesperats.
+      // Malformed JSON or with unexpected types.
       throw const GifApiException('format');
     }
   }
 }
 
-/// Llegeix una resposta de KLIPY (`{results: [...], next}`). Es descarten els
-/// resultats sense un URL de KLIPY vàlid: si s'enviessin, no es veurien com a
-/// GIF a la sala (vegeu [isGifMessage]).
+/// Reads a KLIPY response (`{results: [...], next}`). Results
+/// without a valid KLIPY URL are discarded: if they were sent, they would not
+/// show as a GIF in the room (see [isGifMessage]).
 GifPage parseGifPage(Object? json) {
   if (json is! Map<String, dynamic>) throw const FormatException('response');
   final results = json['results'];
@@ -152,7 +152,7 @@ GifPage parseGifPage(Object? json) {
       return url is String && isGifMessage(url) ? url : null;
     }
 
-    // Al xat, la mida mitjana: la «gif» original pot fer diversos MB.
+    // In the chat, the medium size: the original «gif» can be several MB.
     final url = urlOf('mediumgif') ?? urlOf('gif') ?? urlOf('tinygif');
     if (url == null) continue;
     final description = result['content_description'] ?? result['title'];
@@ -168,14 +168,14 @@ GifPage parseGifPage(Object? json) {
   final next = json['next'];
   return GifPage(
     items,
-    // L'API retorna "" o "0" quan no hi ha més resultats.
+    // The API returns "" or "0" when there are no more results.
     next: next is String && next.isNotEmpty && next != '0' && items.isNotEmpty
         ? next
         : null,
   );
 }
 
-/// Idioma de KLIPY a partir del de l'app.
+/// KLIPY language from the app's one.
 String klipyLocale(String localeName) =>
     switch (localeName.split(RegExp('[_-]')).first) {
       'ca' => 'ca_ES',
@@ -183,10 +183,10 @@ String klipyLocale(String localeName) =>
       _ => 'en_US',
     };
 
-/// Si el text d'un missatge és un GIF: tot el missatge és un sol URL `https`
-/// d'un domini de KLIPY. Només aquests es pinten com a imatge, perquè ningú
-/// pugui fer carregar a la resta imatges d'altres servidors escrivint-ne
-/// l'URL a mà.
+/// Whether a message text is a GIF: the whole message is a single `https` URL
+/// of a KLIPY domain. Only these are painted as an image, so nobody
+/// can make the others load images from other servers by typing their
+/// URL by hand.
 bool isGifMessage(String? text) {
   if (text == null) return false;
   final value = text.trim();

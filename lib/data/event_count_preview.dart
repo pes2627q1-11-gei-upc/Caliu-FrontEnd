@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'event_query.dart';
 import 'events_api.dart';
 
-/// Recompte del servidor per als filtres que s'estan editant.
+/// Server count for the filters being edited.
 class EventCountPreview extends ChangeNotifier {
   EventCountPreview(this._api);
 
@@ -17,7 +17,7 @@ class EventCountPreview extends ChangeNotifier {
   bool loading = true;
   String? error;
 
-  /// Sense ubicació resolta, espera abans de consultar un radi pendent.
+  /// Without a resolved location, it waits before querying a pending radius.
   void update(EventQuery? query) {
     if (_disposed) return;
     final generation = ++_generation;

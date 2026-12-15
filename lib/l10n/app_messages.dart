@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'app_localizations.dart';
 
-/// Tradueix codis locals amb l’idioma actual; conserva contingut del backend.
+/// Translates local codes with the current language; keeps backend content.
 String localizeMessage(AppLocalizations strings, String message) {
   var code = message;
   Map<String, dynamic> arguments = const {};

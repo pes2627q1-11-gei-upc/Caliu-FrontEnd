@@ -1,25 +1,25 @@
-/// Codi del backend quan el compte de Google encara no té compte a Caliu:
-/// cal triar un nom d'usuari i acceptar els termes (tasca #316).
+/// Backend code when the Google account does not have a Caliu account yet:
+/// a username must be chosen and the terms accepted (task #316).
 const googleRegistrationRequiredCode = 'GOOGLE_REGISTRATION_REQUIRED';
 
-/// Codi propi de l'app per al 403 de `POST /auth/google`: ja hi ha un compte
-/// amb aquest correu i cal la contrasenya per vincular-hi Google.
+/// App's own code for the 403 of `POST /auth/google`: there is already an
+/// account with this email and the password is needed to link Google to it.
 const googleLinkPasswordCode = 'GOOGLE_LINK_PASSWORD_REQUIRED';
 
-/// Selector de comptes de Google del dispositiu (H.U #233).
+/// Device Google account picker (H.U #233).
 ///
-/// La implementació amb `google_sign_in` és la tasca #315; el flux
-/// ([signInWithGoogle]) i els tests només depenen d'aquesta interfície.
+/// The implementation with `google_sign_in` is task #315; the flow
+/// ([signInWithGoogle]) and the tests only depend on this interface.
 abstract interface class GoogleIdentity {
-  /// ID token del compte triat, o null si l'usuari tanca el selector.
-  /// Llança [GoogleIdentityException] si Google no el pot donar.
+  /// ID token of the chosen account, or null if the user closes the picker.
+  /// Throws [GoogleIdentityException] if Google cannot provide it.
   Future<String?> signIn();
 
-  /// Oblida el compte triat, perquè el proper intent torni a preguntar.
+  /// Forgets the chosen account, so the next attempt asks again.
   Future<void> signOut();
 }
 
-/// Google no ha pogut donar el token (sense xarxa, Play Services, etc.).
+/// Google could not provide the token (no network, Play Services, etc.).
 class GoogleIdentityException implements Exception {
   const GoogleIdentityException([this.message = 'i18n.googleSignInFailed']);
 

@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Tasca #272 (H.U #20): l'adaptador de Firebase Cloud Messaging, amb el canal
-// natiu simulat. Cap crida arriba a Firebase.
+// Task #272 (H.U #20): the Firebase Cloud Messaging adapter, with the mocked
+// native channel. No call reaches Firebase.
 
 const _channel = MethodChannel('plugins.flutter.io/firebase_messaging');
 
@@ -15,7 +15,7 @@ void main() {
   final calls = <MethodCall>[];
   late Map<String, Object?> answers;
 
-  /// Simula un avís que arriba de la part nativa.
+  /// Simulates a notification arriving from the native side.
   Future<void> fromNative(String method, Object? arguments) =>
       messenger.handlePlatformMessage(
         _channel.name,
@@ -68,7 +68,7 @@ void main() {
     );
   });
 
-  // Codis de la part nativa: -1 sense decidir, 0 denegat, 1 autoritzat,
+  // Native side codes: -1 not determined, 0 denied, 1 authorized,
   // 2 provisional.
   for (final (status, granted) in [
     (-1, false),

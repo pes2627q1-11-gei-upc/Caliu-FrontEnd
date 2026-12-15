@@ -7,7 +7,7 @@ import '../../data/event.dart';
 import '../../data/event_when.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Targeta clicable d'un esdeveniment dins del xat (tasca #134).
+/// Tappable card of an event inside the chat (task #134).
 class ChatEventCard extends StatelessWidget {
   const ChatEventCard({
     super.key,
@@ -19,7 +19,7 @@ class ChatEventCard extends StatelessWidget {
   final Event event;
   final VoidCallback onTap;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   @override

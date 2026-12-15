@@ -46,9 +46,9 @@ import 'widgets/profile_avatar.dart';
 
 const bool _showServerStatus = !kReleaseMode;
 
-/// Pestanya Perfil: compte i estat de l’API, preferits guardats, activitat
-/// recent (tasca #152), historial d’assistència (tasca #169) i Social, amb
-/// el cercador d'usuaris (H.U #353), cadascun a la seva pestanya.
+/// Profile tab: account and API status, saved favorites, recent
+/// activity (task #152), attendance history (task #169) and Social, with
+/// the user search (H.U #353), each in its own tab.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
@@ -71,27 +71,27 @@ class ProfileScreen extends StatefulWidget {
     this.onAccountDeleted,
   });
 
-  /// Després d'eliminar el compte (tasca #309): [MainScreen] torna a Inici.
+  /// After deleting the account (task #309): [MainScreen] goes back to Home.
   final VoidCallback? onAccountDeleted;
 
-  /// Si és la pestanya visible. L'`IndexedStack` de [MainScreen] conserva
-  /// aquesta pantalla viva: en tornar-hi es revisa la sessió desada, per si
-  /// s'ha iniciat o tancat des d'una altra pestanya (Xat, Per a tu...) (#360).
+  /// Whether it is the visible tab. The `IndexedStack` of [MainScreen] keeps
+  /// this screen alive: when returning to it the saved session is checked, in
+  /// case the user signed in or out from another tab (Xat, Per a tu...) (#360).
   final bool isActive;
 
-  /// Radi d'activitat de les preferències (H.U #9); per defecte,
+  /// Activity radius from the preferences (H.U #9); by default,
   /// [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Idioma de l'app (tasca #304). Per defecte, [LocaleController.shared].
+  /// App language (task #304). By default, [LocaleController.shared].
   final LocaleController? localeController;
 
-  /// Preferència d'ubicació i accés a la configuració del sistema (#301).
-  /// Per defecte, un [MapLocationService] amb [LocationPreference.shared].
+  /// Location preference and access to the system settings (#301).
+  /// By default, a [MapLocationService] with [LocationPreference.shared].
   final MapLocationService? locationService;
 
-  /// Per a les llistes de seguidors i seguits i la cerca d'usuaris; per
-  /// defecte, [createUsersApi].
+  /// For the follower and following lists and the user search; by
+  /// default, [createUsersApi].
   final UsersApi? usersApi;
 
   final AuthApi? authApi;
@@ -99,25 +99,25 @@ class ProfileScreen extends StatefulWidget {
   final AuthSessionStore? authSession;
   final EventsApi? eventsApi;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Foto de perfil. Per defecte, [AvatarController.shared].
+  /// Profile photo. By default, [AvatarController.shared].
   final AvatarController? avatar;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
-  /// Per defecte, [FavoriteAlertsController.shared].
+  /// By default, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// Per defecte, [createActivityApi].
+  /// By default, [createActivityApi].
   final ActivityApi? activityApi;
 
-  /// Per defecte, [createAttendedApi].
+  /// By default, [createAttendedApi].
   final AttendedApi? attendedApi;
 
-  /// Plans «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
+  /// «Hi aniré» plans (H.U #17). By default, [GoingController.shared].
   final GoingController? going;
 
   @override
@@ -126,8 +126,8 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
-  /// Pestanyes del perfil. En sortir de Perfil amb la barra inferior es torna
-  /// a Compte, perquè en tornar-hi no aparegui la pestanya d'abans.
+  /// Profile tabs. When leaving Profile with the bottom bar it goes back
+  /// to Account, so the previous tab does not appear when returning.
   late final TabController _tabs = TabController(length: 7, vsync: this);
   late final EventsApi _api = widget.eventsApi ?? EventsApi();
   late final AuthApi _authApi = widget.authApi ?? AuthApi();
@@ -143,7 +143,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       widget.alerts ?? FavoriteAlertsController.shared;
   late final GoingController _going = widget.going ?? GoingController.shared;
 
-  /// Preferits, alertes, «Hi aniré», radi i foto del compte (H.U #27).
+  /// Favorites, alerts, «Hi aniré», radius and photo of the account (H.U #27).
   late final UserDataSync _userData = UserDataSync.of(
     favorites: _favorites,
     alerts: favoriteAlertsAvailable ? _alerts : null,
@@ -169,8 +169,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   bool _deleteDialogOpen = false;
   int _accountRequestId = 0;
 
-  /// Mentre es tanca la sessió o s'elimina el compte, cap de les dues accions
-  /// es pot tornar a començar.
+  /// While signing out or deleting the account, neither of the two actions
+  /// can be started again.
   bool get _leavingAccount => _loggingOut || _deletingAccount;
 
   @override
@@ -194,9 +194,9 @@ class _ProfileScreenState extends State<ProfileScreen>
     super.dispose();
   }
 
-  /// Issue #360: la sessió pot haver canviat des d'una altra pestanya. Si el
-  /// token desat no és el que mostra el perfil, es recarrega el compte (i els
-  /// preferits, la foto, etc. del compte que hi ha ara).
+  /// Issue #360: the session may have changed from another tab. If the
+  /// saved token is not the one the profile shows, the account is reloaded (and
+  /// the favorites, the photo, etc. of the current account).
   Future<void> _syncSession() async {
     if (_profileLoading || _leavingAccount) return;
     final String? token;
@@ -275,9 +275,9 @@ class _ProfileScreenState extends State<ProfileScreen>
     if (registered == true) await _onSignedIn();
   }
 
-  /// Nou compte o nova sessió: carrega el perfil i les dades del compte
-  /// (preferits, alertes, el radi del mapa i la cerca #125, i la foto #35).
-  /// Si el login ja les està carregant, es comparteix la mateixa càrrega.
+  /// New account or new session: loads the profile and the account data
+  /// (favorites, alerts, the map and search radius #125, and the photo #35).
+  /// If the login is already loading them, the same load is shared.
   Future<void> _onSignedIn() async {
     _userData.load().ignore();
     await _loadAccount();
@@ -439,7 +439,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  /// Les llistes del compte propi fan servir [ownProfileId], no l'id real.
+  /// The own account lists use [ownProfileId], not the real id.
   void _openFollowLists(FollowList list) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -581,9 +581,9 @@ class _ProfileScreenState extends State<ProfileScreen>
     });
   }
 
-  /// H.U #33, tasca #308: dues confirmacions abans d'eliminar el compte. La
-  /// segona demana la contrasenya, perquè el backend (#306) torna a
-  /// comprovar la identitat abans d'esborrar res.
+  /// H.U #33, task #308: two confirmations before deleting the account. The
+  /// second one asks for the password, because the backend (#306) checks the
+  /// identity again before deleting anything.
   Future<void> _deleteAccount() async {
     final token = _token;
     if (token == null ||
@@ -648,8 +648,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
   }
 
-  /// Tasca #309: el servidor ja ha eliminat el compte. Es tanca la sessió
-  /// local, es buiden les dades del compte i es torna a Inici.
+  /// Task #309: the server has already deleted the account. The local session
+  /// is closed, the account data is cleared and it goes back to Home.
   Future<void> _finishAccountDeletion(String token) async {
     setState(() {
       _deletingAccount = true;
@@ -691,9 +691,9 @@ class _ProfileScreenState extends State<ProfileScreen>
   Future<void>? _apiCheck;
   Future<void>? _chatbotCheck;
 
-  /// Comprova l'API i el xatbot alhora. Les dues comprovacions són
-  /// independents: si el xatbot encara no ha respost (a Render pot trigar a
-  /// despertar-se), "Tornar a comprovar" només torna a provar l'API.
+  /// Checks the API and the chatbot at the same time. The two checks are
+  /// independent: if the chatbot has not answered yet (on Render it may take a
+  /// while to wake up), "Tornar a comprovar" only retries the API.
   Future<void> _check() => Future.wait([
     _apiCheck ??= _checkApi().whenComplete(() => _apiCheck = null),
     _chatbotCheck ??= _checkChatbot().whenComplete(() => _chatbotCheck = null),
@@ -721,7 +721,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
-    // Les pestanyes es reconstrueixen en iniciar o tancar sessió.
+    // The tabs are rebuilt when signing in or out.
     final sessionKey = _token ?? 'sense-sessio';
     return Scaffold(
       backgroundColor: CaliuColors.beige,
@@ -734,8 +734,8 @@ class _ProfileScreenState extends State<ProfileScreen>
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
           indicatorColor: CaliuColors.redSoft,
-          // Set pestanyes: en mòbils estrets no hi caben senceres, així que
-          // es poden desplaçar en lloc de tallar els noms.
+          // Seven tabs: on narrow phones they do not fit entirely, so
+          // they can be scrolled instead of truncating the names.
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           labelPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -785,7 +785,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           FavoritesList(
             key: ValueKey('guardats-$sessionKey'),
             favorites: _favorites,
-            // Campana amagada fins que hi hagi notificacions reals.
+            // Bell hidden until there are real notifications.
             alerts: favoriteAlertsAvailable ? _alerts : null,
           ),
           GoingList(key: ValueKey('hi-anire-$sessionKey'), going: _going),
@@ -804,8 +804,9 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
-  /// Cercador d'usuaris (H.U #353). Mentre es llegeix la sessió desada encara
-  /// no se sap si hi ha compte: no s'ensenya la invitació a entrar.
+  /// User search (H.U #353). While the saved session is being read it is not
+  /// known yet whether there is an account: the sign-in invitation is not
+  /// shown.
   Widget _socialTab(String sessionKey) {
     if (_token == null && _profileLoading) {
       return const Center(child: CircularProgressIndicator());
@@ -944,7 +945,8 @@ class _ProfileScreenState extends State<ProfileScreen>
             children: [
               Row(
                 children: [
-                  // Foto de perfil, que es pot canviar tocant-la (tasca #150).
+                  // Profile photo, which can be changed by tapping it (task
+                  // #150).
                   ProfileAvatar(
                     username: profile.username,
                     controller: _avatar,
@@ -979,7 +981,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   ),
                 ],
               ),
-              // Seguidors i seguits del propi compte (tasca #184).
+              // Followers and following of the own account (task #184).
               Row(
                 children: [
                   TextButton.icon(
@@ -1023,8 +1025,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                   style: const TextStyle(color: CaliuColors.red),
                 ),
               ],
-              // Catàleg de medalles (tasca #177) amb el progrés real del
-              // compte, que el backend actualitza en cada check-in (#248).
+              // Medal catalog (task #177) with the real progress of the
+              // account, which the backend updates on each check-in (#248).
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 key: const Key('open-achievements'),
@@ -1036,7 +1038,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 icon: const Icon(Icons.emoji_events_outlined),
                 label: Text(AppLocalizations.of(context).profileAchievements),
               ),
-              // Panell d'administració (H.U #237): només per a administradors.
+              // Admin panel (H.U #237): administrators only.
               if (profile.isAdmin) ...[
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
@@ -1069,7 +1071,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       : AppLocalizations.of(context).profileLogout,
                 ),
               ),
-              // H.U #33: eliminar el compte, amb doble confirmació (#308).
+              // H.U #33: delete the account, with double confirmation (#308).
               const SizedBox(height: 8),
               TextButton.icon(
                 key: const Key('delete-account'),

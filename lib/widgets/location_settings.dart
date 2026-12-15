@@ -4,8 +4,8 @@ import '../data/map_location.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/caliu_colors.dart';
 
-/// Obre la configuració de la ubicació. Si no es pot (al navegador, o si el
-/// sistema falla), explica com activar-la a mà.
+/// Opens the location settings. If not possible (in the browser, or if the
+/// system fails), it explains how to enable it by hand.
 Future<void> openLocationSettings(
   BuildContext context,
   MapLocationService location,

@@ -32,12 +32,12 @@ dependencies:
   flutter_secure_storage: ^9.2.4
   flutter:
     sdk: flutter
-  #Integrar google maps en Flutter:
+  # Google Maps integration in Flutter:
   google_maps_flutter: ^2.5.3
-  #Obtener ubicación mediante GPS:
+  # Getting the location via GPS:
   geolocator: ^11.0.0
   url_launcher: ^6.3.1
-  # Format Markdown de les respostes del xatbot (issue #385).
+  # Markdown format of the chatbot answers (issue #385).
   flutter_markdown_plus: ^1.0.12
 
   # The following adds the Cupertino Icons font to your application.
@@ -58,7 +58,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  # Simula Firebase als tests de les notificacions push (#272).
+  # Mocks Firebase in the push notification tests (#272).
   firebase_core_platform_interface: ^8.2.0
 
   # The "flutter_lints" package below contains a set of recommended lints to

@@ -19,7 +19,7 @@ const _laia = PublicUser(id: 'u1', username: 'laia_museus');
 const _pau = PublicUser(id: 'u2', username: 'pau.fires');
 const _marta = PublicUser(id: 'u3', username: 'marta_concerts');
 
-/// jo → laia; laia → jo, pau; pau → laia. Ningú segueix marta.
+/// me → laia; laia → me, pau; pau → laia. Nobody follows marta.
 MockUsersApi _mock() => MockUsersApi(
   seed: const [_me, _laia, _pau, _marta],
   follows: const {
@@ -42,8 +42,8 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async {}
 }
 
-/// Els recomptes de seguidors es calculen abans d'esperar [gate]: simula una
-/// resposta lenta que arriba amb dades d'abans de seguir.
+/// Follower counts are computed before awaiting [gate]: it simulates a
+/// slow response that arrives with data from before following.
 class _SlowCountsApi implements UsersApi {
   _SlowCountsApi(this._inner);
 
@@ -216,18 +216,18 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    // Segueix abans que arribin els recomptes (demanats amb 0 seguidors).
+    // Follows before the counts arrive (requested with 0 followers).
     await tester.tap(find.byKey(const Key('follow-button')));
     await tester.pumpAndSettle();
     expect(_followersCount('1'), findsOneWidget);
 
-    // La resposta antiga arriba ara: no ha de tornar el recompte a 0.
+    // The old response arrives now: it must not set the count back to 0.
     gate.complete();
     await tester.pumpAndSettle();
     expect(_followersCount('1'), findsOneWidget);
     expect(_followersCount('0'), findsNothing);
 
-    // Deixar de seguir també es reflecteix sense sortir del perfil.
+    // Unfollowing is also reflected without leaving the profile.
     await tester.tap(find.byKey(const Key('follow-button')));
     await tester.pumpAndSettle();
     expect(_followersCount('0'), findsOneWidget);

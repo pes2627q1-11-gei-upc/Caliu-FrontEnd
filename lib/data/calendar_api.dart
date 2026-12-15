@@ -24,11 +24,11 @@ class CalendarEvent {
 
   final Event event;
 
-  /// Buit si el backend no proporciona cap origen reconegut.
+  /// Empty if the backend provides no recognized origin.
   final Set<CalendarEventSource> sources;
 }
 
-/// Calendari personal: preferits i «Hi aniré», sense assistències passades.
+/// Personal calendar: favorites and «Hi aniré», without past attendances.
 class CalendarApi {
   CalendarApi({http.Client? client, String? baseUrl, AuthSessionStore? session})
     : _client = client ?? http.Client(),
@@ -39,8 +39,8 @@ class CalendarApi {
   final String _baseUrl;
   final AuthSessionStore _session;
 
-  /// Dies [from, to) en hora de Barcelona. L'API retorna els actes que se
-  /// solapen amb el rang, també si van començar abans del primer dia.
+  /// Days [from, to) in Barcelona time. The API returns the events that
+  /// overlap the range, also if they started before the first day.
   Future<List<CalendarEvent>> fetchEvents({
     required DateTime from,
     required DateTime to,
@@ -85,7 +85,7 @@ class CalendarApi {
             (end != null && end.isBefore(start))) {
           throw const CalendarApiException();
         }
-        // Aquest endpoint fa servir _id, mentre que Event espera id.
+        // This endpoint uses _id, while Event expects id.
         final rawSources = item['sources'];
         events.add(
           CalendarEvent(
@@ -105,7 +105,7 @@ class CalendarApi {
     } on CalendarApiException {
       rethrow;
     } on Exception {
-      // No mostrem cossos d'error ni detalls de la connexió a la interfície.
+      // We do not show error bodies or connection details in the interface.
       throw const CalendarApiException();
     }
   }

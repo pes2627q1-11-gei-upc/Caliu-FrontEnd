@@ -89,8 +89,8 @@ const _halfUnlocked = Achievement(
   icon: 'explore',
 );
 
-/// Respon cada crida amb el següent element: una llista, un error o un
-/// Future pendent. L'últim es repeteix.
+/// Answers each call with the next item: a list, an error or a
+/// pending Future. The last one is repeated.
 class _ScriptedApi implements AchievementsApi {
   _ScriptedApi(this.responses);
 
@@ -186,8 +186,8 @@ void main() {
       expect(button, findsOneWidget);
 
       await tester.tap(button);
-      // L'API per defecte llegeix la sessió del dispositiu, que als tests no
-      // respon: només cal comprovar que s'obre la pantalla.
+      // The default API reads the device session, which does not
+      // respond in tests: it is only necessary to check that the screen opens.
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(AchievementsScreen), findsOneWidget);

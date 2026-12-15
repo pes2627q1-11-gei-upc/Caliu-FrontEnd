@@ -4,10 +4,10 @@ import 'package:caliu/l10n/localized_formats.dart';
 
 import 'chat_dates.dart';
 
-/// Filtres que l'assistent ha interpretat del missatge (H.U #12, tasca #138).
+/// Filters the assistant interpreted from the message (H.U #12, task #138).
 ///
-/// Arriben al camp `filters` de `POST /chat/messages` (null si no n'hi ha cap).
-/// Tots els camps són opcionals: el que no es reconeix s'ignora.
+/// They arrive in the `filters` field of `POST /chat/messages` (null if there
+/// are none). All fields are optional: whatever is not recognized is ignored.
 class ChatFilters {
   const ChatFilters({
     this.from,
@@ -24,22 +24,22 @@ class ChatFilters {
   final DateTime? from;
   final DateTime? to;
 
-  /// `mati`, `migdia`, `tarda`, `vespre` o `nit`.
+  /// `mati`, `migdia`, `tarda`, `vespre` or `nit`.
   final String? timeOfDay;
   final List<String> categories;
 
-  /// `familiar` o `infantil`.
+  /// `familiar` or `infantil`.
   final String? audience;
 
-  /// 0 = només gratuïts.
+  /// 0 = free only.
   final double? maxPrice;
   final String? municipality;
   final String? comarca;
 
-  /// La data demanada ja ha passat.
+  /// The requested date has already passed.
   final bool datePassed;
 
-  /// Null si el JSON no és un objecte o no conté cap filtre.
+  /// Null if the JSON is not an object or contains no filter.
   static ChatFilters? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
 
@@ -77,7 +77,7 @@ class ChatFilters {
       comarca == null &&
       !datePassed;
 
-  /// Etiquetes curtes per mostrar sota la resposta, p. ex.
+  /// Short labels to show under the answer, e.g.
   /// `[Avui, Tarda, Infantil, Gratuït, Girona]`.
   List<String> labels(DateTime now, {AppLocalizations? strings}) {
     strings ??= defaultAppLocalizations;

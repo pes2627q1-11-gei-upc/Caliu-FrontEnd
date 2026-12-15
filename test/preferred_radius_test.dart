@@ -251,13 +251,13 @@ void main() {
         await pumpEventQueue();
 
         await radius.apply(3);
-        // Iniciar sessió o obrir l'app torna a carregar les preferències.
+        // Signing in or opening the app reloads the preferences.
         await preferred.load();
         await pumpEventQueue();
         expect(preferred.km, 20);
         expect(radius.radiusKm, 3);
 
-        // Desar un radi nou a Preferències sí que s'aplica.
+        // Saving a new radius in Preferences is applied.
         preferred.set(30);
         await pumpEventQueue();
         expect(radius.radiusKm, 30);
@@ -302,7 +302,7 @@ void main() {
         }
         return _prefs(categories: ['Música'], km: savedKm);
       });
-      // Es fa push perquè en desar la pantalla fa pop.
+      // Pushed because saving the screen pops it.
       await tester.pumpWidget(
         LocalizedTestApp(
           home: Builder(

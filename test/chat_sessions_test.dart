@@ -21,8 +21,8 @@ import 'package:http/testing.dart';
 
 import 'chat_test_helpers.dart';
 
-/// Tests de "Nova conversa" (tasca #162, H.U #47) i de l'historial de
-/// converses (tasca #164, H.U #48).
+/// Tests of "Nova conversa" (task #162, H.U #47) and the conversation
+/// history (task #164, H.U #48).
 
 typedef _Handler = Future<http.Response> Function(http.Request);
 
@@ -72,22 +72,23 @@ Map<String, Object> _messagesJson(String prefix) => {
 http.Response _reply(String reply, {String session = 's-nova'}) =>
     _json({'sessionId': session, 'type': 'text', 'reply': reply});
 
-/// Resposta alternativa d'una conversa nova: el backend no la desa i no
-/// retorna cap sessió (issue #362).
+/// Alternative answer of a new conversation: the backend does not save it and
+/// does not return any session (issue #362).
 http.Response _fallback() =>
     _json({'type': 'fallback', 'reply': 'Ara no puc respondre.'});
 
-/// Backend fals: respon segons el mètode i la ruta, i desa les peticions.
+/// Fake backend: responds according to the method and the path, and stores the
+/// requests.
 class _Backend {
   _Backend({this.sessions = const {'items': []}, this.onCreate});
 
   Object sessions;
 
-  /// Codi de `GET /chat/sessions` (p. ex. 401 per a una sessió caducada).
+  /// Code of `GET /chat/sessions` (e.g. 401 for an expired session).
   int sessionsStatus = 200;
   _Handler? onCreate;
 
-  /// Resposta de `POST /chat/messages`; per defecte, una resposta normal.
+  /// Response of `POST /chat/messages`; by default, a normal answer.
   _Handler? onMessage;
   final requests = <http.Request>[];
 
@@ -264,7 +265,7 @@ void main() {
       expect(chat.messages.map((m) => m.text), ['Pregunta s2', 'Resposta s2']);
       expect(chat.loadingConversation, isFalse);
 
-      // Els missatges nous continuen la mateixa sessió.
+      // New messages continue the same session.
       await chat.send('I demà?');
       expect(backend.sentMessages.single['sessionId'], 's2');
     });
@@ -468,7 +469,7 @@ void main() {
       addTearDown(chat.dispose);
 
       await chat.send('Hola');
-      await chat.startNewConversation(); // sessió nova 's-nova', buida
+      await chat.startNewConversation(); // new session 's-nova', empty
       backend.onMessage = (_) async => _fallback();
       await chat.send('Pregunta');
 
@@ -639,7 +640,7 @@ void main() {
       expect(find.text('Historial de converses'), findsOneWidget);
       expect(find.text('plans per avui a Girona?'), findsOneWidget);
       expect(find.text('concerts gratuïts'), findsOneWidget);
-      // Les sessions buides no surten a l'historial.
+      // Empty sessions do not appear in the history.
       expect(find.byKey(const ValueKey('chat-history-s-buida')), findsNothing);
       expect(find.textContaining('Conversa actual'), findsOneWidget);
 
@@ -698,7 +699,7 @@ void main() {
       expect(chat.messages, isEmpty);
       expect(backend.sentMessages, hasLength(1));
 
-      // Ja s'ha creat: ara sí que es poden enviar.
+      // It has been created: now they can be sent.
       await tester.tap(find.text(ChatScreen.suggestions.first));
       await settle(tester);
       expect(backend.sentMessages.last['sessionId'], 's-neta');
@@ -745,7 +746,7 @@ void main() {
       expect(chat.messages, hasLength(2));
       expect(session.token, isNull);
 
-      // En tornar a entrar, l'avís desapareix.
+      // When signing in again, the notice disappears.
       session.token = 'nou';
       await chat.checkSession();
       expect(displayedMessage(chat.error), isNull);
@@ -898,15 +899,16 @@ void main() {
   });
 }
 
-/// Pumps curts fins que no queda cap petició en curs (la barra de càrrega és
-/// una animació infinita i pumpAndSettle no acabaria mentre es veu).
+/// Short pumps until no request is in progress (the loading bar is
+/// an endless animation and pumpAndSettle would not finish while it is
+/// visible).
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
 
-/// Emmagatzematge segur que falla en llegir el token.
+/// Secure storage that fails when reading the token.
 class _BrokenSession implements AuthSessionStore {
   @override
   Future<String?> readToken() async => throw StateError('keystore');

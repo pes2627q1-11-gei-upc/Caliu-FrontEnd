@@ -74,7 +74,7 @@ void main() {
     expect(avatar.avatarUrl, 'https://img.test/anna.png');
     expect(avatar.username, 'anna');
     expect(find.byKey(const ValueKey('event-chat-avatar-m2')), findsOneWidget);
-    // Els missatges propis van sense foto ni nom.
+    // Own messages go without photo or name.
     expect(find.byKey(const ValueKey('event-chat-avatar-m3')), findsNothing);
     expect(find.byKey(const ValueKey('event-chat-author-m3')), findsNothing);
   });
@@ -84,7 +84,7 @@ void main() {
   ) async {
     await _pump(tester, MockEventChatApi(seed: {'e1': chatHistory(3)}));
 
-    // Nom al primer, foto a l'últim.
+    // Name on the first, photo on the last.
     expect(find.byKey(const ValueKey('event-chat-author-m0')), findsOneWidget);
     expect(find.byKey(const ValueKey('event-chat-author-m1')), findsNothing);
     expect(find.byKey(const ValueKey('event-chat-avatar-m0')), findsNothing);

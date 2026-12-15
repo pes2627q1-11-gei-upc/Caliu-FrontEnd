@@ -1,20 +1,20 @@
 import 'auth_session.dart';
 import 'favorites_http_api.dart';
 
-/// Alertes dels esdeveniments guardats: es poden silenciar d'un en un
-/// (H.U #52). Per defecte, tots els preferits tenen les alertes actives.
+/// Alerts of saved events: they can be muted one by one
+/// (H.U #52). By default, all favorites have alerts enabled.
 ///
-/// Endpoints del backend (OpenAPI): cada item de `GET /users/me/favorites`
-/// inclou `notificacionsActives`, i es canvia amb
-/// `PATCH /users/me/favorites/{eventId}`. Vegeu [HttpFavoriteAlertsApi].
+/// Backend endpoints (OpenAPI): each item of `GET /users/me/favorites`
+/// includes `notificacionsActives`, and it is changed with
+/// `PATCH /users/me/favorites/{eventId}`. See [HttpFavoriteAlertsApi].
 abstract interface class FavoriteAlertsApi {
-  /// Ids dels preferits que tenen les alertes silenciades.
+  /// Ids of the favorites with muted alerts.
   Future<Set<String>> fetchMuted();
 
-  /// Activa o silencia les alertes d'un sol preferit.
+  /// Enables or mutes the alerts of a single favorite.
   Future<void> setAlertsEnabled(String eventId, {required bool enabled});
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #207).
+/// Instance used by the app: the real backend (task #207).
 FavoriteAlertsApi createFavoriteAlertsApi({AuthSessionStore? session}) =>
     HttpFavoriteAlertsApi(FavoritesHttpClient(session: session));

@@ -7,16 +7,16 @@ import 'data/password_reset_api.dart';
 import 'new_password_screen.dart';
 import 'theme/caliu_colors.dart';
 
-/// "He oblidat la contrasenya" (tasca #174, H.U #57): demana el correu i
-/// envia les instruccions. Retorna `true` si l'usuari ha acabat canviant la
-/// contrasenya, perquè el login ho pugui dir.
+/// "He oblidat la contrasenya" (task #174, H.U #57): asks for the email and
+/// sends the instructions. Returns `true` if the user ended up changing the
+/// password, so the login can say so.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key, this.initialEmail, this.api});
 
-  /// Correu que ja havia escrit al login.
+  /// Email already typed in the login.
   final String? initialEmail;
 
-  /// Per defecte, [createPasswordResetApi].
+  /// By default, [createPasswordResetApi].
   final PasswordResetApi? api;
 
   @override
@@ -184,7 +184,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        // No revela si el compte existeix (H.U #57).
+        // It does not reveal whether the account exists (H.U #57).
         Text(
           AppLocalizations.of(context)
               .passwordResetEmailSent(_emailController.text.trim()),
@@ -210,7 +210,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 }
 
-/// Caixa d'error compartida per les pantalles de recuperació.
+/// Error box shared by the recovery screens.
 class ResetErrorBox extends StatelessWidget {
   const ResetErrorBox({super.key, required this.message});
 

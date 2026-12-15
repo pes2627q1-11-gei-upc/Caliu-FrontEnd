@@ -5,16 +5,16 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Codi del missatge quan es prova de crear el compte sense acceptar els
-/// termes. Es tradueix amb [localizeMessage].
+/// Message code when trying to create the account without accepting the
+/// terms. It is translated with [localizeMessage].
 const termsRequiredMessage = 'i18n.registerTermsRequired';
 
-/// Casella obligatòria d'acceptació dels termes d'ús i la política de
-/// privacitat al registre (H.U #29, tasca #297).
+/// Required checkbox to accept the terms of use and the privacy
+/// policy at sign-up (H.U #29, task #297).
 ///
-/// És un camp del [Form]: si no està marcada, `validate()` falla i es
-/// mostra [termsRequiredMessage], de manera que no es pot crear el compte
-/// sense acceptar-los.
+/// It is a [Form] field: if it is not checked, `validate()` fails and
+/// [termsRequiredMessage] is shown, so the account cannot be created
+/// without accepting them.
 class TermsAcceptanceField extends FormField<bool> {
   TermsAcceptanceField({
     super.key,
@@ -58,8 +58,8 @@ class _TermsAcceptanceView extends StatefulWidget {
   final bool enabled;
   final ValueChanged<bool?> onChanged;
 
-  /// Obre el text dels termes (tasca #298). Si és null, es mostren sense
-  /// enllaç.
+  /// Opens the terms text (task #298). If null, they are shown without a
+  /// link.
   final VoidCallback? onOpenTerms;
 
   @override
@@ -67,7 +67,7 @@ class _TermsAcceptanceView extends StatefulWidget {
 }
 
 class _TermsAcceptanceViewState extends State<_TermsAcceptanceView> {
-  // Un per enllaç; s'alliberen a dispose() (no es creen a cada build).
+  // One per link; released in dispose() (not created on every build).
   final _termsLink = TapGestureRecognizer();
   final _privacyLink = TapGestureRecognizer();
 

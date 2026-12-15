@@ -61,7 +61,7 @@ void main() {
           expect(faq.question.trim(), isNotEmpty, reason: faq.id);
           expect(faq.answer.trim(), isNotEmpty, reason: faq.id);
         }
-        // Cada categoria té almenys dues preguntes.
+        // Each category has at least two questions.
         for (final category in FaqCategory.values) {
           expect(
             faqs.where((faq) => faq.category == category).length,
@@ -224,7 +224,7 @@ void main() {
       expect(find.text(strings.helpFaqFindAnswer), findsNothing);
       expect(find.text(strings.helpFaqDataAnswer), findsOneWidget);
 
-      // Tornar a tocar-la la tanca.
+      // Tapping it again closes it.
       await tester.tap(find.text(strings.helpFaqDataQuestion));
       await tester.pumpAndSettle();
       expect(_expanded(), findsNothing);

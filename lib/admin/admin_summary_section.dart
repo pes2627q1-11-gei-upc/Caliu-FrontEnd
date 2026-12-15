@@ -7,13 +7,13 @@ import '../theme/caliu_colors.dart';
 import '../widgets/centered_message.dart';
 import 'admin_scope.dart';
 
-/// Resum del sistema al panell (tasca #339, H.U #237): nombre d'usuaris,
-/// esdeveniments al catàleg i data i resultat de l'última sincronització de
-/// l'Agenda Cultural.
+/// System summary in the panel (task #339, H.U #237): number of users,
+/// events in the catalog and date and result of the last sync of
+/// the Agenda Cultural.
 class AdminSummarySection extends StatefulWidget {
   const AdminSummarySection({super.key, this.api});
 
-  /// Per defecte, [createAdminApi].
+  /// By default, [createAdminApi].
   final AdminApi? api;
 
   @override

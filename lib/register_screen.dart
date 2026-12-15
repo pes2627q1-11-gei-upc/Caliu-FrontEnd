@@ -25,19 +25,20 @@ class RegisterScreen extends StatefulWidget {
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
 
-  /// Obre el text dels termes i la política de privacitat (tasca #298).
-  /// Per defecte, obre la pàgina que retorna `GET /auth/terms`.
+  /// Opens the text of the terms and privacy policy (task #298).
+  /// By default, it opens the page returned by `GET /auth/terms`.
   final VoidCallback? onOpenTerms;
 
-  /// Obre una URL fora de l'app. Per defecte, [launchUrl]; els tests en
-  /// passen una de pròpia.
+  /// Opens a URL outside the app. By default, [launchUrl]; tests
+  /// pass their own.
   final Future<bool> Function(Uri url)? openUrl;
 
-  /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
+  /// Account data to load on sign-in. By default, [UserDataSync.shared].
   final UserDataSync? userData;
 
-  /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
-  /// selector real si l'app té el client de Google; si no, no hi ha botó.
+  /// For the «Continua amb Google» tests (task #315). By default, the
+  /// real picker if the app has the Google client; otherwise, there is no
+  /// button.
   final GoogleIdentity? googleIdentity;
 
   @override
@@ -102,13 +103,14 @@ class _RegisterScreenState extends State<RegisterScreen>
         acceptedTermsVersion: acceptedTermsVersion,
       );
       await _authSession.saveToken(result.token);
-      // Preferits i preferències del compte que acaba d'entrar (#291).
+      // Favorites and preferences of the account that has just signed in
+      // (#291).
       (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (mounted) Navigator.of(context).pop(true);
     } on AuthApiException catch (error) {
       if (!mounted) return;
       if (error.code == termsVersionMismatchCode) {
-        // Hi ha una versió nova: es carrega i s'ha de tornar a acceptar.
+        // There is a new version: it is loaded and must be accepted again.
         rejectTerms();
         loadTerms();
       }
@@ -252,7 +254,7 @@ class _RegisterScreenState extends State<RegisterScreen>
             ),
           ),
           const SizedBox(height: 12),
-          // Només es poden acceptar uns termes carregats: es desa quina versió.
+          // Only loaded terms can be accepted: which version is saved.
           termsSection(
             enabled: !_isSubmitting,
             onOpenTerms: widget.onOpenTerms,
@@ -280,7 +282,7 @@ class _RegisterScreenState extends State<RegisterScreen>
                   )
                 : Text(AppLocalizations.of(context).registerTitle),
           ),
-          // Tasca #315: el primer accés amb Google crea el compte (#316).
+          // Task #315: the first access with Google creates the account (#316).
           GoogleSignInSection(
             identity: widget.googleIdentity,
             enabled: !_isSubmitting,

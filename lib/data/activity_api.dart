@@ -16,7 +16,7 @@ class ActivityApiException implements Exception {
   String toString() => message;
 }
 
-/// Una assistència de l'historial d'activitat de l'usuari (H.U #36).
+/// An attendance of the user's activity history (H.U #36).
 class ActivityEntry {
   const ActivityEntry({
     required this.id,
@@ -27,32 +27,32 @@ class ActivityEntry {
   final String id;
   final Event event;
 
-  /// Quan hi va assistir.
+  /// When they attended.
   final DateTime at;
 }
 
-/// Historial d'assistència de l'usuari autenticat (H.U #36).
+/// Attendance history of the authenticated user (H.U #36).
 ///
-/// **Les assistències encara no poden ser reals.** Saber si l'usuari ha anat
-/// a un acte depèn de la validació d'assistència per GPS (`HaAssistit`), que
-/// encara no existeix. Fins llavors, l'app només mostra dades simulades
+/// **Attendances cannot be real yet.** Knowing whether the user has gone
+/// to an event depends on GPS attendance validation (`HaAssistit`), which
+/// does not exist yet. Until then, the app only shows mocked data
 /// ([MockActivityApi]).
 ///
-/// Endpoint del backend (OpenAPI), vegeu [HttpActivityApi]:
+/// Backend endpoint (OpenAPI), see [HttpActivityApi]:
 /// - `GET /users/me/activity` →
 ///   `{ "items": [{ "id", "event": Event, "attendedAt" }] }`,
-///   el més recent primer. Només ha d'incloure assistències validades per
+///   most recent first. It must only include attendances validated by
 ///   GPS (`HaAssistit`).
 abstract interface class ActivityApi {
-  /// Assistències de l'usuari, la més recent primer.
+  /// The user's attendances, most recent first.
   Future<List<ActivityEntry>> fetchActivity();
 }
 
-/// Instància que fa servir l'app: el backend real (tasca #229).
+/// Instance used by the app: the real backend (task #229).
 ActivityApi createActivityApi({AuthSessionStore? session}) =>
     HttpActivityApi(AttendanceHttpClient(session: session));
 
-/// Implementació amb dades simulades, per als tests.
+/// Implementation with mocked data, for tests.
 class MockActivityApi implements ActivityApi {
   MockActivityApi({
     this.session,
@@ -60,10 +60,10 @@ class MockActivityApi implements ActivityApi {
     this.latency = const Duration(milliseconds: 300),
   }) : _entries = List.of(seed ?? sampleActivity());
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
   final List<ActivityEntry> _entries;
@@ -86,8 +86,8 @@ class MockActivityApi implements ActivityApi {
   }
 }
 
-/// Assistències simulades relatives a [now] (per defecte, ara): unes de
-/// recents i unes d'antigues, perquè surtin les dues seccions.
+/// Mocked attendances relative to [now] (by default, now): some
+/// recent and some old ones, so both sections appear.
 List<ActivityEntry> sampleActivity({DateTime? now}) {
   final today = now ?? DateTime.now();
   ActivityEntry attended(

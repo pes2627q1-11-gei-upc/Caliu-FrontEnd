@@ -11,18 +11,18 @@ abstract final class CaliuColors {
   static const chip = Color(0xFF5C2E2E);
   static const textMuted = Color(0xFF6B5E55);
 
-  /// Fons de la pantalla «Filtrar» (crema menys groguenc).
+  /// Background of the «Filtrar» screen (less yellowish cream).
   static const filterBackground = Color(0xFFF5F0E5);
 
-  /// Vora / divisors dels camps de «Filtrar».
+  /// Border / dividers of the «Filtrar» fields.
   static const filterBorder = Color(0xFFE0D5C0);
 
-  /// Fons clar de chips / camps dins «Filtrar».
+  /// Light background of chips / fields in «Filtrar».
   static const filterField = Color(0xFFF5EDD6);
 
-  /// Marró accent per a icones i textos secundaris de «Filtrar».
+  /// Accent brown for icons and secondary texts of «Filtrar».
   static const filterAccent = Color(0xFF806B43);
 
-  /// Granat fort usat a títols / èmfasi de «Filtrar».
+  /// Strong maroon used for titles / emphasis in «Filtrar».
   static const maroonAccent = Color(0xFF700B10);
 }

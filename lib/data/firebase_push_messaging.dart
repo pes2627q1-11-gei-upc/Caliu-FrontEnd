@@ -4,27 +4,28 @@ import 'package:flutter/foundation.dart';
 
 import 'push_notifications.dart';
 
-/// [PushMessaging] amb Firebase Cloud Messaging (#272).
+/// [PushMessaging] with Firebase Cloud Messaging (#272).
 ///
-/// Firebase s'inicialitza amb la configuració nativa del projecte
-/// (`android/app/google-services.json` i `ios/Runner/GoogleService-Info.plist`).
-/// Si no hi és, [initialize] llança i [PushNotificationService] desactiva les
-/// notificacions sense afectar la resta de l'app.
+/// Firebase is initialized with the project's native configuration
+/// (`android/app/google-services.json` and
+/// `ios/Runner/GoogleService-Info.plist`). If it is missing, [initialize] throws
+/// and [PushNotificationService] disables notifications without affecting the
+/// rest of the app.
 ///
-/// Fa servir el token de registre FCM clàssic (`getToken`, `onTokenRefresh`,
-/// `deleteToken`), obsolet a firebase_messaging 17: l'API nova (`register`,
-/// `onRegistered`) dona un Firebase Installation ID per a l'enviament directe,
-/// i el backend (#270, #271) envia amb `sendEachForMulticast`, que espera
-/// tokens de registre. Canviar-ho demanaria canviar també el backend.
+/// It uses the classic FCM registration token (`getToken`, `onTokenRefresh`,
+/// `deleteToken`), deprecated in firebase_messaging 17: the new API (`register`,
+/// `onRegistered`) gives a Firebase Installation ID for direct sending,
+/// and the backend (#270, #271) sends with `sendEachForMulticast`, which expects
+/// registration tokens. Changing it would also require changing the backend.
 class FirebasePushMessaging implements PushMessaging {
-  // Només després d'[initialize]: sense una app de Firebase, llança.
+  // Only after [initialize]: without a Firebase app, it throws.
   FirebaseMessaging get _messaging => FirebaseMessaging.instance;
 
   @override
   Future<void> initialize() async {
     if (Firebase.apps.isEmpty) await Firebase.initializeApp();
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      // A iOS, sense això les notificacions no es mostren amb l'app oberta.
+      // On iOS, without this notifications are not shown with the app open.
       await _messaging.setForegroundNotificationPresentationOptions(
         alert: true,
         badge: true,

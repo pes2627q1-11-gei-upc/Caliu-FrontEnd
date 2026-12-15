@@ -46,7 +46,7 @@ http.Response _created(List<String> ids) => http.Response(
   201,
 );
 
-/// Desa les peticions i els textos compartits de cada prova.
+/// Stores the requests and the shared texts of each test.
 class _Harness {
   _Harness({
     List<Event> seed = const [_fira, _concert, _teatre],
@@ -136,7 +136,7 @@ void main() {
       expect(find.text(_ca.favoritesSelectedCount(1)), findsOneWidget);
       expect(_enabled(tester), isTrue);
 
-      // Tocar-la de nou la desmarca i no obre el detall.
+      // Tapping it again unmarks it and does not open the detail.
       await tester.tap(find.text('Concert al Parc'));
       await tester.pumpAndSettle();
       expect(find.text(_ca.favoritesSelectedCount(0)), findsOneWidget);
@@ -175,7 +175,7 @@ void main() {
       expect(h.shared, [
         _ca.shareLinkText(2, 'https://caliu.example/s/Ab3_d-Ef9Z'),
       ]);
-      // Després de compartir es tanca la selecció.
+      // After sharing, the selection is closed.
       expect(find.byType(Checkbox), findsNothing);
       expect(find.byKey(const Key('favorites-select')), findsOneWidget);
     });

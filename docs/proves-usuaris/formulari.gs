@@ -1,15 +1,15 @@
 /**
- * Crea el formulari de Google de les proves amb usuaris reals (tasca #318).
+ * Creates the Google form for the tests with real users (task #318).
  *
- * Ús: a https://script.google.com, projecte nou, enganxar aquest fitxer i
- * executar `crearFormulari`. El formulari es crea al Drive de qui l'executa
- * i no recull correus (respostes anònimes). Les preguntes són les de
+ * Usage: at https://script.google.com, new project, paste this file and
+ * run `crearFormulari`. The form is created in the Drive of whoever runs it
+ * and does not collect emails (anonymous answers). The questions are those of
  * docs/proves-usuaris/guio-sessio.md.
  *
- * Serveix tant per a les sessions guiades com per a la prova a distància
- * (tasca #319): la secció «Prova l'app» porta l'enllaç a la versió web i les
- * tasques perquè la persona les faci sola i apunti si les ha aconseguit i quant
- * ha trigat.
+ * It serves both the guided sessions and the remote test
+ * (task #319): the «Prova l'app» section has the link to the web version and the
+ * tasks so the person does them alone and notes whether they managed and how long
+ * it took.
  */
 const APP_URL = 'https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/';
 

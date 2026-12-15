@@ -13,8 +13,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-// HU #239 (tasques #349 i #350): secció «Com arribar-hi» amb dades de WayGo.
-// El backend se simula amb MockClient; mai es crida WayGo de veritat.
+// HU #239 (tasks #349 and #350): «Com arribar-hi» section with WayGo data.
+// The backend is mocked with MockClient; WayGo is never really called.
 
 const _launcher = MethodChannel('plugins.flutter.io/url_launcher');
 const _json = {'content-type': 'application/json; charset=utf-8'};
@@ -88,7 +88,8 @@ const _unavailable = {
   'points': <Object>[],
 };
 
-/// Backend simulat: la fitxa respon sempre; /mobility, segons [mobility].
+/// Mocked backend: the detail always responds; /mobility, according to
+/// [mobility].
 MockClient _backend(
   FutureOr<http.Response> Function(http.Request request) mobility, {
   List<Uri>? requests,
@@ -262,7 +263,7 @@ void main() {
     testWidgets('Veure mobilitat obre el mini-mapa i la llista de punts', (
       tester,
     ) async {
-      // Pantalla alta: tota la fitxa hi cap sense quedar sota la barra inferior.
+      // Tall screen: the whole detail fits without being under the bottom bar.
       tester.view.physicalSize = const Size(800, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -274,7 +275,7 @@ void main() {
       expect(find.text('Mobilitat sostenible'), findsOneWidget);
       final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
       expect(map.initialCameraPosition.target, const LatLng(41.387, 2.1701));
-      // L'esdeveniment i els dos punts.
+      // The event and the two points.
       expect(map.markers, hasLength(3));
 
       final titles = tester
@@ -386,7 +387,7 @@ void main() {
           find.byKey(const ValueKey('event-mobility-section')),
           findsNothing,
         );
-        // La fitxa es mostra igual.
+        // The detail is shown the same.
         expect(find.text('Concert'), findsOneWidget);
         expect(find.text('Veure ruta'), findsOneWidget);
         expect(find.text('Veure al mapa'), findsOneWidget);
@@ -454,7 +455,7 @@ void main() {
       );
 
       final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
-      // L'esdeveniment i els dos punts, cap trepitjat.
+      // The event and the two points, none overlapped.
       expect(map.markers, hasLength(3));
     });
 
@@ -523,7 +524,7 @@ void main() {
       expect(find.text('Veure mobilitat'), findsOneWidget);
 
       await tester.pumpWidget(section('evt-2'));
-      // Mentre carrega el nou esdeveniment, no es mostren les dades de l'anterior.
+      // While the new event loads, the data of the previous one is not shown.
       expect(find.text('Veure mobilitat'), findsNothing);
       await tester.pumpAndSettle();
 

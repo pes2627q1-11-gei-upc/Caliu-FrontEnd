@@ -21,7 +21,7 @@ import 'package:http/testing.dart';
 
 import 'chat_test_helpers.dart';
 
-/// Divendres 20 de novembre de 2026 al matí.
+/// Friday 20 November 2026 in the morning.
 final _now = DateTime(2026, 11, 20, 10);
 
 const _planJson = {
@@ -313,7 +313,7 @@ void main() {
     expect(answer.role, ChatRole.assistant);
     expect(answer.filters?.audience, 'familiar');
     expect(answer.plan?.steps, hasLength(2));
-    // En reintentar, la còpia conserva filtres i pla.
+    // On retry, the copy keeps filters and plan.
     expect(answer.copyWith().plan, same(answer.plan));
     expect(answer.copyWith().filters, same(answer.filters));
   });
@@ -397,7 +397,7 @@ void main() {
         onOpenRoute: (uri) async => route = uri,
       );
 
-      // De la resposta només queda la introducció.
+      // Only the introduction of the answer remains.
       expect(find.text('Aquí tens un itinerari de 2 passos:'), findsOneWidget);
       expect(find.textContaining('1. Visita'), findsNothing);
 

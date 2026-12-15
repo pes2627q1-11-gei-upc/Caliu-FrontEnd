@@ -51,7 +51,8 @@ void main() {
       final client = MockClient((request) async {
         requests++;
         expect(jsonDecode(request.body), {field: value, 'password': _password});
-        // Evita carregar dades del compte: el flux d'èxit ja es cobreix a widget_test.
+        // Avoids loading account data: the success flow is already covered in
+        // widget_test.
         return http.Response('{}', 401);
       });
       addTearDown(client.close);

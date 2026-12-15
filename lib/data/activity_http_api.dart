@@ -9,9 +9,9 @@ import 'auth_session.dart';
 import 'event.dart';
 import 'events_api.dart';
 
-/// Lectura de les assistències del compte (tasca #229). Comú a l'activitat
-/// (H.U #36) i a l'historial (H.U #51), que són dues llistes de només lectura
-/// amb la mateixa autenticació.
+/// Reading the account's attendances (task #229). Common to the activity
+/// (H.U #36) and the history (H.U #51), which are two read-only lists
+/// with the same authentication.
 class AttendanceHttpClient {
   AttendanceHttpClient({
     http.Client? client,
@@ -27,8 +27,8 @@ class AttendanceHttpClient {
 
   static const _timeout = Duration(seconds: 15);
 
-  /// `GET path` amb el token. Retorna la llista `items` o llança l'error que
-  /// construeix [error] (cada API té la seva excepció).
+  /// `GET path` with the token. Returns the `items` list or throws the error
+  /// built by [error] (each API has its own exception).
   Future<List<Map<String, dynamic>>> fetchItems(
     String path, {
     required Exception Function(String message, int? statusCode) error,
@@ -41,7 +41,7 @@ class AttendanceHttpClient {
     } on Exception {
       throw error(unauthorizedMessage, 401);
     }
-    // Sense sessió no cal ni fer la petició.
+    // Without a session there is no need to even make the request.
     if (token == null || token.isEmpty) throw error(unauthorizedMessage, 401);
 
     final http.Response response;
@@ -69,13 +69,13 @@ class AttendanceHttpClient {
         return items.whereType<Map<String, dynamic>>().toList();
       }
     } on FormatException {
-      // Cau a l'error de sota.
+      // Falls through to the error below.
     }
     throw error('i18n.activityResponseError', null);
   }
 }
 
-/// Activitat (assistències recents) contra el backend real: `GET
+/// Activity (recent attendances) against the real backend: `GET
 /// /users/me/activity` → `{ items: [{ id, event, attendedAt }] }`.
 class HttpActivityApi implements ActivityApi {
   HttpActivityApi(this._client);
@@ -96,7 +96,7 @@ class HttpActivityApi implements ActivityApi {
       final id = item['id'];
       final event = item['event'];
       final at = DateTime.tryParse(item['attendedAt']?.toString() ?? '');
-      // Les entrades incompletes es descarten en lloc de trencar la llista.
+      // Incomplete entries are discarded instead of breaking the list.
       if (id is! String || event is! Map<String, dynamic> || at == null) {
         continue;
       }
@@ -108,8 +108,8 @@ class HttpActivityApi implements ActivityApi {
   }
 }
 
-/// Historial (esdeveniments acabats als quals has anat) contra el backend
-/// real: `GET /users/me/attended` → `{ items: [Event] }`.
+/// History (ended events you went to) against the real
+/// backend: `GET /users/me/attended` → `{ items: [Event] }`.
 class HttpAttendedApi implements AttendedApi {
   HttpAttendedApi(this._client);
 

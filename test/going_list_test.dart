@@ -49,7 +49,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// API que deixa `setGoing` oberta fins que el test la completa.
+/// API that keeps `setGoing` open until the test completes it.
 class _ManualGoingApi implements GoingApi {
   _ManualGoingApi(this.going);
 
@@ -64,13 +64,13 @@ class _ManualGoingApi implements GoingApi {
       (pending = Completer<void>()).future;
 }
 
-/// Compta quantes vegades es demanen els plans.
+/// Counts how many times the plans are requested.
 class _CountingGoingApi extends _ManualGoingApi {
   _CountingGoingApi(super.going);
 
   int fetches = 0;
 
-  /// Mentre no es completa, la càrrega queda en curs.
+  /// While it is not completed, the load stays in progress.
   final gate = Completer<void>();
 
   @override
@@ -81,7 +81,7 @@ class _CountingGoingApi extends _ManualGoingApi {
   }
 }
 
-/// Login fals: "Entra" desa un token i torna `true`.
+/// Fake login: "Entra" saves a token and returns `true`.
 class _FakeLogin extends StatelessWidget {
   const _FakeLogin(this.session);
 
@@ -165,7 +165,7 @@ void main() {
         MockGoingApi(
           session: session,
           seed: [_concert],
-          // Els plans són del compte que entra amb el login fals.
+          // The plans belong to the account that signs in with the fake login.
           seedToken: 'nou-token',
           latency: Duration.zero,
         ),
@@ -210,12 +210,12 @@ void main() {
       await _pump(tester, going);
 
       await tester.tap(find.byKey(const ValueKey('going-remove-evt-concert')));
-      // Deixa entrar el SnackBar sense completar la petició.
+      // Lets the SnackBar in without completing the request.
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 750));
       await tester.tap(find.text('Desfer'));
       await tester.pump();
-      // Encara no ha acabat de treure'l: no es torna a marcar.
+      // It has not finished removing it yet: it is not marked again.
       expect(going.isGoing('evt-concert'), isFalse);
 
       final removal = api.pending!;
@@ -275,7 +275,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('going-remove-evt-concert')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 750));
-      // La llista es desmunta però el SnackBar continua a la vista.
+      // The list is unmounted but the SnackBar is still visible.
       setOuter(() => showList = false);
       await tester.pump();
       expect(find.text('Una altra pestanya'), findsOneWidget);
@@ -292,7 +292,7 @@ void main() {
     ) async {
       final api = _CountingGoingApi([_concert]);
       final going = GoingController(api);
-      // Càrrega llançada pel login (UserDataSync) just abans de muntar-la.
+      // Load launched by the login (UserDataSync) right before mounting it.
       final loading = going.load();
       await tester.pumpWidget(
         LocalizedTestApp(
@@ -318,7 +318,7 @@ void main() {
 
       final toggle = going.toggle(_concert);
       expect(going.isGoing('evt-concert'), isTrue);
-      // La resposta encara no inclou el pla que s'acaba de marcar.
+      // The response does not include yet the plan that has just been marked.
       await going.load();
       expect(going.isGoing('evt-concert'), isTrue);
 

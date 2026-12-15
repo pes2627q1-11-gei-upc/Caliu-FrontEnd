@@ -123,7 +123,8 @@ void main() {
     expect(pratQuery.municipality, 'el Prat de Llobregat');
   });
 
-  /// Noms de comarca que escriu `daily_agenda_sync.js` (mapa COMARQUES) a l'API.
+  /// Comarca names that `daily_agenda_sync.js` (COMARQUES map) writes to the
+  /// API.
   const apiComarcaNames = [
     'Alt Camp',
     'Alt Empordà',

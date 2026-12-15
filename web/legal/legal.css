@@ -1,4 +1,4 @@
-/* Estils compartits de les pàgines legals (termes-, terminos-, terms-). */
+/* Styles shared by the legal pages (termes-, terminos-, terms-). */
 :root { color-scheme: light dark; --bg: #fffaf5; --text: #2b2420; --muted: #6b5f57; --accent: #c2410c; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1c1917; --text: #f5f0eb; --muted: #a8a29e; --accent: #fb923c; }

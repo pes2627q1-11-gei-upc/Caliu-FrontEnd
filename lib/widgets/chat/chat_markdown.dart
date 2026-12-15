@@ -4,27 +4,27 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../theme/caliu_colors.dart';
 
-/// Text d'una resposta de l'assistent amb format Markdown (issue #385):
-/// negreta, cursiva, llistes, títols i enllaços.
+/// Text of an assistant answer with Markdown format (issue #385):
+/// bold, italics, lists, headings and links.
 ///
-/// - El text es pot seleccionar i copiar: el [SelectionArea] permet
-///   seleccionar d'un paràgraf a un altre (amb `selectable` del paquet,
-///   cada bloc seria una selecció separada).
-/// - Els salts de línia simples es conserven (`softLineBreak`), com quan es
-///   mostrava el text pla.
-/// - Els enllaços s'obren fora de l'app i només si són `http`/`https`.
-/// - Les imatges no es carreguen: es mostra el text alternatiu, per no
-///   descarregar continguts externs que l'assistent no hauria d'enviar.
+/// - The text can be selected and copied: the [SelectionArea] allows
+///   selecting from one paragraph to another (with the package's `selectable`,
+///   each block would be a separate selection).
+/// - Single line breaks are kept (`softLineBreak`), as when
+///   plain text was shown.
+/// - Links open outside the app and only if they are `http`/`https`.
+/// - Images are not loaded: the alternative text is shown, so as not to
+///   download external content the assistant should not send.
 class ChatMarkdown extends StatelessWidget {
   const ChatMarkdown(this.data, {super.key, this.style, this.onOpenLink});
 
   final String data;
 
-  /// Estil del text normal. Per defecte, el de la bombolla de l'assistent.
+  /// Style of the normal text. By default, that of the assistant bubble.
   final TextStyle? style;
 
-  /// Com obrir un enllaç. Per defecte, [launchUrl] fora de l'app; els tests
-  /// en passen un de fals.
+  /// How to open a link. By default, [launchUrl] outside the app; tests
+  /// pass a fake one.
   final Future<void> Function(Uri uri)? onOpenLink;
 
   static const _defaultStyle = TextStyle(
@@ -33,8 +33,8 @@ class ChatMarkdown extends StatelessWidget {
     height: 1.35,
   );
 
-  /// Només s'obren enllaços web absoluts: res de `javascript:`, `tel:`,
-  /// `file:`, `intent:` ni rutes relatives.
+  /// Only absolute web links are opened: no `javascript:`, `tel:`,
+  /// `file:`, `intent:` or relative paths.
   static Uri? safeLink(String? href) {
     if (href == null) return null;
     final uri = Uri.tryParse(href.trim());

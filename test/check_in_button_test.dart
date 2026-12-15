@@ -72,8 +72,8 @@ Future<void> _pump(
   await tester.tap(find.byKey(_button));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
-  // Un diàleg de login/permisos manté l'operació pendent; l'indicador
-  // continua animat fins que l'usuari decideix.
+  // A login/permissions dialog keeps the operation pending; the indicator
+  // keeps animating until the user decides.
   if (find.byType(AlertDialog).evaluate().isEmpty) {
     await tester.pumpAndSettle();
   }
@@ -233,7 +233,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Assistència confirmada!'), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      // Fet el check-in, el botó passa a «Check-in fet» (#434).
+      // Once checked in, the button becomes «Check-in fet» (#434).
       expect(
         tester.widget<FilledButton>(find.byKey(_button)).onPressed,
         isNotNull,

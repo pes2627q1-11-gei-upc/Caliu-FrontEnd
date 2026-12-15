@@ -6,7 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Claus normalitzades; la clau buida és l'estil per defecte.
+/// Normalized keys; the empty key is the default style.
 const eventMarkerStyles = <String, ({IconData icon, Color color})>{
   'musica': (icon: Icons.music_note, color: CaliuColors.red),
   'teatre': (icon: Icons.theater_comedy, color: CaliuColors.maroonAccent),
@@ -21,7 +21,7 @@ const eventMarkerStyles = <String, ({IconData icon, Color color})>{
   '': (icon: Icons.event, color: CaliuColors.maroon),
 };
 
-/// Mateixa categoria encara que canviïn accents, apòstrofs o espais.
+/// Same category even if accents, apostrophes or spaces change.
 String eventMarkerCategory(String? category) {
   final normalized = normalizeEventLabel(category);
   return eventMarkerStyles.containsKey(normalized) ? normalized : '';
@@ -30,7 +30,7 @@ String eventMarkerCategory(String? category) {
 ({IconData icon, Color color}) eventMarkerStyle(String? category) =>
     eventMarkerStyles[eventMarkerCategory(category)]!;
 
-/// Memòria cau compartida entre pantalles, també mentre es genera el bitmap.
+/// Cache shared between screens, also while the bitmap is generated.
 abstract final class EventMarkerIcons {
   static final _cache = <(String, bool, double), Future<BitmapDescriptor>>{};
 

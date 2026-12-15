@@ -5,7 +5,8 @@ import 'package:caliu/l10n/localized_formats.dart';
 import 'event.dart';
 import 'madrid_time.dart';
 
-/// Data i horari de la fitxa i del text compartit, amb el mateix criteri.
+/// Date and schedule of the detail and of the shared text, with the same
+/// criterion.
 String detailWhen(Event event, AppLocalizations strings) {
   final start = event.startDate?.toLocal();
   final schedule = event.schedule?.trim() ?? '';
@@ -18,7 +19,7 @@ String detailWhen(Event event, AppLocalizations strings) {
   );
 }
 
-/// Data de previsualització; la UI passa l’idioma actual, sense BuildContext.
+/// Preview date; the UI passes the current language, without BuildContext.
 String previewWhen(Event event, DateTime now, {AppLocalizations? strings}) {
   strings ??= defaultAppLocalizations;
   final start = event.startDate?.toLocal();
@@ -40,13 +41,14 @@ String previewWhen(Event event, DateTime now, {AppLocalizations? strings}) {
   return strings.eventDateTime(day, localizedTime(start, strings));
 }
 
-/// L'esdeveniment ja ha acabat a [now]. Es fa servir la data de fi (o la
-/// d'inici si no n'hi ha). Si no té hora (00:00), dura tot aquell dia.
-/// Sense cap data, només ha acabat si el backend l'ha arxivat (#285).
+/// The event has already ended at [now]. The end date is used (or the
+/// start date if there is none). If it has no time (00:00), it lasts that whole
+/// day. Without any date, it has only ended if the backend has archived it
+/// (#285).
 ///
-/// Les dates tenen prioritat sobre `archivedAt`: l'arxivat es fa un cop al
-/// dia, i si l'agenda allarga un esdeveniment no es desarxiva fins a
-/// l'execució següent.
+/// Dates take priority over `archivedAt`: archiving happens once a
+/// day, and if the agenda extends an event it is not unarchived until
+/// the next run.
 bool eventHasEnded(Event event, DateTime now) {
   final end = (event.endDate ?? event.startDate)?.toLocal();
   if (end == null) return event.archivedAt != null;
@@ -56,22 +58,22 @@ bool eventHasEnded(Event event, DateTime now) {
   return !endsAt.isAfter(now);
 }
 
-/// Marge després de la fi en què el backend encara accepta el check-in
-/// (`TIME_MARGIN_MS` de `domain/checkIn.js`).
+/// Margin after the end during which the backend still accepts the check-in
+/// (`TIME_MARGIN_MS` of `domain/checkIn.js`).
 const checkInGrace = Duration(minutes: 30);
 
-/// Distància màxima a l'esdeveniment per fer check-in, en metres
-/// (`CHECK_IN_RADIUS_METERS` de `domain/checkIn.js`). Es mostra als avisos
-/// del check-in i a les guies d'ús (#414).
+/// Maximum distance to the event to check in, in meters
+/// (`CHECK_IN_RADIUS_METERS` of `domain/checkIn.js`). Shown in the check-in
+/// notices and in the usage guides (#414).
 const checkInRadiusMeters = 200;
 
-/// Fins quan es pot fer check-in (#397), amb el mateix criteri que el backend
-/// (`checkInWindow` de `domain/checkIn.js`): la fi de l'esdeveniment més
-/// [checkInGrace]. Si la fi és a les 00:00 (data sense hora), dura tot aquell
-/// dia. Si no té fi o no és posterior a l'inici, no se sap quant dura i
-/// s'admet fins al final del dia en què comença. Com al backend, els dies es
-/// compten en hora de Barcelona, sigui quina sigui la zona del mòbil. Null si
-/// no té cap data.
+/// Until when check-in is possible (#397), with the same criterion as the
+/// backend (`checkInWindow` of `domain/checkIn.js`): the end of the event plus
+/// [checkInGrace]. If the end is at 00:00 (date without time), it lasts that
+/// whole day. If it has no end or it is not after the start, its duration is
+/// unknown and it is allowed until the end of the day it starts. As in the
+/// backend, days are counted in Barcelona time, whatever the phone's zone. Null
+/// if it has no date.
 DateTime? checkInClosesAt(Event event) {
   final start = event.startDate ?? event.endDate;
   if (start == null) return null;
@@ -85,9 +87,9 @@ DateTime? checkInClosesAt(Event event) {
   return endsAt.add(checkInGrace);
 }
 
-/// Ordena els esdeveniments posant primer els que encara no han acabat i
-/// després els finalitzats (#288). Dins de cada grup es manté l'ordre
-/// original (als preferits, el darrer guardat primer).
+/// Sorts the events putting first those that have not ended yet and
+/// then the finished ones (#288). Within each group the original
+/// order is kept (in favorites, the last saved first).
 List<Event> upcomingFirst(List<Event> events, DateTime now) => [
   ...events.where((event) => !eventHasEnded(event, now)),
   ...events.where((event) => eventHasEnded(event, now)),

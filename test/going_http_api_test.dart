@@ -198,8 +198,8 @@ void main() {
   group('GoingController: un GET antic no trepitja un canvi confirmat', () {
     const listed = {'id': _id, 'title': 'Concert al Palau'};
 
-    /// Backend simulat: cada GET respon, per ordre, quan es completa la seva
-    /// porta i amb la seva llista. El PUT i el DELETE responen 204 a l'instant.
+    /// Mocked backend: each GET responds, in order, when its gate completes
+    /// and with its list. The PUT and the DELETE respond 204 instantly.
     GoingController controller(
       List<(Completer<void>, List<Map<String, Object>>)> gets,
     ) {
@@ -223,7 +223,8 @@ void main() {
       await going.load();
       expect(going.isGoing(_id), isTrue);
 
-      // El GET surt abans del DELETE, però respon després amb el pla.
+      // The GET goes out before the DELETE, but responds afterwards with the
+      // plan.
       final loading = going.load();
       expect(await going.toggle(_event), isFalse);
       slow.complete();
@@ -237,7 +238,8 @@ void main() {
       final slow = Completer<void>();
       final going = controller([(slow, [])]);
 
-      // El GET surt abans del PUT, però respon després sense el pla.
+      // The GET goes out before the PUT, but responds afterwards without the
+      // plan.
       final loading = going.load();
       expect(await going.toggle(_event), isTrue);
       slow.complete();
@@ -254,7 +256,7 @@ void main() {
       ]);
       expect(await going.toggle(_event), isTrue);
 
-      // Un altre dispositiu l'ha desmarcat: el GET nou ho ha de reflectir.
+      // Another device has unmarked it: the new GET must reflect it.
       await going.load();
 
       expect(going.isGoing(_id), isFalse);

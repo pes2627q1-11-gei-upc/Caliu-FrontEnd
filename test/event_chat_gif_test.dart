@@ -32,11 +32,11 @@ Map<String, dynamic> _result(String id, {String? description}) => {
 Gif _gif(String id) =>
     Gif(id: id, previewUrl: _url(id, 'tiny'), url: _url(id, 'medium'));
 
-/// Cerca simulada: recorda les crides i deixa decidir les respostes.
+/// Mocked search: remembers the calls and lets the test decide the responses.
 class _FakeGifApi implements GifApi {
   final List<String> calls = [];
 
-  /// Error inesperat (no GifApiException) en lloc de resposta.
+  /// Unexpected error (not GifApiException) instead of a response.
   Object? throwOther;
   GifPage trendingPage = GifPage([_gif('t1'), _gif('t2')], next: 'p2');
   GifPage morePage = GifPage([_gif('t3')]);
@@ -59,7 +59,7 @@ class _FakeGifApi implements GifApi {
   }
 }
 
-/// Repositori del xat que recorda els textos enviats.
+/// Chat repository that remembers the sent texts.
 class _RecordingChatApi extends MockEventChatApi {
   _RecordingChatApi() : super(userId: 'me');
 
@@ -193,7 +193,7 @@ void main() {
       expect(requests[1].path, '/v2/search');
       expect(requests[1].queryParameters, containsPair('q', 'hola'));
       expect(requests[1].queryParameters, containsPair('pos', 'n'));
-      // Una cerca buida torna a les tendències.
+      // An empty search goes back to the trending ones.
       expect(requests[2].path, '/v2/featured');
     });
 
@@ -208,11 +208,11 @@ void main() {
       await expectFailure(
         MockClient((_) async => throw http.ClientException('offline')),
       );
-      // Errors que no són de `http` (p. ex. TLS al mòbil).
+      // Errors that are not from `http` (e.g. TLS on the phone).
       await expectFailure(
         MockClient((_) async => throw StateError('handshake')),
       );
-      // JSON vàlid però amb tipus inesperats.
+      // Valid JSON but with unexpected types.
       await expectFailure(
         MockClient((_) async => http.Response('{"results": 1}', 200)),
       );
@@ -273,7 +273,7 @@ void main() {
         find.byKey(const ValueKey('gif-picker-item-extra')),
         findsOneWidget,
       );
-      // El repetit no es duplica i ja no hi ha més pàgines.
+      // The repeated one is not duplicated and there are no more pages.
       expect(find.byKey(const ValueKey('gif-picker-item-t11')), findsOneWidget);
       expect(api.calls.where((c) => c == 'trending:p2'), hasLength(1));
     });
@@ -359,7 +359,7 @@ void main() {
       final gifBubble = find.byType(EventChatGifBubble);
       expect(gifBubble, findsOneWidget);
       expect(tester.widget<EventChatGifBubble>(gifBubble).url, chatApi.sent[0]);
-      // L'URL no es mostra com a text.
+      // The URL is not shown as text.
       expect(find.text(chatApi.sent[0]), findsNothing);
     });
 
@@ -403,7 +403,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('event-chat-gif-m1')), findsOneWidget);
       expect(find.text(_gifUrl), findsNothing);
-      // Als tests la xarxa falla: es veu l'avís de GIF no disponible.
+      // In tests the network fails: the GIF unavailable notice is shown.
       expect(find.text('GIF no disponible'), findsOneWidget);
     });
 

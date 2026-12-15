@@ -172,8 +172,8 @@ void main() {
     }
     expect(_marker(7), findsNothing);
     expect(_day(31), findsOneWidget);
-    // Desembre de 2026 comença dimarts: la primera cel·la queda a la
-    // segona columna quan la setmana comença dilluns (ca).
+    // December 2026 starts on a Tuesday: the first cell is in the
+    // second column when the week starts on Monday (ca).
     expect(
       tester.getCenter(_day(1)).dx,
       greaterThan(tester.getCenter(_day(7)).dx),
@@ -526,8 +526,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.byKey(const Key('open-calendar')));
-        // Si el calendari ignorés la sessió injectada, aquesta sessió de prova
-        // no arribaria a la petició autenticada.
+        // If the calendar ignored the injected session, this test session
+        // would not reach the authenticated request.
         await session.saveToken('sessio-perfil');
         await tester.tap(find.byKey(const Key('open-calendar')));
         await tester.pumpAndSettle();

@@ -12,13 +12,14 @@ import 'admin_scope.dart';
 
 enum _GateState { loading, signedOut, forbidden, error, granted }
 
-/// Accés al panell d'administració (tasca #336, H.U #237).
+/// Access to the admin panel (task #336, H.U #237).
 ///
-/// Comprova la sessió desada i el rol del compte amb `GET /users/me` abans
-/// de mostrar el panell: sense sessió demana iniciar-la i un usuari normal hi
-/// veu un missatge d'accés restringit. El backend també ho exigeix a cada
-/// endpoint (`requireAdmin`); si deixa de reconèixer el compte (401/403), les
-/// seccions ho notifiquen amb [AdminScope.onAccessLost] i es torna a comprovar.
+/// Checks the saved session and the account role with `GET /users/me` before
+/// showing the panel: without a session it asks to sign in and a normal user
+/// sees a restricted access message. The backend also enforces it on every
+/// endpoint (`requireAdmin`); if it stops recognizing the account (401/403),
+/// the sections report it with [AdminScope.onAccessLost] and it is checked
+/// again.
 class AdminGate extends StatefulWidget {
   const AdminGate({
     super.key,
@@ -31,10 +32,10 @@ class AdminGate extends StatefulWidget {
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
-  /// Per als tests; per defecte, [AdminPanelScreen].
+  /// For tests; by default, [AdminPanelScreen].
   final WidgetBuilder? panelBuilder;
 
   @override
@@ -51,7 +52,7 @@ class _AdminGateState extends State<AdminGate> {
   String? _error;
   int _requestId = 0;
 
-  /// Si la comprovació en curs ve d'un 401/403 d'un endpoint d'administració.
+  /// Whether the ongoing check comes from a 401/403 of an admin endpoint.
   bool _afterAccessLost = false;
 
   @override
@@ -60,7 +61,7 @@ class _AdminGateState extends State<AdminGate> {
     _check();
   }
 
-  /// Un endpoint d'administració ha respost 401 o 403.
+  /// An admin endpoint has responded 401 or 403.
   void _onAccessLost() {
     if (_state != _GateState.granted) return;
     _afterAccessLost = true;
@@ -85,9 +86,9 @@ class _AdminGateState extends State<AdminGate> {
       _token = token;
       _admin = profile;
       if (profile.isAdmin && _afterAccessLost) {
-        // `/users/me` diu que és administrador però un endpoint d'admin l'ha
-        // rebutjat: es mostra l'error en lloc de tornar a obrir el panell, que
-        // repetiria la mateixa petició sense fi.
+        // `/users/me` says it is an administrator but an admin endpoint has
+        // rejected it: the error is shown instead of reopening the panel, which
+        // would repeat the same request endlessly.
         _show(_GateState.error);
         return;
       }
@@ -95,7 +96,7 @@ class _AdminGateState extends State<AdminGate> {
     } on AuthApiException catch (error) {
       if (!mounted || requestId != _requestId) return;
       if (error.statusCode == 401) {
-        // La sessió ja no és vàlida (caducada o compte bloquejat).
+        // The session is no longer valid (expired or account blocked).
         await _clearSession();
         if (mounted && requestId == _requestId) _show(_GateState.signedOut);
         return;
@@ -123,7 +124,8 @@ class _AdminGateState extends State<AdminGate> {
     try {
       await _session.clear();
     } on Exception {
-      // Sense el token desat, la propera comprovació ja demanarà la sessió.
+      // Without the saved token, the next check will already ask for the
+      // session.
     }
   }
 
@@ -136,7 +138,8 @@ class _AdminGateState extends State<AdminGate> {
     if (loggedIn == true && mounted) await _check();
   }
 
-  /// Tanca la sessió al backend (si falla, només en local) i torna al login.
+  /// Signs out on the backend (if it fails, only locally) and goes back to
+  /// login.
   Future<void> _signOut() async {
     final token = _token;
     ++_requestId;
@@ -145,7 +148,8 @@ class _AdminGateState extends State<AdminGate> {
       try {
         await _authApi.logout(token);
       } on Exception {
-        // El token es descarta igualment; caducarà sol al backend.
+        // The token is discarded anyway; it will expire on its own in the
+        // backend.
       }
     }
     await _clearSession();
@@ -165,7 +169,7 @@ class _AdminGateState extends State<AdminGate> {
       return AdminScope(
         admin: _admin!,
         onAccessLost: _onAccessLost,
-        // Des de l'app, la sessió es gestiona a la pestanya Perfil.
+        // From the app, the session is managed in the Profile tab.
         onSignOut: canPop ? null : _signOut,
         child: Builder(
           builder: widget.panelBuilder ?? (_) => const AdminPanelScreen(),

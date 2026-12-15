@@ -67,7 +67,7 @@ void main() {
     expect(chat.isTyping, isTrue);
     expect(chat.messages.single.text, 'Hola');
 
-    // Mentre escriu, no es poden enviar més missatges.
+    // While it is typing, no more messages can be sent.
     await chat.send('Un altre');
     expect(chat.messages, hasLength(1));
 

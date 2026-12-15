@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'event_chat_api.dart';
 import 'event_chat_socket.dart';
 
-/// Missatge propi que encara no ha confirmat el servidor (tasca #260).
+/// Own message not yet confirmed by the server (task #260).
 class EventChatPending {
   const EventChatPending({
     required this.localId,
@@ -14,12 +14,12 @@ class EventChatPending {
     this.failed = false,
   });
 
-  /// Identificador local (no és l'id del servidor).
+  /// Local identifier (it is not the server id).
   final String localId;
   final String text;
   final DateTime createdAt;
 
-  /// L'enviament ha fallat: es pot tornar a provar.
+  /// Sending failed: it can be retried.
   final bool failed;
 
   EventChatPending copyWith({required bool failed}) => EventChatPending(
@@ -30,10 +30,10 @@ class EventChatPending {
   );
 }
 
-/// Estat de la sala de xat d'un esdeveniment (H.U #64, tasca #261).
+/// State of an event chat room (H.U #64, task #261).
 ///
-/// Manté els missatges en ordre cronològic (del més antic al més nou),
-/// sense duplicats, i carrega les pàgines anteriors de l'historial.
+/// Keeps the messages in chronological order (from oldest to newest),
+/// without duplicates, and loads earlier history pages.
 class EventChatController extends ChangeNotifier {
   EventChatController({
     required this.eventId,
@@ -45,7 +45,7 @@ class EventChatController extends ChangeNotifier {
   }) : _clock = clock ?? DateTime.now,
        _reconnectDelay = reconnectDelay ?? defaultReconnectDelay;
 
-  /// Espera abans de cada reintent de connexió: 1 s, 2 s, 4 s… fins a 30 s.
+  /// Wait before each connection retry: 1 s, 2 s, 4 s… up to 30 s.
   static Duration defaultReconnectDelay(int attempt) =>
       Duration(seconds: attempt >= 5 ? 30 : 1 << attempt);
 
@@ -53,25 +53,25 @@ class EventChatController extends ChangeNotifier {
   final EventChatApi _api;
   final DateTime Function() _clock;
 
-  /// Temps real (tasca #264). Sense socket (tests, mode demo), només REST.
+  /// Real time (task #264). Without a socket (tests, demo mode), REST only.
   final EventChatSocket? _socket;
   StreamSubscription<EventChatSocketEvent>? _socketEvents;
   bool _realtimeConnected = false;
 
-  /// Reconnexió (tasca #265).
+  /// Reconnection (task #265).
   final Duration Function(int attempt) _reconnectDelay;
   Timer? _reconnectTimer;
   int _reconnectAttempt = 0;
   bool _everConnected = false;
   bool _sessionExpired = false;
 
-  /// Sala de `GET /events/{id}/chat` (participants).
+  /// Room from `GET /events/{id}/chat` (participants).
   EventChatRoom? room;
 
   final Map<String, EventChatMessage> _byId = {};
 
-  /// Esborrats que han arribat pel WebSocket abans que el missatge (p. ex.
-  /// mentre encara es carrega l'historial): s'apliquen quan arriba.
+  /// Deletions that arrived through the WebSocket before the message (e.g.
+  /// while the history is still loading): they are applied when it arrives.
   final Map<String, DateTime> _tombstones = {};
   List<EventChatMessage> _messages = const [];
   String? _currentUserId;
@@ -85,49 +85,49 @@ class EventChatController extends ChangeNotifier {
   final List<EventChatPending> _pending = [];
   int _nextLocalId = 0;
 
-  /// Missatges en ordre cronològic.
+  /// Messages in chronological order.
   List<EventChatMessage> get messages => _messages;
 
   String? get currentUserId => _currentUserId;
 
-  /// Missatges propis en curs d'enviament (o que han fallat), en ordre.
+  /// Own messages being sent (or that failed), in order.
   List<EventChatPending> get pending => List.unmodifiable(_pending);
 
   bool get isLoading => _loading;
 
-  /// Ja s'ha carregat l'historial almenys una vegada.
+  /// The history has been loaded at least once.
   bool get isLoaded => _loaded;
 
   bool get isLoadingOlder => _loadingOlder;
 
-  /// L'última càrrega de missatges anteriors ha fallat: no es reintenta
-  /// sola, cal que l'usuari ho demani.
+  /// The last load of earlier messages failed: it is not retried
+  /// by itself, the user has to ask for it.
   bool get olderFailed => _olderFailed;
 
-  /// Queden missatges anteriors per carregar.
+  /// There are earlier messages left to load.
   bool get hasOlder => _nextCursor != null;
 
-  /// El WebSocket està connectat i autenticat.
+  /// The WebSocket is connected and authenticated.
   bool get isRealtimeConnected => _realtimeConnected;
 
-  /// S'havia connectat i s'ha perdut la connexió: s'està reconnectant.
+  /// It had connected and the connection was lost: it is reconnecting.
   bool get isReconnecting =>
       _socket != null &&
       _everConnected &&
       !_realtimeConnected &&
       !_sessionExpired;
 
-  /// El servidor ha rebutjat la sessió (token caducat o invàlid).
+  /// The server has rejected the session (expired or invalid token).
   bool get sessionExpired => _sessionExpired;
 
-  /// Error de l'última càrrega de l'historial (null si ha anat bé).
+  /// Error of the last history load (null if it went fine).
   EventChatException? get error => _error;
 
-  /// El missatge l'ha escrit l'usuari amb sessió.
+  /// The message was written by the signed-in user.
   bool isMine(EventChatMessage message) =>
       _currentUserId != null && message.sender.id == _currentUserId;
 
-  /// Carrega (o recarrega) els missatges més recents.
+  /// Loads (or reloads) the most recent messages.
   Future<void> load() async {
     if (_loading || _disposed) return;
     _loading = true;
@@ -137,7 +137,7 @@ class EventChatController extends ChangeNotifier {
       _currentUserId ??= await _api.currentUserId();
       final page = await _api.fetchMessages(eventId);
       if (_disposed) return;
-      // En recarregar no es perden les pàgines anteriors ja carregades.
+      // Reloading does not lose the earlier pages already loaded.
       if (!_loaded) _nextCursor = page.nextCursor;
       _loaded = true;
       merge(page.items);
@@ -151,7 +151,7 @@ class EventChatController extends ChangeNotifier {
     }
   }
 
-  /// Carrega la pàgina anterior de l'historial (en pujar al xat).
+  /// Loads the previous history page (when scrolling up in the chat).
   Future<void> loadOlder() async {
     final cursor = _nextCursor;
     if (cursor == null || _loadingOlder || _loading || _disposed) return;
@@ -171,8 +171,8 @@ class EventChatController extends ChangeNotifier {
     }
   }
 
-  /// Afegeix o actualitza missatges (per id) i manté l'ordre cronològic.
-  /// Un missatge esborrat no torna a aparèixer amb text.
+  /// Adds or updates messages (by id) and keeps the chronological order.
+  /// A deleted message does not reappear with text.
   void merge(Iterable<EventChatMessage> incoming) {
     var changed = false;
     for (var message in incoming) {
@@ -196,9 +196,9 @@ class EventChatController extends ChangeNotifier {
     _notify();
   }
 
-  /// Envia un missatge (tasca #260). Es mostra a l'instant com a pendent i,
-  /// quan el servidor el confirma, passa a l'historial. Si falla, queda
-  /// marcat per tornar-lo a provar i es retorna l'error.
+  /// Sends a message (task #260). It is shown instantly as pending and,
+  /// when the server confirms it, it moves to the history. If it fails, it
+  /// stays marked to retry it and the error is returned.
   Future<EventChatException?> send(String text) async {
     final clean = text.trim();
     if (clean.isEmpty || _disposed) return null;
@@ -215,7 +215,7 @@ class EventChatController extends ChangeNotifier {
     return _deliver(pending);
   }
 
-  /// Torna a enviar un missatge que havia fallat.
+  /// Sends again a message that had failed.
   Future<EventChatException?> retry(String localId) async {
     final index = _pending.indexWhere((p) => p.localId == localId);
     if (index < 0 || !_pending[index].failed) return null;
@@ -224,7 +224,7 @@ class EventChatController extends ChangeNotifier {
     return _deliver(pending);
   }
 
-  /// Descarta un missatge que no s'ha pogut enviar.
+  /// Discards a message that could not be sent.
   void discard(String localId) {
     _pending.removeWhere((p) => p.localId == localId && p.failed);
     _notify();
@@ -253,7 +253,7 @@ class EventChatController extends ChangeNotifier {
     return error;
   }
 
-  /// Comença a rebre els missatges nous en temps real (tasca #264).
+  /// Starts receiving new messages in real time (task #264).
   Future<void> startRealtime() async {
     final socket = _socket;
     if (socket == null || _disposed) return;
@@ -270,9 +270,9 @@ class EventChatController extends ChangeNotifier {
         _reconnectAttempt = 0;
         _currentUserId ??= userId;
         _notify();
-        // Tant en la primera connexió com en reconnectar-se, es torna a
-        // demanar l'historial i es fusiona per id: així no es perd cap
-        // missatge enviat mentre no hi havia connexió (#264 i #265).
+        // Both on the first connection and on reconnecting, the history is
+        // requested again and merged by id: this way no
+        // message sent while there was no connection is lost (#264 and #265).
         if (_loaded) load();
       case EventChatSocketMessage(:final message):
         _receive(message);
@@ -304,8 +304,9 @@ class EventChatController extends ChangeNotifier {
     });
   }
 
-  /// L'app torna a primer pla (o l'usuari torna a la sala): si no hi ha
-  /// connexió, es reconnecta ara mateix i recarrega els últims missatges.
+  /// The app comes back to the foreground (or the user returns to the room): if
+  /// there is no connection, it reconnects right away and reloads the latest
+  /// messages.
   Future<void> resume() async {
     final socket = _socket;
     if (_disposed || socket == null || _sessionExpired) return;
@@ -316,11 +317,11 @@ class EventChatController extends ChangeNotifier {
     await socket.connect();
   }
 
-  /// Missatge nou rebut pel WebSocket.
+  /// New message received through the WebSocket.
   void _receive(EventChatMessage message) {
     if (message.eventId != eventId) return;
-    // El propi pot arribar pel WebSocket abans que la resposta del POST:
-    // llavors substitueix el pendent amb el mateix text.
+    // The own one may arrive through the WebSocket before the POST response:
+    // then it replaces the pending one with the same text.
     if (isMine(message) && _byId[message.id] == null) {
       final index = _pending.indexWhere(
         (p) => !p.failed && p.text == message.text,
@@ -330,8 +331,8 @@ class EventChatController extends ChangeNotifier {
     merge([message]);
   }
 
-  /// Marca un missatge com a esborrat per l'autor (#267, tasca #269): es
-  /// conserva al seu lloc però sense el text.
+  /// Marks a message as deleted by the author (#267, task #269): it is
+  /// kept in its place but without the text.
   void markDeleted(String messageId, DateTime at) {
     _tombstones.putIfAbsent(messageId, () => at);
     final message = _byId[messageId];
@@ -339,7 +340,7 @@ class EventChatController extends ChangeNotifier {
     merge([message.markDeleted(at)]);
   }
 
-  /// Es pot esborrar: és propi, ja s'ha enviat i no està esborrat.
+  /// It can be deleted: it is own, already sent and not deleted.
   bool canDelete(EventChatMessage message) =>
       isMine(message) &&
       !message.isDeleted &&
@@ -348,8 +349,8 @@ class EventChatController extends ChangeNotifier {
 
   final Set<String> _deleting = {};
 
-  /// Esborra un missatge propi (H.U #65, tasca #268). Si va bé, queda com a
-  /// «Missatge retirat per l'autor»; si no, es retorna l'error.
+  /// Deletes an own message (H.U #65, task #268). If it succeeds, it stays as
+  /// «Missatge retirat per l'autor»; otherwise, the error is returned.
   Future<EventChatException?> delete(String messageId) async {
     final message = _byId[messageId];
     if (message == null || !canDelete(message) || _disposed) return null;
@@ -369,7 +370,7 @@ class EventChatController extends ChangeNotifier {
     }
   }
 
-  /// Missatge per id, si s'ha carregat.
+  /// Message by id, if it has been loaded.
   EventChatMessage? messageById(String id) => _byId[id];
 
   void _notify() {

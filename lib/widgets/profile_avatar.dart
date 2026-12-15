@@ -11,15 +11,15 @@ import '../data/avatar_controller.dart';
 import '../square_crop_screen.dart';
 import '../theme/caliu_colors.dart';
 
-/// Tria una imatge de la càmera o de la galeria. Els tests en posen un de fals.
+/// Picks an image from the camera or the gallery. Tests put a fake one.
 typedef AvatarPicker = Future<XFile?> Function(ImageSource source);
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source);
 
-/// Avatar del propi perfil amb opció de canviar la foto (tasca #150,
-/// H.U #35): càmera o galeria, validació de tipus i mida, retall en quadrat
-/// i pujada.
+/// Own profile avatar with the option to change the photo (task #150,
+/// H.U #35): camera or gallery, type and size validation, square crop
+/// and upload.
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
     super.key,
@@ -31,10 +31,10 @@ class ProfileAvatar extends StatelessWidget {
 
   final String? username;
 
-  /// Per defecte, [AvatarController.shared].
+  /// By default, [AvatarController.shared].
   final AvatarController? controller;
 
-  /// Per defecte, `image_picker`.
+  /// By default, `image_picker`.
   final AvatarPicker? picker;
   final double radius;
 
@@ -161,7 +161,7 @@ class ProfileAvatar extends StatelessWidget {
     if (cropped == null) return;
 
     try {
-      // El retall es desa en PNG.
+      // The crop is saved as PNG.
       await avatar.upload(cropped, contentType: 'image/png');
       _show(messenger, strings, strings.profilePhotoUpdated);
     } on AvatarApiException catch (e) {

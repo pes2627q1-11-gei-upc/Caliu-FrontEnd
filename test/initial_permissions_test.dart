@@ -56,7 +56,7 @@ class _Setup {
     preferences: prefs,
     location: location,
     enablePush: () async {
-      // El flag ja ha de ser persistent mentre el diàleg és obert.
+      // The flag must already be persisted while the dialog is open.
       expect(prefs.getBool(InitialPermissions.preferenceKey), isTrue);
       calls.add('push');
       await pushDialog?.future;

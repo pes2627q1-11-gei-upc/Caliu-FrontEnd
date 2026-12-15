@@ -16,14 +16,15 @@ import 'package:http/testing.dart';
 
 import 'support/localized_test_app.dart';
 
-// #401: en tocar l'avís d'un missatge nou, l'app obre el xat de l'esdeveniment.
+// #401: when tapping the notification of a new message, the app opens the event
+// chat.
 
 Widget _fakeDetail(String eventId) => Text('fitxa $eventId');
 Widget _fakeChat(String eventId) => Text('xat $eventId');
 
 const _membersOnly = ValueKey('event-chat-members-only');
 
-/// FCM fals: només les notificacions tocades.
+/// Fake FCM: only tapped notifications.
 class _TappedNotifications implements PushMessaging {
   final opened = StreamController<Map<String, String>>.broadcast();
   Map<String, String>? initial;
@@ -213,7 +214,7 @@ void main() {
       );
       await tester.pumpWidget(button());
       await tester.pumpAndSettle();
-      // Tornar a construir el botó no hi torna a entrar.
+      // Rebuilding the button does not enter it again.
       await tester.pumpWidget(button());
       await tester.pumpAndSettle();
       return opened;
@@ -253,8 +254,8 @@ void main() {
   testWidgets('la fitxa amb openChat entra al xat un cop carregada', (
     tester,
   ) async {
-    // Qui no és membre veu l'avís de la sala: prova que s'hi ha intentat entrar
-    // sense obrir la pantalla real del xat.
+    // Whoever is not a member sees the room notice: it proves entering was
+    // attempted without opening the real chat screen.
     await http.runWithClient(
       () async {
         await tester.pumpWidget(
@@ -283,8 +284,8 @@ void main() {
   testWidgets('el xat s’obre un sol cop encara que el botó es torni a crear', (
     tester,
   ) async {
-    // Quan es tanca la franja del check-in, el botó «Xat» canvia de posició i
-    // es torna a crear: no ha de tornar a entrar al xat.
+    // When the check-in window closes, the «Xat» button changes position and
+    // is recreated: it must not enter the chat again.
     final start = DateTime.utc(2026, 12, 5, 18);
     final body =
         '{"id":"e1","title":"Concert",'

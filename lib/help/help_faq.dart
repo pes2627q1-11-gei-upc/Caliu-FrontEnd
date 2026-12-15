@@ -3,10 +3,10 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'help_facts.dart';
 import 'help_text.dart';
 
-/// Categories de les preguntes freqüents (HU #416).
+/// FAQ categories (HU #416).
 enum FaqCategory { events, agenda, community, achievements, account, technical }
 
-/// Nom visible de cada categoria.
+/// Visible name of each category.
 String faqCategoryLabel(AppLocalizations strings, FaqCategory category) {
   return switch (category) {
     FaqCategory.events => strings.helpFaqCategoryEvents,
@@ -18,8 +18,8 @@ String faqCategoryLabel(AppLocalizations strings, FaqCategory category) {
   };
 }
 
-/// Una pregunta freqüent. L'[id] és estable perquè altres pantalles la puguin
-/// obrir directament (p. ex. el check-in obre [HelpFaqIds.checkIn]).
+/// A frequently asked question. The [id] is stable so other screens can
+/// open it directly (e.g. the check-in opens [HelpFaqIds.checkIn]).
 class HelpFaq {
   const HelpFaq({
     required this.id,
@@ -34,14 +34,15 @@ class HelpFaq {
   final String answer;
 }
 
-/// Identificadors de les preguntes que s'obren des d'altres pantalles.
+/// Identifiers of the questions opened from other screens.
 abstract final class HelpFaqIds {
   static const checkIn = 'check-in';
   static const mobility = 'mobility';
   static const location = 'location';
 }
 
-/// Totes les preguntes, en l'idioma de l'app i amb les xifres de [HelpFacts].
+/// All the questions, in the app language and with the figures from
+/// [HelpFacts].
 List<HelpFaq> helpFaqs(AppLocalizations s) {
   HelpFaq faq(String id, FaqCategory category, String q, String a) =>
       HelpFaq(id: id, category: category, question: q, answer: a);
@@ -129,8 +130,8 @@ List<HelpFaq> helpFaqs(AppLocalizations s) {
   ];
 }
 
-/// Preguntes de [category] (totes si és null) que contenen [query] a la
-/// pregunta o a la resposta, sense mirar majúscules ni accents.
+/// Questions of [category] (all if null) containing [query] in the
+/// question or the answer, ignoring case and accents.
 List<HelpFaq> filterFaqs(
   List<HelpFaq> faqs,
   FaqCategory? category,

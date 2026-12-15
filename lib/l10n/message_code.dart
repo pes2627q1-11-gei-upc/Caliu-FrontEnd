@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-/// Codi local amb arguments, sense idioma ni BuildContext als serveis.
-/// La representació String conserva les interfícies d’error existents.
+/// Local code with arguments, without language or BuildContext in the services.
+/// The String representation keeps the existing error interfaces.
 String localMessageCode(String code, Map<String, Object?> arguments) =>
     'i18n:${jsonEncode({'code': 'i18n.$code', 'arguments': arguments})}';

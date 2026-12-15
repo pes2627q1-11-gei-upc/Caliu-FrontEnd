@@ -5,8 +5,8 @@ import 'auth_session.dart';
 import 'map_location.dart';
 import 'push_notifications.dart';
 
-/// Primera entrada amb sessió: notificacions i després ubicació, un cop
-/// per instal·lació. No forma part de la càrrega de dades del compte.
+/// First signed-in entry: notifications and then location, once
+/// per installation. It is not part of the account data load.
 class InitialPermissions {
   InitialPermissions({
     required this._session,
@@ -30,8 +30,8 @@ class InitialPermissions {
   Future<void>? _requesting;
   bool _attempted = false;
 
-  /// [canRequest] comprova que la pantalla principal continua visible.
-  /// Les crides simultànies comparteixen la mateixa seqüència.
+  /// [canRequest] checks that the main screen is still visible.
+  /// Simultaneous calls share the same sequence.
   Future<void> requestOnce({required bool Function() canRequest}) =>
       _requesting ??= _request(canRequest)
           .whenComplete(() => _requesting = null);
@@ -53,21 +53,21 @@ class InitialPermissions {
         return;
       }
       if (!await _canRequest(canRequest)) return;
-      // Abans dels diàlegs: una denegació o un reinici no els ha de repetir.
+      // Before the dialogs: a denial or a restart must not repeat them.
       _attempted = true;
       if (!await prefs.setBool(preferenceKey, true)) return;
       if (!await _canRequest(canRequest)) return;
       try {
         await _enablePush();
       } catch (_) {
-        // Un error de notificacions no impedeix demanar la ubicació.
+        // A notifications error does not prevent asking for the location.
       }
       if (!await _canRequest(canRequest)) return;
       if (!await _location.isLocationAllowed() || !canRequest()) return;
-      // El mapa pot haver-ho demanat abans d'iniciar sessió, fins i tot
-      // si l'usuari ho ha denegat o ha tancat la raó amb «Ara no».
+      // The map may have asked for it before signing in, even
+      // if the user denied it or closed the rationale with «Ara no».
       if (await _location.wasPermissionRequested()) return;
-      // El mapa no ha de repetir automàticament la raó després d'una denegació.
+      // The map must not automatically repeat the rationale after a denial.
       await _location.markPermissionRequested();
       final permission = await _location.checkPermission();
       if (permission == LocationPermission.denied &&
@@ -75,7 +75,7 @@ class InitialPermissions {
         await _location.requestPermission();
       }
     } catch (_) {
-      // La persistència i els plugins poden fallar: l'app continua igual.
+      // Persistence and plugins may fail: the app continues the same.
     }
   }
 }

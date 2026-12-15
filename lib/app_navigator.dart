@@ -3,24 +3,24 @@ import 'package:flutter/material.dart';
 import 'data/push_notifications.dart';
 import 'event_detail_screen.dart';
 
-/// Navegador de l'app, per obrir pantalles des de fora de l'arbre de widgets
-/// (p. ex., en tocar una notificació push, tasca #273).
+/// App navigator, to open screens from outside the widget tree
+/// (e.g. when tapping a push notification, task #273).
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
-/// Pantalla de la fitxa d'un esdeveniment. Els tests n'injecten una de falsa.
+/// Event detail screen. Tests inject a fake one.
 typedef EventScreenBuilder = Widget Function(String eventId);
 
-/// La fitxa real de l'esdeveniment.
+/// The real event detail.
 Widget eventDetailScreen(String eventId) => EventDetailScreen(eventId: eventId);
 
-/// La fitxa de l'esdeveniment que obre directament el xat (#401). Passa pel
-/// mateix control d'accés que el botó «Xat» (sessió i «Hi aniré»), i enrere
-/// torna a la fitxa.
+/// The event detail that opens the chat directly (#401). It goes through the
+/// same access check as the «Xat» button (session and «Hi aniré»), and back
+/// returns to the detail.
 Widget eventChatDetailScreen(String eventId) =>
     EventDetailScreen(eventId: eventId, openChat: true);
 
-/// Obre la fitxa de l'esdeveniment [eventId] damunt de la pantalla actual.
-/// Retorna false si encara no hi ha cap navegador muntat.
+/// Opens the detail of event [eventId] on top of the current screen.
+/// Returns false if no navigator is mounted yet.
 bool openEventDetail(
   String eventId, {
   GlobalKey<NavigatorState>? navigatorKey,
@@ -37,10 +37,10 @@ bool openEventDetail(
   return true;
 }
 
-/// Handler de les notificacions que toca l'usuari (H.U #20): els recordatoris
-/// (tasca #273, i el del dia abans, #404) i els esdeveniments propers (#401)
-/// obren la fitxa de
-/// l'esdeveniment, i els missatges nous, el xat (#401). La resta s'ignoren.
+/// Handler of the notifications the user taps (H.U #20): reminders
+/// (task #273, and the day-before one, #404) and nearby events (#401)
+/// open the detail of
+/// the event, and new messages, the chat (#401). The rest are ignored.
 void openNotification(
   Map<String, String> data, {
   GlobalKey<NavigatorState>? navigatorKey,

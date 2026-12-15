@@ -36,7 +36,7 @@ Widget _app() => const LocalizedTestApp(
   home: HelpGuidesScreen(guides: [_process, _concepts]),
 );
 
-/// Pantalla amb les 6 guies reals, en l'idioma [language].
+/// Screen with the 6 real guides, in the [language] language.
 Widget _realApp([String language = 'ca']) =>
     LocalizedTestApp(locale: Locale(language), home: const HelpGuidesScreen());
 
@@ -54,8 +54,8 @@ Future<void> _open(WidgetTester tester, String id) async {
   await tester.pump();
 }
 
-/// Semàntica de la fila de la guia [id]. Primer torna a dalt de tot i la fa
-/// visible: la llista només construeix les files que es veuen.
+/// Semantics of the row of guide [id]. It first scrolls back to the top and
+/// makes it visible: the list only builds the visible rows.
 Future<SemanticsNode> _semanticsOf(WidgetTester tester, String id) async {
   tester.state<ScrollableState>(find.byType(Scrollable)).position.jumpTo(0);
   await tester.pump();
@@ -77,7 +77,7 @@ void main() {
       expect(find.byIcon(Icons.search), findsOneWidget);
       expect(find.text('Guia de conceptes'), findsOneWidget);
       expect(find.byIcon(Icons.emoji_events_outlined), findsOneWidget);
-      // Totes tancades d'entrada.
+      // All closed on entry.
       expect(find.text('Obre la pantalla'), findsNothing);
       expect(find.text('Medalles'), findsNothing);
     });

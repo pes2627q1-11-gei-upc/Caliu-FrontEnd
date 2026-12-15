@@ -6,7 +6,7 @@ import '../config.dart';
 import 'achievements_api.dart';
 import 'auth_session.dart';
 
-/// Catàleg d'assoliments contra el backend real (tasca #230), substitueix
+/// Achievement catalog against the real backend (task #230), replaces
 /// [MockAchievementsApi]: `GET /achievements` → `{ items: [{ id, title,
 /// description, icon, target, progress, unlocked }] }`.
 class HttpAchievementsApi implements AchievementsApi {
@@ -35,7 +35,7 @@ class HttpAchievementsApi implements AchievementsApi {
     } on Exception {
       throw _unauthorized;
     }
-    // Sense sessió no cal ni fer la petició.
+    // Without a session there is no need to even make the request.
     if (token == null || token.isEmpty) throw _unauthorized;
 
     final http.Response response;

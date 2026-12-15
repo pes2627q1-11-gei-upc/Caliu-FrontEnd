@@ -8,17 +8,17 @@ import '../../data/gif_api.dart';
 import '../../theme/caliu_colors.dart';
 import '../user_avatar.dart';
 
-/// Estat d'enviament d'un missatge propi (tasca #260).
+/// Sending state of an own message (task #260).
 enum EventChatSendState { sent, sending, failed }
 
-/// Mida de la foto de perfil al costat dels missatges dels altres.
+/// Size of the profile photo next to the others' messages.
 const eventChatAvatarRadius = 16.0;
 
-/// Un missatge de la sala (tasca #261): foto de perfil i nom de l'autor,
-/// bombolla amb el text i hora d'enviament.
+/// A room message (task #261): profile photo and author name,
+/// bubble with the text and sending time.
 ///
-/// Els missatges seguits d'una mateixa persona s'agrupen: el nom només surt
-/// al primer i la foto, a l'últim (com als xats de missatgeria).
+/// Consecutive messages from the same person are grouped: the name only appears
+/// on the first one and the photo, on the last one (like in messaging chats).
 class EventChatMessageTile extends StatelessWidget {
   const EventChatMessageTile({
     super.key,
@@ -33,21 +33,21 @@ class EventChatMessageTile extends StatelessWidget {
 
   final EventChatMessage message;
 
-  /// L'ha escrit l'usuari amb sessió: va a la dreta i sense foto.
+  /// Written by the signed-in user: it goes on the right and without a photo.
   final bool isMine;
 
-  /// Mostrar el nom de l'autor (primer missatge del grup).
+  /// Show the author name (first message of the group).
   final bool showAuthor;
 
-  /// Mostrar la foto de l'autor (últim missatge del grup).
+  /// Show the author photo (last message of the group).
   final bool showAvatar;
 
-  /// Els missatges propis pendents es veuen atenuats i, si fallen, amb
-  /// l'opció de tornar-los a enviar.
+  /// Pending own messages are shown dimmed and, if they fail, with
+  /// the option to send them again.
   final EventChatSendState sendState;
   final VoidCallback? onRetry;
 
-  /// Opcions del missatge (esborrar-lo, tasca #268). Només per als propis.
+  /// Message options (delete it, task #268). Only for own ones.
   final VoidCallback? onLongPress;
 
   @override
@@ -175,7 +175,7 @@ class EventChatMessageTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           if (!isMine) ...[
-            // La foto queda a l'altura de l'hora, sota la bombolla.
+            // The photo stays at the height of the time, under the bubble.
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: showAvatar
@@ -202,12 +202,12 @@ class EventChatMessageTile extends StatelessWidget {
   }
 }
 
-/// Mida màxima d'un GIF dins del xat.
+/// Maximum size of a GIF inside the chat.
 const eventChatGifMaxWidth = 220.0;
 const eventChatGifMaxHeight = 260.0;
 
-/// Missatge que és un GIF de KLIPY (vegeu [isGifMessage]): es mostra la
-/// imatge en lloc de l'URL, amb les mateixes cantonades que la bombolla.
+/// Message that is a KLIPY GIF (see [isGifMessage]): the image is shown
+/// instead of the URL, with the same corners as the bubble.
 class EventChatGifBubble extends StatelessWidget {
   const EventChatGifBubble({
     super.key,
@@ -219,7 +219,7 @@ class EventChatGifBubble extends StatelessWidget {
   final String url;
   final bool isMine;
 
-  /// No s'ha pogut enviar: vora vermella, com la resta de bombolles.
+  /// It could not be sent: red border, like the other bubbles.
   final bool failed;
 
   @override
@@ -292,7 +292,7 @@ class EventChatGifBubble extends StatelessWidget {
   }
 }
 
-/// Espai del GIF mentre es carrega o si no es pot carregar.
+/// GIF space while it loads or if it cannot be loaded.
 class _GifPlaceholder extends StatelessWidget {
   const _GifPlaceholder({required this.child});
 
@@ -310,7 +310,7 @@ class _GifPlaceholder extends StatelessWidget {
   }
 }
 
-/// Bombolla d'un missatge esborrat (tasca #269).
+/// Bubble of a deleted message (task #269).
 class _RemovedBubble extends StatelessWidget {
   const _RemovedBubble({required this.messageId, required this.isMine});
 
@@ -353,20 +353,21 @@ class _RemovedBubble extends StatelessWidget {
   }
 }
 
-/// Separador de dia entre missatges: «Avui», «Ahir» o la data.
+/// Day separator between messages: «Avui», «Ahir» or the date.
 class EventChatDaySeparator extends StatelessWidget {
   const EventChatDaySeparator({super.key, required this.day, this.now});
 
   final DateTime day;
 
-  /// Per als tests; per defecte, l'hora actual.
+  /// For tests; by default, the current time.
   final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    // Es comparen dates de calendari i no hores: amb el canvi d'horari
-    // d'estiu, d'avui a ahir hi ha 23 o 25 hores i `inDays` s'equivoca.
+    // Calendar dates are compared, not hours: with the summer time
+    // change, from today to yesterday there are 23 or 25 hours and `inDays`
+    // gets it wrong.
     final today = DateUtils.dateOnly(now ?? DateTime.now());
     final yesterday = DateUtils.addDaysToDate(today, -1);
     final String label;
@@ -400,7 +401,7 @@ class EventChatDaySeparator extends StatelessWidget {
   }
 }
 
-/// Fila de la llista: un separador de dia o un missatge amb l'agrupació.
+/// List row: a day separator or a message with its grouping.
 sealed class EventChatRow {
   const EventChatRow();
 }
@@ -423,16 +424,16 @@ class EventChatMessageRow extends EventChatRow {
   final bool showAuthor;
   final bool showAvatar;
 
-  /// Si és un missatge propi encara no confirmat (tasca #260).
+  /// Whether it is an own message not yet confirmed (task #260).
   final EventChatPending? pending;
 }
 
-/// Els missatges d'una mateixa persona separats menys d'això s'agrupen.
+/// Messages from the same person less than this apart are grouped.
 const _groupGap = Duration(minutes: 5);
 
-/// Files de la llista en ordre cronològic, amb separadors de dia i
-/// agrupació dels missatges seguits d'una mateixa persona. Els pendents
-/// d'enviar ([pending]) van al final, com a missatges de [myId].
+/// List rows in chronological order, with day separators and
+/// grouping of consecutive messages from the same person. Messages pending
+/// to be sent ([pending]) go at the end, as messages from [myId].
 List<EventChatRow> buildEventChatRows(
   List<EventChatMessage> messages, {
   List<EventChatPending> pending = const [],

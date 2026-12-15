@@ -21,11 +21,11 @@ class PreferencesScreen extends StatefulWidget {
   final String token;
   final VoidCallback? onSessionExpired;
 
-  /// On es publica el radi desat perquè el mapa i la cerca el facin servir
-  /// (tasca #125). Per defecte, [PreferredRadius.shared].
+  /// Where the saved radius is published so the map and the search use it
+  /// (task #125). By default, [PreferredRadius.shared].
   final PreferredRadius? preferredRadius;
 
-  /// Límits del slider de radi: els mateixos que el filtre de la cerca.
+  /// Radius slider limits: the same as the search filter.
   static const minRadiusKm = 1.0;
   static const maxRadiusKm = 50.0;
   static const defaultRadiusKm = 10.0;
@@ -38,7 +38,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   List<String>? _categories;
   Set<String> _selected = {};
 
-  /// Radi d'activitat (tasca #124). Si està desactivat, es desa `null`.
+  /// Activity radius (task #124). If it is disabled, `null` is saved.
   bool _radiusEnabled = false;
   double _radiusKm = PreferencesScreen.defaultRadiusKm;
   String? _errorMessage;
@@ -178,8 +178,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     );
   }
 
-  /// Radi d'activitat (H.U #9, tasca #124): s'aplica per defecte al mapa i a
-  /// la cerca, al voltant de la ubicació de l'usuari.
+  /// Activity radius (H.U #9, task #124): applied by default to the map and to
+  /// the search, around the user's location.
   Widget _radiusSection() {
     return Column(
       key: const ValueKey('preferences-radius'),

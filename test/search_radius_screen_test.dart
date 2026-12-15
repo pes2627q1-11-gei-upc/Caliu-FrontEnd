@@ -57,7 +57,7 @@ void main() {
     await tester.tap(find.byTooltip('Filtres'));
     await _settleCount(tester);
 
-    // Simula valors guardats amb un catàleg anterior, ara absents.
+    // Simulates values saved with a previous catalog, now missing.
     for (final label in ['Comarca', 'Municipi']) {
       final field = find.widgetWithText(DropdownButtonFormField<String>, label);
       tester.widget<DropdownButtonFormField<String>>(field).onChanged!(

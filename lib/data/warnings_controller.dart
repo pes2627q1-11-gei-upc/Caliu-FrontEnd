@@ -3,16 +3,16 @@ import 'package:flutter/foundation.dart';
 import 'auth_session.dart';
 import 'warnings_api.dart';
 
-/// Avisos de moderació pendents del compte (tasca #327). Es carreguen en
-/// obrir l'app i en iniciar sessió ([UserDataSync]) i la pantalla principal
-/// els mostra d'un en un fins que l'usuari els marca com a llegits.
+/// Pending moderation warnings of the account (task #327). They are loaded when
+/// opening the app and signing in ([UserDataSync]) and the main screen
+/// shows them one by one until the user marks them as read.
 ///
-/// Els errors no es mostren: si no es poden carregar, l'avís sortirà la
-/// propera vegada que s'obri l'app.
+/// Errors are not shown: if they cannot be loaded, the warning will appear the
+/// next time the app is opened.
 class WarningsController extends ChangeNotifier {
   WarningsController(this._api);
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final WarningsController shared = WarningsController(
     createWarningsApi(session: AuthSession()),
   );
@@ -21,14 +21,14 @@ class WarningsController extends ChangeNotifier {
 
   List<UserWarning> _pending = const [];
 
-  /// Avisos ja tancats en aquesta sessió, encara que el `PUT` hagi fallat:
-  /// una càrrega posterior no els ha de tornar a mostrar.
+  /// Warnings already closed in this session, even if the `PUT` failed:
+  /// a later load must not show them again.
   final Set<String> _dismissed = {};
 
-  /// Canvia en cada càrrega i en netejar: es descarten respostes antigues.
+  /// Changes on every load and on clear: stale responses are discarded.
   int _generation = 0;
 
-  /// Avisos per mostrar, del més antic al més recent.
+  /// Warnings to show, from oldest to most recent.
   List<UserWarning> get pending => _pending;
 
   Future<void> load() async {
@@ -46,8 +46,8 @@ class WarningsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// L'usuari ha llegit l'avís: desapareix a l'instant i s'informa el
-  /// servidor perquè no torni a sortir.
+  /// The user has read the warning: it disappears instantly and the
+  /// server is informed so it does not appear again.
   Future<void> markRead(String warningId) async {
     _dismissed.add(warningId);
     final before = _pending.length;
@@ -56,11 +56,11 @@ class WarningsController extends ChangeNotifier {
     try {
       await _api.markWarningRead(warningId);
     } catch (_) {
-      // Tornarà a sortir en una altra sessió de l'app.
+      // It will appear again in another app session.
     }
   }
 
-  /// Oblida els avisos (en tancar o caducar la sessió).
+  /// Forgets the warnings (on sign-out or session expiry).
   void clear() {
     ++_generation;
     _dismissed.clear();

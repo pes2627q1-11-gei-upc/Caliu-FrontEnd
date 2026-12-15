@@ -1,18 +1,19 @@
 import 'auth_session.dart';
 import 'users_http_api.dart';
 
-/// Avís de moderació que un administrador ha enviat a l'usuari (H.U de
-/// moderació, tasques #323 al backend i #326/#327 a l'app).
+/// Moderation warning an administrator has sent to the user (moderation
+/// H.U, backend task #323 and app tasks #326/#327).
 class UserWarning {
   const UserWarning({required this.id, required this.text, this.createdAt});
 
   final String id;
   final String text;
 
-  /// Quan es va enviar (hora local). Null si el servidor no l'envia.
+  /// When it was sent (local time). Null if the server does not send it.
   final DateTime? createdAt;
 
-  /// Null si falta l'id o el text: aquest avís no es pot mostrar ni marcar.
+  /// Null if the id or the text is missing: this warning cannot be shown or
+  /// marked.
   static UserWarning? fromJson(Map<String, dynamic> json) {
     final id = json['_id'] ?? json['id'];
     final text = json['text'];
@@ -30,21 +31,22 @@ class UserWarning {
   }
 }
 
-/// Avisos pendents del compte autenticat (tasca #326).
+/// Pending warnings of the authenticated account (task #326).
 ///
-/// Endpoints (OpenAPI del backend, tasca #323):
+/// Endpoints (backend OpenAPI, task #323):
 /// - `GET /users/me/warnings` → `{ items: [{ _id, text, createdAt }] }`,
-///   només els no llegits, del més recent al més antic
-/// - `PUT /users/me/warnings/{id}/read` → 204 (404 si no és seu o no existeix)
-/// - 401 sense JWT vàlid
+///   only unread ones, from most recent to oldest
+/// - `PUT /users/me/warnings/{id}/read` → 204 (404 if it is not theirs or does
+///   not exist)
+/// - 401 without a valid JWT
 abstract interface class WarningsApi {
-  /// Avisos que l'usuari encara no ha llegit, del més antic al més recent.
+  /// Warnings the user has not read yet, from oldest to most recent.
   Future<List<UserWarning>> fetchPendingWarnings();
 
-  /// Marca l'avís com a llegit perquè no torni a sortir.
+  /// Marks the warning as read so it does not appear again.
   Future<void> markWarningRead(String warningId);
 }
 
-/// Instància que fa servir l'app: el repositori d'usuari contra el backend.
+/// Instance used by the app: the user repository against the backend.
 WarningsApi createWarningsApi({AuthSessionStore? session}) =>
     HttpUsersApi(session: session);

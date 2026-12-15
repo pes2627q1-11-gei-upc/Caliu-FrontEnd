@@ -2,14 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Idioma triat a Perfil (tasca #304).
+/// Language chosen in Profile (task #304).
 ///
-/// `null` = seguir l'idioma del dispositiu (amb fallback a català).
+/// `null` = follow the device language (with fallback to Catalan).
 class LocaleController extends ChangeNotifier {
   LocaleController({SharedPreferences? preferences})
     : _preferences = preferences;
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final LocaleController shared = LocaleController();
 
   static const preferenceKey = 'app_locale';
@@ -19,11 +19,11 @@ class LocaleController extends ChangeNotifier {
   SharedPreferences? _preferences;
   Locale? _locale;
 
-  /// Idioma forçat, o null per usar el del dispositiu.
+  /// Forced language, or null to use the device's one.
   Locale? get locale => _locale;
 
-  /// Llegeix la preferència desada. Sense valor o amb un codi desconegut,
-  /// queda en mode dispositiu.
+  /// Reads the saved preference. Without a value or with an unknown code,
+  /// it stays in device mode.
   Future<void> load() async {
     final prefs = _preferences ??= await SharedPreferences.getInstance();
     final code = prefs.getString(preferenceKey);
@@ -35,7 +35,7 @@ class LocaleController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Desa l'idioma (o el treu per tornar al del dispositiu).
+  /// Saves the language (or removes it to go back to the device's one).
   Future<void> setLocale(Locale? locale) async {
     final code = locale?.languageCode;
     final next = code != null && supportedLanguageCodes.contains(code)

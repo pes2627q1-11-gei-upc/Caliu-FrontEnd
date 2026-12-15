@@ -6,8 +6,8 @@ import '../l10n/achievement_texts.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/caliu_colors.dart';
 
-/// Mostra l'avís de medalles desbloquejades (H.U #18, tasca #250) i, si
-/// l'usuari vol, obre la pantalla d'Assoliments.
+/// Shows the unlocked medals notice (H.U #18, task #250) and, if
+/// the user wants, opens the Achievements screen.
 Future<void> showAchievementsUnlocked(
   BuildContext context,
   List<Achievement> unlocked, {
@@ -26,8 +26,8 @@ Future<void> showAchievementsUnlocked(
   }
 }
 
-/// Diàleg amb les medalles que s'acaben de desbloquejar. Retorna `true` si
-/// l'usuari vol veure els assoliments.
+/// Dialog with the medals just unlocked. Returns `true` if
+/// the user wants to see the achievements.
 class AchievementUnlockedDialog extends StatelessWidget {
   const AchievementUnlockedDialog({super.key, required this.achievements});
 

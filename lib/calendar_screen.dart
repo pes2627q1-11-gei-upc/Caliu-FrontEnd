@@ -110,11 +110,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Future<void> _openDetail(Event event) async {
-    // El calendari només retorna títol i dates: la fitxa carrega la resta.
+    // The calendar only returns title and dates: the detail loads the rest.
     await Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => EventDetailScreen(eventId: event.id)),
     );
-    // La fitxa pot haver canviat els preferits o «Hi aniré».
+    // The detail may have changed the favorites or «Hi aniré».
     if (mounted) await _load();
   }
 
@@ -214,7 +214,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         children: [
           Row(
             children: List.generate(7, (index) {
-              // El 7 de gener de 2024 era diumenge (índex 0 a Material).
+              // 7 January 2024 was a Sunday (index 0 in Material).
               final date = DateTime(2024, 1, 7 + (firstWeekday + index) % 7);
               return Expanded(
                 child: Semantics(

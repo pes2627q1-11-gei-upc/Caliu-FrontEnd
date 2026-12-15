@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Diàleg genèric: explica per què cal sessió i, si l'usuari accepta, obre
-/// [loginBuilder]. Retorna `true` si ha iniciat sessió. El fan servir el cor
-/// dels preferits (tasca #191) i el botó «Hi aniré» (tasca #242).
+/// Generic dialog: explains why a session is needed and, if the user accepts,
+/// opens [loginBuilder]. Returns `true` if they signed in. Used by the
+/// favorites heart (task #191) and the «Hi aniré» button (task #242).
 Future<bool> requestLogin(
   BuildContext context, {
   required IconData icon,

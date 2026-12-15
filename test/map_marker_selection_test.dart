@@ -39,7 +39,7 @@ void main() {
     await (FontLoader(
       'MaterialIcons',
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
-    // Rasterització real fora del rellotge simulat dels tests de widget.
+    // Real rasterization outside the mocked clock of the widget tests.
     await Future.wait([
       for (final ratio in [1.0, 2.25, 3.0])
         for (final category in eventMarkerStyles.keys)

@@ -9,7 +9,7 @@ import 'package:caliu/widgets/favorite_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Servei controlable: cada petició queda pendent fins que el test la resol.
+/// Controllable service: each request stays pending until the test resolves it.
 class _ControlledApi implements FavoritesApi {
   final List<Completer<void>> calls = [];
   final List<String> log = [];

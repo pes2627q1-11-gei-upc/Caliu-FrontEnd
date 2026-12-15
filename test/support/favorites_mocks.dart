@@ -4,11 +4,11 @@ import 'package:caliu/data/favorite_alerts_api.dart';
 import 'package:caliu/data/favorites_api.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-// Preferits i alertes simulats en memòria, només per als tests. L'app fa
-// servir sempre el backend (tasques #207 i #291): no desa preferits ni
-// preferències al dispositiu (tasca #292).
+// In-memory mocked favorites and alerts, for tests only. The app always
+// uses the backend (tasks #207 and #291): it does not store favorites or
+// preferences on the device (task #292).
 
-/// Implementació en memòria amb dades simulades, per als tests.
+/// In-memory implementation with mocked data, for tests.
 class MockFavoritesApi implements FavoritesApi {
   MockFavoritesApi({
     this.session,
@@ -20,13 +20,13 @@ class MockFavoritesApi implements FavoritesApi {
     }
   }
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
-  /// Ordre d'inserció: l'últim afegit és el més recent.
+  /// Insertion order: the last added is the most recent.
   final Map<String, Event> _favorites = {};
 
   @override
@@ -73,7 +73,7 @@ class MockFavoritesApi implements FavoritesApi {
   }
 }
 
-/// Preferits inicials simulats, perquè la pestanya no surti buida.
+/// Initial mocked favorites, so the tab does not appear empty.
 final List<Event> sampleFavorites = [
   Event(
     id: 'mock-fav-1',
@@ -113,7 +113,7 @@ final List<Event> sampleFavorites = [
   ),
 ];
 
-/// Implementació en memòria, per als tests.
+/// In-memory implementation, for tests.
 class MockFavoriteAlertsApi implements FavoriteAlertsApi {
   MockFavoriteAlertsApi({
     this.session,
@@ -121,10 +121,10 @@ class MockFavoriteAlertsApi implements FavoriteAlertsApi {
     this.latency = const Duration(milliseconds: 300),
   }) : _muted = {...?muted};
 
-  /// Si és null no es comprova la sessió.
+  /// If null, the session is not checked.
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
   final Set<String> _muted;

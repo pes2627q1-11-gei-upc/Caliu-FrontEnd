@@ -14,16 +14,16 @@ enum _StatusFilter { all, active, blocked }
 
 enum _UserAction { warn, block, unblock }
 
-/// Llistat d'usuaris del panell (tasca #337, H.U #237): cerca per nom o
-/// correu, estat de cada compte i accions de moderació (bloquejar,
-/// desbloquejar i enviar avisos, H.U #235). Bloquejar demana confirmació.
+/// User list of the panel (task #337, H.U #237): search by name or
+/// email, status of each account and moderation actions (block,
+/// unblock and send warnings, H.U #235). Blocking asks for confirmation.
 class AdminUsersSection extends StatefulWidget {
   const AdminUsersSection({super.key, this.api, this.searchDebounce});
 
-  /// Per defecte, [createAdminApi].
+  /// By default, [createAdminApi].
   final AdminApi? api;
 
-  /// Espera després de l'última tecla abans de cercar. Per defecte, 350 ms.
+  /// Wait after the last keystroke before searching. 350 ms by default.
   final Duration? searchDebounce;
 
   @override
@@ -63,8 +63,8 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
     _StatusFilter.blocked => AdminUserStatus.blocked,
   };
 
-  /// Carrega la primera pàgina de la consulta actual o, amb [more], la
-  /// següent. Amb [silent] es manté el llistat visible mentre es recarrega.
+  /// Loads the first page of the current query or, with [more], the
+  /// next one. With [silent] the visible list is kept while reloading.
   Future<void> _load({bool more = false, bool silent = false}) async {
     final requestId = ++_requestId;
     final page = more ? (_lastPage?.page ?? 0) + 1 : 1;
@@ -97,7 +97,7 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
       });
     } on AdminApiException catch (error) {
       if (!mounted || requestId != _requestId) return;
-      // El gate tornarà a comprovar l'accés i substituirà el panell.
+      // The gate will check access again and replace the panel.
       if (error.accessLost) AdminScope.maybeOf(context)?.onAccessLost();
       setState(() {
         _loading = false;
@@ -117,7 +117,7 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
       widget.searchDebounce ?? const Duration(milliseconds: 350),
       _load,
     );
-    setState(() {}); // Mostra o amaga el botó d'esborrar.
+    setState(() {}); // Shows or hides the clear button.
   }
 
   void _clearSearch() {
@@ -194,17 +194,18 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
     } finally {
       if (mounted) setState(() => _busy.remove(user.id));
     }
-    // La resposta pot arribar després de sortir del panell o tancar la sessió.
+    // The response may arrive after leaving the panel or signing out.
     if (!mounted) return;
     _showMessage(message);
-    // L'estat del compte ha canviat (o ja havia canviat): es torna a demanar la
-    // consulta actual perquè el filtre i el recompte reflecteixin l'estat real.
+    // The account status has changed (or had already changed): the current
+    // query is requested again so the filter and the count reflect the real
+    // status.
     if (statusChanged) await _load(silent: true);
   }
 
-  /// Missatge d'un error d'acció i si l'estat de l'usuari al backend no és el
-  /// que mostra el llistat (un altre administrador s'hi ha avançat o el compte
-  /// ja no existeix): llavors cal tornar a carregar la consulta.
+  /// Message of an action error and whether the user's status in the backend is
+  /// not the one shown in the list (another administrator got there first or
+  /// the account no longer exists): then the query must be reloaded.
   (String, bool) _actionError(
     AppLocalizations strings,
     AdminApiException error,
@@ -364,7 +365,7 @@ class _AdminUsersSectionState extends State<AdminUsersSection> {
   }
 }
 
-/// Fila d'un usuari al llistat del panell, amb el seu estat i les accions.
+/// A user's row in the panel list, with their status and the actions.
 class AdminUserTile extends StatelessWidget {
   const AdminUserTile({
     super.key,
@@ -380,11 +381,11 @@ class AdminUserTile extends StatelessWidget {
   final bool busy;
   final VoidCallback onWarn;
 
-  /// Null si no es pot bloquejar (administradors).
+  /// Null if it cannot be blocked (administrators).
   final VoidCallback? onBlock;
   final VoidCallback onUnblock;
 
-  /// Obre l'historial de moderació de l'usuari (tasca #338).
+  /// Opens the user's moderation history (task #338).
   final VoidCallback? onHistory;
 
   @override

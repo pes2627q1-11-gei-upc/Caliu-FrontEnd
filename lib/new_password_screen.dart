@@ -6,16 +6,16 @@ import 'data/password_reset_api.dart';
 import 'forgot_password_screen.dart';
 import 'theme/caliu_colors.dart';
 
-/// "Nova contrasenya" (tasca #174, H.U #57): el codi rebut per correu i la
-/// contrasenya nova, dues vegades. Retorna `true` si s'ha canviat.
+/// "Nova contrasenya" (task #174, H.U #57): the code received by email and the
+/// new password, twice. Returns `true` if it was changed.
 class NewPasswordScreen extends StatefulWidget {
   const NewPasswordScreen({super.key, this.initialToken, this.api});
 
-  /// Codi que ja ve donat (p. ex. si en un futur s'obre des de l'enllaç del
-  /// correu).
+  /// Code already given (e.g. if in the future it is opened from the email
+  /// link).
   final String? initialToken;
 
-  /// Per defecte, [createPasswordResetApi].
+  /// By default, [createPasswordResetApi].
   final PasswordResetApi? api;
 
   @override
@@ -101,8 +101,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                       TextFormField(
                         controller: _tokenController,
                         textInputAction: TextInputAction.next,
-                        // El codi del correu és en minúscules: no forcem
-                        // majúscules ni correccions automàtiques.
+                        // The email code is lowercase: we do not force
+                        // capitals or autocorrections.
                         autocorrect: false,
                         enableSuggestions: false,
                         decoration: InputDecoration(

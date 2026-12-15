@@ -23,7 +23,7 @@ import 'support/favorites_mocks.dart';
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 const _fira = Event(id: 'evt-2', title: 'Fira del Llibre');
 
-/// Sessió sense token, per provar el 401.
+/// Session without a token, to test the 401.
 class _MemorySession implements AuthSessionStore {
   String? token;
 
@@ -37,7 +37,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Servei on cada canvi queda pendent fins que el test el resol.
+/// Service where each change stays pending until the test resolves it.
 class _ControlledAlertsApi implements FavoriteAlertsApi {
   final List<String> log = [];
   final List<Completer<void>> calls = [];
@@ -345,7 +345,7 @@ void main() {
       await tester.tap(find.byTooltip('Silenciar alertes'));
       await tester.pumpAndSettle();
 
-      // Pantalla nova, controladors nous: l'estat ve del servidor.
+      // New screen, new controllers: the state comes from the server.
       await tester.pumpWidget(const SizedBox());
       await pumpList(
         tester,

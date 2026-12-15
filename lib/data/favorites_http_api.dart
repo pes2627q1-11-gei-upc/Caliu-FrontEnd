@@ -9,9 +9,9 @@ import 'events_api.dart';
 import 'favorite_alerts_api.dart';
 import 'favorites_api.dart';
 
-/// Client HTTP comú dels preferits i de les seves alertes (tasca #207).
+/// Common HTTP client of the favorites and their alerts (task #207).
 ///
-/// Endpoints (OpenAPI del backend):
+/// Endpoints (backend OpenAPI):
 /// - `GET /users/me/favorites` → `{ "items": [Event + notificacionsActives] }`
 /// - `POST /users/me/favorites` → `{ "eventId" }`, 204 (idempotent)
 /// - `DELETE /users/me/favorites/{eventId}` → 204 (idempotent)
@@ -31,7 +31,7 @@ class FavoritesHttpClient {
 
   static const _timeout = Duration(seconds: 15);
 
-  /// Preferits del compte, amb l'estat de les alertes de cadascun.
+  /// The account's favorites, with the alert state of each one.
   Future<List<(Event, bool)>> fetchFavorites() async {
     final response = await _send(
       'GET',
@@ -100,7 +100,8 @@ class FavoritesHttpClient {
     } on Exception {
       throw _unauthorized;
     }
-    // Sense sessió no cal ni fer la petició: la UI demanarà login (#191).
+    // Without a session there is no need to even make the request: the UI will
+    // ask for login (#191).
     if (token == null || token.isEmpty) throw _unauthorized;
 
     final headers = <String, String>{
@@ -145,8 +146,8 @@ class FavoritesHttpClient {
   }
 }
 
-/// Preferits contra el backend (tasca #207). L'app no en desa cap còpia al
-/// dispositiu (tasca #292).
+/// Favorites against the backend (task #207). The app does not keep any copy on
+/// the device (task #292).
 class HttpFavoritesApi implements FavoritesApi {
   HttpFavoritesApi(this._client);
 
@@ -163,14 +164,14 @@ class HttpFavoritesApi implements FavoritesApi {
   @override
   Future<void> removeFavorite(String eventId) => _client.remove(eventId);
 
-  /// No hi ha endpoint propi: es consulta la llista.
+  /// There is no dedicated endpoint: the list is queried.
   @override
   Future<bool> isFavorite(String eventId) async =>
       (await _client.fetchFavorites()).any((f) => f.$1.id == eventId);
 }
 
-/// Alertes dels preferits contra el backend (tasca #207). L'estat surt del
-/// mateix `GET` dels preferits.
+/// Favorites' alerts against the backend (task #207). The state comes from the
+/// same favorites `GET`.
 class HttpFavoriteAlertsApi implements FavoriteAlertsApi {
   HttpFavoriteAlertsApi(this._client);
 

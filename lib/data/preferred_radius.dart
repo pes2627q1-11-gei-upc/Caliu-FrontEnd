@@ -4,35 +4,35 @@ import 'auth_api.dart';
 import 'auth_session.dart';
 import 'search_radius.dart';
 
-/// Radi d'activitat desat a les preferències de l'usuari (H.U #9).
+/// Activity radius saved in the user preferences (H.U #9).
 ///
-/// És el valor per defecte del mapa i de la cerca (tasca #125): es carrega en
-/// obrir l'app i en iniciar sessió, s'actualitza en desar les preferències i
-/// s'oblida en tancar la sessió.
+/// It is the default value of the map and the search (task #125): it is loaded
+/// when opening the app and signing in, updated when saving the preferences and
+/// forgotten when signing out.
 class PreferredRadius extends ChangeNotifier {
   PreferredRadius({AuthApi? api, AuthSessionStore? session})
     : _api = api ?? AuthApi(),
       _session = session ?? AuthSession();
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final PreferredRadius shared = PreferredRadius();
 
   final AuthApi _api;
   final AuthSessionStore _session;
 
-  /// Radi en km, o null si no n'hi ha cap de desat (o no hi ha sessió).
+  /// Radius in km, or null if none is saved (or there is no session).
   double? get km => _km;
   double? _km;
 
-  /// L'últim canvi el va desar l'usuari a Preferències (no és una càrrega).
-  /// Llavors el radi nou s'aplica encara que hagi canviat el filtre a mà.
+  /// The last change was saved by the user in Preferences (it is not a load).
+  /// Then the new radius is applied even if the filter was changed by hand.
   bool get savedByUser => _savedByUser;
   bool _savedByUser = false;
 
   int _generation = 0;
 
-  /// Llegeix el radi de les preferències. Sense sessió no n'hi ha; si la
-  /// petició falla, es manté el valor que ja hi havia.
+  /// Reads the radius from the preferences. Without a session there is none; if
+  /// the request fails, the existing value is kept.
   Future<void> load() async {
     final generation = ++_generation;
     double? km;
@@ -49,14 +49,14 @@ class PreferredRadius extends ChangeNotifier {
     _set(km);
   }
 
-  /// Nou valor desat des de la pantalla de preferències.
+  /// New value saved from the preferences screen.
   void set(double? km) {
     ++_generation;
     _savedByUser = true;
     _set(km);
   }
 
-  /// En tancar o caducar la sessió.
+  /// On sign-out or session expiry.
   void clear() {
     ++_generation;
     _savedByUser = false;
@@ -70,21 +70,22 @@ class PreferredRadius extends ChangeNotifier {
   }
 }
 
-/// Aplica el radi de les preferències com a valor per defecte de [radius]
-/// (el filtre que comparteixen el mapa i la cerca, tasca #125).
+/// Applies the preferences radius as the default value of [radius]
+/// (the filter shared by the map and the search, task #125).
 ///
-/// Si l'usuari canvia o treu el radi a mà, una càrrega de les preferències
-/// (obrir l'app o iniciar sessió) no el trepitja; en canvi, quan desa un radi
-/// nou a Preferències, s'aplica. En tancar sessió només es treu el radi si
-/// era el de les preferències. Retorna la funció per deixar d'escoltar.
+/// If the user changes or removes the radius by hand, a preferences load
+/// (opening the app or signing in) does not overwrite it; however, when they
+/// save a new radius in Preferences, it is applied. On sign-out the radius is
+/// only removed if it was the preferences one. Returns the function to stop
+/// listening.
 VoidCallback bindPreferredRadius(
   PreferredRadius preferred,
   SearchRadius radius,
 ) {
   double? applied;
 
-  // El radi actual és el que es va posar per defecte (o encara s'està
-  // obtenint la ubicació per posar-lo).
+  // The current radius is the one set by default (or the location is still
+  // being obtained to set it).
   bool isDefault() =>
       applied != null && (radius.locating || radius.radiusKm == applied);
 

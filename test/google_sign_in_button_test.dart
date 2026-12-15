@@ -19,7 +19,7 @@ import 'support/localized_test_app.dart';
 
 const _user = GoogleSignInUserData(email: 'laia@example.org', id: 'g-1');
 
-/// Plugin de Google simulat.
+/// Mocked Google plugin.
 class _FakePlatform extends GoogleSignInPlatform {
   _FakePlatform({
     this.idToken = 'google-id-token',
@@ -101,7 +101,7 @@ class _FakeGoogle implements GoogleIdentity {
   String? token;
   int signOuts = 0;
 
-  /// Si n'hi ha, [signIn] l'espera abans de respondre.
+  /// If there is one, [signIn] waits for it before responding.
   Completer<void>? gate;
 
   @override
@@ -160,8 +160,8 @@ final _terms = _json({
   'url': 'https://example.cat/termes.html',
 }, 200);
 
-/// Com [_api], però també respon `GET /auth/terms`, que el registre carrega
-/// en obrir-se. [paths] recull la resta de peticions.
+/// Like [_api], but it also answers `GET /auth/terms`, which the sign-up loads
+/// when it opens. [paths] collects the other requests.
 AuthApi _registerApi(http.Response response, [List<String>? paths]) => AuthApi(
   baseUrl: 'http://127.0.0.1:3000',
   client: MockClient((request) async {
@@ -171,7 +171,7 @@ AuthApi _registerApi(http.Response response, [List<String>? paths]) => AuthApi(
   }),
 );
 
-/// Avís de cancel·lació sota el botó de Google (tasca #317).
+/// Cancellation notice under the Google button (task #317).
 const _cancelledNotice = ValueKey('google-sign-in-cancelled');
 
 void main() {

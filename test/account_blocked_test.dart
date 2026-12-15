@@ -15,7 +15,7 @@ import 'support/localized_test_app.dart';
 
 const _baseUrl = 'http://127.0.0.1:3000';
 
-/// Resposta del backend (#322) per a un compte bloquejat.
+/// Backend response (#322) for a blocked account.
 http.Response _blocked() => http.Response.bytes(
   utf8.encode(
     jsonEncode({
@@ -116,7 +116,7 @@ void main() {
     expect(find.textContaining('El teu compte està bloquejat'), findsOneWidget);
     expect(find.byIcon(Icons.block), findsOneWidget);
     expect(session.token, isNull);
-    // La contrasenya no s'ha de tornar a provar.
+    // The password must not be tried again.
     expect(
       tester.widget<TextFormField>(fields.at(1)).controller!.text,
       isEmpty,

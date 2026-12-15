@@ -24,7 +24,7 @@ class _NoSession implements AuthSessionStore {
   Future<void> clear() async {}
 }
 
-/// Servei on cada seguiment queda pendent fins que el test el resol.
+/// Service where each follow stays pending until the test resolves it.
 class _ControlledApi implements UsersApi {
   _ControlledApi(this.user);
 

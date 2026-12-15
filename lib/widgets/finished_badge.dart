@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Etiqueta «Finalitzat» per als esdeveniments que ja han acabat (tasca #288,
-/// H.U #55). Es mostra als preferits, a l'activitat, a l'historial i a la
-/// fitxa.
+/// «Finalitzat» label for events that have already ended (task #288,
+/// H.U #55). It is shown in favorites, activity, history and the
+/// detail.
 class FinishedBadge extends StatelessWidget {
   const FinishedBadge({super.key});
 
@@ -41,8 +41,8 @@ class FinishedBadge extends StatelessWidget {
   }
 }
 
-/// Matriu de color que passa una imatge a escala de grisos, per apagar les
-/// miniatures dels esdeveniments finalitzats.
+/// Color matrix that turns an image to grayscale, to dim the
+/// thumbnails of finished events.
 const finishedGreyscale = ColorFilter.matrix(<double>[
   0.2126, 0.7152, 0.0722, 0, 0, //
   0.2126, 0.7152, 0.0722, 0, 0, //

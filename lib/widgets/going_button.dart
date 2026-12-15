@@ -11,18 +11,18 @@ import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
 import 'login_prompt.dart';
 
-/// Missatge de la pantalla de login quan s'hi arriba des de «Hi aniré».
+/// Login screen message when it is reached from «Hi aniré».
 const goingLoginNotice = 'i18n.goingLoginNotice';
 
-/// Error genèric en marcar o desmarcar.
+/// Generic error when marking or unmarking.
 const _updateError = 'i18n.goingUpdateError';
 
-/// Botó «Hi aniré» de la fitxa (H.U #17, tasca #242).
+/// «Hi aniré» button of the detail (H.U #17, task #242).
 ///
-/// Canvia a l'instant (estat optimista) a «Hi aniràs» i, si la petició
-/// falla, torna a l'estat anterior i ho explica amb un SnackBar. Sense
-/// sessió, demana iniciar-la i, si l'usuari ho fa, el marca.
-/// No es mostra si l'esdeveniment ja ha acabat.
+/// It changes instantly (optimistic state) to «Hi aniràs» and, if the request
+/// fails, goes back to the previous state and explains it with a SnackBar.
+/// Without a session, it asks to sign in and, if the user does, marks it.
+/// It is not shown if the event has already ended.
 class GoingButton extends StatelessWidget {
   const GoingButton({
     super.key,
@@ -34,18 +34,18 @@ class GoingButton extends StatelessWidget {
 
   final Event event;
 
-  /// Per defecte, [GoingController.shared].
+  /// By default, [GoingController.shared].
   final GoingController? controller;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
-  /// Per als tests; per defecte, l'hora actual.
+  /// For tests; by default, the current time.
   final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
-    // Si ja ha acabat, no té sentit dir que hi aniràs.
+    // If it has already ended, it makes no sense to say you will go.
     if (eventHasEnded(event, now ?? DateTime.now())) {
       return const SizedBox.shrink();
     }
@@ -111,7 +111,7 @@ class GoingButton extends StatelessWidget {
       await going.toggle(event);
     } on GoingApiException catch (e) {
       if (e.isUnauthorized && context.mounted) {
-        // Token caducat: es demana login de nou.
+        // Expired token: login is requested again.
         await _loginAndMark(context, going);
       } else {
         _showError(messenger, strings, e.message);
@@ -121,8 +121,8 @@ class GoingButton extends StatelessWidget {
     }
   }
 
-  /// Demana login i, si va bé, recarrega l'estat del compte i marca
-  /// l'esdeveniment (si el compte ja el tenia marcat, el deixa així).
+  /// Asks for login and, if it succeeds, reloads the account state and marks
+  /// the event (if the account already had it marked, it leaves it that way).
   Future<void> _loginAndMark(
     BuildContext context,
     GoingController going,

@@ -16,8 +16,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// #401: ubicació aproximada per als avisos d'esdeveniments propers, i obrir la
-// fitxa en tocar-ne l'avís.
+// #401: approximate location for nearby event notifications, and opening the
+// detail when tapping its notification.
 
 class _Session implements AuthSessionStore {
   String? token = 'jwt-test';
@@ -110,7 +110,8 @@ void main() {
     });
 
     test('sense client injectat, en crea i en tanca un', () async {
-      // L'adreça no existeix: només es comprova que l'error es tradueix.
+      // The address does not exist: it only checks that the error is
+      // translated.
       final api = HttpApproxLocationApi(baseUrl: 'http://127.0.0.1:9');
       await expectLater(
         api.remove(authToken: 'jwt'),
@@ -143,7 +144,7 @@ void main() {
       clock: () => now,
     );
 
-    // Deixa acabar les crides que no s'esperen (canvis de preferència).
+    // Lets the calls that are not awaited finish (preference changes).
     Future<void> settle() => Future<void>.delayed(Duration.zero);
 
     setUp(() async {
@@ -173,7 +174,7 @@ void main() {
       () async {
         final sync = build();
         await sync.load();
-        location = (lat: 41.3899, lng: 2.1701); // el mateix km
+        location = (lat: 41.3899, lng: 2.1701); // the same km
         now = now.add(const Duration(hours: 11));
         await sync.load();
         expect(api.calls, hasLength(1));
@@ -182,7 +183,7 @@ void main() {
         await sync.load();
         expect(api.calls, hasLength(2));
 
-        location = (lat: 41.5, lng: 2.17); // s'ha mogut
+        location = (lat: 41.5, lng: 2.17); // has moved
         await sync.load();
         expect(api.calls.last, 'PUT jwt-test 41.5,2.17');
       },
@@ -206,7 +207,7 @@ void main() {
       await build(platform: null).load();
 
       expect(api.calls, isEmpty);
-      expect(reads, 1); // sense sessió ni al web, ni tan sols es llegeix el GPS
+      expect(reads, 1); // no session or web: the GPS is not even read
     });
 
     test('dues càrregues alhora fan un sol enviament', () async {
@@ -233,7 +234,7 @@ void main() {
 
       await preference.setEnabled(false);
       await settle();
-      // Les dues instàncies escolten la preferència.
+      // Both instances listen to the preference.
       expect(api.calls, ['DELETE jwt-test', 'DELETE jwt-test']);
       expect(prefs.getString(NearbyLocationSync.sentKey), isNull);
 
@@ -269,8 +270,8 @@ void main() {
       await settle();
       expect(api.calls, isEmpty);
 
-      // Amb sessió però amb error del backend. Una preferència nova, perquè
-      // les instàncies d'abans no l'escoltin.
+      // With a session but with a backend error. A new preference, so
+      // the previous instances do not listen to it.
       session.token = 'jwt-test';
       api.error = const ApproxLocationException();
       preference = LocationPreference(preferences: prefs);
@@ -297,7 +298,7 @@ void main() {
     );
   });
 
-  // Revisió de la PR #151: ordre entre lectures, enviaments i esborraments.
+  // Review of PR #151: order between reads, sends and deletions.
   group('NearbyLocationSync: desactivar o tancar sessió amb feina en curs', () {
     late _Api api;
     late _Session session;
@@ -362,7 +363,7 @@ void main() {
 
       await preference.setEnabled(false);
       await settle();
-      expect(api.calls, hasLength(1)); // el DELETE espera el PUT
+      expect(api.calls, hasLength(1)); // the DELETE waits for the PUT
       api.gate!.complete();
       await load;
       await settle();
@@ -422,12 +423,12 @@ void main() {
       expect(api.calls, ['DELETE jwt-test']);
       expect(removalPending(), isTrue);
 
-      api.error = null; // torna la connexió
+      api.error = null; // the connection comes back
       await sync.load();
       expect(api.calls, ['DELETE jwt-test', 'DELETE jwt-test']);
       expect(removalPending(), isFalse);
 
-      await sync.load(); // ja no queda res pendent
+      await sync.load(); // nothing is pending anymore
       expect(api.calls, hasLength(2));
     });
 
@@ -465,7 +466,8 @@ void main() {
       final sync = UserDataSync(nearby: nearby);
 
       await sync.load();
-      // load() no espera l'enviament: es deixa acabar sense tornar-lo a cridar.
+      // load() does not await the send: it is left to finish without calling it
+      // again.
       for (var i = 0; i < 20 && api.calls.isEmpty; i++) {
         await Future<void>.delayed(Duration.zero);
       }

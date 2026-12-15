@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Diàleg de confirmació d'una acció de moderació amb un text obligatori (el
-/// motiu d'un bloqueig o el text d'un avís). Retorna el text sense espais als
-/// extrems, o null si s'ha cancel·lat.
+/// Confirmation dialog for a moderation action with a required text (the
+/// reason for a block or the text of a warning). Returns the text trimmed,
+/// or null if cancelled.
 Future<String?> showAdminTextDialog(
   BuildContext context, {
   required String title,

@@ -50,7 +50,7 @@ void main() {
     expect(tester.getSize(profile), const Size(48, 48));
     expect(find.byTooltip('Obrir el perfil'), findsOneWidget);
 
-    // Simula la foto que es carrega en iniciar sessió.
+    // Simulates the photo loaded when signing in.
     final png = base64Decode(
       'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
     );

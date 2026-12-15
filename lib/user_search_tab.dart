@@ -10,14 +10,15 @@ import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
 import 'widgets/user_avatar.dart';
 
-/// Pestanya Social del perfil (H.U #353): cercador d'usuaris pel nom.
+/// Profile's Social tab (H.U #353): user search by name.
 ///
-/// - Tasca #357: els resultats arriben mentre s'escriu, amb un retard
-///   ([debounce]) perquè no surti una petició per cada tecla.
-/// - Tasca #358: cerca contra `GET /users/search` i, en tocar un resultat,
-///   obre el seu perfil públic, des d'on es pot seguir o deixar de seguir.
-/// - Tasca #359: estats inicial, de text massa curt, buit i d'error, i
-///   paginació en arribar al final de la llista.
+/// - Task #357: results arrive while typing, with a delay
+///   ([debounce]) so there is not one request per keystroke.
+/// - Task #358: searches against `GET /users/search` and, when tapping a
+///   result,
+///   opens their public profile, from where they can be followed or unfollowed.
+/// - Task #359: initial, too-short text, empty and error states, and
+///   pagination when reaching the end of the list.
 class UserSearchTab extends StatefulWidget {
   const UserSearchTab({
     super.key,
@@ -28,19 +29,20 @@ class UserSearchTab extends StatefulWidget {
     this.pageSize = userSearchPageSize,
   });
 
-  /// Per defecte, [createUsersApi].
+  /// By default, [createUsersApi].
   final UsersApi? api;
 
-  /// Sense sessió no es pot cercar: es mostra la invitació a entrar.
+  /// Without a session searching is not possible: the sign-in invitation is
+  /// shown.
   final bool signedIn;
 
-  /// Obre la pantalla d'inici de sessió.
+  /// Opens the sign-in screen.
   final VoidCallback? onSignIn;
 
-  /// Temps sense escriure abans de llançar la cerca.
+  /// Time without typing before launching the search.
   final Duration debounce;
 
-  /// Resultats per pàgina.
+  /// Results per page.
   final int pageSize;
 
   @override
@@ -54,7 +56,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
   final _controller = TextEditingController();
   Timer? _debounceTimer;
 
-  /// Text dels resultats que es mostren (o que s'estan carregant).
+  /// Text of the results shown (or being loaded).
   String _query = '';
   _Status _status = _Status.idle;
   List<PublicUser> _results = const [];
@@ -64,7 +66,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
   bool _loadMoreFailed = false;
   UsersApiException? _error;
 
-  /// Invalida les respostes d'una cerca anterior que arribin tard.
+  /// Invalidates late responses of a previous search.
   int _requestId = 0;
 
   @override
@@ -85,12 +87,12 @@ class _UserSearchTabState extends State<UserSearchTab> {
       _reset(_Status.tooShort);
       return;
     }
-    // Només han canviat els espais del voltant: els resultats ja valen.
+    // Only the surrounding spaces have changed: the results are still valid.
     if (query == _query && _status != _Status.error) return;
     _debounceTimer = Timer(widget.debounce, () => _search(query));
   }
 
-  /// Enter al teclat: cerca ja, sense esperar el retard.
+  /// Enter on the keyboard: search now, without waiting for the delay.
   void _onSubmitted(String text) {
     final query = text.trim();
     if (query.length < userSearchMinLength) return;
@@ -120,7 +122,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
   Future<void> _search(String query) async {
     _debounceTimer?.cancel();
     final requestId = ++_requestId;
-    // Amb caràcters que cap username pot tenir, no cal preguntar al servidor.
+    // With characters no username can have, there is no need to ask the server.
     final searchable = isSearchableUserQuery(query);
     setState(() {
       _query = query;
@@ -168,7 +170,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
         limit: widget.pageSize,
       );
       if (!mounted || requestId != _requestId) return;
-      // Si algú s'ha registrat entretant, un usuari podria repetir-se.
+      // If someone signed up in the meantime, a user could be repeated.
       final seen = {for (final user in _results) user.id};
       setState(() {
         _results = [
@@ -316,7 +318,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
     if (error.isUnauthorized) {
       return CenteredMessage(
         icon: Icons.lock_outline,
-        // HttpUsersApi hi posa un codi (i18n.socialSearchSessionRequired).
+        // HttpUsersApi sets a code (i18n.socialSearchSessionRequired).
         title: localizeMessage(l10n, error.message),
         action: _signInButton(l10n),
       );
@@ -350,7 +352,7 @@ class _UserSearchTabState extends State<UserSearchTab> {
           leading: UserAvatar(
             username: user.username,
             avatarUrl: user.avatarUrl,
-            // La fila sencera obre el perfil.
+            // The whole row opens the profile.
             openProfileOnTap: false,
           ),
           title: Text(
@@ -370,8 +372,8 @@ class _UserSearchTabState extends State<UserSearchTab> {
     );
   }
 
-  /// Darrera fila mentre queden pàgines. La llista només la construeix quan
-  /// s'hi acosta l'usuari, així que és el moment de demanar la següent.
+  /// Last row while there are pages left. The list only builds it when
+  /// the user gets close, so it is the moment to request the next one.
   Widget _footer(AppLocalizations l10n) {
     if (_loadMoreFailed) {
       return Padding(

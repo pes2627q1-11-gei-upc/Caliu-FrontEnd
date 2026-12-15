@@ -116,7 +116,7 @@ Finder _option(String label) => find.descendant(
 
 Future<void> _openPicker(WidgetTester tester) async {
   final entry = find.byKey(const Key('open-language'));
-  // La llista del perfil és lazy: l'entrada pot no estar construïda encara.
+  // The profile list is lazy: the entry may not be built yet.
   await tester.scrollUntilVisible(entry, 200, scrollable: _accountScrollable);
   await tester.tap(entry);
   await tester.pumpAndSettle();

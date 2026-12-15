@@ -4,7 +4,7 @@ import '../data/notification_settings_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/caliu_colors.dart';
 
-/// Interruptors del compte, independents de la configuració d'ubicació (#301).
+/// Account switches, independent of the location settings (#301).
 class NotificationSettingsSection extends StatefulWidget {
   const NotificationSettingsSection({
     super.key,

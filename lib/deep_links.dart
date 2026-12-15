@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'data/share_links_api.dart';
 import 'shared_plan_screen.dart';
 
-/// Codi de l'enllaç compartit si [routeName] és `/s/{code}` (tasca #346).
-/// Android passa la ruta de l'enllaç que obre l'app (p. ex. `/s/AbC123xYz_`);
-/// també s'accepta la URL sencera.
+/// Shared link code if [routeName] is `/s/{code}` (task #346).
+/// Android passes the path of the link that opens the app (e.g.
+/// `/s/AbC123xYz_`); the full URL is also accepted.
 String? shareCodeFromRoute(String? routeName) {
   if (routeName == null) return null;
   final segments = Uri.tryParse(routeName)?.pathSegments ?? const <String>[];
@@ -13,8 +13,8 @@ String? shareCodeFromRoute(String? routeName) {
   return isShareCode(segments.last) ? segments.last : null;
 }
 
-/// `onGenerateRoute` de l'app: els enllaços `/s/{code}` obren el pla
-/// compartit. La resta de rutes no existeixen (l'app navega amb push).
+/// App `onGenerateRoute`: `/s/{code}` links open the shared
+/// plan. Other routes do not exist (the app navigates with push).
 Route<void>? deepLinkRoute(RouteSettings settings) {
   final code = shareCodeFromRoute(settings.name);
   if (code == null) return null;

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Doble per simular els resultats i errors de la persistència d’idioma.
+/// Double to simulate the results and errors of the language persistence.
 class LocalePreferencesStub implements SharedPreferences {
   LocalePreferencesStub({this.code});
 

@@ -12,16 +12,16 @@ import 'event.dart';
 import 'event_query.dart';
 import 'locale_controller.dart';
 
-/// Idiomes que accepta `?lang=` a GET /events i GET /events/{id}.
+/// Languages accepted by `?lang=` in GET /events and GET /events/{id}.
 const List<Locale> eventsApiLocales = <Locale>[
   Locale('ca'),
   Locale('es'),
   Locale('en'),
 ];
 
-/// Codi curt `ca|es|en` a partir del locale de l'app (o del dispositiu).
+/// Short code `ca|es|en` from the app locale (or the device's).
 ///
-/// Mateix criteri que [MaterialApp.localeResolutionCallback] a `main.dart`.
+/// Same criterion as [MaterialApp.localeResolutionCallback] in `main.dart`.
 String defaultEventsLanguageCode() {
   final forced = LocaleController.shared.locale;
   return resolveAppLocale(
@@ -89,7 +89,7 @@ class EventsApi {
 
   String get baseUrl => _baseUrl;
 
-  /// Sempre un codi curt `ca`, `es` o `en` (mai `es-ES`).
+  /// Always a short code `ca`, `es` or `en` (never `es-ES`).
   String get languageCode {
     final raw = _languageCode().split(RegExp('[-_]')).first;
     return resolveAppLocale(Locale(raw), eventsApiLocales).languageCode;
@@ -112,21 +112,21 @@ class EventsApi {
         .toList();
   }
 
-  /// URL que l'API fa servir per comprovar el xatbot.
+  /// URL the API uses to check the chatbot.
   String get chatbotHealthUrl => '$_baseUrl/health/chatbot';
 
-  /// GET /health — útil per veure si el mòbil arriba a l’API.
+  /// GET /health — useful to see whether the phone reaches the API.
   Future<ApiHealth> fetchHealth() => _fetchHealthAt(
     Uri.parse('$_baseUrl/health'),
     baseUrl: _baseUrl,
     timeout: const Duration(seconds: 8),
   );
 
-  /// GET /health/chatbot — l'API comprova el servei de Python i en retorna
-  /// l'estat. L'app no parla mai directament amb Python.
+  /// GET /health/chatbot — the API checks the Python service and returns its
+  /// status. The app never talks directly to Python.
   ///
-  /// El timeout és més llarg perquè a Render el servei de Python pot estar
-  /// adormit i trigar a despertar-se.
+  /// The timeout is longer because on Render the Python service may be
+  /// asleep and take a while to wake up.
   Future<ApiHealth> fetchChatbotHealth() => _fetchHealthAt(
     Uri.parse(chatbotHealthUrl),
     baseUrl: chatbotHealthUrl,

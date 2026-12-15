@@ -116,13 +116,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Vols bloquejar @laia?'), findsOneWidget);
 
-    // Sense motiu no es pot confirmar.
+    // Without a reason it cannot be confirmed.
     await tester.tap(find.byKey(const Key('admin-dialog-confirm')));
     await tester.pumpAndSettle();
     expect(find.text('Aquest camp és obligatori.'), findsOneWidget);
     expect(api.calls.where((c) => c.startsWith('block')), isEmpty);
 
-    // Cancel·lar no bloqueja.
+    // Cancelling does not block.
     await tester.tap(find.text('Cancel·la'));
     await tester.pumpAndSettle();
     expect(api.calls.where((c) => c.startsWith('block')), isEmpty);
@@ -180,7 +180,7 @@ void main() {
     final api = FakeAdminApi(users: [adminUser('laia')]);
     await _pump(tester, api);
 
-    // Un altre administrador ja l'ha bloquejat.
+    // Another administrator has already blocked them.
     api.users = [adminUser('laia', blocked: true)];
     api.nextError = const AdminApiException(
       statusCode: 409,
@@ -228,7 +228,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('admin-dialog-text')), 'Motiu');
     await tester.tap(find.byKey(const Key('admin-dialog-confirm')));
-    // Amb una petició pendent, l'indicador de càrrega no s'atura mai.
+    // With a pending request, the loading indicator never stops.
     if (settle) {
       await tester.pumpAndSettle();
     } else {
@@ -278,7 +278,7 @@ void main() {
     await tester.tap(find.text('Actius'));
     await tester.pumpAndSettle();
 
-    // Un altre administrador ja l'ha bloquejat.
+    // Another administrator has already blocked them.
     api.users = [adminUser('laia', blocked: true), adminUser('pau')];
     api.nextError = const AdminApiException(
       statusCode: 409,
@@ -301,7 +301,7 @@ void main() {
     await moderate(tester, 'id-laia', 'Bloqueja', settle: false);
     expect(api.calls.last, 'block id-laia Motiu');
 
-    // Es surt del panell mentre la petició encara està pendent.
+    // Leaving the panel while the request is still pending.
     await tester.pumpWidget(const LocalizedTestApp(home: SizedBox()));
     api.hold!.complete();
     await tester.pumpAndSettle();

@@ -1,11 +1,12 @@
-// Hora de Barcelona (Europe/Madrid), independentment de la zona del mòbil: la
-// de les dades de l'agenda, la del sincronitzador i la del backend
-// (`domain/localTime.js`). Regla de canvi d'hora de la UE: l'horari d'estiu
-// (UTC+2) va de l'últim diumenge de març a l'últim d'octubre, a les 01:00 UTC.
+// Barcelona time (Europe/Madrid), regardless of the phone's zone: the
+// one of the agenda data, of the synchronizer and of the backend
+// (`domain/localTime.js`). EU DST rule: summer time
+// (UTC+2) goes from the last Sunday of March to the last one of October, at
+// 01:00 UTC.
 
-/// Hora de rellotge de Barcelona a l'instant [instant], com un DateTime UTC
-/// amb aquests components. Per exemple, `2026-12-04T23:00:00Z` (les 00:00 del
-/// 5 de desembre a Barcelona) dona `DateTime.utc(2026, 12, 5)`.
+/// Barcelona wall-clock time at instant [instant], as a UTC DateTime
+/// with those components. For example, `2026-12-04T23:00:00Z` (00:00 on
+/// 5 December in Barcelona) gives `DateTime.utc(2026, 12, 5)`.
 DateTime madridWallClock(DateTime instant) {
   final utc = instant.toUtc();
   DateTime clockChange(int month) {
@@ -18,13 +19,13 @@ DateTime madridWallClock(DateTime instant) {
   return utc.add(Duration(hours: summerTime ? 2 : 1));
 }
 
-/// Instant de l'hora de rellotge de Barcelona [wallClock] (components en un
-/// DateTime UTC, com els de [madridWallClock]).
+/// Instant of the Barcelona wall-clock time [wallClock] (components in a
+/// UTC DateTime, like those of [madridWallClock]).
 DateTime utcFromMadrid(DateTime wallClock) {
   for (final offset in [2, 1]) {
     final utc = wallClock.subtract(Duration(hours: offset));
     if (madridWallClock(utc) == wallClock) return utc;
   }
-  // Al salt de primavera, una hora inexistent es desplaça una hora endavant.
+  // On the spring jump, a nonexistent hour is shifted one hour forward.
   return wallClock.subtract(const Duration(hours: 1));
 }

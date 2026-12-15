@@ -33,7 +33,8 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Login fals: "Entra" desa un token i torna `true`; "Enrere" torna `false`.
+/// Fake login: "Entra" saves a token and returns `true`; "Enrere" returns
+/// `false`.
 class _FakeLogin extends StatelessWidget {
   const _FakeLogin(this.session);
 

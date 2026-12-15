@@ -1,14 +1,14 @@
-/// Filtres ràpids de data per a la cerca (US5): Avui, Demà i Cap de setmana.
+/// Quick date filters for the search (US5): Avui, Demà and Cap de setmana.
 ///
-/// El càlcul és lògica pura: rep `now` per paràmetre perquè es pugui testejar
-/// amb dates fixes. Les dates es calculen en hora local del dispositiu i
-/// [EventQuery] les envia a l'API convertides a UTC.
+/// The calculation is pure logic: it receives `now` as a parameter so it can be
+/// tested with fixed dates. Dates are computed in the device's local time and
+/// [EventQuery] sends them to the API converted to UTC.
 enum DateRangeFilter {
   today,
   tomorrow,
   weekend;
 
-  /// Interval [from, to] (tots dos inclosos) que correspon al filtre.
+  /// Interval [from, to] (both inclusive) corresponding to the filter.
   DateRange rangeFor(DateTime now) {
     switch (this) {
       case DateRangeFilter.today:

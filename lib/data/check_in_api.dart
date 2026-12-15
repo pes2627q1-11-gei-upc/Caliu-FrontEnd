@@ -38,8 +38,8 @@ class CheckInResult {
   final bool alreadyCheckedIn;
 }
 
-/// Si l'usuari ja ha fet check-in a un esdeveniment
-/// (`GET /events/{id}/check-in`, seguiment de #434).
+/// Whether the user has already checked in to an event
+/// (`GET /events/{id}/check-in`, follow-up of #434).
 class CheckInStatus {
   const CheckInStatus({required this.checkedIn, this.checkedInAt});
 
@@ -47,7 +47,7 @@ class CheckInStatus {
   final DateTime? checkedInAt;
 }
 
-/// POST /events/{id}/check-in (#244). Sense persistència de coordenades.
+/// POST /events/{id}/check-in (#244). Coordinates are not persisted.
 class CheckInApi {
   CheckInApi({
     http.Client? client,
@@ -120,7 +120,7 @@ class CheckInApi {
     try {
       body = jsonDecode(response.body);
     } on FormatException {
-      // Un error HTTP pot arribar sense JSON (p. ex., un proxy).
+      // An HTTP error may arrive without JSON (e.g. a proxy).
     }
     final data = body is Map<String, dynamic> ? body : <String, dynamic>{};
     if (response.statusCode == 200 || response.statusCode == 201) {
@@ -158,11 +158,11 @@ class CheckInApi {
     throw CheckInException(failure);
   }
 
-  /// `GET /events/{id}/check-in`: si l'usuari autenticat ja hi ha fet
-  /// check-in. Una petició petita, sense dades de l'esdeveniment. Llança
-  /// [CheckInException] sense sessió (`unauthorized`), si l'esdeveniment no
-  /// existeix (`notFound`), sense connexió (`network`) o amb una resposta
-  /// inesperada.
+  /// `GET /events/{id}/check-in`: whether the authenticated user has already
+  /// checked in. A small request, without event data. Throws
+  /// [CheckInException] without a session (`unauthorized`), if the event does
+  /// not exist (`notFound`), without connection (`network`) or with an
+  /// unexpected response.
   Future<CheckInStatus> fetchStatus(String eventId) async {
     final token = await _token();
     if (token == null || token.isEmpty) {

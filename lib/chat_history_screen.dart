@@ -6,11 +6,11 @@ import 'data/chat_api.dart';
 import 'data/chat_dates.dart';
 import 'theme/caliu_colors.dart';
 
-/// Historial de converses amb l'assistent (H.U #48, tasca #164).
+/// Conversation history with the assistant (H.U #48, task #164).
 ///
-/// Mostra les converses de l'usuari, de la més recent a la més antiga. En
-/// tocar-ne una, la pantalla es tanca i retorna l'id de la sessió perquè el
-/// xat la reobri.
+/// Shows the user's conversations, from most recent to oldest. When
+/// one is tapped, the screen closes and returns the session id so the
+/// chat reopens it.
 class ChatHistoryScreen extends StatefulWidget {
   const ChatHistoryScreen({
     super.key,
@@ -19,13 +19,13 @@ class ChatHistoryScreen extends StatefulWidget {
     this.now,
   });
 
-  /// Normalment `ChatController.loadSessions`.
+  /// Normally `ChatController.loadSessions`.
   final Future<List<ChatSessionSummary>> Function() loadSessions;
 
-  /// Conversa oberta ara mateix al xat (es marca a la llista).
+  /// Conversation currently open in the chat (marked in the list).
   final String? currentSessionId;
 
-  /// Rellotge injectable per als tests.
+  /// Injectable clock for tests.
   final DateTime Function()? now;
 
   @override
@@ -52,8 +52,8 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
       final sessions = await widget.loadSessions();
       if (!mounted) return;
       setState(() {
-        // Les converses sense cap missatge (una "Nova conversa" on no s'ha
-        // escrit res) no aporten res a l'historial.
+        // Conversations without any message (a "Nova conversa" where nothing
+        // was written) add nothing to the history.
         _sessions = [
           for (final session in sessions)
             if (!session.isEmpty) session,
@@ -63,8 +63,8 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
     } on ChatApiException catch (e) {
       if (!mounted) return;
       if (e.isUnauthorized) {
-        // Sense sessió, «Torna-ho a provar» no serviria: es torna al xat, que
-        // mostra el botó d'iniciar sessió.
+        // Without a session, «Torna-ho a provar» would not help: it goes back
+        // to the chat, which shows the sign-in button.
         Navigator.of(context).pop();
         return;
       }

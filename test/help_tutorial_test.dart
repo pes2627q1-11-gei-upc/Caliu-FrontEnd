@@ -77,7 +77,7 @@ void main() {
       expect(find.text('Pas 2 de 5'), findsOneWidget);
       expect(find.text(strings.helpTutorialDiscoverTitle), findsOneWidget);
       expect(_filled(tester, 1), isTrue);
-      // El botó principal no es mou d'un pas a l'altre.
+      // The main button does not move from one step to another.
       expect(tester.getTopLeft(find.byKey(_next)), nextTop);
 
       await _tap(tester, _previous);

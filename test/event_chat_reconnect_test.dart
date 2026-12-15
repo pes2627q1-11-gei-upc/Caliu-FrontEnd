@@ -55,14 +55,14 @@ void main() {
     await _connect(connector);
     expect(chat.isRealtimeConnected, isTrue);
 
-    // Es perd la connexió i, mentrestant, algú escriu.
+    // The connection is lost and, meanwhile, someone writes.
     await connector.last.serverCloses(1006);
     await pumpEventQueue();
     expect(chat.isRealtimeConnected, isFalse);
     expect(chat.isReconnecting, isTrue);
     api.addMessage(chatMessage('m2', at: DateTime(2026, 12, 6, 18, 10)));
 
-    // El temporitzador (0 s) torna a obrir la connexió.
+    // The timer (0 s) opens the connection again.
     await Future<void>.delayed(Duration.zero);
     await pumpEventQueue();
     expect(connector.channels, hasLength(2));
@@ -159,7 +159,7 @@ void main() {
     await tester.pump();
 
     unawaited(connector.last.serverCloses(1006));
-    // La barra de progrés és indeterminada: no es pot fer pumpAndSettle.
+    // The progress bar is indeterminate: pumpAndSettle cannot be used.
     await tester.pump();
     await tester.pump();
 

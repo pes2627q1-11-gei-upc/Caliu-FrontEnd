@@ -219,7 +219,7 @@ void main() {
       await _pumpHome(tester, api: api, favorites: favorites, session: session);
       expect(find.text('Recomanació d\'A'), findsOneWidget);
 
-      // Surt d'Inici, tanca sessió amb A i entra amb B.
+      // Leaves Home, signs out with A and signs in with B.
       await _pumpHome(
         tester,
         api: api,
@@ -250,7 +250,7 @@ void main() {
         session: session,
       );
 
-      // Mentre la petició d'A és en curs, la sessió passa a B.
+      // While A's request is in progress, the session switches to B.
       session.token = 'B';
       pendingA.complete(_page([_event('a-1', 'Recomanació d\'A')]));
       await tester.pumpAndSettle();
@@ -301,7 +301,7 @@ void main() {
       );
       expect(calls, 1);
 
-      // Recarregar els mateixos preferits notifica, però no hi ha canvis.
+      // Reloading the same favorites notifies, but there are no changes.
       await favorites.load();
       await tester.pumpAndSettle();
       expect(calls, 1);
@@ -350,8 +350,8 @@ void main() {
       testWidgets('capçalera d\'Inici accessible en ${entry.key}', (
         tester,
       ) async {
-        // Simula un mòbil amb status bar: el fons la cobreix i el contingut
-        // queda dins de la zona segura que proporciona AppBar.
+        // Simulates a phone with a status bar: the background covers it and the
+        // content stays inside the safe area provided by AppBar.
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
         tester.view.padding = const FakeViewPadding(top: 24);

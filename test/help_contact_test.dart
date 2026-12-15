@@ -18,7 +18,7 @@ String _body(Uri uri) => Uri.decodeComponent(
       .substring(5),
 );
 
-/// Captura el que l'app copia al porta-retalls.
+/// Captures what the app copies to the clipboard.
 List<String> _captureClipboard(WidgetTester tester) {
   final copied = <String>[];
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

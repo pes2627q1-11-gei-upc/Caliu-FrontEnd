@@ -7,84 +7,84 @@ import 'event.dart';
 import 'going_api.dart';
 import 'push_notifications.dart';
 
-/// Estat compartit de «Hi aniré» (H.U #17), perquè el botó de la fitxa i la
-/// llista del perfil (tasca #243) estiguin sempre sincronitzats.
+/// Shared «Hi aniré» state (H.U #17), so the detail button and the
+/// profile list (task #243) are always in sync.
 ///
-/// Els canvis són optimistes: el botó canvia a l'instant i, si la petició
-/// falla, es desfà el canvi i es rellança l'error perquè la UI l'expliqui.
+/// Changes are optimistic: the button changes instantly and, if the request
+/// fails, the change is undone and the error is rethrown so the UI explains it.
 class GoingController extends ChangeNotifier {
   GoingController(this._api, {this.session, this.onMarkedGoing});
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final GoingController shared = () {
     final session = AuthSession();
     return GoingController(
       createGoingApi(session: session),
       session: session,
-      // Els recordatoris són dels «Hi aniré»: és quan té sentit demanar el
-      // permís de notificacions (tasca #272).
+      // Reminders are for «Hi aniré» events: that is when it makes sense to ask
+      // for the notification permission (task #272).
       onMarkedGoing: PushNotificationService.shared.enable,
     );
   }();
 
-  /// Es crida cada cop que el servidor confirma un «Hi aniré» nou.
+  /// Called every time the server confirms a new «Hi aniré».
   final void Function()? onMarkedGoing;
 
   final GoingApi _api;
 
-  /// Si és null, es considera que sempre hi ha sessió (tests).
+  /// If null, there is always considered to be a session (tests).
   final AuthSessionStore? session;
 
-  /// Ordre d'inserció: l'últim és el marcat més recentment.
+  /// Insertion order: the last one is the most recently marked.
   final Map<String, Event> _events = {};
 
-  /// Peticions en curs: es completen (sense error) quan acaben.
+  /// Ongoing requests: they complete (without error) when they finish.
   final Map<String, Future<void>> _inFlight = {};
 
-  /// Estat optimista de les peticions en curs, perquè una càrrega que acaba
-  /// mentrestant no el trepitgi.
+  /// Optimistic state of the ongoing requests, so a load that finishes
+  /// meanwhile does not overwrite it.
   final Map<String, ({Event event, bool going})> _optimistic = {};
 
-  /// Canvis confirmats pel servidor, amb el número d'ordre de quan es van
-  /// confirmar. Un GET que ja era en curs quan es va confirmar un canvi el
-  /// pot respondre sense tenir-lo en compte: [load] els torna a aplicar.
+  /// Changes confirmed by the server, with the sequence number of when they
+  /// were confirmed. A GET already in progress when a change was confirmed
+  /// may answer without taking it into account: [load] applies them again.
   final Map<String, ({Event event, bool going, int seq})> _confirmed = {};
 
-  /// Puja cada cop que el servidor confirma un canvi.
+  /// Goes up every time the server confirms a change.
   int _confirmedSeq = 0;
 
   bool _loaded = false;
   bool _loading = false;
   GoingApiException? _error;
 
-  /// Canvia en cada càrrega i en netejar: es descarten respostes antigues.
+  /// Changes on every load and on clear: stale responses are discarded.
   int _loadGeneration = 0;
 
-  /// Canvia només en netejar: una petició d'abans de tancar sessió no ha de
-  /// tornar a escriure el seu estat (ni desfer-lo) sobre el compte nou.
+  /// Only changes on clear: a request from before signing out must not
+  /// write its state again (nor undo it) over the new account.
   int _sessionGeneration = 0;
 
   bool get isLoaded => _loaded;
 
   bool get isLoading => _loading;
 
-  /// Error de l'última càrrega (null si ha anat bé).
+  /// Error of the last load (null if it went fine).
   GoingApiException? get error => _error;
 
-  /// Esdeveniments «Hi aniré», el més recent primer.
+  /// «Hi aniré» events, most recent first.
   List<Event> get events => List.unmodifiable(_events.values.toList().reversed);
 
   bool isGoing(String eventId) => _events.containsKey(eventId);
 
-  /// Hi ha una petició en curs per a aquest esdeveniment.
+  /// There is an ongoing request for this event.
   bool isPending(String eventId) => _inFlight.containsKey(eventId);
 
-  /// Espera que acabi la petició en curs per a aquest esdeveniment, si n'hi
-  /// ha (p. ex. "Desfer" just després de desmarcar-lo a la llista #243).
+  /// Waits for the ongoing request for this event to finish, if there
+  /// is one (e.g. "Desfer" right after unmarking it in the #243 list).
   Future<void> settled(String eventId) =>
       _inFlight[eventId] ?? Future<void>.value();
 
-  /// Hi ha un token desat? Si no, cal demanar login abans de marcar.
+  /// Is there a saved token? If not, login must be requested before marking.
   Future<bool> hasSession() async {
     final session = this.session;
     if (session == null) return true;
@@ -96,13 +96,13 @@ class GoingController extends ChangeNotifier {
     }
   }
 
-  /// Carrega els esdeveniments marcats. Sense sessió la llista queda buida;
-  /// amb qualsevol altre error (p. ex. sense xarxa) es conserva l'última
-  /// llista bona, perquè els botons no es desmarquin per error. L'error es
-  /// guarda a [error] perquè la pestanya del perfil l'expliqui.
+  /// Loads the marked events. Without a session the list stays empty;
+  /// with any other error (e.g. no network) the last good
+  /// list is kept, so the buttons are not unmarked by mistake. The error is
+  /// stored in [error] so the profile tab explains it.
   Future<void> load() async {
     final generation = ++_loadGeneration;
-    // Els canvis confirmats a partir d'ara poden no sortir a la resposta.
+    // Changes confirmed from now on may not appear in the response.
     final confirmedBefore = _confirmedSeq;
     _loading = true;
     notifyListeners();
@@ -120,15 +120,15 @@ class GoingController extends ChangeNotifier {
       _events
         ..clear()
         ..addEntries(going.reversed.map((e) => MapEntry(e.id, e)));
-      // Els canvis confirmats mentre el GET era en curs i els tocs que
-      // encara són en curs manen sobre la resposta.
+      // Changes confirmed while the GET was in progress and taps that
+      // are still in progress override the response.
       for (final change in _confirmed.values) {
         if (change.seq > confirmedBefore) _apply(change.event, change.going);
       }
       for (final pending in _optimistic.values) {
         _apply(pending.event, pending.going);
       }
-      // Els anteriors ja surten a aquesta resposta: no cal recordar-los.
+      // Earlier ones already appear in this response: no need to remember them.
       _confirmed.removeWhere((_, change) => change.seq <= confirmedBefore);
       _loaded = true;
     } else if (error!.isUnauthorized) {
@@ -140,7 +140,7 @@ class GoingController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Oblida l'estat local (en tancar o caducar la sessió).
+  /// Forgets the local state (on sign-out or session expiry).
   void clear() {
     ++_loadGeneration;
     ++_sessionGeneration;
@@ -154,8 +154,8 @@ class GoingController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Marca o desmarca «Hi aniré» i retorna el nou estat. Els tocs repetits
-  /// mentre hi ha una petició en curs s'ignoren.
+  /// Marks or unmarks «Hi aniré» and returns the new state. Repeated taps
+  /// while there is an ongoing request are ignored.
   Future<bool> toggle(Event event) async {
     final id = event.id;
     final wasGoing = isGoing(id);

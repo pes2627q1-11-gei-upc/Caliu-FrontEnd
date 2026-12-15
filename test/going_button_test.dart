@@ -34,8 +34,8 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// API que deixa la petició oberta fins que el test la completa, per veure
-/// l'estat optimista i el retorn enrere en cas d'error.
+/// API that keeps the request open until the test completes it, to see
+/// the optimistic state and the rollback on error.
 class _ManualGoingApi implements GoingApi {
   Completer<void>? pending;
   final List<bool> calls = [];
@@ -55,7 +55,7 @@ class _ManualGoingApi implements GoingApi {
   }
 }
 
-/// Login fals: "Entra" desa un token i torna `true`.
+/// Fake login: "Entra" saves a token and returns `true`.
 class _FakeLogin extends StatelessWidget {
   const _FakeLogin(this.session);
 
@@ -122,13 +122,13 @@ void main() {
       await controller.toggle(_concert);
       expect(controller.isGoing('evt-1'), isTrue);
 
-      // Surt A i entra B al mateix mòbil.
+      // A signs out and B signs in on the same phone.
       controller.clear();
       session.token = 'token-b';
       await controller.load();
       expect(controller.events, isEmpty);
 
-      // Torna A: els seus plans hi són.
+      // A comes back: their plans are there.
       session.token = 'token-a';
       await controller.load();
       expect(controller.isGoing('evt-1'), isTrue);
@@ -187,7 +187,7 @@ void main() {
       await mark;
       expect(marked, 1);
 
-      // Desmarcar o una petició que falla no ho tornen a demanar.
+      // Unmarking or a failed request do not ask for it again.
       final unmark = controller.toggle(_concert);
       api.pending!.complete();
       await unmark;
@@ -212,7 +212,7 @@ void main() {
       await tester.tap(find.text('Hi aniré'));
       await tester.pump();
 
-      // Optimista: canvia abans que respongui el servidor.
+      // Optimistic: it changes before the server responds.
       expect(find.text('Hi aniràs'), findsOneWidget);
       expect(find.byType(FilledButton), findsOneWidget);
       api.pending!.complete();

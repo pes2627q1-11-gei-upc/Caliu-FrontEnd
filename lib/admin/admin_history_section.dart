@@ -7,13 +7,13 @@ import '../theme/caliu_colors.dart';
 import '../widgets/centered_message.dart';
 import 'admin_scope.dart';
 
-/// Historial d'accions de moderació (tasca #338, H.U #237): bloquejos,
-/// desbloquejos i avisos, del més recent al més antic, amb filtre per tipus.
-/// Amb [userId], només les d'aquest usuari (la seva fitxa al panell).
+/// Moderation action history (task #338, H.U #237): blocks,
+/// unblocks and warnings, from most recent to oldest, with a type filter.
+/// With [userId], only those of that user (their page in the panel).
 class AdminHistorySection extends StatefulWidget {
   const AdminHistorySection({super.key, this.api, this.userId});
 
-  /// Per defecte, [createAdminApi].
+  /// By default, [createAdminApi].
   final AdminApi? api;
   final String? userId;
 
@@ -178,7 +178,7 @@ class _AdminHistorySectionState extends State<AdminHistorySection> {
   }
 }
 
-/// Una entrada de l'historial: qui ha fet què a qui, quan i per què.
+/// A history entry: who did what to whom, when and why.
 class ModerationActionTile extends StatelessWidget {
   const ModerationActionTile({super.key, required this.action});
 
@@ -237,15 +237,15 @@ class ModerationActionTile extends StatelessWidget {
   }
 }
 
-/// Fitxa d'un usuari amb el seu historial de moderació (tasca #338).
+/// A user's page with their moderation history (task #338).
 class AdminUserHistoryScreen extends StatelessWidget {
   const AdminUserHistoryScreen({super.key, required this.user, this.api});
 
   final AdminUser user;
   final AdminApi? api;
 
-  /// Obre la fitxa des del panell conservant l'[AdminScope]: si es perd
-  /// l'accés, es tanca la fitxa i el panell torna a comprovar-lo.
+  /// Opens the page from the panel keeping the [AdminScope]: if
+  /// access is lost, the page closes and the panel checks it again.
   static Future<void> open(
     BuildContext context,
     AdminUser user, {

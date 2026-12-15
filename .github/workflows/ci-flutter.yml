@@ -7,7 +7,7 @@ on:
     branches: [main, development]
   workflow_dispatch:
 
-# Només cancel·lem PR antigues; cada push conserva la seva execució.
+# We only cancel old PR runs; each push keeps its own run.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -59,7 +59,7 @@ jobs:
           path: coverage/lcov.info
           retention-days: 7
 
-  # Sonar espera la cobertura; el build pot avançar en paral·lel.
+  # Sonar waits for the coverage; the build can proceed in parallel.
   sonarcloud:
     needs: analyze-test
     runs-on: ubuntu-latest
@@ -71,7 +71,7 @@ jobs:
         with:
           name: flutter-coverage
           path: coverage/
-      # Reutilitzem les descàrregues de l'escàner entre execucions.
+      # We reuse the scanner downloads between runs.
       - uses: actions/cache@v4
         with:
           path: ~/.sonar/cache
@@ -98,11 +98,11 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: echo "::notice::SonarCloud s'omet a les PR de forks; els tests i el llindar de cobertura s'han executat."
 
-  # Web de testing: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
-  # Panell d'administració: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/
-  # Només si analyze-test ha passat (format, analyze, tests i cobertura).
-  # Concurrència global només per a PR: un push nou no cancel·la analyze-test.
-  # build va al grup pages-build; només deploy usa pages, així un build nou no cancel·la un deploy en curs.
+  # Testing web: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/
+  # Admin panel: https://pes2627q1-11-gei-upc.github.io/Caliu-FrontEnd/admin/
+  # Only if analyze-test has passed (format, analyze, tests and coverage).
+  # Global concurrency only for PRs: a new push does not cancel analyze-test.
+  # build goes to the pages-build group; only deploy uses pages, so a new build does not cancel an ongoing deploy.
   build:
     needs: analyze-test
     if: success() && ((github.event_name == 'push' && github.ref == 'refs/heads/development') || github.event_name == 'workflow_dispatch')
@@ -125,7 +125,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get --enforce-lockfile
-      # Mateixa clau de Google Maps que l'app Android, guardada com a secret del repo.
+      # Same Google Maps key as the Android app, stored as a repo secret.
       - name: Genera web/maps_config.js
         env:
           MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
@@ -137,7 +137,7 @@ jobs:
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
           PASSWORD_RESET: ${{ vars.PASSWORD_RESET != 'false' }}
           FAVORITE_ALERTS: ${{ vars.FAVORITE_ALERTS != 'false' }}
-          # GIFs del xat d'esdeveniment. Sense el secret, el botó de GIF no surt.
+          # Event chat GIFs. Without the secret, the GIF button does not appear.
           KLIPY_API_KEY: ${{ secrets.KLIPY_API_KEY }}
         run: |
           if [ -z "$KLIPY_API_KEY" ]; then echo "::warning::Falta el secret KLIPY_API_KEY: el botó de GIF del xat no es mostrarà"; fi
@@ -154,8 +154,8 @@ jobs:
             --dart-define="KLIPY_API_KEY=$KLIPY_API_KEY"
       - name: Versiona els fitxers web per evitar codi antic en cache
         run: node scripts/version-web-build.mjs build/web
-      # Panell d'administració (H.U #237, tasca #340): mateix codi i API, amb el punt d'entrada
-      # lib/main_admin.dart, publicat a /Caliu-FrontEnd/admin/ dins del mateix artefacte de Pages.
+      # Admin panel (H.U #237, task #340): same code and API, with the entry point
+      # lib/main_admin.dart, published at /Caliu-FrontEnd/admin/ inside the same Pages artifact.
       - name: Compila el panell d'administració
         run: >
           flutter build web --release
@@ -173,7 +173,7 @@ jobs:
           path: build/web
 
   deploy:
-    # No publiquem fins que el build i el Quality Gate hagin passat.
+    # We do not publish until the build and the Quality Gate have passed.
     needs: [build, sonarcloud]
     runs-on: ubuntu-latest
     permissions:

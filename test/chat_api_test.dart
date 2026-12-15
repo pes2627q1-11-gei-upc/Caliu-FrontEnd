@@ -111,7 +111,7 @@ void main() {
         contains('conversa ja no existeix'),
       );
 
-      // Sense sessió, un 404 vol dir que el servidor no té la ruta del xat.
+      // Without a session, a 404 means the server does not have the chat route.
       final noRoute = await errorFor(404, '{"error":"Ruta no trobada"}');
       expect(noRoute.isSessionLost, isFalse);
       expect(displayedMessage(noRoute.message), contains('ruta no trobada'));

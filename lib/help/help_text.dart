@@ -7,8 +7,8 @@ const _plain = {
   'ç': 'c', 'ñ': 'n', '·': '', '’': "'",
 };
 
-/// Text en minúscules i sense accents, per cercar i ordenar els continguts
-/// d'ajuda: «Què» i «que» es consideren iguals.
+/// Lowercase text without accents, to search and sort the help
+/// contents: «Què» and «que» are considered equal.
 String foldHelpText(String text) {
   final lower = text.toLowerCase();
   final buffer = StringBuffer();
@@ -18,8 +18,8 @@ String foldHelpText(String text) {
   return buffer.toString();
 }
 
-/// Si [text] conté [query] sense tenir en compte majúscules ni accents. Una
-/// cerca buida ho accepta tot.
+/// Whether [text] contains [query] ignoring case and accents. An
+/// empty search accepts everything.
 bool helpTextMatches(String text, String query) {
   final needle = foldHelpText(query.trim());
   return needle.isEmpty || foldHelpText(text).contains(needle);

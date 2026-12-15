@@ -5,7 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'event_query.dart';
 import 'location_preference.dart';
 
-/// Estat compartit per la cerca i el mapa; no modifica les preferències.
+/// State shared by the search and the map; it does not modify the preferences.
 class SearchRadius extends ChangeNotifier {
   SearchRadius({
     Future<LatLng> Function()? locate,
@@ -27,14 +27,14 @@ class SearchRadius extends ChangeNotifier {
   LatLng? center;
   double? radiusKm;
 
-  /// Filtre de preu confirmat (#157): `free` | `paid` | null.
+  /// Confirmed price filter (#157): `free` | `paid` | null.
   String? price;
   bool locating = false;
   String? error;
   bool _disposed = false;
   int _generation = 0;
 
-  /// Còpia d'edició: comparteix el proveïdor de GPS, però no notifica el mapa.
+  /// Editing copy: it shares the GPS provider, but does not notify the map.
   SearchRadius fork() =>
       SearchRadius(
           locate: _locate,
@@ -45,7 +45,7 @@ class SearchRadius extends ChangeNotifier {
         ..radiusKm = radiusKm
         ..price = price;
 
-  /// #301: sense ubicació no es pot seguir filtrant amb l'última posició.
+  /// #301: without location, filtering with the last position cannot continue.
   void _preferenceChanged() {
     if (_preference.enabled || _disposed) return;
     if (center == null && radiusKm == null && !locating) return;
@@ -62,7 +62,7 @@ class SearchRadius extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Actualitza el preu provisional (draft) o confirmat i notifica.
+  /// Updates the provisional (draft) or confirmed price and notifies.
   void updatePrice(String? value) {
     assert(
       EventPriceFilter.isValid(value),
@@ -103,7 +103,7 @@ class SearchRadius extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Treu el radi i cancel·la la localització pendent.
+  /// Removes the radius and cancels the pending location lookup.
   void clear() {
     ++_generation;
     radiusKm = null;

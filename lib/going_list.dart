@@ -13,22 +13,22 @@ import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
 import 'widgets/event_list_tile.dart';
 
-/// Esdeveniments marcats amb «Hi aniré», per a la pestanya del perfil
-/// (H.U #17, tasca #243). No té Scaffold propi.
+/// Events marked with «Hi aniré», for the profile tab
+/// (H.U #17, task #243). It has no Scaffold of its own.
 ///
-/// Són els plans de l'usuari: es mostren els que encara no han acabat,
-/// ordenats per data (el més proper primer). Es recarrega en mostrar-se i
-/// estirant cap avall, i es pot desmarcar un pla amb l'opció de desfer-ho.
+/// They are the user's plans: those that have not ended yet are shown,
+/// sorted by date (the nearest first). It reloads when shown and
+/// on pull-to-refresh, and a plan can be unmarked with the option to undo it.
 class GoingList extends StatefulWidget {
   const GoingList({super.key, this.going, this.now, this.loginBuilder});
 
-  /// Per defecte, [GoingController.shared].
+  /// By default, [GoingController.shared].
   final GoingController? going;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -41,9 +41,9 @@ class _GoingListState extends State<GoingList> {
   @override
   void initState() {
     super.initState();
-    // Després del primer frame: la càrrega avisa els listeners i la pestanya
-    // es munta durant el build del TabBarView. Si el login ja l'ha llançada
-    // (UserDataSync), no es repeteix.
+    // After the first frame: the load notifies the listeners and the tab
+    // is mounted during the TabBarView build. If the login has already launched
+    // it (UserDataSync), it is not repeated.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !_going.isLoading) _going.load();
     });
@@ -51,8 +51,8 @@ class _GoingListState extends State<GoingList> {
 
   DateTime get _now => widget.now ?? DateTime.now();
 
-  /// Plans que encara no han acabat, el més proper primer. Els que no tenen
-  /// data van al final.
+  /// Plans that have not ended yet, the nearest first. Those without a
+  /// date go at the end.
   List<Event> _upcoming() {
     final now = _now;
     final events = _going.events.where((e) => !eventHasEnded(e, now)).toList();
@@ -79,8 +79,8 @@ class _GoingListState extends State<GoingList> {
     if (loggedIn == true) await UserDataSync.reloadGoing(_going);
   }
 
-  /// Treu el pla i ofereix desfer-ho. Si la petició falla, el controlador
-  /// el torna a posar i s'explica l'error.
+  /// Removes the plan and offers to undo it. If the request fails, the
+  /// controller puts it back and the error is explained.
   Future<void> _remove(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
     final strings = AppLocalizations.of(context);
@@ -92,8 +92,8 @@ class _GoingListState extends State<GoingList> {
           action: SnackBarAction(
             label: strings.favoritesUndo,
             textColor: CaliuColors.redSoft,
-            // «Desfer» pot arribar quan la pestanya ja s'ha desmuntat (p. ex.
-            // si s'ha canviat de pestanya): no es fa servir el context.
+            // «Desfer» may arrive when the tab has already been unmounted (e.g.
+            // if the tab was switched): the context is not used.
             onPressed: () => _undo(event, messenger, strings),
           ),
         ),
@@ -112,7 +112,7 @@ class _GoingListState extends State<GoingList> {
     ScaffoldMessengerState messenger,
     AppLocalizations strings,
   ) async {
-    // Si la petició de treure-ho encara no ha acabat, s'espera.
+    // If the remove request has not finished yet, it waits.
     await _going.settled(event.id);
     if (_going.isGoing(event.id)) return;
     try {

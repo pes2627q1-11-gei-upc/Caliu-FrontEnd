@@ -3,8 +3,8 @@ import 'package:caliu/data/push_notifications.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// #404: el recordatori «Hi aniré» del dia abans obre la fitxa de l'esdeveniment,
-// com el del mateix dia.
+// #404: the day-before «Hi aniré» reminder opens the event detail,
+// like the same-day one.
 
 void main() {
   test('eventReminderId llegeix els dos recordatoris i res més', () {

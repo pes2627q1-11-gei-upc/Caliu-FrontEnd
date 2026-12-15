@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-// Diumenge 15/11/2026 a les 17:00
+// Sunday 15/11/2026 at 17:00
 final _now = DateTime(2026, 11, 15, 17, 0);
 
 Event _event({

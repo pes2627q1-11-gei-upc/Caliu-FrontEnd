@@ -106,7 +106,7 @@ void main() {
       expect(repository.updates.single.type, type);
       expect(repository.updates.single.enabled, isFalse);
 
-      // Un segon toc al mateix interruptor pendent no envia un altre PATCH.
+      // A second tap on the same pending switch does not send another PATCH.
       await tester.tap(_toggle(type));
       expect(repository.updates, hasLength(1));
       repository.updates.single.result.complete();

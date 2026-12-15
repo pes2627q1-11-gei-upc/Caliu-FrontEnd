@@ -3,15 +3,15 @@ import 'realtime_channel_io.dart'
     if (dart.library.js_interop) 'realtime_channel_web.dart'
     as platform;
 
-/// Connexió WebSocket de text, igual a Android i a web (tasca #264).
+/// Text WebSocket connection, the same on Android and web (task #264).
 ///
-/// No afegeix cap dependència: a mòbil fa servir `dart:io` i a web el
-/// `WebSocket` del navegador.
+/// It adds no dependency: on mobile it uses `dart:io` and on web the
+/// browser `WebSocket`.
 abstract interface class RealtimeChannel {
-  /// Missatges de text rebuts. Es tanca quan es tanca la connexió.
+  /// Received text messages. Closed when the connection closes.
   Stream<String> get messages;
 
-  /// Codi de tancament (p. ex. 4003 si el token ha caducat), un cop tancada.
+  /// Close code (e.g. 4003 if the token has expired), once closed.
   int? get closeCode;
 
   void send(String data);
@@ -19,15 +19,15 @@ abstract interface class RealtimeChannel {
   Future<void> close();
 }
 
-/// Obre una connexió; falla si no s'hi pot connectar.
+/// Opens a connection; fails if it cannot connect.
 typedef RealtimeConnector = Future<RealtimeChannel> Function(Uri uri);
 
-/// Connector de la plataforma actual.
+/// Connector of the current platform.
 Future<RealtimeChannel> connectRealtimeChannel(Uri uri) =>
     platform.connectRealtimeChannel(uri);
 
-/// URL del WebSocket del backend (`/ws`) a partir de la de l'API REST:
-/// `http` passa a `ws` i `https` a `wss`.
+/// Backend WebSocket URL (`/ws`) from the REST API one:
+/// `http` becomes `ws` and `https` becomes `wss`.
 Uri realtimeUri([String? baseUrl]) {
   final base = Uri.parse(baseUrl ?? apiBaseUrl);
   final path = base.path.endsWith('/')

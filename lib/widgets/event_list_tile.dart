@@ -10,8 +10,8 @@ import '../theme/caliu_colors.dart';
 import 'caliu_chip.dart';
 import 'finished_badge.dart';
 
-/// Subtítol de la targeta a les llistes de cerca i recomanacions: municipi,
-/// distància (si n'hi ha) i primera categoria.
+/// Card subtitle in the search and recommendations lists: municipality,
+/// distance (if any) and first category.
 String eventListSubtitle(Event event, {AppLocalizations? strings}) {
   strings ??= defaultAppLocalizations;
   final parts = <String>[
@@ -25,7 +25,7 @@ String eventListSubtitle(Event event, {AppLocalizations? strings}) {
   return parts.join(' · ');
 }
 
-/// Targeta d'esdeveniment per a llistes (cerca, preferits…).
+/// Event card for lists (search, favorites…).
 class EventListTile extends StatelessWidget {
   const EventListTile({
     super.key,
@@ -43,21 +43,21 @@ class EventListTile extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
 
-  /// Widget a la dreta (p. ex. el cor de preferits).
+  /// Widget on the right (e.g. the favorites heart).
   final Widget? trailing;
 
-  /// Mostra l'etiqueta «Finalitzat» (tasca #288).
+  /// Shows the «Finalitzat» label (task #288).
   final bool finished;
 
-  /// Apaga la targeta (miniatura en grisos, fons i títol atenuats). Per
-  /// defecte, igual que [finished]. L'historial el desactiva perquè hi surten
-  /// només esdeveniments passats i no cal destacar-ne cap.
+  /// Dims the card (grayscale thumbnail, dimmed background and title). By
+  /// default, the same as [finished]. The history disables it because it only
+  /// shows past events and there is no need to highlight any.
   final bool? muted;
 
-  /// Pressió llarga: als preferits, entra al mode de selecció (#345).
+  /// Long press: in favorites, enters selection mode (#345).
   final VoidCallback? onLongPress;
 
-  /// Marca la targeta com a seleccionada (vora i fons destacats).
+  /// Marks the card as selected (highlighted border and background).
   final bool selected;
 
   @override

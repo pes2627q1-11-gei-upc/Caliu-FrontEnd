@@ -13,14 +13,14 @@ import '../theme/caliu_colors.dart';
 import 'google_sign_in_flow.dart';
 import 'google_web_button/google_web_button.dart';
 
-/// Botó «Continua amb Google» de la pantalla de login (H.U #233, tasca #315).
+/// «Continua amb Google» button of the login screen (H.U #233, task #315).
 ///
-/// Obre el selector de comptes i segueix el flux de [signInWithGoogle]
-/// (primer accés, vincular un compte, errors). No es mostra si l'app no té el
-/// client de Google ([googleSignInConfigured]).
+/// It opens the account picker and follows the [signInWithGoogle] flow
+/// (first access, linking an account, errors). It is not shown if the app does
+/// not have the Google client ([googleSignInConfigured]).
 ///
-/// Al web, Google obliga a fer servir el seu botó: quan l'usuari hi entra,
-/// arriba el token per [webSignIns] i es continua amb el mateix flux.
+/// On the web, Google requires using its button: when the user signs in with
+/// it, the token arrives through [webSignIns] and the same flow continues.
 class GoogleSignInButton extends StatefulWidget {
   const GoogleSignInButton({
     super.key,
@@ -39,40 +39,40 @@ class GoogleSignInButton extends StatefulWidget {
     this.webButton = googleWebButton,
   });
 
-  /// Hi ha sessió (compte existent, nou o vinculat).
+  /// There is a session (existing, new or linked account).
   final VoidCallback onSignedIn;
 
   /// Return the credential only. Never log in or link an account in this mode.
   final ValueChanged<String>? onReauthenticate;
 
-  /// Missatge d'error per a `localizeMessage`.
+  /// Error message for `localizeMessage`.
   final ValueChanged<String> onError;
 
-  /// L'usuari ha cancel·lat el flux sense entrar: ha tancat el selector o ha
-  /// tornat enrere al nom d'usuari o a la contrasenya (tasca #317).
+  /// The user cancelled the flow without signing in: they closed the picker or
+  /// went back from the username or the password (task #317).
   final VoidCallback? onCancelled;
 
-  /// Comença un intent d'entrar amb Google.
+  /// Starts a Google sign-in attempt.
   final VoidCallback? onStarted;
 
   final bool enabled;
 
-  /// Per als tests. Per defecte, [GoogleSignInIdentity.shared] si l'app té
-  /// el client de Google; si no, el botó no es mostra.
+  /// For tests. By default, [GoogleSignInIdentity.shared] if the app has
+  /// the Google client; otherwise, the button is not shown.
   final GoogleIdentity? identity;
 
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
   final UserDataSync? userData;
 
-  /// Per als tests del web.
+  /// For web tests.
   final bool isWeb;
 
-  /// Web: tokens de cada entrada amb el botó de Google. Per defecte,
+  /// Web: tokens of each sign-in with the Google button. By default,
   /// [GoogleSignInIdentity.webSignIns].
   final Stream<String>? webSignIns;
 
-  /// Web: el botó de Google.
+  /// Web: the Google button.
   final Widget Function() webButton;
 
   @override
@@ -184,7 +184,8 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
   }
 }
 
-/// Web: l'usuari ja ha entrat amb el botó de Google i el token ja hi és.
+/// Web: the user has already signed in with the Google button and the token is
+/// there.
 class _SignedInIdentity implements GoogleIdentity {
   const _SignedInIdentity(this._token, this._google);
 

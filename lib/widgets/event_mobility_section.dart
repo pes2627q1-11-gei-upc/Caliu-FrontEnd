@@ -7,14 +7,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/event_mobility.dart';
 import '../theme/caliu_colors.dart';
 
-/// Secció «Com arribar-hi» de la fitxa (HU #239, tasques #349 i #350).
+/// «Com arribar-hi» section of the detail (HU #239, tasks #349 and #350).
 ///
-/// Demana la mobilitat sostenible propera (WayGo, a través del backend). Mentre
-/// carrega, si WayGo falla o si no hi ha cap punt, no ocupa espai: la resta de
-/// la fitxa funciona igual (RNF-08).
+/// Requests nearby sustainable mobility (WayGo, through the backend). While
+/// loading, if WayGo fails or if there is no point, it takes no space: the rest
+/// of the detail works the same (RNF-08).
 ///
-/// Fora de Barcelona no es demana res: el servei només hi és disponible, i la
-/// fitxa ho explica perquè l'usuari no es pensi que falta alguna cosa.
+/// Outside Barcelona nothing is requested: the service is only available there,
+/// and the detail explains it so the user does not think something is missing.
 class EventMobilitySection extends StatefulWidget {
   const EventMobilitySection({
     super.key,
@@ -25,10 +25,10 @@ class EventMobilitySection extends StatefulWidget {
 
   final String eventId;
 
-  /// Municipi de l'esdeveniment, per saber si és dins la zona de WayGo.
+  /// Municipality of the event, to know whether it is inside the WayGo area.
   final String? municipality;
 
-  /// Per defecte, [EventMobilityApi] contra el backend configurat.
+  /// By default, [EventMobilityApi] against the configured backend.
   final EventMobilityApi? api;
 
   @override
@@ -124,7 +124,7 @@ class _EventMobilitySectionState extends State<EventMobilitySection> {
   }
 }
 
-/// Títol «COM ARRIBAR-HI» de la secció.
+/// «COM ARRIBAR-HI» title of the section.
 class _MobilityHeading extends StatelessWidget {
   const _MobilityHeading(this.text);
 
@@ -144,7 +144,7 @@ class _MobilityHeading extends StatelessWidget {
   }
 }
 
-/// Línia de text amb icona, amb l'estil del resum de la fitxa.
+/// Text line with an icon, with the detail summary style.
 class _MobilityLine extends StatelessWidget {
   const _MobilityLine({required this.icon, required this.text});
 
@@ -175,19 +175,19 @@ class _MobilityLine extends StatelessWidget {
   }
 }
 
-/// Municipis on WayGo ofereix mobilitat (el mateix abast que el backend).
+/// Municipalities where WayGo offers mobility (the same scope as the backend).
 const mobilityMunicipalities = {'barcelona'};
 
-/// Si l'esdeveniment és dins la zona on hi ha dades de mobilitat. Compara sense
-/// majúscules ni espais, com el backend.
+/// Whether the event is inside the area where there is mobility data. Compares
+/// ignoring case and spaces, like the backend.
 bool isMobilityArea(String? municipality) =>
     mobilityMunicipalities.contains((municipality ?? '').trim().toLowerCase());
 
-/// Una línia del resum de la fitxa, amb la seva icona.
+/// A line of the detail summary, with its icon.
 typedef MobilitySummaryLine = ({IconData icon, String text});
 
-/// Resum per a la fitxa: «2 estacions de bici a menys de 500 m», etc. Si no hi
-/// ha res tan a prop, diu quants punts hi ha a la zona.
+/// Summary for the detail: «2 estacions de bici a menys de 500 m», etc. If
+/// there is nothing that close, it says how many points there are in the area.
 List<MobilitySummaryLine> mobilitySummaryLines(
   AppLocalizations strings,
   EventMobility mobility,
@@ -226,8 +226,8 @@ List<MobilitySummaryLine> mobilitySummaryLines(
   ];
 }
 
-/// Pantalla «Mobilitat sostenible»: mini-mapa al voltant de l'esdeveniment i la
-/// llista de punts ordenats per distància, cadascun amb la seva ruta.
+/// «Mobilitat sostenible» screen: mini-map around the event and the
+/// list of points sorted by distance, each one with its route.
 class EventMobilityScreen extends StatelessWidget {
   const EventMobilityScreen({
     super.key,
@@ -237,7 +237,7 @@ class EventMobilityScreen extends StatelessWidget {
 
   final EventMobility mobility;
 
-  /// Els tests de widget poden prescindir del mapa (no hi ha plataforma).
+  /// Widget tests can do without the map (there is no platform).
   final bool showMap;
 
   static const _eventMarker = MarkerId('event');
@@ -251,7 +251,8 @@ class EventMobilityScreen extends StatelessWidget {
           icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
           zIndexInt: 1,
         ),
-      // Per índex: dos punts sense id a la mateixa distància no es trepitgen.
+      // By index: two points without id at the same distance do not overwrite
+      // each other.
       for (final (index, point) in mobility.points.indexed)
         if (point.position != null)
           Marker(
@@ -326,7 +327,7 @@ class EventMobilityScreen extends StatelessWidget {
   }
 }
 
-/// Targeta d'un punt de mobilitat amb el botó de ruta a Google Maps.
+/// Card of a mobility point with the Google Maps route button.
 class MobilityPointTile extends StatelessWidget {
   const MobilityPointTile({super.key, required this.point});
 
@@ -352,7 +353,7 @@ class MobilityPointTile extends StatelessWidget {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } on PlatformException {
-      // El dispositiu no ha pogut obrir l'enllaç.
+      // The device could not open the link.
     }
     messenger.showSnackBar(SnackBar(content: Text(error)));
   }

@@ -5,7 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'location_preference.dart';
 
-/// Accés a GPS i permisos del mapa. Injectable als tests.
+/// GPS and map permissions access. Injectable in tests.
 class MapLocationService {
   MapLocationService({
     Future<bool> Function()? isServiceEnabled,
@@ -35,11 +35,11 @@ class MapLocationService {
 
   static const _askedKey = 'map_location_permission_asked';
 
-  /// Preferència «usar la meva ubicació» (#301): si és false, no es llegeix GPS.
+  /// «Use my location» preference (#301): if false, GPS is not read.
   final LocationPreference preference;
 
-  /// Des del navegador no es pot obrir la configuració del sistema
-  /// (`geolocator_web` llança una excepció): cal explicar-ho a l'usuari.
+  /// The system settings cannot be opened from the browser
+  /// (`geolocator_web` throws an exception): it must be explained to the user.
   final bool canOpenSettings;
 
   final Future<bool> Function() _isServiceEnabled;
@@ -54,7 +54,7 @@ class MapLocationService {
 
   Future<LocationPermission> checkPermission() => _checkPermission();
 
-  /// Carrega la preferència i diu si es pot llegir la ubicació del dispositiu.
+  /// Loads the preference and says whether the device location can be read.
   Future<bool> isLocationAllowed() async {
     await preference.load();
     return preference.enabled;
@@ -65,7 +65,7 @@ class MapLocationService {
     return _requestPermission();
   }
 
-  /// Únic punt de lectura de posició del mapa: respecta la preferència.
+  /// Single point of position reading for the map: respects the preference.
   Future<LatLng> currentPosition() async {
     if (!await isLocationAllowed()) {
       throw StateError('i18n.mapBannerDisabledByUser');
@@ -73,7 +73,7 @@ class MapLocationService {
     return _currentPosition();
   }
 
-  /// Obre la configuració de l'app. `false` si no s'ha pogut obrir (web o error).
+  /// Opens the app settings. `false` if they could not be opened (web or error).
   Future<bool> openAppSettings() async {
     if (!canOpenSettings) return false;
     try {
@@ -107,7 +107,7 @@ class MapLocationService {
     try {
       await storage.write(key: _askedKey, value: '1');
     } catch (_) {
-      // Sense persistència: el mode sense ubicació continua funcionant.
+      // Without persistence: the no-location mode keeps working.
     }
   }
 }

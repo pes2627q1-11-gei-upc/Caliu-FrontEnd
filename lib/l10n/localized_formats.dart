@@ -19,7 +19,7 @@ String localizedDay(
   AppLocalizations strings, {
   bool weekday = false,
 }) {
-  // Les dades són locals i s’inicialitzen síncronament, també als tests purs.
+  // The data are local and initialized synchronously, also in pure tests.
   initializeDateFormatting();
   final format = weekday
       ? DateFormat.MMMMEEEEd(strings.localeName)

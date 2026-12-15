@@ -6,7 +6,7 @@ enum ChatRole { user, assistant }
 
 enum ChatMessageStatus { sent, failed }
 
-/// Un missatge del xat (H.U #11). Immutable: el controlador en crea còpies.
+/// A chat message (H.U #11). Immutable: the controller creates copies.
 class ChatMessage {
   const ChatMessage({
     required this.id,
@@ -23,19 +23,19 @@ class ChatMessage {
   final ChatRole role;
   final String text;
 
-  /// Targetes d'esdeveniment a mostrar sota la resposta (tasca #134).
+  /// Event cards to show under the answer (task #134).
   final List<Event> events;
 
-  /// Filtres interpretats a mostrar sota la resposta (tasca #138).
+  /// Interpreted filters to show under the answer (task #138).
   final ChatFilters? filters;
 
-  /// Itinerari a mostrar amb el widget de passos (tasca #141).
+  /// Itinerary to show with the steps widget (task #141).
   final ChatPlan? plan;
   final ChatMessageStatus status;
 
-  /// Resposta alternativa (tasca #144): l'assistent no ha pogut respondre i
-  /// el backend ha enviat un text fix. Guarda l'id del missatge de l'usuari
-  /// que es pot tornar a enviar; null en una resposta normal.
+  /// Alternative answer (task #144): the assistant could not answer and
+  /// the backend sent a fixed text. Stores the id of the user's message
+  /// that can be sent again; null in a normal answer.
   final String? retryOf;
 
   bool get isFallback => retryOf != null;

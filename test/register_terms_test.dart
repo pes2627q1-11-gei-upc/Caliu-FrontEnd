@@ -12,7 +12,7 @@ import 'package:http/testing.dart';
 
 import 'support/localized_test_app.dart';
 
-/// Missatge d'error de la casella, en català (idioma dels tests).
+/// Checkbox error message, in Catalan (the tests' language).
 const _termsRequired =
     'Has d’acceptar els termes d’ús i la política de privacitat per crear el compte.';
 
@@ -50,16 +50,16 @@ const _mismatchJson =
 class _Setup {
   _Setup({this.termsVersions = const ['1.0'], this.mismatches = 0});
 
-  /// Versió que retorna cada crida a GET /auth/terms (l'última es repeteix);
-  /// null respon 503 (termes sense configurar).
+  /// Version returned by each GET /auth/terms call (the last one repeats);
+  /// null responds 503 (terms not configured).
   final List<String?> termsVersions;
 
-  /// Quants registres responen TERMS_VERSION_MISMATCH abans d'acceptar-ne un.
+  /// How many sign-ups respond TERMS_VERSION_MISMATCH before accepting one.
   int mismatches;
 
   final session = _MemorySession();
 
-  /// Peticions de registre (GET /auth/terms es compta a part).
+  /// Sign-up requests (GET /auth/terms is counted separately).
   final requests = <http.Request>[];
   var termsFetches = 0;
 
@@ -164,7 +164,8 @@ void main() {
       await _submit(tester);
       expect(find.text(_termsRequired), findsOneWidget);
 
-      // Tocar el text també marca la casella, i l'error desapareix en enviar.
+      // Tapping the text also checks the box, and the error disappears on
+      // submit.
       final terms = find.textContaining('He llegit i accepto');
       await tester.ensureVisible(terms);
       await tester.pumpAndSettle();
@@ -222,7 +223,7 @@ void main() {
       await tester.pump();
 
       expect(opened, 1);
-      // Obrir els termes no els accepta.
+      // Opening the terms does not accept them.
       final checkbox = tester.widget<Checkbox>(
         find.byKey(const ValueKey('register-terms')),
       );
@@ -240,14 +241,15 @@ void main() {
         ),
       );
 
-      // Espera els termes de GET /auth/terms: fins llavors no es poden marcar.
+      // Waits for the terms of GET /auth/terms: until then they cannot be
+      // checked.
       await tester.pumpAndSettle();
       expect(find.textContaining('I have read and accept the'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('register-terms')));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('register-terms')));
       await tester.pump();
-      // Envia sense acceptar: el botó és el FilledButton del formulari.
+      // Submits without accepting: the button is the form's FilledButton.
       final button = find.byType(FilledButton);
       await tester.ensureVisible(button);
       await tester.pumpAndSettle();
@@ -435,7 +437,7 @@ void main() {
         expect(find.text(_unavailable), findsNothing);
         expect(_termsAccepted(tester), isFalse);
 
-        // Sense acceptar els termes carregats, no hi ha cap registre.
+        // Without accepting the loaded terms, there is no sign-up.
         await _submit(tester);
         expect(find.text(_termsRequired), findsOneWidget);
         expect(setup.requests, isEmpty);

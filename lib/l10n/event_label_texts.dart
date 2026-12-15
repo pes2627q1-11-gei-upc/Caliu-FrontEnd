@@ -1,8 +1,8 @@
 import 'app_localizations.dart';
 
-/// Clau de comparació d'una categoria o etiqueta: minúscules, sense accents,
-/// amb l'apòstrof recte i els espais unificats. Així «Any Gaudi», «Any Gaudí»
-/// i «any  gaudí» compten com la mateixa etiqueta.
+/// Comparison key of a category or tag: lowercase, without accents,
+/// with a straight apostrophe and unified spaces. This way «Any Gaudi», «Any
+/// Gaudí» and «any  gaudí» count as the same tag.
 String normalizeEventLabel(String? label) => (label ?? '')
     .toLowerCase()
     .replaceAll(RegExp('[àáâäãå]'), 'a')
@@ -16,10 +16,10 @@ String normalizeEventLabel(String? label) => (label ?? '')
     .trim()
     .replaceAll(RegExp(r'\s+'), ' ');
 
-/// Categoria o etiqueta d'un esdeveniment en l'idioma de l'app.
+/// Category or tag of an event in the app language.
 ///
-/// El backend les envia en català, tal com surten de l'Agenda Cultural. Les
-/// conegudes es tradueixen; si n'arriba una de nova, es mostra tal com ve.
+/// The backend sends them in Catalan, as they come from the Agenda Cultural.
+/// Known ones are translated; if a new one arrives, it is shown as it comes.
 String eventLabel(String label, AppLocalizations strings) =>
     switch (normalizeEventLabel(label)) {
       'musica' => strings.eventLabelMusic,
@@ -66,7 +66,7 @@ String eventLabel(String label, AppLocalizations strings) =>
       _ => label,
     };
 
-/// [labels] traduïdes, sense repetir-ne cap (p. ex. una categoria i una
-/// etiqueta que es diuen igual) i en el mateix ordre.
+/// Translated [labels], without repeating any (e.g. a category and a
+/// tag with the same name) and in the same order.
 List<String> eventLabels(Iterable<String> labels, AppLocalizations strings) =>
     {for (final label in labels) eventLabel(label, strings)}.toList();

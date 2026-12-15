@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <!-- Notificacions push (#272): permís que Android 13+ demana a l'usuari. -->
+    <!-- Push notifications (#272): permission that Android 13+ asks the user for. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="caliu"
@@ -39,10 +39,10 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Enllaços compartits /s/{code} (tasca #346): si l'app hi és, els
-                 obre en lloc del navegador. Perquè Android ho faci sense
-                 preguntar, el domini ha de servir /.well-known/assetlinks.json
-                 amb l'empremta del certificat de l'app. -->
+            <!-- Shared /s/{code} links (task #346): if the app is installed, it
+                 opens them instead of the browser. For Android to do it without
+                 asking, the domain must serve /.well-known/assetlinks.json
+                 with the app certificate fingerprint. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="true" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
