@@ -1,11 +1,11 @@
 {
-    "name": "caliu",
-    "short_name": "caliu",
+    "name": "Caliu",
+    "short_name": "Caliu",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FBF4E4",
     "theme_color": "#DA1213",
-    "description": "A new Flutter project.",
+    "description": "Descobreix activitats culturals arreu de Catalunya.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
