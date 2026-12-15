@@ -29,8 +29,8 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Simula l'`IndexedStack` de MainScreen: el perfil no es reconstrueix de
-/// zero, només canvia `isActive` en sortir i tornar a la pestanya.
+/// Simulates the MainScreen `IndexedStack`: the profile is not rebuilt from
+/// scratch, only `isActive` changes when leaving and returning to the tab.
 class _Tabs extends StatefulWidget {
   const _Tabs({required this.session});
 
@@ -108,7 +108,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Inicia sessió'), findsOneWidget);
 
-      // Surt del perfil i inicia sessió des del Xat o «Per a tu».
+      // Leaves the profile and signs in from the Chat or «Per a tu».
       await _switchTab(tester);
       await session.saveToken('token-xat');
       await _switchTab(tester);
@@ -151,7 +151,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nuria_42'), findsNothing);
 
-    // Surt de Perfil amb la barra inferior i hi torna.
+    // Leaves Profile with the bottom bar and returns to it.
     await _switchTab(tester);
     await _switchTab(tester);
 

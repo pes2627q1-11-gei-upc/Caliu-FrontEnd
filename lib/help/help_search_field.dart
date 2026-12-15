@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/caliu_colors.dart';
 import '../widgets/caliu_search_field.dart';
 
-/// Cercador de les seccions d'ajuda (preguntes freqüents i glossari).
+/// Search field of the help sections (FAQ and glossary).
 class HelpSearchField extends StatelessWidget {
   const HelpSearchField({
     super.key,
@@ -31,7 +31,7 @@ class HelpSearchField extends StatelessWidget {
   }
 }
 
-/// Missatge centrat quan una cerca de l'ajuda no troba res.
+/// Centered message when a help search finds nothing.
 class HelpEmptyResults extends StatelessWidget {
   const HelpEmptyResults({super.key, required this.text});
 

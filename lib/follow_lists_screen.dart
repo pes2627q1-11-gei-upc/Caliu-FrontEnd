@@ -7,12 +7,12 @@ import 'public_profile_screen.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/user_avatar.dart';
 
-/// Quina llista s'obre primer a [FollowListsScreen].
+/// Which list opens first in [FollowListsScreen].
 enum FollowList { followers, following }
 
-/// Llistes navegables de seguidors i seguits d'un usuari, amb el recompte de
-/// cadascuna (tasca #184, H.U #62). Tocar un usuari obre el seu perfil
-/// públic, excepte el compte propi, que surt marcat com a "Tu".
+/// Navigable follower and following lists of a user, with the count of
+/// each one (task #184, H.U #62). Tapping a user opens their public
+/// profile, except the own account, which is marked as "Tu".
 class FollowListsScreen extends StatefulWidget {
   const FollowListsScreen({
     super.key,
@@ -24,11 +24,11 @@ class FollowListsScreen extends StatefulWidget {
 
   final String userId;
 
-  /// Títol de la barra: el nick o, al propi perfil, "El meu perfil".
+  /// Bar title: the nick or, on the own profile, "El meu perfil".
   final String title;
   final FollowList initialList;
 
-  /// Per defecte, [createUsersApi].
+  /// By default, [createUsersApi].
   final UsersApi? api;
 
   @override
@@ -42,7 +42,7 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
   List<PublicUser>? _following;
   UsersApiException? _error;
 
-  /// Id real del compte autenticat, per no deixar obrir el perfil propi.
+  /// Real id of the authenticated account, so the own profile cannot be opened.
   String? _ownId;
 
   @override
@@ -75,14 +75,14 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
     }
   }
 
-  /// Les llistes del compte propi no el poden contenir: no cal buscar-lo.
+  /// The own account lists cannot contain it: no need to look it up.
   Future<void> _loadOwnId() async {
     if (widget.userId == ownProfileId || _ownId != null) return;
     try {
       final id = await _api.fetchOwnUserId();
       if (mounted) setState(() => _ownId = id);
     } catch (_) {
-      // Sense l'id, el perfil propi s'obriria com qualsevol altre.
+      // Without the id, the own profile would open like any other.
     }
   }
 
@@ -96,7 +96,7 @@ class _FollowListsScreenState extends State<FollowListsScreen> {
         ),
       ),
     );
-    // En tornar, potser l'han seguit o deixat de seguir: refresca.
+    // On returning, they may have been followed or unfollowed: refresh.
     if (mounted) await _load();
   }
 
@@ -197,7 +197,7 @@ class _UserList extends StatelessWidget {
   final List<PublicUser> users;
   final String emptyText;
 
-  /// Id del compte autenticat: la seva fila no obre cap perfil.
+  /// Id of the authenticated account: its row opens no profile.
   final String? ownId;
   final Future<void> Function() onRefresh;
   final ValueChanged<PublicUser> onTap;
@@ -231,7 +231,8 @@ class _UserList extends StatelessWidget {
                   leading: UserAvatar(
                     username: user.username,
                     avatarUrl: user.avatarUrl,
-                    // La fila sencera obre el perfil (i refresca en tornar).
+                    // The whole row opens the profile (and refreshes on
+                    // returning).
                     openProfileOnTap: false,
                   ),
                   title: Text(

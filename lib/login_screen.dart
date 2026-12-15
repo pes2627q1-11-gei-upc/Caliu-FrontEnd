@@ -28,18 +28,19 @@ class LoginScreen extends StatefulWidget {
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
 
-  /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
+  /// Account data to load on sign-in. By default, [UserDataSync.shared].
   final UserDataSync? userData;
 
-  /// Per a "He oblidat la contrasenya"; per defecte, [createPasswordResetApi].
+  /// For "He oblidat la contrasenya"; by default, [createPasswordResetApi].
   final PasswordResetApi? passwordResetApi;
 
-  /// Mostrar l'enllaç «He oblidat la contrasenya». Actiu per defecte segons
+  /// Show the «He oblidat la contrasenya» link. Enabled by default according to
   /// [passwordResetAvailable].
   final bool showForgotPassword;
 
-  /// Per als tests de «Continua amb Google» (tasca #315). Per defecte, el
-  /// selector real si l'app té el client de Google; si no, no hi ha botó.
+  /// For the «Continua amb Google» tests (task #315). By default, the
+  /// real picker if the app has the Google client; otherwise, there is no
+  /// button.
   final GoogleIdentity? googleIdentity;
 
   @override
@@ -58,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   String? _errorMessage;
 
-  /// Avís després de canviar la contrasenya (tasca #174).
+  /// Notice after changing the password (task #174).
   String? _resetNotice;
 
   Future<void> _openForgotPassword() async {
@@ -101,7 +102,8 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passwordController.text,
       );
       await _authSession.saveToken(result.token);
-      // Preferits i preferències del compte que acaba d'entrar (#291).
+      // Favorites and preferences of the account that has just signed in
+      // (#291).
       (widget.userData ?? UserDataSync.shared).reload().ignore();
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -109,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() {
         _errorMessage = error.message;
-        // Compte bloquejat (tasca #325): no cal tornar a provar la contrasenya.
+        // Blocked account (task #325): no need to try the password again.
         if (error.code == accountBlockedCode) _passwordController.clear();
         _isSubmitting = false;
       });
@@ -249,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               )
                             : Text(AppLocalizations.of(context).loginTitle),
                       ),
-                      // Tasca #315: només si l'app té el client de Google.
+                      // Task #315: only if the app has the Google client.
                       GoogleSignInSection(
                         identity: widget.googleIdentity,
                         enabled: !_isSubmitting,
@@ -278,7 +280,7 @@ class _LoginError extends StatelessWidget {
 
   final String message;
 
-  /// Compte bloquejat per un administrador (tasca #325).
+  /// Account blocked by an administrator (task #325).
   final bool blocked;
 
   @override

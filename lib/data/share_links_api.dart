@@ -8,31 +8,31 @@ import 'auth_session.dart';
 import 'event.dart';
 import 'events_api.dart';
 
-/// Màxim d'esdeveniments per enllaç, el mateix límit que el backend (#341).
+/// Maximum events per link, the same limit as the backend (#341).
 const shareLinkMaxEvents = 50;
 
-/// Format dels codis dels enllaços, el mateix que valida el backend (#341).
+/// Format of the link codes, the same the backend validates (#341).
 final _shareCodePattern = RegExp(r'^[A-Za-z0-9_-]{10}$');
 
 bool isShareCode(String value) => _shareCodePattern.hasMatch(value);
 
 enum ShareLinkFailure {
-  /// Sense sessió o sessió caducada (401).
+  /// No session or expired session (401).
   unauthorized,
 
-  /// Llista buida, massa llarga, repetida o amb ids no vàlids (400).
+  /// Empty, too long, repeated list or with invalid ids (400).
   invalidEventIds,
 
-  /// Cap dels esdeveniments existeix (404 `EVENTS_NOT_FOUND`).
+  /// None of the events exists (404 `EVENTS_NOT_FOUND`).
   eventsNotFound,
 
-  /// Massa enllaços en poc temps (429 `RATE_LIMITED`).
+  /// Too many links in a short time (429 `RATE_LIMITED`).
   rateLimited,
 
-  /// El servidor no ha trobat cap codi lliure (503); es pot tornar a provar.
+  /// The server found no free code (503); it can be retried.
   unavailable,
 
-  /// L'enllaç que s'obre no existeix (404 `SHARE_LINK_NOT_FOUND`, #346).
+  /// The opened link does not exist (404 `SHARE_LINK_NOT_FOUND`, #346).
   linkNotFound,
   network,
   invalidResponse,
@@ -48,8 +48,8 @@ class ShareLinkException implements Exception {
   String toString() => 'ShareLinkException($failure)';
 }
 
-/// Enllaç compartit creat al backend. [eventIds] són els que s'hi han desat:
-/// els que ja no existeixen es descarten.
+/// Shared link created in the backend. [eventIds] are the ones saved in it:
+/// those that no longer exist are discarded.
 class ShareLink {
   const ShareLink({
     required this.code,
@@ -64,7 +64,7 @@ class ShareLink {
   final DateTime createdAt;
 }
 
-/// Pla compartit tal com el retorna `GET /share-links/{code}` (#342).
+/// Shared plan as returned by `GET /share-links/{code}` (#342).
 class SharedPlan {
   const SharedPlan({
     required this.code,
@@ -74,17 +74,17 @@ class SharedPlan {
 
   final String code;
 
-  /// Esdeveniments que encara existeixen, en l'ordre de l'enllaç. Els que ja
-  /// han passat hi continuen (vegeu `eventHasEnded`).
+  /// Events that still exist, in the link's order. Those that have already
+  /// passed are still there (see `eventHasEnded`).
   final List<Event> events;
 
-  /// Quants esdeveniments de l'enllaç s'han esborrat.
+  /// How many events of the link have been deleted.
   final int missing;
 }
 
-/// POST /share-links (#341, HU #238) crea un únic enllaç públic amb diversos
-/// esdeveniments, només amb sessió iniciada. GET /share-links/{code} (#342)
-/// el consulta sense sessió, per obrir-lo a l'app (#346).
+/// POST /share-links (#341, HU #238) creates a single public link with several
+/// events, only with a signed-in session. GET /share-links/{code} (#342)
+/// queries it without a session, to open it in the app (#346).
 class ShareLinksApi {
   ShareLinksApi({
     http.Client? client,
@@ -106,8 +106,9 @@ class ShareLinksApi {
   final Duration timeout;
 
   Future<ShareLink> create(List<String> eventIds) async {
-    // El backend compara els ids sense distingir majúscules i rebutja els
-    // repetits: es treuen aquí per no perdre tota la petició per un duplicat.
+    // The backend compares ids case-insensitively and rejects
+    // repeated ones: they are removed here so as not to lose the whole request
+    // over a duplicate.
     final seen = <String>{};
     final ids = [
       for (final id in eventIds.map((id) => id.trim()))
@@ -116,7 +117,7 @@ class ShareLinksApi {
     if (ids.isEmpty || ids.length > shareLinkMaxEvents) {
       throw const ShareLinkException(ShareLinkFailure.invalidEventIds);
     }
-    // Si no es pot llegir la sessió, es tracta com si no n'hi hagués.
+    // If the session cannot be read, it is treated as if there were none.
     final token = await _session.readToken().catchError(
       (_) => null,
       test: (error) => error is Exception,
@@ -155,8 +156,8 @@ class ShareLinksApi {
     });
   }
 
-  /// Consulta pública d'un enllaç (#342), per obrir-lo a l'app (#346). Els
-  /// títols arriben en l'idioma de l'app.
+  /// Public query of a link (#342), to open it in the app (#346). The
+  /// titles arrive in the app language.
   Future<SharedPlan> fetch(String code) async {
     if (!isShareCode(code)) {
       throw const ShareLinkException(ShareLinkFailure.linkNotFound);
@@ -180,14 +181,14 @@ class ShareLinksApi {
     };
   }
 
-  /// Cos JSON de la resposta, o un mapa buit si no n'és (p. ex., un error
-  /// HTTP d'un proxy).
+  /// JSON body of the response, or an empty map if it is not one (e.g. an HTTP
+  /// error from a proxy).
   Map<String, dynamic> _json(http.Response response) {
     try {
       final body = jsonDecode(response.body);
       if (body is Map<String, dynamic>) return body;
     } on FormatException {
-      // Sense JSON: es decideix només per l'estat HTTP.
+      // Without JSON: it is decided only by the HTTP status.
     }
     return <String, dynamic>{};
   }
@@ -251,7 +252,7 @@ class ShareLinksApi {
   }
 }
 
-/// Missatge traduït per a cada error en crear l'enllaç.
+/// Translated message for each error when creating the link.
 String shareLinkErrorMessage(ShareLinkFailure failure, AppLocalizations s) =>
     switch (failure) {
       ShareLinkFailure.unauthorized => s.shareLinkSessionExpired,

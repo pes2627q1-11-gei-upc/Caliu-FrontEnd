@@ -21,15 +21,15 @@ import 'widgets/favorite_button.dart';
 import 'widgets/favorites_login_prompt.dart';
 import 'widgets/login_prompt.dart';
 
-/// Llista de preferits de l'usuari per a la pestanya Guardats del perfil
-/// (tasques #190 i #152). No té Scaffold propi.
+/// The user's favorites list for the profile's Saved tab
+/// (tasks #190 and #152). It has no Scaffold of its own.
 ///
-/// Es recarrega en mostrar-se i estirant cap avall. Treure el cor o lliscar
-/// la targeta cap a l'esquerra el fa desaparèixer a l'instant, amb l'opció
-/// de desfer-ho (tasca #167).
+/// It reloads when shown and on pull-to-refresh. Removing the heart or swiping
+/// the card to the left makes it disappear instantly, with the option
+/// to undo it (task #167).
 ///
-/// Amb «Selecciona» o una pressió llarga es poden triar diversos preferits i
-/// compartir-los en un únic enllaç públic (tasca #345, HU #238).
+/// With «Selecciona» or a long press several favorites can be chosen and
+/// shared in a single public link (task #345, HU #238).
 class FavoritesList extends StatefulWidget {
   const FavoritesList({
     super.key,
@@ -41,23 +41,23 @@ class FavoritesList extends StatefulWidget {
     this.shareText = shareEventText,
   });
 
-  /// Si es dona, cada targeta mostra la campana per silenciar-ne les alertes
-  /// (tasca #171). El perfil hi passa [FavoriteAlertsController.shared].
+  /// If given, each card shows the bell to mute its alerts
+  /// (task #171). The profile passes [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final FavoritesLoginBuilder? loginBuilder;
 
-  /// Crea l'enllaç compartit. Per defecte, un [ShareLinksApi] propi.
+  /// Creates the shared link. By default, its own [ShareLinksApi].
   final ShareLinksApi? shareLinks;
 
-  /// Obre el full de compartir natiu, com al detall de l'esdeveniment.
+  /// Opens the native share sheet, as in the event detail.
   final ShareEventText shareText;
 
   @override
@@ -74,13 +74,13 @@ class _FavoritesListState extends State<FavoritesList> {
   ShareLinksApi get _shareLinks =>
       widget.shareLinks ?? (_ownedShareLinks ??= ShareLinksApi());
 
-  /// Mode de selecció múltiple (#345).
+  /// Multiple selection mode (#345).
   bool _selecting = false;
 
-  /// Ids triats. Si un preferit desapareix de la llista, deixa de comptar.
+  /// Chosen ids. If a favorite disappears from the list, it stops counting.
   final Set<String> _selected = {};
 
-  /// Mentre es crea l'enllaç.
+  /// While the link is being created.
   bool _sharing = false;
 
   @override
@@ -103,7 +103,7 @@ class _FavoritesListState extends State<FavoritesList> {
     _favorites.load();
   }
 
-  /// Preferits seleccionats que encara són a la llista, en el seu ordre.
+  /// Selected favorites still in the list, in their order.
   List<Event> get _selectedEvents => [
     for (final event in _favorites.favorites)
       if (_selected.contains(event.id)) event,
@@ -158,7 +158,7 @@ class _FavoritesListState extends State<FavoritesList> {
     );
   }
 
-  /// On s'ancora el full de compartir (necessari a l'iPad).
+  /// Where the share sheet is anchored (needed on iPad).
   Rect _originOf(BuildContext buttonContext) {
     final box = buttonContext.findRenderObject();
     if (box is RenderBox && box.hasSize) {
@@ -167,8 +167,8 @@ class _FavoritesListState extends State<FavoritesList> {
     return Rect.zero;
   }
 
-  /// Crea l'enllaç amb els seleccionats i obre el full de compartir. Sense
-  /// sessió, demana iniciar-la i ho torna a provar una sola vegada.
+  /// Creates the link with the selected ones and opens the share sheet. Without
+  /// a session, it asks to sign in and tries again only once.
   Future<void> _shareSelected(Rect origin, {bool retried = false}) async {
     final ids = [for (final event in _selectedEvents) event.id];
     if (_sharing || ids.isEmpty) return;
@@ -226,14 +226,15 @@ class _FavoritesListState extends State<FavoritesList> {
       _selecting = false;
       _selected.clear();
     });
-    // El backend descarta els que ja no existeixen: s'avisa de quants.
+    // The backend discards those that no longer exist: it warns how many.
     final dropped = ids.length - link.eventIds.length;
     if (dropped > 0) {
       _showError(messenger, strings, strings.shareLinkDropped(dropped));
     }
   }
 
-  /// Sense sessió: obre el login i, si va bé, carrega els preferits (#191).
+  /// Without a session: opens the login and, if it succeeds, loads the
+  /// favorites (#191).
   Future<void> _login() async {
     final builder = widget.loginBuilder;
     final loggedIn = await Navigator.of(context).push<bool>(
@@ -246,7 +247,7 @@ class _FavoritesListState extends State<FavoritesList> {
     if (loggedIn == true) await UserDataSync.reloadFavorites(_favorites);
   }
 
-  /// Lliscar la targeta: la treu dels preferits.
+  /// Swiping the card: removes it from the favorites.
   Future<void> _swipeRemove(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
     final strings = AppLocalizations.of(context);
@@ -261,7 +262,7 @@ class _FavoritesListState extends State<FavoritesList> {
     }
   }
 
-  /// SnackBar "Eliminat de preferits" amb l'opció de desfer.
+  /// "Eliminat de preferits" SnackBar with the undo option.
   void _showUndo(Event event) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -284,7 +285,7 @@ class _FavoritesListState extends State<FavoritesList> {
   Future<void> _undo(Event event) async {
     final messenger = ScaffoldMessenger.of(context);
     final strings = AppLocalizations.of(context);
-    // Si la petició d'eliminar encara no ha acabat, s'espera abans de desfer.
+    // If the remove request has not finished yet, it waits before undoing.
     await _favorites.settled(event.id);
     if (_favorites.isFavorite(event.id)) return;
     try {
@@ -336,7 +337,7 @@ class _FavoritesListState extends State<FavoritesList> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      // Enrere amb la selecció oberta només la tanca.
+      // Back with the selection open only closes it.
       canPop: !_selecting,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _exitSelection();
@@ -352,8 +353,8 @@ class _FavoritesListState extends State<FavoritesList> {
     );
   }
 
-  /// Barra sobre la llista: «Selecciona» o, en mode selecció, el recompte,
-  /// «Selecciona-ho tot», cancel·lar i «Comparteix».
+  /// Bar above the list: «Selecciona» or, in selection mode, the count,
+  /// «Selecciona-ho tot», cancel and «Comparteix».
   Widget _selectionBar() {
     final strings = AppLocalizations.of(context);
     if (!_selecting) {
@@ -474,7 +475,7 @@ class _FavoritesListState extends State<FavoritesList> {
   }
 
   Widget _buildList(List<Event> favorites) {
-    // Els finalitzats (#288) van al final, apagats i amb l'etiqueta.
+    // Finished ones (#288) go at the end, dimmed and with the label.
     final now = widget.now ?? DateTime.now();
     final ordered = upcomingFirst(favorites, now);
     return ListView.separated(
@@ -518,7 +519,7 @@ class _FavoritesListState extends State<FavoritesList> {
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Un esdeveniment acabat ja no envia alertes: sense campana.
+                // An ended event no longer sends alerts: no bell.
                 if (widget.alerts case final alerts? when !finished)
                   AlertsToggleButton(
                     event: event,
@@ -540,7 +541,7 @@ class _FavoritesListState extends State<FavoritesList> {
   }
 }
 
-/// Fons vermell que apareix mentre es llisca una targeta per treure-la.
+/// Red background that appears while swiping a card to remove it.
 class _SwipeBackground extends StatelessWidget {
   const _SwipeBackground();
 

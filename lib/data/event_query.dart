@@ -1,4 +1,4 @@
-/// Valors admesos de `price` a `GET /events` (backend #156 / front #157).
+/// Allowed values of `price` in `GET /events` (backend #156 / front #157).
 abstract final class EventPriceFilter {
   static const free = 'free';
   static const paid = 'paid';
@@ -34,13 +34,13 @@ class EventQuery {
   final String? comarca;
   final String? municipality;
 
-  /// `free` | `paid` | null (sense filtre).
+  /// `free` | `paid` | null (no filter).
   final String? price;
   final double? lat;
   final double? lng;
   final double? radiusKm;
 
-  /// Interval de dates (US5). S'envien a l'API en UTC (ISO 8601).
+  /// Date range (US5). Sent to the API in UTC (ISO 8601).
   final DateTime? from;
   final DateTime? to;
   final int page;
@@ -78,8 +78,8 @@ class EventQuery {
     add('municipality', municipality);
     add('price', price);
 
-    // toUtc(): un DateTime local s'escriuria sense zona i el servidor
-    // l'interpretaria com a UTC (desfasament d'1-2 hores).
+    // toUtc(): a local DateTime would be written without a zone and the server
+    // would interpret it as UTC (1-2 hour offset).
     if (from != null) params['from'] = from!.toUtc().toIso8601String();
     if (to != null) params['to'] = to!.toUtc().toIso8601String();
 

@@ -36,25 +36,25 @@ class SearchScreen extends StatefulWidget {
   final SearchRadius? radius;
   final EventsApi? api;
 
-  /// Per defecte, [LocaleController.shared].
+  /// By default, [LocaleController.shared].
   final LocaleController? localeController;
 
-  /// Localitat triada al mapa. Sense valor, conserva la cerca habitual.
+  /// Locality chosen in the map. Without a value, it keeps the usual search.
   final EventLocation? initialLocation;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Foto de perfil. Per defecte, [AvatarController.shared].
+  /// Profile photo. By default, [AvatarController.shared].
   final AvatarController? avatar;
 
-  /// Contingut propi de la pàgina d'Inici (p. ex. les recomanacions) que es
-  /// mostra damunt dels resultats. Només el passa la pestanya Inici: la cerca
-  /// que s'obre des del mapa no en té. S'amaga quan hi ha una cerca aplicada
-  /// (text o filtres) per deixar tot l'espai als resultats.
+  /// Own content of the Home page (e.g. the recommendations) shown
+  /// above the results. Only the Home tab passes it: the search
+  /// opened from the map has none. It hides when a search is applied
+  /// (text or filters) to leave all the space to the results.
   final Widget? homeHeader;
 
-  /// Obre la pestanya de perfil existent des de la capçalera d'Inici.
+  /// Opens the existing profile tab from the Home header.
   final VoidCallback? onOpenProfile;
 
   @override
@@ -96,8 +96,9 @@ class _SearchScreenState extends State<SearchScreen> {
   String? _error;
   bool _searched = false;
 
-  /// Si l'última cerca executada tenia criteris de l'usuari (text o filtres).
-  /// El radi no hi compta: per defecte ve de les preferències (#125).
+  /// Whether the last executed search had user criteria (text or filters).
+  /// The radius does not count: by default it comes from the preferences
+  /// (#125).
   bool _searchActive = false;
 
   @override
@@ -261,7 +262,7 @@ class _SearchScreenState extends State<SearchScreen> {
       final applied = await _showFilters(preview);
       if (!mounted) return;
       if (applied == true) {
-        // Una única confirmació notifica la llista i el mapa.
+        // A single confirmation notifies the list and the map.
         _radius.adopt(draft);
       } else {
         setState(() {
@@ -524,7 +525,7 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
     final result = await Navigator.of(context, rootNavigator: true).push(route);
-    // Manté vius els notificadors fins que s'ha desmuntat la ruta de sortida.
+    // Keeps the notifiers alive until the exit route has been unmounted.
     await route.completed;
     return result;
   }
@@ -574,7 +575,7 @@ class _SearchScreenState extends State<SearchScreen> {
       List<String> options,
     ) {
       final isComarca = identical(controller, _comarcaController);
-      // Conserva un filtre guardat encara que ja no surti al catàleg.
+      // Keeps a saved filter even if it no longer appears in the catalog.
       final selected = controller.text;
       final availableOptions = [
         if (selected.isNotEmpty && !options.contains(selected)) selected,
@@ -1019,7 +1020,8 @@ class _SearchScreenState extends State<SearchScreen> {
 
   PreferredSizeWidget _buildHomeAppBar() {
     final strings = AppLocalizations.of(context);
-    // AppBar posa la SafeArea dins del fons, que també cobreix la status bar.
+    // AppBar puts the SafeArea inside the background, which also covers the
+    // status bar.
     return AppBar(
       backgroundColor: CaliuColors.maroonDeep,
       foregroundColor: CaliuColors.beige,
@@ -1153,10 +1155,10 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  /// Inici: la capçalera (recomanacions) i els resultats fan scroll junts,
-  /// perquè el carrusel no robi espai fix a la llista. Amb una cerca aplicada
-  /// la capçalera s'amaga, però es manté muntada per no perdre'n l'estat ni
-  /// tornar-la a carregar en esborrar la cerca.
+  /// Home: the header (recommendations) and the results scroll together,
+  /// so the carousel does not take fixed space from the list. With a search
+  /// applied the header is hidden, but it stays mounted so as not to lose its
+  /// state or reload it when clearing the search.
   Widget _buildHomeBody() {
     return CustomScrollView(
       key: const ValueKey('search-home-body'),
@@ -1179,7 +1181,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           )
         else
-          // Carregant, error o sense resultats: el mateix missatge de sempre.
+          // Loading, error or no results: the same message as always.
           SliverFillRemaining(hasScrollBody: false, child: _buildBody()),
       ],
     );

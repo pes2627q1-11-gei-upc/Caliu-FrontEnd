@@ -323,8 +323,8 @@ void main() {
         expect(deletedCallbacks, 1);
         expect(find.text('S’ha eliminat el compte'), findsOneWidget);
         expect(find.text('compte_a'), findsNothing);
-        // El perfil conserva el desplaçament fins al botó d'eliminar: el
-        // d'iniciar sessió queda a dalt de tot de la llista.
+        // The profile keeps the scroll down to the delete button: the
+        // sign-in one stays at the very top of the list.
         await tester.scrollUntilVisible(
           find.text('Inicia sessió'),
           -300,

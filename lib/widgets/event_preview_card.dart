@@ -7,10 +7,11 @@ import '../data/event.dart';
 import '../data/event_when.dart';
 import '../theme/caliu_colors.dart';
 
-/// Previsualització ràpida d'un esdeveniment en tocar un marcador del mapa (H.U #44).
+/// Quick preview of an event when tapping a map marker (H.U #44).
 ///
-/// Mostra imatge, categoria, títol, data i lloc. Tocar la targeta o el botó de la
-/// fletxa obre la fitxa (`onOpen`). Lliscar avall la nansa la tanca (`onClose`).
+/// It shows image, category, title, date and place. Tapping the card or the
+/// arrow button opens the detail (`onOpen`). Swiping the handle down closes it
+/// (`onClose`).
 class EventPreviewCard extends StatelessWidget {
   const EventPreviewCard({
     super.key,
@@ -24,7 +25,7 @@ class EventPreviewCard extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback? onClose;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   static const handleKey = Key('event-preview-handle');
@@ -50,7 +51,7 @@ class EventPreviewCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Nansa: zona àmplia perquè sigui fàcil d'arrossegar.
+              // Handle: wide area so it is easy to drag.
               GestureDetector(
                 key: handleKey,
                 behavior: HitTestBehavior.opaque,

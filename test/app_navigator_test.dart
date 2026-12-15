@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 Widget _fakeDetail(String eventId) => Text('fitxa $eventId');
 
-/// FCM fals: només les notificacions tocades.
+/// Fake FCM: only tapped notifications.
 class _TappedNotifications implements PushMessaging {
   final opened = StreamController<Map<String, String>>.broadcast();
   Map<String, String>? initial;
@@ -83,7 +83,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('fitxa evt-1'), findsOneWidget);
-      // Enrere torna a la pantalla on era l'usuari.
+      // Back returns to the screen the user was on.
       key.currentState!.pop();
       await tester.pumpAndSettle();
       expect(find.text('inici'), findsOneWidget);
@@ -143,7 +143,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('fitxa evt-7'), findsOneWidget);
 
-      // I les que es toquen amb l'app oberta.
+      // And those tapped with the app open.
       messaging.opened.add({'type': eventReminderType, 'eventId': 'evt-8'});
       await tester.pumpAndSettle();
       expect(find.text('fitxa evt-8'), findsOneWidget);

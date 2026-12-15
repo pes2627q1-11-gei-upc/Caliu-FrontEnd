@@ -8,25 +8,25 @@ import '../data/terms_url.dart';
 import '../theme/caliu_colors.dart';
 import 'terms_acceptance_field.dart';
 
-/// Termes vigents per a les pantalles que creen un compte: el registre i el
-/// primer accés amb Google (tasca #316).
+/// Current terms for the screens that create an account: the sign-up and the
+/// first access with Google (task #316).
 ///
-/// Carrega `GET /auth/terms`, només deixa acceptar uns termes carregats i
-/// recorda quina versió s'ha acceptat ([acceptedTermsVersion]), que és la que
-/// s'ha d'enviar al backend.
+/// It loads `GET /auth/terms`, only allows accepting loaded terms and
+/// remembers which version was accepted ([acceptedTermsVersion]), which is the
+/// one that must be sent to the backend.
 mixin TermsLoading<T extends StatefulWidget> on State<T> {
   final termsFieldKey = GlobalKey<FormFieldState<bool>>();
 
-  /// Termes vigents. Mentre no n'hi ha, no es poden acceptar.
+  /// Current terms. While there are none, they cannot be accepted.
   TermsInfo? terms;
   bool termsFailed = false;
 
-  /// Versió que es va acceptar en marcar la casella; és la que s'envia.
+  /// Version accepted when checking the box; it is the one that is sent.
   String? acceptedTermsVersion;
 
   AuthApi get termsApi;
 
-  /// Obre una URL fora de l'app. Si és null, [launchUrl].
+  /// Opens a URL outside the app. If null, [launchUrl].
   Future<bool> Function(Uri url)? get termsUrlOpener;
 
   Future<void> loadTerms() async {
@@ -40,7 +40,7 @@ mixin TermsLoading<T extends StatefulWidget> on State<T> {
     setState(() {
       terms = loaded;
       termsFailed = loaded == null;
-      // Una versió diferent de l'acceptada s'ha de tornar a acceptar.
+      // A version different from the accepted one must be accepted again.
       if (loaded?.version != acceptedTermsVersion) rejectTerms();
     });
   }
@@ -67,7 +67,7 @@ mixin TermsLoading<T extends StatefulWidget> on State<T> {
           (url) => launchUrl(url, mode: LaunchMode.externalApplication);
       if (page != null && await open(page)) return;
     } on PlatformException {
-      // El dispositiu no ha pogut obrir l'enllaç.
+      // The device could not open the link.
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -77,14 +77,14 @@ mixin TermsLoading<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// Casella dels termes i, si no s'han pogut carregar, el botó de tornar-ho
-  /// a provar.
+  /// Terms checkbox and, if they could not be loaded, the retry
+  /// button.
   Widget termsSection({required bool enabled, VoidCallback? onOpenTerms}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Obligatòria (RGPD, H.U #29): sense acceptar-la, el formulari no
-        // valida i no es crea el compte (tasca #297).
+        // Required (GDPR, H.U #29): without accepting it, the form does not
+        // validate and the account is not created (task #297).
         TermsAcceptanceField(
           key: termsFieldKey,
           enabled: enabled && terms != null,

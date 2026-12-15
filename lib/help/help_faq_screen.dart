@@ -7,11 +7,11 @@ import 'help_faq.dart';
 import 'help_scaffold.dart';
 import 'help_search_field.dart';
 
-/// Preguntes freqüents amb cerca i categories (HU #416).
+/// FAQ with search and categories (HU #416).
 class HelpFaqScreen extends StatefulWidget {
   const HelpFaqScreen({super.key, this.initialFaqId});
 
-  /// Pregunta que surt oberta en entrar (p. ex. des d'un error de check-in).
+  /// Question that is open on entry (e.g. from a check-in error).
   final String? initialFaqId;
 
   @override
@@ -28,7 +28,8 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
   void initState() {
     super.initState();
     if (widget.initialFaqId == null) return;
-    // La pregunta demanada pot ser a baix de tot: es porta a la vista.
+    // The requested question may be at the very bottom: it is brought into
+    // view.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _initialKey.currentContext;
       if (target != null && target.mounted) {
@@ -94,8 +95,8 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
                     key: const ValueKey('help-faq-empty'),
                     text: strings.helpFaqEmpty,
                   )
-                // No és lazy (són poques preguntes) perquè es pugui portar a
-                // la vista la pregunta inicial.
+                // It is not lazy (there are few questions) so the initial
+                // question can be brought into view.
                 : SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     child: Column(

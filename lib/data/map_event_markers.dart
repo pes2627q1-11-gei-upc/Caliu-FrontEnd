@@ -5,24 +5,24 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'event.dart';
 
-/// Prefix de l'id del [ClusterManager] (#114).
+/// Prefix of the [ClusterManager] id (#114).
 const String kEventClusterManagerIdPrefix = 'caliu-events';
 
-/// A partir d'aquest zoom (inclòs) es mostren pins individuals.
-/// El ClusterManager natiu no exposa `maxZoom`/`minClusterSize`; sense això
-/// els clústers es mantenen massa temps en apropar el mapa.
+/// From this zoom (inclusive) individual pins are shown.
+/// The native ClusterManager does not expose `maxZoom`/`minClusterSize`;
+/// without this clusters stay too long when zooming in on the map.
 const double kStopClusteringZoom = 13.5;
 
-/// Zoom màxim del mapa (ha de coincidir amb [MinMaxZoomPreference] a MapView).
+/// Maximum map zoom (must match [MinMaxZoomPreference] in MapView).
 const double kMapMaxZoom = 18;
 
-/// Padding (px) en enquadrar els bounds d'un clúster (#115).
+/// Padding (px) when fitting a cluster's bounds (#115).
 const double kClusterTapPaddingPx = 64;
 
-/// Increment de zoom si els pins del clúster coincideixen (#115).
+/// Zoom increment if the cluster pins coincide (#115).
 const double kClusterTapZoomStep = 2;
 
-/// Span mínim perquè [LatLngBounds] sigui usable amb `newLatLngBounds`.
+/// Minimum span for [LatLngBounds] to be usable with `newLatLngBounds`.
 const double kClusterBoundsMinSpan = 1e-5;
 
 ClusterManagerId eventClusterManagerId(int generation) =>
@@ -30,7 +30,7 @@ ClusterManagerId eventClusterManagerId(int generation) =>
 
 bool shouldClusterAtZoom(double zoom) => zoom < kStopClusteringZoom;
 
-/// True si els bounds del clúster cobreixen una àrea real (no pins coincidents).
+/// True if the cluster bounds cover a real area (not coinciding pins).
 bool clusterBoundsAreUsable(LatLngBounds bounds) {
   final latSpan = (bounds.northeast.latitude - bounds.southwest.latitude).abs();
   final lngSpan = (bounds.northeast.longitude - bounds.southwest.longitude)
@@ -38,15 +38,16 @@ bool clusterBoundsAreUsable(LatLngBounds bounds) {
   return latSpan >= kClusterBoundsMinSpan || lngSpan >= kClusterBoundsMinSpan;
 }
 
-/// Com apropar la càmera en tocar un clúster (#115).
+/// How to zoom the camera when tapping a cluster (#115).
 ///
-/// Amb bounds útils → enquadrar. Amb coordenades coincidents → centrar i
-/// pujar el zoom. Si ja som al zoom màxim i no hi ha span → no fer res.
+/// With useful bounds → fit them. With coinciding coordinates → center and
+/// raise the zoom. If already at maximum zoom and there is no span → do
+/// nothing.
 sealed class ClusterTapFocus {
   const ClusterTapFocus();
 }
 
-/// Enquadra tots els pins del clúster.
+/// Fits all the cluster pins.
 final class ClusterTapFitBounds extends ClusterTapFocus {
   const ClusterTapFitBounds({
     required this.bounds,
@@ -57,7 +58,7 @@ final class ClusterTapFitBounds extends ClusterTapFocus {
   final double paddingPx;
 }
 
-/// Centra i aplica un zoom concret (pins coincidents).
+/// Centers and applies a specific zoom (coinciding pins).
 final class ClusterTapZoomTo extends ClusterTapFocus {
   const ClusterTapZoomTo({required this.center, required this.zoom});
 
@@ -65,12 +66,12 @@ final class ClusterTapZoomTo extends ClusterTapFocus {
   final double zoom;
 }
 
-/// Cap animació (p. ex. ja al zoom màxim amb pins al mateix punt).
+/// No animation (e.g. already at maximum zoom with pins at the same point).
 final class ClusterTapNoop extends ClusterTapFocus {
   const ClusterTapNoop();
 }
 
-/// Decideix el focus de càmera a partir de les dades del [Cluster] de l'SDK.
+/// Decides the camera focus from the SDK [Cluster] data.
 ClusterTapFocus focusForClusterTap({
   required LatLngBounds bounds,
   required LatLng position,
@@ -82,8 +83,8 @@ ClusterTapFocus focusForClusterTap({
   if (clusterBoundsAreUsable(bounds)) {
     return ClusterTapFitBounds(bounds: bounds, paddingPx: paddingPx);
   }
-  // min (no clamp): si currentZoom > maxZoom per decimals de la càmera,
-  // clamp(current, max) llançaria ArgumentError.
+  // min (not clamp): if currentZoom > maxZoom due to camera decimals,
+  // clamp(current, max) would throw ArgumentError.
   final nextZoom = math.min(currentZoom + zoomStep, maxZoom);
   if (nextZoom <= currentZoom + 0.05) {
     return const ClusterTapNoop();
@@ -91,7 +92,7 @@ ClusterTapFocus focusForClusterTap({
   return ClusterTapZoomTo(center: position, zoom: nextZoom);
 }
 
-/// Resultat d'aplicar una càrrega de pins (markers + managers).
+/// Result of applying a pin load (markers + managers).
 class EventMarkerSet {
   const EventMarkerSet({required this.markers, required this.clusterManagers});
 
@@ -99,11 +100,11 @@ class EventMarkerSet {
   final Set<ClusterManager> clusterManagers;
 }
 
-/// Construeix markers (+ ClusterManager si [cluster] és true).
+/// Builds markers (+ ClusterManager if [cluster] is true).
 ///
-/// [onClusterTap]: apropar la càmera al grup (#115). Android/iOS/web
-/// (MarkerClusterer) exposen el mateix callback amb `bounds` + `position`.
-/// Llista buida → conjunts buits (treu el manager; evita clúster fantasma).
+/// [onClusterTap]: zoom the camera into the group (#115). Android/iOS/web
+/// (MarkerClusterer) expose the same callback with `bounds` + `position`.
+/// Empty list → empty sets (removes the manager; avoids a ghost cluster).
 EventMarkerSet buildEventMarkerSet(
   Iterable<Event> events, {
   BitmapDescriptor Function(Event event)? iconForEvent,
@@ -145,15 +146,15 @@ EventMarkerSet buildEventMarkerSet(
   );
 }
 
-/// Indexa només esdeveniments amb coordenades (els que poden ser pins).
+/// Indexes only events with coordinates (those that can be pins).
 Map<String, Event> indexEventsWithLocation(Iterable<Event> events) {
   return {
     for (final event in events.where((e) => e.hasLocation)) event.id: event,
   };
 }
 
-/// Després d'una recàrrega: manté la previsualització només si l'esdeveniment
-/// continua present; si no, la neteja.
+/// After a reload: keeps the preview only if the event
+/// is still present; otherwise, clears it.
 Event? selectionAfterReload(Event? selected, Map<String, Event> byId) {
   if (selected == null) return null;
   return byId[selected.id];

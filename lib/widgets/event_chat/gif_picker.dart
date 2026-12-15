@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import '../../data/gif_api.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Obre el selector de GIFs i retorna el que s'ha triat, o null si es tanca
-/// sense triar-ne cap.
+/// Opens the GIF picker and returns the chosen one, or null if it is closed
+/// without choosing any.
 Future<Gif?> showGifPicker(BuildContext context, {required GifApi api}) {
   return showModalBottomSheet<Gif>(
     context: context,
@@ -21,9 +21,9 @@ Future<Gif?> showGifPicker(BuildContext context, {required GifApi api}) {
   );
 }
 
-/// Selector de GIFs de KLIPY: camp de cerca i graella. Amb el camp buit es
-/// mostren els GIFs en tendència. En arribar al final es carrega la pàgina
-/// següent. Tocar un GIF tanca el selector i el retorna.
+/// KLIPY GIF picker: search field and grid. With the field empty
+/// trending GIFs are shown. When reaching the end the next page
+/// is loaded. Tapping a GIF closes the picker and returns it.
 class GifPicker extends StatefulWidget {
   const GifPicker({
     super.key,
@@ -33,7 +33,7 @@ class GifPicker extends StatefulWidget {
 
   final GifApi api;
 
-  /// Espera des de l'última tecla abans de cercar.
+  /// Wait since the last keystroke before searching.
   final Duration debounce;
 
   @override
@@ -51,8 +51,8 @@ class _GifPickerState extends State<GifPicker> {
   bool _loadingMore = false;
   bool _failed = false;
 
-  /// Cada càrrega nova invalida les respostes de les anteriors (p. ex. si es
-  /// continua escrivint mentre arriba la cerca anterior).
+  /// Each new load invalidates the responses of the previous ones (e.g. if the
+  /// user keeps typing while the previous search arrives).
   int _generation = 0;
 
   @override
@@ -94,8 +94,8 @@ class _GifPickerState extends State<GifPicker> {
       });
       if (_scroll.hasClients) _scroll.jumpTo(0);
     } catch (_) {
-      // KlipyGifApi ja ho converteix tot en GifApiException; es captura
-      // qualsevol error perquè el selector no es quedi mai carregant.
+      // KlipyGifApi already converts everything into GifApiException; any
+      // error is caught so the picker never stays loading.
       if (!mounted || generation != _generation) return;
       setState(() {
         _items = const [];
@@ -125,7 +125,7 @@ class _GifPickerState extends State<GifPicker> {
       });
     } catch (_) {
       if (!mounted || generation != _generation) return;
-      // Es deixa la llista com estava; en tornar a baixar es reintenta.
+      // The list is left as it was; scrolling down again retries.
       setState(() => _loadingMore = false);
     }
   }

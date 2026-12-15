@@ -9,8 +9,8 @@ import 'help_glossary_screen.dart';
 import 'help_scaffold.dart';
 import 'help_tutorial_screen.dart';
 
-/// Seccions de l'Ajuda (HU #407). Una sola llista per al menú, la navegació i
-/// els títols: afegir una secció és afegir-la aquí.
+/// Help sections (HU #407). A single list for the menu, the navigation and
+/// the titles: adding a section means adding it here.
 enum HelpSection {
   guides,
   faqs,
@@ -18,7 +18,7 @@ enum HelpSection {
   tutorial,
   contact;
 
-  /// La secció amb aquest nom, o null si no existeix.
+  /// The section with this name, or null if it does not exist.
   static HelpSection? fromName(String? name) {
     for (final section in values) {
       if (section.name == name) return section;
@@ -42,8 +42,8 @@ enum HelpSection {
     HelpSection.contact => strings.helpContactTitle,
   };
 
-  /// Pantalla de la secció. [username] és el de la sessió, si n'hi ha, perquè
-  /// el missatge de contacte ja el porti.
+  /// Section screen. [username] is the session one, if any, so
+  /// the contact message already carries it.
   Widget screen({String? faqId, String? username}) => switch (this) {
     HelpSection.guides => const HelpGuidesScreen(),
     HelpSection.faqs => HelpFaqScreen(initialFaqId: faqId),
@@ -53,9 +53,9 @@ enum HelpSection {
   };
 }
 
-/// Obre l'Ajuda. Amb [section], obre directament aquella secció per sobre del
-/// menú, de manera que el botó enrere hi torna. Amb [faqId], la pregunta surt
-/// oberta. Amb [username], el contacte sap qui escriu.
+/// Opens the Help. With [section], it opens that section directly on top of the
+/// menu, so the back button returns to it. With [faqId], the question appears
+/// open. With [username], the contact knows who is writing.
 Future<void> openHelp(
   BuildContext context, {
   HelpSection? section,
@@ -74,12 +74,12 @@ Future<void> openHelp(
   );
 }
 
-/// Menú de l'Ajuda com a pantalla, per quan s'obre des d'un altre lloc (per
-/// exemple, l'avís d'un check-in fallit).
+/// Help menu as a screen, for when it is opened from elsewhere (for
+/// example, the notice of a failed check-in).
 class HelpMenuScreen extends StatelessWidget {
   const HelpMenuScreen({super.key, this.username});
 
-  /// Nom d'usuari de la sessió, si n'hi ha.
+  /// Session username, if any.
   final String? username;
 
   @override
@@ -91,12 +91,12 @@ class HelpMenuScreen extends StatelessWidget {
   }
 }
 
-/// Llista de seccions de l'Ajuda. És el contingut de la pestanya «Ajuda» del
-/// perfil i del [HelpMenuScreen].
+/// List of Help sections. It is the content of the profile's «Ajuda» tab
+/// and of [HelpMenuScreen].
 class HelpSectionList extends StatelessWidget {
   const HelpSectionList({super.key, this.username});
 
-  /// Nom d'usuari de la sessió, si n'hi ha.
+  /// Session username, if any.
   final String? username;
 
   @override

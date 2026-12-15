@@ -2,18 +2,19 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import 'event.dart';
 
-/// Itinerari d'un dia que proposa l'assistent (H.U #13, tasca #141).
+/// One-day itinerary proposed by the assistant (H.U #13, task #141).
 ///
-/// Arriba quan `POST /chat/messages` respon amb `type: "plan"`: el camp `plan`
-/// porta els passos ordenats per hora i distància (backend #139/#140).
+/// It arrives when `POST /chat/messages` responds with `type: "plan"`: the
+/// `plan` field carries the steps sorted by time and distance (backend
+/// #139/#140).
 class ChatPlan {
   const ChatPlan({required this.steps, this.date});
 
-  /// Dia de l'itinerari (sense hora).
+  /// Day of the itinerary (without time).
   final DateTime? date;
   final List<ChatPlanStep> steps;
 
-  /// Null si no és un pla vàlid (sense passos o amb un format inesperat).
+  /// Null if it is not a valid plan (no steps or an unexpected format).
   static ChatPlan? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
     final rawSteps = json['steps'];
@@ -32,12 +33,12 @@ class ChatPlan {
     );
   }
 
-  /// Passos amb coordenades, en ordre (per dibuixar la ruta).
+  /// Steps with coordinates, in order (to draw the route).
   List<ChatPlanStep> get locatedSteps =>
       steps.where((step) => step.location != null).toList();
 
-  /// Ruta a peu a Google Maps entre els passos amb coordenades. Null si n'hi
-  /// ha menys de dos.
+  /// Walking route in Google Maps between the steps with coordinates. Null if
+  /// there are fewer than two.
   Uri? get directionsUri {
     final points = locatedSteps.map((s) => s.location!).toList();
     if (points.length < 2) return null;
@@ -53,7 +54,7 @@ class ChatPlan {
   }
 }
 
-/// Un pas de l'itinerari.
+/// A step of the itinerary.
 class ChatPlanStep {
   const ChatPlanStep({
     required this.order,
@@ -73,7 +74,7 @@ class ChatPlanStep {
   final int order;
   final String title;
 
-  /// Id de l'esdeveniment (`GET /events/{id}`); null si no en té.
+  /// Event id (`GET /events/{id}`); null if it has none.
   final String? id;
   final DateTime? start;
   final DateTime? end;
@@ -82,21 +83,21 @@ class ChatPlanStep {
   final String? municipality;
   final LatLng? location;
 
-  /// Distància i temps des del pas anterior (null al primer pas).
+  /// Distance and time from the previous step (null on the first step).
   final double? distanceKm;
   final int? travelMinutes;
   final String? url;
 
   bool get canOpen => id != null;
 
-  /// Espai i municipi en una línia.
+  /// Venue and municipality on one line.
   String get place => [
     ?venue,
     if (municipality != null && !(venue ?? '').contains(municipality!))
       municipality!,
   ].join(', ');
 
-  /// Esdeveniment mínim per obrir-ne la fitxa (que després es completa amb
+  /// Minimal event to open its detail (which is then completed with
   /// `GET /events/{id}`).
   Event toEvent() => Event(
     id: id ?? '',

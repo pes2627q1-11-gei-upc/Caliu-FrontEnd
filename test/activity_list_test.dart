@@ -60,7 +60,7 @@ class _FakeLogin extends StatelessWidget {
   }
 }
 
-/// Falla les primeres [failures] càrregues amb un error que no és 401.
+/// Fails the first [failures] loads with an error that is not 401.
 class _FlakyApi implements ActivityApi {
   _FlakyApi(this.entries, {this.failures = 0});
 
@@ -322,7 +322,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Compte (per defecte): el perfil i l'estat del servidor.
+    // Account (by default): the profile and the server status.
     expect(find.text('Nuria_42'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Estat del servidor'),

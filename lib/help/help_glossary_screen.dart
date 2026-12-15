@@ -6,7 +6,7 @@ import 'help_glossary.dart';
 import 'help_scaffold.dart';
 import 'help_search_field.dart';
 
-/// Glossari dels termes propis de Caliu (HU #422).
+/// Glossary of Caliu's own terms (HU #422).
 class HelpGlossaryScreen extends StatefulWidget {
   const HelpGlossaryScreen({super.key});
 

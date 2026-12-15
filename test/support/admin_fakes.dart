@@ -7,7 +7,7 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-/// Sessió en memòria per als tests del panell d'administració (H.U #237).
+/// In-memory session for the admin panel tests (H.U #237).
 class AdminMemorySession implements AuthSessionStore {
   AdminMemorySession([this.token = 'jwt-admin']);
 
@@ -23,7 +23,7 @@ class AdminMemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Cos de `GET /users/me` amb el rol indicat.
+/// Body of `GET /users/me` with the given role.
 Map<String, Object?> profileJson({String role = 'admin'}) => {
   'id': '6710f1c2a1b2c3d4e5f60799',
   'username': role == 'admin' ? 'anna_admin' : 'pau',
@@ -38,7 +38,8 @@ http.Response jsonResponse(Object? body, [int status = 200]) => http.Response(
   headers: {'content-type': 'application/json; charset=utf-8'},
 );
 
-/// [AuthApi] que respon `GET /users/me` amb [me] i `POST /auth/logout` amb 204.
+/// [AuthApi] that answers `GET /users/me` with [me] and `POST /auth/logout`
+/// with 204.
 AuthApi fakeAuthApi(http.Response Function() me, {List<String>? calls}) =>
     AuthApi(
       baseUrl: 'http://api.test',
@@ -49,7 +50,8 @@ AuthApi fakeAuthApi(http.Response Function() me, {List<String>? calls}) =>
       }),
     );
 
-/// [AdminApi] en memòria: filtra [users] com el backend i registra les crides.
+/// In-memory [AdminApi]: filters [users] like the backend and records the
+/// calls.
 class FakeAdminApi implements AdminApi {
   FakeAdminApi({List<AdminUser>? users, List<ModerationAction>? actions})
     : users = [...?users],
@@ -58,7 +60,7 @@ class FakeAdminApi implements AdminApi {
   List<AdminUser> users;
   List<ModerationAction> actions;
 
-  /// Resposta de [fetchStats].
+  /// Response of [fetchStats].
   AdminStats stats = const AdminStats(
     users: 1234,
     admins: 3,
@@ -68,11 +70,11 @@ class FakeAdminApi implements AdminApi {
   );
   final calls = <String>[];
 
-  /// Si no és null, bloquejar i desbloquejar esperen que es completi (per
-  /// simular una resposta lenta).
+  /// If not null, block and unblock wait for it to complete (to
+  /// simulate a slow response).
   Completer<void>? hold;
 
-  /// Error que llançarà la propera crida (i després s'esborra).
+  /// Error the next call will throw (and then it is cleared).
   AdminApiException? nextError;
 
   void _maybeFail() {
@@ -125,7 +127,7 @@ class FakeAdminApi implements AdminApi {
     _update(userId, (u) => u.unblocked());
   }
 
-  /// Aplica un canvi a l'usuari com ho faria el backend.
+  /// Applies a change to the user as the backend would.
   void _update(String userId, AdminUser Function(AdminUser user) change) {
     users = [for (final u in users) u.id == userId ? change(u) : u];
   }
@@ -165,7 +167,7 @@ class FakeAdminApi implements AdminApi {
   }
 }
 
-/// Usuari de prova per al llistat del panell.
+/// Test user for the panel list.
 AdminUser adminUser(
   String username, {
   bool blocked = false,
@@ -180,7 +182,7 @@ AdminUser adminUser(
   blockReason: reason,
 );
 
-/// Acció de moderació de prova feta per `@anna_admin`.
+/// Test moderation action made by `@anna_admin`.
 ModerationAction moderationAction(
   String id,
   ModerationActionType type, {

@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 
-/// Plataformes que accepta el backend per als tokens FCM (#270).
+/// Platforms the backend accepts for FCM tokens (#270).
 enum DevicePlatform { android, ios, web }
 
 class DeviceTokensException implements Exception {
@@ -13,15 +13,16 @@ class DeviceTokensException implements Exception {
   final int? statusCode;
   bool get isUnauthorized => statusCode == 401;
 
-  // Sense el token: no ha d'acabar mai als logs.
+  // Without the token: it must never end up in the logs.
   @override
   String toString() => 'DeviceTokensException(statusCode: $statusCode)';
 }
 
-/// Registre del dispositiu per rebre notificacions push (H.U #20, #272).
+/// Device registration to receive push notifications (H.U #20, #272).
 abstract interface class DeviceTokensApi {
-  /// Associa [deviceToken] (FCM) a la sessió de [authToken]. És idempotent:
-  /// es pot tornar a cridar a cada arrencada o quan FCM renova el token.
+  /// Associates [deviceToken] (FCM) with the session of [authToken]. It is
+  /// idempotent: it can be called again on every startup or when FCM renews the
+  /// token.
   Future<void> register({
     required String authToken,
     required String deviceToken,
@@ -29,11 +30,11 @@ abstract interface class DeviceTokensApi {
   });
 }
 
-/// `PUT /users/me/devices` amb `{ token, platform }` → 204 (backend #270).
+/// `PUT /users/me/devices` with `{ token, platform }` → 204 (backend #270).
 ///
-/// No es crida `DELETE /users/me/devices` en tancar la sessió: el backend ja
-/// esborra els tokens de la sessió a `POST /auth/logout`, i l'app invalida el
-/// token FCM localment (vegeu `PushNotificationService.clear`).
+/// `DELETE /users/me/devices` is not called when signing out: the backend
+/// already deletes the session's tokens in `POST /auth/logout`, and the app
+/// invalidates the FCM token locally (see `PushNotificationService.clear`).
 class HttpDeviceTokensApi implements DeviceTokensApi {
   HttpDeviceTokensApi({this._client, String? baseUrl})
     : _baseUrl = baseUrl ?? apiBaseUrl;

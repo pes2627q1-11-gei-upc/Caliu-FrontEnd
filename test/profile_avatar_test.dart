@@ -20,7 +20,7 @@ import 'package:image_picker/image_picker.dart';
 
 import 'support/favorites_mocks.dart';
 
-/// PNG vàlid d'1x1 píxel.
+/// Valid 1x1 pixel PNG.
 final _png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
 );
@@ -69,7 +69,7 @@ Future<void> _chooseGallery(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Sessió en memòria per simular el canvi de compte.
+/// In-memory session to simulate the account change.
 class _MemorySession implements AuthSessionStore {
   _MemorySession(this.token);
 
@@ -85,7 +85,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Cada compte (token) té la seva foto, com faria el backend.
+/// Each account (token) has its own photo, as the backend would.
 class _PerAccountAvatarApi implements AvatarApi {
   _PerAccountAvatarApi(this.session, this.photos);
 
@@ -133,7 +133,7 @@ void main() {
     }) async {
       final session = _MemorySession('token-a');
       final avatar = AvatarController(_PerAccountAvatarApi(session, photos));
-      await avatar.load(); // com fa main() en obrir l'app
+      await avatar.load(); // as main() does when opening the app
       final authApi = AuthApi(
         client: MockClient((request) async {
           if (request.url.path == '/users/me') {
@@ -422,7 +422,7 @@ void main() {
       );
       await _chooseGallery(tester);
 
-      // Capturar la imatge retallada necessita el motor real.
+      // Capturing the cropped image needs the real engine.
       await tester.runAsync(() async {
         await tester.tap(find.text('Fet'));
         for (var i = 0; i < 20 && controller.bytes == null; i++) {

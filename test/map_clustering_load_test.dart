@@ -95,7 +95,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
 
-      // L'agrupació visual la fa l'SDK de Google (no verificable aquí).
+      // The visual grouping is done by the Google SDK (not verifiable here).
       expect(find.byType(MapView), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

@@ -9,15 +9,15 @@ import 'preferred_radius.dart';
 import 'push_notifications.dart';
 import 'warnings_controller.dart';
 
-/// Dades del compte que es guarden al servidor i no al dispositiu (H.U #27):
-/// preferits, alertes dels preferits, «Hi aniré», radi de les preferències
-/// i foto. També els avisos de moderació pendents (tasca #327), el registre
-/// del dispositiu per a les notificacions push (H.U #20, tasca #272) i la
-/// ubicació aproximada per als avisos d'esdeveniments propers (#401).
+/// Account data stored on the server and not on the device (H.U #27):
+/// favorites, favorites' alerts, «Hi aniré», preferences radius
+/// and photo. Also the pending moderation warnings (task #327), the
+/// registration of the device for push notifications (H.U #20, task #272) and
+/// the approximate location for nearby event notifications (#401).
 ///
-/// Es carreguen en obrir l'app i cada cop que s'inicia sessió o es crea un
-/// compte, sigui quina sigui la pantalla des d'on s'entra (tasca #291), i
-/// s'obliden en tancar o caducar la sessió.
+/// They are loaded when opening the app and every time the user signs in or
+/// creates an account, whatever the screen it is entered from (task #291), and
+/// forgotten on sign-out or session expiry.
 class UserDataSync {
   UserDataSync({
     this.favorites,
@@ -30,7 +30,7 @@ class UserDataSync {
     this.nearby,
   });
 
-  /// Instància de l'app, amb els controladors compartits.
+  /// App instance, with the shared controllers.
   static final UserDataSync shared = UserDataSync(
     favorites: FavoritesController.shared,
     alerts: favoriteAlertsAvailable ? FavoriteAlertsController.shared : null,
@@ -42,12 +42,12 @@ class UserDataSync {
     nearby: NearbyLocationSync.shared,
   );
 
-  /// Sincronitzador per a una pantalla que rep controladors injectats (tests).
-  /// Si tots són els de l'app, retorna [shared] perquè les càrregues que
-  /// llança el login i les de la pantalla es comparteixin.
-  /// Si no, no registra el dispositiu per a push, ni carrega els avisos, ni
-  /// envia la ubicació: les pantalles amb controladors injectats no han
-  /// d'inicialitzar Firebase ni llegir el GPS.
+  /// Synchronizer for a screen that receives injected controllers (tests).
+  /// If all are the app's ones, it returns [shared] so the loads
+  /// launched by the login and those of the screen are shared.
+  /// Otherwise, it does not register the device for push, nor load the
+  /// warnings, nor send the location: screens with injected controllers must
+  /// not initialize Firebase or read the GPS.
   static UserDataSync of({
     FavoritesController? favorites,
     FavoriteAlertsController? alerts,
@@ -73,17 +73,17 @@ class UserDataSync {
     );
   }
 
-  /// Per a les pantalles que, després d'obrir el login, han d'esperar que hi
-  /// hagi els preferits: si són els de l'app, s'espera la càrrega completa
-  /// que ja ha llançat el login (sense repetir la petició).
+  /// For screens that, after opening the login, must wait for
+  /// the favorites: if they are the app's ones, it waits for the full load
+  /// the login has already launched (without repeating the request).
   static Future<void> reloadFavorites(FavoritesController favorites) =>
       identical(favorites, shared.favorites) ? shared.load() : favorites.load();
 
-  /// Com [reloadFavorites], per a «Hi aniré» (H.U #17).
+  /// Like [reloadFavorites], for «Hi aniré» (H.U #17).
   static Future<void> reloadGoing(GoingController going) =>
       identical(going, shared.going) ? shared.load() : going.load();
 
-  /// Els controladors que són null no es carreguen ni es netegen.
+  /// Controllers that are null are neither loaded nor cleared.
   final FavoritesController? favorites;
   final FavoriteAlertsController? alerts;
   final PreferredRadius? preferredRadius;
@@ -91,29 +91,30 @@ class UserDataSync {
   final GoingController? going;
   final WarningsController? warnings;
 
-  /// Notificacions push. No forma part de la càrrega que s'espera: pot quedar
-  /// pendent del diàleg de permís, i les pantalles no n'han de dependre.
+  /// Push notifications. Not part of the awaited load: it may stay
+  /// pending on the permission dialog, and screens must not depend on it.
   final PushNotificationService? push;
 
-  /// Ubicació aproximada (#401). Com [push], no forma part de la càrrega que
-  /// s'espera: llegir el GPS pot trigar uns segons.
+  /// Approximate location (#401). Like [push], not part of the awaited
+  /// load: reading the GPS may take a few seconds.
   final NearbyLocationSync? nearby;
 
   Future<void>? _loading;
 
-  /// Canvia cada cop que s'inicia sessió ([reload]) o es tanca ([clear]).
-  /// Hi poden escoltar les pantalles que mostren dades del compte i no tenen
-  /// controlador propi, com el botó de check-in (seguiment de #434).
+  /// Changes every time the user signs in ([reload]) or out ([clear]).
+  /// Screens that show account data and have no
+  /// controller of their own, like the check-in button, can listen to it
+  /// (follow-up of #434).
   final ValueNotifier<int> sessionVersion = ValueNotifier(0);
 
-  /// Carrega totes les dades del servidor. Cada controlador gestiona els seus
-  /// errors, així que no llança mai. Les crides repetides mentre hi ha una
-  /// càrrega en curs (p. ex. el login i la pantalla que l'ha obert) la
-  /// comparteixen en lloc de repetir les peticions.
+  /// Loads all the data from the server. Each controller handles its own
+  /// errors, so it never throws. Repeated calls while a
+  /// load is in progress (e.g. the login and the screen that opened it)
+  /// share it instead of repeating the requests.
   Future<void> load() {
     final current = _loading;
     if (current != null) return current;
-    // Mai llança; no s'espera (vegeu [push]).
+    // Never throws; it is not awaited (see [push]).
     push?.load().ignore();
     nearby?.load().ignore();
     late final Future<void> loading;
@@ -131,9 +132,9 @@ class UserDataSync {
     return _loading = loading;
   }
 
-  /// Torna a carregar-ho tot amb el token que hi ha ara (login o registre).
-  /// No aprofita cap càrrega en curs, que podria haver sortit sense sessió o
-  /// amb el compte anterior: els controladors en descarten el resultat.
+  /// Reloads everything with the current token (login or sign-up).
+  /// It does not reuse any ongoing load, which could have started without a
+  /// session or with the previous account: the controllers discard its result.
   Future<void> reload() {
     _loading = null;
     final loading = load();
@@ -141,8 +142,8 @@ class UserDataSync {
     return loading;
   }
 
-  /// Oblida les dades del compte (en tancar o caducar la sessió). Les
-  /// càrregues que encara són en curs ja no escriuran res.
+  /// Forgets the account data (on sign-out or session expiry).
+  /// Loads still in progress will no longer write anything.
   void clear() {
     _loading = null;
     favorites?.clear();

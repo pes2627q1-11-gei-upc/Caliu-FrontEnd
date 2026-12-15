@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _event = Event(id: 'evt-1', title: 'Festival Sonar Beats');
 
-/// Pantalla inicial amb un botó que obre una segona ruta amb la previsualització,
-/// per poder comprovar què fa el botó enrere.
+/// Initial screen with a button that opens a second route with the preview,
+/// to be able to check what the back button does.
 Widget _app({
   required Event? selected,
   required bool active,
@@ -83,7 +83,7 @@ void main() {
       await tester.pumpWidget(_preview(selected: _event, onOpen: opened.add));
       await tester.pumpAndSettle();
 
-      // Es tanca la selecció: la targeta comença l'animació de sortida.
+      // The selection is closed: the card starts the exit animation.
       await tester.pumpWidget(_preview(selected: null, onOpen: opened.add));
       await tester.pump(const Duration(milliseconds: 40));
       expect(find.byType(EventPreviewCard), findsOneWidget);
@@ -119,7 +119,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(closed, 1);
-      // No s'ha sortit de la pantalla del mapa.
+      // It has not left the map screen.
       expect(find.byType(EventPreviewCard), findsOneWidget);
       expect(find.text('Obrir mapa'), findsNothing);
     });

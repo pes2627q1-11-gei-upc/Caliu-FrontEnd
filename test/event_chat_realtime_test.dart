@@ -237,7 +237,7 @@ void main() {
   });
 }
 
-/// Repositori on el POST tarda fins que el test ho diu.
+/// Repository where the POST waits until the test says so.
 class _SlowApi extends MockEventChatApi {
   _SlowApi(this._gate) : super(userId: 'me');
 

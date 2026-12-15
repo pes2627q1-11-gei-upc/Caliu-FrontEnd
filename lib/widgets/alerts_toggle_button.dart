@@ -8,9 +8,9 @@ import '../data/favorites_api.dart';
 import '../data/favorites_controller.dart';
 import '../theme/caliu_colors.dart';
 
-/// Campana per silenciar o activar les alertes d'un esdeveniment guardat
-/// (tasca #171, H.U #52). Només es mostra si l'esdeveniment és als
-/// preferits; silenciar-lo no el treu dels preferits.
+/// Bell to mute or enable the alerts of a saved event
+/// (task #171, H.U #52). It is only shown if the event is in the
+/// favorites; muting it does not remove it from the favorites.
 class AlertsToggleButton extends StatelessWidget {
   const AlertsToggleButton({
     super.key,
@@ -24,16 +24,16 @@ class AlertsToggleButton extends StatelessWidget {
 
   final Event event;
 
-  /// Per defecte, [FavoriteAlertsController.shared].
+  /// By default, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Color de la campana silenciada.
+  /// Color of the muted bell.
   final Color color;
 
-  /// Color de la campana amb les alertes actives.
+  /// Color of the bell with active alerts.
   final Color activeColor;
   final double size;
 
@@ -101,7 +101,7 @@ class AlertsToggleButton extends StatelessWidget {
     }
   }
 
-  /// L'error substitueix l'avís optimista en lloc de quedar a la cua.
+  /// The error replaces the optimistic notice instead of staying in the queue.
   void _showError(
     ScaffoldMessengerState? messenger,
     AppLocalizations strings,

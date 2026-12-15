@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Preferència local «usar la meva ubicació» (tasca #301).
+/// Local «use my location» preference (task #301).
 ///
-/// L'app no pot revocar el permís del sistema: aquesta preferència només fa
-/// que Caliu deixi de llegir la ubicació del dispositiu.
+/// The app cannot revoke the system permission: this preference only makes
+/// Caliu stop reading the device location.
 class LocationPreference extends ChangeNotifier {
   LocationPreference({SharedPreferences? preferences}) : _prefs = preferences;
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final LocationPreference shared = LocationPreference();
 
   static const preferenceKey = 'use_location';
@@ -17,10 +17,10 @@ class LocationPreference extends ChangeNotifier {
   bool _enabled = true;
   bool _loaded = false;
 
-  /// `true` per defecte: es pot llegir la ubicació del dispositiu.
+  /// `true` by default: the device location can be read.
   bool get enabled => _enabled;
 
-  /// Llegeix el valor desat. Si no es pot llegir, es manté el valor per defecte.
+  /// Reads the saved value. If it cannot be read, the default value is kept.
   Future<void> load() async {
     if (_loaded) return;
     try {
@@ -31,11 +31,11 @@ class LocationPreference extends ChangeNotifier {
       _enabled = next;
       notifyListeners();
     } catch (_) {
-      // Sense persistència: l'app continua amb la ubicació activada.
+      // Without persistence: the app continues with location enabled.
     }
   }
 
-  /// Desa la preferència. Llança [StateError] si no es pot desar.
+  /// Saves the preference. Throws [StateError] if it cannot be saved.
   Future<void> setEnabled(bool value) async {
     final prefs = _prefs ??= await SharedPreferences.getInstance();
     final saved = await prefs.setBool(preferenceKey, value);

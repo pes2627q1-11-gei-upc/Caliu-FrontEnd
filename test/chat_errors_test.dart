@@ -185,8 +185,8 @@ void main() {
       await tester.pump();
     }
 
-    // L'indicador «escrivint» és una animació infinita (pumpAndSettle no
-    // acabaria): es fan pumps curts fins que no queda cap petició en curs.
+    // The «escrivint» indicator is an endless animation (pumpAndSettle would
+    // not finish): short pumps are done until no request is in progress.
     Future<void> settleChat(WidgetTester tester, ChatController chat) async {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));

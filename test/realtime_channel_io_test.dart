@@ -4,8 +4,9 @@ import 'dart:io';
 import 'package:caliu/data/realtime/realtime_channel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Servidor WebSocket local: respon `pong` a `ping`, tanca amb 4003 quan
-/// rep `tanca` i, en connectar-se, envia un missatge binari (s'ha d'ignorar).
+/// Local WebSocket server: answers `pong` to `ping`, closes with 4003 when
+/// it receives `tanca` and, on connecting, sends a binary message (must be
+/// ignored).
 class _LocalServer {
   late final HttpServer _server;
   final List<WebSocket> sockets = [];

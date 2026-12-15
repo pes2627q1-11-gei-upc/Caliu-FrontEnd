@@ -110,8 +110,8 @@ void main() {
       final client = MockClient((_) async => http.Response('{}', 404));
       final api = EventsApi(client: client, baseUrl: _baseUrl);
 
-      // Comportament real: el 404 de _getJson sempre diu
-      // "Esdeveniment no trobat", també a GET /events.
+      // Real behavior: the 404 of _getJson always says
+      // "Esdeveniment no trobat", also in GET /events.
       await expectLater(
         api.fetchEvents(const EventQuery()),
         throwsA(
@@ -128,7 +128,7 @@ void main() {
       final client = MockClient((_) async => http.Response('no-és-json{', 200));
       final api = EventsApi(client: client, baseUrl: _baseUrl);
 
-      // jsonDecode després del 200 no es captura a _getJson.
+      // jsonDecode after the 200 is not caught in _getJson.
       await expectLater(
         api.fetchEvents(const EventQuery()),
         throwsA(isA<FormatException>()),
@@ -170,7 +170,7 @@ void main() {
         expect(seen.queryParameters['limit'], '10');
         expect(seen.queryParameters['from'], from.toUtc().toIso8601String());
         expect(seen.queryParameters['to'], to.toUtc().toIso8601String());
-        // Sense price al query: no ha d'aparèixer a la URL.
+        // Without price in the query: it must not appear in the URL.
         expect(seen.queryParameters.containsKey('price'), isFalse);
       },
     );
@@ -258,7 +258,8 @@ void main() {
 
       expect(items, hasLength(1));
       expect(items.single.id, 'evt-1');
-      // Documenta el path real: avui va a /events (no a /events/nearby).
+      // Documents the real path: today it goes to /events (not to
+      // /events/nearby).
       expect(seen.path, '/events');
       expect(seen.queryParameters['lat'], '41.39');
       expect(seen.queryParameters['lng'], '2.17');

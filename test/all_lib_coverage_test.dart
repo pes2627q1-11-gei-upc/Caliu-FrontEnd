@@ -1,5 +1,5 @@
-// Carrega tot lib/ perquè `flutter test --coverage` compti també fitxers
-// sense tests (p. ex. map_view). Sense això lcov només té el que els tests toquen.
+// Loads all of lib/ so `flutter test --coverage` also counts files
+// without tests (e.g. map_view). Without this lcov only has what the tests touch.
 import 'package:caliu/achievements_screen.dart';
 import 'package:caliu/admin/admin_gate.dart';
 import 'package:caliu/admin/admin_history_section.dart';
@@ -116,7 +116,7 @@ import 'package:caliu/data/going_http_api.dart';
 
 void main() {
   test('inclou tot lib/ a la cobertura', () {
-    // Referències mínimes perquè l'analitzador no elimini els imports.
+    // Minimal references so the analyzer does not remove the imports.
     expect(apiBaseUrl, isA<String>());
     expect(AdminGate, isNotNull);
     expect(AdminPanelScreen, isNotNull);

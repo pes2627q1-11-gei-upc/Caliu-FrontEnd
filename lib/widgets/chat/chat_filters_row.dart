@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import '../../data/chat_filters.dart';
 import '../../theme/caliu_colors.dart';
 
-/// Filtres que l'assistent ha entès del missatge, sota la resposta
-/// (H.U #12, tasca #138). Així l'usuari veu si l'ha interpretat bé.
+/// Filters the assistant understood from the message, under the answer
+/// (H.U #12, task #138). This way the user sees whether it interpreted it well.
 class ChatFiltersRow extends StatelessWidget {
   const ChatFiltersRow({super.key, required this.filters, this.now});
 
   final ChatFilters filters;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
   @override

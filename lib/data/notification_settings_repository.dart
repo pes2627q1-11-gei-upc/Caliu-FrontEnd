@@ -44,15 +44,16 @@ class NotificationSettingsException implements Exception {
   bool get isUnauthorized => statusCode == 401;
 }
 
-/// Preferències de notificació del compte (backend #274).
-/// La UI no depèn del transport ni desa aquestes preferències al dispositiu.
+/// Account notification preferences (backend #274).
+/// The UI does not depend on the transport nor stores these preferences on the
+/// device.
 abstract interface class NotificationSettingsRepository {
   Future<NotificationSettings> fetch(String token);
   Future<void> update(String token, NotificationType type, bool enabled);
 }
 
-/// GET/PATCH /users/me/settings. El PATCH només envia el camp modificat,
-/// conservant l'idioma i les altres preferències del compte.
+/// GET/PATCH /users/me/settings. The PATCH only sends the modified field,
+/// keeping the language and the other account preferences.
 class HttpNotificationSettingsRepository
     implements NotificationSettingsRepository {
   HttpNotificationSettingsRepository({this._client, String? baseUrl})

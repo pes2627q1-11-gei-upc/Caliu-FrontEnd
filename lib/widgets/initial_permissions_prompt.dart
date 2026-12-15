@@ -4,7 +4,8 @@ import '../data/initial_permissions.dart';
 
 final initialPermissionsRouteObserver = RouteObserver<ModalRoute<dynamic>>();
 
-/// Només demana permisos amb la pantalla principal al davant, mai sota login.
+/// It only asks for permissions with the main screen in front, never under the
+/// login.
 class InitialPermissionsPrompt extends StatefulWidget {
   const InitialPermissionsPrompt({
     super.key,

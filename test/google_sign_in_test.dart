@@ -64,8 +64,8 @@ http.Response _json(Object body, int status) => http.Response.bytes(
   headers: {'content-type': 'application/json; charset=utf-8'},
 );
 
-/// Backend simulat: `GET /auth/terms` amb [termsVersion] i, per a cada
-/// `POST /auth/google`, la resposta següent de [google].
+/// Mocked backend: `GET /auth/terms` with [termsVersion] and, for each
+/// `POST /auth/google`, the next response from [google].
 class _Backend {
   _Backend(this.google);
 
@@ -105,7 +105,7 @@ Matcher _authError({String? message, int? status, String? code}) => throwsA(
       .having((e) => e.code, 'code', code),
 );
 
-/// Pantalla amb un botó que llança el flux i en desa el resultat.
+/// Screen with a button that launches the flow and stores its result.
 class _Harness {
   bool? result;
   Object? error;
@@ -385,10 +385,10 @@ void main() {
       );
 
       expect(find.text('Ja tens un compte amb aquest correu'), findsOneWidget);
-      // El primer 403 no és cap error: només cal la contrasenya.
+      // The first 403 is not an error: only the password is needed.
       expect(find.text('La contrasenya no és correcta.'), findsNothing);
 
-      // Sense contrasenya, no s'envia.
+      // Without a password, it is not sent.
       await tester.tap(find.byKey(const ValueKey('google-link-submit')));
       await tester.pumpAndSettle();
       expect(backend.posts, hasLength(1));
@@ -456,7 +456,7 @@ void main() {
 
       expect(find.text("Tria el teu nom d'usuari"), findsOneWidget);
 
-      // Sense nom ni termes no s'envia res.
+      // Without a name or terms nothing is sent.
       await tester.tap(find.byKey(const ValueKey('google-username-submit')));
       await tester.pumpAndSettle();
       expect(backend.posts, hasLength(1));
@@ -493,7 +493,7 @@ void main() {
         api: _Backend([_registrationRequired]).api,
         session: _MemorySession(),
       );
-      // Botó enrere del sistema o de l'AppBar.
+      // System or AppBar back button.
       tester.state<NavigatorState>(find.byType(Navigator)).maybePop();
       await tester.pumpAndSettle();
 

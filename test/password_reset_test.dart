@@ -246,7 +246,7 @@ void main() {
     await tester.tap(find.text('He oblidat la contrasenya'));
     await tester.pumpAndSettle();
 
-    // El correu del login ja ve escrit.
+    // The login email is already filled in.
     expect(find.text('prova@example.cat'), findsOneWidget);
     await tester.tap(find.text('Envia les instruccions'));
     await tester.pumpAndSettle();

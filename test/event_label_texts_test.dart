@@ -9,8 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/localized_test_app.dart';
 
-/// Categories de `GET /events/categories` i etiquetes que hi ha a la BD
-/// (consulta a `esdeveniments` del 14/12/2026), tal com les envia el backend.
+/// Categories from `GET /events/categories` and tags in the DB
+/// (query on `esdeveniments` of 14/12/2026), as the backend sends them.
 const _backendLabels = [
   'Música',
   'Teatre',
@@ -52,13 +52,13 @@ void main() {
       final en = AppLocalizationsEn();
       final locales = [AppLocalizationsCa(), es, en];
       for (final label in _backendLabels) {
-        // Si no fos coneguda, els tres idiomes retornarien el text original.
-        // Algunes coincideixen en un idioma («Arts», «Concerts», «Opera»),
-        // però no en tots tres.
+        // If it were unknown, the three languages would return the original
+        // text. Some coincide in one language («Arts», «Concerts», «Opera»),
+        // but not in all three.
         final translated = locales.map((s) => eventLabel(label, s)).toSet();
         expect(translated, isNot({label}), reason: label);
       }
-      // Les que s'escriuen igual en castellà no es poden comprovar així.
+      // Those spelled the same in Spanish cannot be checked this way.
       expect(eventLabel('Teatre', es), 'Teatro');
       expect(eventLabel('Exposicions', es), 'Exposiciones');
       expect(eventLabel('Rutes i visites', es), 'Rutas y visitas');

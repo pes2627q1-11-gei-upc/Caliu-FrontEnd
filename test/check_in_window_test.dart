@@ -10,15 +10,15 @@ import 'package:http/testing.dart';
 
 import 'support/localized_test_app.dart';
 
-// #397: el botó de check-in surt durant la mateixa franja que accepta el
-// backend (`checkInWindow` de domain/checkIn.js), que compta els dies en hora
-// de Barcelona. Totes les dates són instants UTC, com les de l'API, perquè el
-// resultat no depengui de la zona del mòbil (a la CI és UTC).
+// #397: the check-in button shows during the same window the
+// backend accepts (`checkInWindow` of domain/checkIn.js), which counts days in
+// Barcelona time. All dates are UTC instants, like the API ones, so the
+// result does not depend on the phone's zone (in CI it is UTC).
 
 DateTime _utc(String iso) => DateTime.parse(iso);
 
-final _start = _utc('2026-12-05T18:00:00Z'); // 19:00 a Barcelona
-// Mitjanit del 6 de desembre a Barcelona (UTC+1) més el marge de 30 min.
+final _start = _utc('2026-12-05T18:00:00Z'); // 19:00 in Barcelona
+// Midnight of 6 December in Barcelona (UTC+1) plus the 30 min margin.
 final _closesAtMidnight = _utc('2026-12-05T23:30:00Z');
 
 Event _event({DateTime? start, DateTime? end}) =>
@@ -66,7 +66,7 @@ void main() {
 
     test('la fi a les 00:00 de Barcelona (en UTC, les 23:00 del dia abans) '
         'compta tot aquell dia, com al backend', () {
-      // Exposició de diversos dies que acaba el 5 de desembre (data sense hora).
+      // Multi-day exhibition ending on 5 December (date without time).
       final multiDay = _event(
         start: _utc('2026-12-02T23:00:00Z'),
         end: _utc('2026-12-04T23:00:00Z'),
@@ -90,13 +90,13 @@ void main() {
       ('amb la fi igual a l’inici', _start),
     ]) {
       testWidgets('$name, el botó surt a mig esdeveniment', (tester) async {
-        // 21:00 a Barcelona.
+        // 21:00 in Barcelona.
         await _pumpDetail(tester, now: _utc('2026-12-05T20:00:00Z'), end: end);
         expect(find.byType(CheckInButton), findsOneWidget);
       });
 
       testWidgets('$name, l’endemà ja no surt', (tester) async {
-        // 09:00 del 6 de desembre a Barcelona.
+        // 09:00 on 6 December in Barcelona.
         await _pumpDetail(tester, now: _utc('2026-12-06T08:00:00Z'), end: end);
         expect(find.byType(CheckInButton), findsNothing);
       });
@@ -104,8 +104,8 @@ void main() {
 
     testWidgets('amb la fi a les 00:00 de Barcelona, surt fins a les 00:30 '
         'de l’endemà', (tester) async {
-      final start = _utc('2026-12-02T23:00:00Z'); // 3 de desembre
-      final end = _utc('2026-12-04T23:00:00Z'); // 00:00 del 5 de desembre
+      final start = _utc('2026-12-02T23:00:00Z'); // 3 December
+      final end = _utc('2026-12-04T23:00:00Z'); // 00:00 on 5 December
       final justBefore = _closesAtMidnight.subtract(const Duration(minutes: 1));
       await _pumpDetail(tester, now: justBefore, start: start, end: end);
       expect(find.byType(CheckInButton), findsOneWidget);

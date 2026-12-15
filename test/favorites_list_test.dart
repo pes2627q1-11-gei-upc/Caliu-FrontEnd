@@ -124,7 +124,7 @@ void main() {
       await _pumpScreen(tester, FavoritesController(api));
       expect(find.text('Encara no tens preferits'), findsOneWidget);
 
-      // Afegit des d'un altre dispositiu: el servidor ja el té.
+      // Added from another device: the server already has it.
       await api.addFavorite(_concert);
       await tester.fling(
         find.text('Encara no tens preferits'),
@@ -180,7 +180,7 @@ void main() {
   });
 }
 
-/// Falla les primeres [failures] càrregues amb un error que no és 401.
+/// Fails the first [failures] loads with an error that is not 401.
 class _FlakyApi implements FavoritesApi {
   _FlakyApi({required this.failures, required this.favorites});
 

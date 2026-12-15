@@ -5,11 +5,11 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 
-/// Tipus de punt de mobilitat sostenible que retorna WayGo.
+/// Type of sustainable mobility point returned by WayGo.
 enum MobilityPointType { bikeStation, chargingPoint }
 
-/// Un punt de «Com arribar-hi» (HU #239): una estació de Bicing/AMBici o un
-/// punt de recàrrega proper a l'esdeveniment.
+/// A «Com arribar-hi» point (HU #239): a Bicing/AMBici station or a
+/// charging point near the event.
 class MobilityPoint {
   const MobilityPoint({
     required this.id,
@@ -33,26 +33,26 @@ class MobilityPoint {
   final String address;
   final int distanceMeters;
 
-  /// Ruta a Google Maps (només https). Null si el backend no n'ha donat cap.
+  /// Google Maps route (https only). Null if the backend has not given one.
   final Uri? mapsUrl;
 
-  /// Coordenades per al mini-mapa. Null si WayGo no les ha donat.
+  /// Coordinates for the mini-map. Null if WayGo has not given them.
   final LatLng? position;
 
-  // Només estacions de bici.
+  // Bike stations only.
   final String system;
   final int electricBikes;
   final int mechanicalBikes;
   final int freeSlots;
 
-  // Només punts de recàrrega.
+  // Charging points only.
   final int chargers;
   final int availableChargers;
 
   bool get isBikeStation => type == MobilityPointType.bikeStation;
 
-  /// Llegeix un punt de `GET /events/{id}/mobility`. Retorna null si el tipus
-  /// és desconegut, per no mostrar res que no sapiguem pintar.
+  /// Reads a point from `GET /events/{id}/mobility`. Returns null if the type
+  /// is unknown, so nothing we do not know how to paint is shown.
   static MobilityPoint? fromJson(Map<String, dynamic> json) {
     final type = switch (json['type']) {
       'bike_station' => MobilityPointType.bikeStation,
@@ -86,7 +86,7 @@ class MobilityPoint {
   }
 }
 
-/// Resum de la fitxa: punts a menys de [withinMeters] metres.
+/// Detail summary: points within [withinMeters] meters.
 class MobilitySummary {
   const MobilitySummary({
     required this.bikeStations,
@@ -100,13 +100,14 @@ class MobilitySummary {
   final int chargingPoints;
   final int withinMeters;
 
-  /// Distància del resum quan el backend no la indica.
+  /// Summary distance when the backend does not specify it.
   static const int defaultWithinMeters = 500;
 
   bool get isEmpty => bikeStations == 0 && chargingPoints == 0;
 }
 
-/// Resposta de `GET /events/{id}/mobility` quan hi ha dades (available: true).
+/// Response of `GET /events/{id}/mobility` when there is data (available:
+/// true).
 class EventMobility {
   const EventMobility({
     required this.summary,
@@ -115,18 +116,18 @@ class EventMobility {
     this.origin,
   });
 
-  /// Coordenades de l'esdeveniment, centre del mini-mapa.
+  /// Event coordinates, center of the mini-map.
   final LatLng? origin;
   final MobilitySummary summary;
 
-  /// Els punts més propers, ordenats per distància.
+  /// The nearest points, sorted by distance.
   final List<MobilityPoint> points;
 
-  /// Punts totals que ha trobat WayGo (pot ser més que [points]).
+  /// Total points found by WayGo (may be more than [points]).
   final int total;
 
-  /// Null si la resposta diu que no hi ha mobilitat o no té el format esperat:
-  /// en tots dos casos la fitxa amaga la secció.
+  /// Null if the response says there is no mobility or does not have the
+  /// expected format: in both cases the detail hides the section.
   static EventMobility? fromJson(Object? json) {
     if (json is! Map<String, dynamic> || json['available'] != true) {
       return null;
@@ -156,7 +157,7 @@ class EventMobility {
         bikeStations: _int(rawSummary['bikeStations']),
         freeSlots: _int(rawSummary['freeSlots']),
         chargingPoints: _int(rawSummary['chargingPoints']),
-        // Sense valor (o 0), el del backend: «a menys de 500 m».
+        // Without a value (or 0), the backend's one: «a menys de 500 m».
         withinMeters: _int(rawSummary['withinMeters']) > 0
             ? _int(rawSummary['withinMeters'])
             : MobilitySummary.defaultWithinMeters,
@@ -169,10 +170,11 @@ class EventMobility {
   }
 }
 
-/// Client de `GET /events/{id}/mobility` (dades de WayGo a través del backend).
+/// Client of `GET /events/{id}/mobility` (WayGo data through the backend).
 ///
-/// No llança mai: si la crida falla, tarda massa o no hi ha dades, retorna
-/// null i la fitxa es mostra igualment, sense la secció (RNF-08, tasca #350).
+/// It never throws: if the call fails, takes too long or there is no data, it
+/// returns null and the detail is shown anyway, without the section (RNF-08,
+/// task #350).
 class EventMobilityApi {
   EventMobilityApi({
     http.Client? client,
@@ -184,10 +186,10 @@ class EventMobilityApi {
   final http.Client? _client;
   final String _baseUrl;
 
-  /// Temps màxim d'espera. El backend ja talla WayGo als 5 s.
+  /// Maximum wait time. The backend already cuts WayGo at 5 s.
   final Duration timeout;
 
-  /// Punts per defecte que es demanen (el backend n'admet fins a 30).
+  /// Default number of points requested (the backend allows up to 30).
   static const int defaultLimit = 10;
 
   Future<EventMobility?> fetchForEvent(
@@ -197,7 +199,7 @@ class EventMobilityApi {
     final uri = Uri.parse(
       '$_baseUrl/events/${Uri.encodeComponent(eventId)}/mobility',
     ).replace(queryParameters: {'limit': '$limit'});
-    // Es crea aquí (i no al constructor) perquè els tests puguin fer servir
+    // Created here (and not in the constructor) so tests can use
     // http.runWithClient.
     final client = _client ?? http.Client();
     try {

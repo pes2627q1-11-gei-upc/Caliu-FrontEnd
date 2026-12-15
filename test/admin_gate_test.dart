@@ -63,7 +63,7 @@ void main() {
 
     expect(find.text('panell'), findsOneWidget);
     expect(scope.admin.username, 'anna_admin');
-    // El gate és la pantalla inicial (web): s'hi pot tancar la sessió.
+    // The gate is the initial screen (web): the session can be closed there.
     expect(scope.onSignOut, isNotNull);
   });
 

@@ -14,7 +14,7 @@ import 'support/favorites_mocks.dart';
 const _concert = Event(id: 'evt-1', title: 'Concert al Parc');
 const _fira = Event(id: 'evt-2', title: 'Fira del Llibre');
 
-/// Servei on cada escriptura queda pendent fins que el test la resol.
+/// Service where each write stays pending until the test resolves it.
 class _ControlledApi implements FavoritesApi {
   _ControlledApi(List<Event> initial) : _favorites = [...initial];
 

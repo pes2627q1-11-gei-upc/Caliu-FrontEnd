@@ -198,7 +198,7 @@ void main() {
         find.byType(SharedPlanScreen),
       );
       expect(screen.code, _code);
-      // Enrere torna a l’inici de l’app.
+      // Back returns to the app home.
       expect(find.text('inici', skipOffstage: false), findsOneWidget);
     });
 

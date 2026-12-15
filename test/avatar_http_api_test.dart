@@ -189,7 +189,7 @@ void main() {
     Uint8List? stored;
     final (api, _) = _api((request) async {
       if (request.method == 'PUT') {
-        stored = _jpeg; // el backend la normalitza a JPEG
+        stored = _jpeg; // the backend normalizes it to JPEG
         return http.Response(jsonEncode({'avatarUrl': _avatarUrl}), 200);
       }
       if (request.url.path == '/users/me') {

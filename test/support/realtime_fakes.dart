@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/realtime/realtime_channel.dart';
 
-/// Connexió WebSocket simulada: el test hi injecta el que diu el servidor.
+/// Mocked WebSocket connection: the test injects what the server says.
 class FakeRealtimeChannel implements RealtimeChannel {
   final StreamController<String> _server = StreamController<String>();
   final List<String> sent = [];
@@ -26,13 +26,13 @@ class FakeRealtimeChannel implements RealtimeChannel {
     if (!_server.isClosed) await _server.close();
   }
 
-  /// El servidor envia un JSON.
+  /// The server sends a JSON.
   void serverSends(Map<String, Object?> json) => _server.add(jsonEncode(json));
 
-  /// El servidor envia un text tal qual (p. ex., un missatge mal format).
+  /// The server sends a text as is (e.g. a malformed message).
   void serverSendsRaw(String data) => _server.add(data);
 
-  /// El servidor tanca la connexió amb [code].
+  /// The server closes the connection with [code].
   Future<void> serverCloses([int? code]) async {
     _closeCode = code;
     await _server.close();
@@ -43,12 +43,12 @@ class FakeRealtimeChannel implements RealtimeChannel {
   ];
 }
 
-/// Connector que dona les connexions simulades en ordre i les recorda.
+/// Connector that gives the mocked connections in order and remembers them.
 class FakeRealtimeConnector {
   final List<FakeRealtimeChannel> channels = [];
   final List<Uri> uris = [];
 
-  /// Si és cert, la propera connexió falla.
+  /// If true, the next connection fails.
   bool failNext = false;
 
   Future<RealtimeChannel> call(Uri uri) async {

@@ -3,10 +3,10 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'help_facts.dart';
 import 'help_text.dart';
 
-/// Un terme del glossari (HU #422). El nom és exactament el de la interfície.
+/// A glossary term (HU #422). The name is exactly the one in the interface.
 typedef HelpTerm = ({String term, String definition});
 
-/// Els termes en l'idioma de l'app, amb les xifres de [HelpFacts].
+/// The terms in the app language, with the figures from [HelpFacts].
 List<HelpTerm> helpGlossary(AppLocalizations s) {
   HelpTerm term(String name, String definition) =>
       (term: name, definition: definition);
@@ -41,8 +41,8 @@ List<HelpTerm> helpGlossary(AppLocalizations s) {
   ];
 }
 
-/// Termes que contenen [query] al nom o a la definició, ordenats
-/// alfabèticament sense tenir en compte majúscules ni accents.
+/// Terms containing [query] in the name or the definition, sorted
+/// alphabetically ignoring case and accents.
 List<HelpTerm> filterGlossary(List<HelpTerm> terms, String query) {
   final found = [
     for (final term in terms)

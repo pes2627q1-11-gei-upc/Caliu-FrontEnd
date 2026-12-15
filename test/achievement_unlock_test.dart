@@ -25,7 +25,7 @@ Achievement _medal(String id, {required int progress, int target = 1}) =>
       progress: progress,
     );
 
-/// Retorna cada catàleg per ordre i compta les crides.
+/// Returns each catalog in order and counts the calls.
 class _ScriptedAchievements implements AchievementsApi {
   _ScriptedAchievements(this.responses);
 
@@ -40,7 +40,7 @@ class _ScriptedAchievements implements AchievementsApi {
   }
 }
 
-/// La primera consulta queda aturada fins que el test la deixa acabar.
+/// The first query stays paused until the test lets it finish.
 class _GatedAchievements implements AchievementsApi {
   _GatedAchievements(this.before, this.after);
 
@@ -297,7 +297,7 @@ void main() {
       );
 
       await tester.tap(find.byKey(const ValueKey('check-in-button')));
-      // Ubicació ja obtinguda, però la primera consulta encara no ha acabat.
+      // Location already obtained, but the first query has not finished yet.
       for (var i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Fila desplegable de les preguntes freqüents. Qui la fa servir
-/// decideix quina està oberta, així només n'hi ha una alhora.
+/// Expandable row of the FAQ. Whoever uses it
+/// decides which one is open, so there is only one at a time.
 class HelpAccordionItem extends StatelessWidget {
   const HelpAccordionItem({
     super.key,
@@ -17,7 +17,7 @@ class HelpAccordionItem extends StatelessWidget {
   final bool expanded;
   final VoidCallback onToggle;
 
-  /// Contingut que es mostra quan la fila està oberta.
+  /// Content shown when the row is open.
   final Widget child;
 
   @override

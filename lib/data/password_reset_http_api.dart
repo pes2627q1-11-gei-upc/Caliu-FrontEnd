@@ -5,14 +5,15 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'password_reset_api.dart';
 
-/// Recuperació de contrasenya contra el backend real (tasca #232), substitueix
-/// [MockPasswordResetApi]. No cal sessió: és precisament per qui no pot entrar.
+/// Password recovery against the real backend (task #232), replaces
+/// [MockPasswordResetApi]. No session needed: it is precisely for those who
+/// cannot sign in.
 ///
-/// - `POST /auth/forgot-password` → `{ email }`, 202 (existeixi o no el
-///   compte). 503 si el servei de correu no està configurat.
-/// - `POST /auth/reset-password` → `{ token, password }`, 204. 400 si el codi
-///   és invàlid o ha caducat, o si la contrasenya no és vàlida.
-/// - Tots dos: 429 en superar 5 intents per IP en 15 minuts.
+/// - `POST /auth/forgot-password` → `{ email }`, 202 (whether or not the
+///   account exists). 503 if the email service is not configured.
+/// - `POST /auth/reset-password` → `{ token, password }`, 204. 400 if the code
+///   is invalid or has expired, or if the password is not valid.
+/// - Both: 429 when exceeding 5 attempts per IP in 15 minutes.
 class HttpPasswordResetApi implements PasswordResetApi {
   HttpPasswordResetApi({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
@@ -59,7 +60,7 @@ class HttpPasswordResetApi implements PasswordResetApi {
     required String password,
   }) async {
     final response = await _post('/auth/reset-password', {
-      // El codi del correu és hexadecimal en minúscules.
+      // The email code is lowercase hexadecimal.
       'token': token.trim().toLowerCase(),
       'password': password,
     });
@@ -94,14 +95,14 @@ class HttpPasswordResetApi implements PasswordResetApi {
     }
   }
 
-  /// Missatge d'error del backend (`{ "error": "..." }`), si n'hi ha.
+  /// Backend error message (`{ "error": "..." }`), if any.
   String? _serverMessage(http.Response response) {
     try {
       final decoded = jsonDecode(response.body);
       final error = decoded is Map<String, dynamic> ? decoded['error'] : null;
       if (error is String && error.trim().isNotEmpty) return error.trim();
     } on FormatException {
-      // Sense missatge llegible.
+      // Without a readable message.
     }
     return null;
   }

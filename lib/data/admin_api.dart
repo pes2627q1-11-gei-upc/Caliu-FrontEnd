@@ -6,29 +6,29 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'auth_session.dart';
 
-/// Mida de pàgina dels llistats del panell (el backend n'admet fins a 50).
+/// Page size of the panel lists (the backend allows up to 50).
 const adminPageSize = 20;
 
-/// Error d'un endpoint d'administració.
+/// Error of an admin endpoint.
 ///
-/// [statusCode] és null si no s'ha arribat a tenir resposta (xarxa, temps
-/// d'espera) o si la resposta no té el format esperat. [code] és el codi
-/// d'error del backend (p. ex. `USER_ALREADY_BLOCKED`).
+/// [statusCode] is null if no response was received (network,
+/// timeout) or if the response does not have the expected format. [code] is the
+/// backend error code (e.g. `USER_ALREADY_BLOCKED`).
 class AdminApiException implements Exception {
   const AdminApiException({this.statusCode, this.code});
 
   final int? statusCode;
   final String? code;
 
-  /// La sessió ja no és vàlida (401) o el compte ha deixat de ser
-  /// administrador (403): cal tornar a comprovar l'accés al panell.
+  /// The session is no longer valid (401) or the account is no longer an
+  /// administrator (403): access to the panel must be checked again.
   bool get accessLost => statusCode == 401 || statusCode == 403;
 
   @override
   String toString() => 'AdminApiException($statusCode, $code)';
 }
 
-/// Una pàgina d'un llistat del panell (`{ items, page, limit, total }`).
+/// A page of a panel list (`{ items, page, limit, total }`).
 class AdminPage<T> {
   const AdminPage({
     required this.items,
@@ -42,13 +42,13 @@ class AdminPage<T> {
   final int limit;
   final int total;
 
-  /// Si queden elements per carregar després d'aquesta pàgina.
+  /// Whether there are items left to load after this page.
   bool get hasMore => page * limit < total;
 }
 
 enum AdminUserStatus { active, blocked }
 
-/// Usuari al llistat del panell (`GET /admin/users`, tasca #332 del backend).
+/// User in the panel list (`GET /admin/users`, backend task #332).
 class AdminUser {
   const AdminUser({
     required this.id,
@@ -64,7 +64,7 @@ class AdminUser {
   final String id;
   final String email;
 
-  /// Null si el compte encara no ha triat nom d'usuari.
+  /// Null if the account has not chosen a username yet.
   final String? username;
   final bool isAdmin;
   final AdminUserStatus status;
@@ -74,7 +74,7 @@ class AdminUser {
 
   bool get isBlocked => status == AdminUserStatus.blocked;
 
-  /// Com s'anomena l'usuari al panell: `@username` o, si no en té, el correu.
+  /// How the user is named in the panel: `@username` or, if none, the email.
   String get displayName => username == null ? email : '@$username';
 
   AdminUser blocked({required String reason, DateTime? at}) => AdminUser(
@@ -96,7 +96,7 @@ class AdminUser {
     createdAt: createdAt,
   );
 
-  /// Null si falta l'id o el correu: aquest usuari no es pot mostrar.
+  /// Null if the id or the email is missing: this user cannot be shown.
   static AdminUser? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
     final id = json['id'];
@@ -125,8 +125,8 @@ class AdminUser {
 
 enum ModerationActionType { block, unblock, warning }
 
-/// Qui ha fet una acció de moderació o a qui. [username] és null si el compte
-/// ja no existeix (l'historial es conserva igualment).
+/// Who performed a moderation action or to whom. [username] is null if the
+/// account no longer exists (the history is kept anyway).
 class ModerationPerson {
   const ModerationPerson({required this.id, this.username});
 
@@ -143,8 +143,8 @@ class ModerationPerson {
   }
 }
 
-/// Entrada del registre de moderació (`GET /admin/moderation-actions`,
-/// tasques #324 i #333 del backend). En un avís, [reason] és el text enviat.
+/// Moderation log entry (`GET /admin/moderation-actions`,
+/// backend tasks #324 and #333). In a warning, [reason] is the sent text.
 class ModerationAction {
   const ModerationAction({
     required this.id,
@@ -162,7 +162,8 @@ class ModerationAction {
   final ModerationPerson admin;
   final ModerationPerson user;
 
-  /// Null si l'entrada no té el format esperat o és d'un tipus desconegut.
+  /// Null if the entry does not have the expected format or is of an unknown
+  /// type.
   static ModerationAction? fromJson(Object? json) {
     if (json is! Map<String, dynamic>) return null;
     final id = json['id'];
@@ -192,8 +193,8 @@ class ModerationAction {
   }
 }
 
-/// Resultat de l'última sincronització amb l'Agenda Cultural (backend #280).
-/// Els comptadors poden ser null si el backend encara no els desa.
+/// Result of the last sync with the Agenda Cultural (backend #280).
+/// The counters may be null if the backend does not store them yet.
 class AdminSyncState {
   const AdminSyncState({
     this.status,
@@ -208,14 +209,14 @@ class AdminSyncState {
     this.durationMs,
   });
 
-  /// `success`, `retry_scheduled`, `failed` o `gave_up`.
+  /// `success`, `retry_scheduled`, `failed` or `gave_up`.
   final String? status;
 
-  /// Quan es va fer l'últim intent.
+  /// When the last attempt was made.
   final DateTime? at;
   final int? attempts;
 
-  /// Quan es tornarà a provar (només amb `retry_scheduled`).
+  /// When it will be retried (only with `retry_scheduled`).
   final DateTime? nextRetryAt;
   final String? error;
   final int? read;
@@ -248,7 +249,7 @@ class AdminSyncState {
   }
 }
 
-/// Dades bàsiques del resum del panell (`GET /admin/stats`, backend #334).
+/// Basic data of the panel summary (`GET /admin/stats`, backend #334).
 class AdminStats {
   const AdminStats({
     required this.users,
@@ -264,11 +265,11 @@ class AdminStats {
   final int admins;
   final int blockedUsers;
 
-  /// Esdeveniments que l'app mostra (no arxivats).
+  /// Events shown by the app (not archived).
   final int catalogEvents;
   final int archivedEvents;
 
-  /// Null si la sincronització no s'ha executat mai.
+  /// Null if the sync has never run.
   final AdminSyncState? lastSync;
   final DateTime? generatedAt;
 
@@ -296,15 +297,15 @@ class AdminStats {
   }
 }
 
-/// Data ISO del backend en hora local; null si no n'és una.
+/// ISO date from the backend in local time; null if it is not one.
 DateTime? parseAdminDate(Object? value) =>
     value is String ? DateTime.tryParse(value)?.toLocal() : null;
 
-/// Endpoints del panell d'administració (H.U #237). Tots exigeixen sessió
-/// d'un compte d'administrador: sense, responen 401 o 403.
+/// Admin panel endpoints (H.U #237). All require the session
+/// of an administrator account: without it, they respond 401 or 403.
 abstract interface class AdminApi {
-  /// Usuaris dels més nous als més antics, amb cerca parcial per nom o correu
-  /// i filtre per estat (`GET /admin/users`).
+  /// Users from newest to oldest, with partial search by name or email
+  /// and status filter (`GET /admin/users`).
   Future<AdminPage<AdminUser>> fetchUsers({
     String? query,
     AdminUserStatus? status,
@@ -312,21 +313,22 @@ abstract interface class AdminApi {
     int limit = adminPageSize,
   });
 
-  /// `POST /admin/users/{id}/block` amb el motiu (obligatori, fins a 500).
+  /// `POST /admin/users/{id}/block` with the reason (required, up to 500).
   Future<void> blockUser(String userId, {required String reason});
 
-  /// `POST /admin/users/{id}/unblock` amb el motiu (obligatori, fins a 500).
+  /// `POST /admin/users/{id}/unblock` with the reason (required, up to 500).
   Future<void> unblockUser(String userId, {required String reason});
 
-  /// `POST /users/{id}/warnings`: avís que l'usuari veurà en obrir l'app.
+  /// `POST /users/{id}/warnings`: warning the user will see when opening the
+  /// app.
   Future<void> sendWarning(String userId, {required String text});
 
-  /// Resum del sistema: usuaris, catàleg i última sincronització
+  /// System summary: users, catalog and last sync
   /// (`GET /admin/stats`).
   Future<AdminStats> fetchStats();
 
-  /// Registre de moderació, del més recent al més antic, opcionalment d'un
-  /// sol usuari i d'un tipus d'acció (`GET /admin/moderation-actions`).
+  /// Moderation log, from most recent to oldest, optionally of a
+  /// single user and an action type (`GET /admin/moderation-actions`).
   Future<AdminPage<ModerationAction>> fetchModerationActions({
     String? userId,
     ModerationActionType? type,
@@ -335,14 +337,14 @@ abstract interface class AdminApi {
   });
 }
 
-/// Instància que fa servir l'app: els endpoints reals del backend.
+/// Instance used by the app: the real backend endpoints.
 AdminApi createAdminApi({AuthSessionStore? session}) =>
     HttpAdminApi(session: session);
 
-/// Longitud màxima del motiu d'un bloqueig o desbloqueig (backend #322).
+/// Maximum length of a block or unblock reason (backend #322).
 const adminReasonMaxLength = 500;
 
-/// Longitud màxima del text d'un avís (backend #323).
+/// Maximum length of a warning text (backend #323).
 const adminWarningMaxLength = 1000;
 
 class HttpAdminApi implements AdminApi {
@@ -396,7 +398,7 @@ class HttpAdminApi implements AdminApi {
       '/users/${Uri.encodeComponent(userId)}/warnings',
       body: {'text': text.trim()},
     );
-    // El backend respon 404 sense cos si l'usuari no existeix.
+    // The backend responds 404 without a body if the user does not exist.
     if (response.statusCode == 404) {
       throw const AdminApiException(statusCode: 404, code: 'USER_NOT_FOUND');
     }
@@ -428,7 +430,7 @@ class HttpAdminApi implements AdminApi {
     requireStatus(response, 200);
   }
 
-  /// `GET` d'un endpoint d'administració que respon un objecte JSON.
+  /// `GET` of an admin endpoint that responds with a JSON object.
   Future<Map<String, dynamic>> getJson(
     String path,
     Map<String, String> query,
@@ -440,13 +442,13 @@ class HttpAdminApi implements AdminApi {
       final decoded = jsonDecode(response.body);
       if (decoded is Map<String, dynamic>) return decoded;
     } on FormatException {
-      // Es tracta com qualsevol altre format inesperat.
+      // Treated like any other unexpected format.
     }
     throw const AdminApiException();
   }
 
-  /// Petició autenticada amb el token desat. Sense token, es comporta com un
-  /// 401 del backend.
+  /// Authenticated request with the saved token. Without a token, it behaves
+  /// like a backend 401.
   Future<http.Response> send(String method, String path, {Object? body}) async {
     final String? token;
     try {
@@ -485,8 +487,8 @@ class HttpAdminApi implements AdminApi {
   }
 }
 
-/// Converteix `{ items, page, limit, total }`; els elements que no tenen el
-/// format esperat es descarten.
+/// Converts `{ items, page, limit, total }`; items that do not have the
+/// expected format are discarded.
 AdminPage<T> parsePage<T>(
   Map<String, dynamic> json,
   T? Function(Object? item) parse, {

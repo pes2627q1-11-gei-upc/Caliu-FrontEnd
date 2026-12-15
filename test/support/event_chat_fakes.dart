@@ -1,6 +1,6 @@
 import 'package:caliu/data/event_chat_api.dart';
 
-/// Missatge de prova del xat d'un esdeveniment.
+/// Test message of an event chat.
 EventChatMessage chatMessage(
   String id, {
   String eventId = 'e1',
@@ -23,7 +23,7 @@ EventChatMessage chatMessage(
   deletedAt: deletedAt,
 );
 
-/// Missatges seguits (un per minut) a partir de [start].
+/// Consecutive messages (one per minute) from [start].
 List<EventChatMessage> chatHistory(
   int count, {
   String senderId = 'u1',

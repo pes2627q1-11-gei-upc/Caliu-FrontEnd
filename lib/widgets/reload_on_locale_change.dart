@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 
 import '../data/locale_controller.dart';
 
-/// Gestiona la subscripció d'un State als canvis d'idioma de l'app.
+/// Manages a State's subscription to the app language changes.
 mixin ReloadOnLocaleChange<T extends StatefulWidget> on State<T> {
   final LocaleController _locales = LocaleController.shared;
 
-  /// Torna a demanar les dades en l'idioma actual.
+  /// Requests the data again in the current language.
   void reloadForLocale();
 
   @override

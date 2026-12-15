@@ -1,6 +1,6 @@
-﻿# Formata lib/ i test/ com la CI (dart format --set-exit-if-changed).
-# Ús: .\scripts\format.ps1
-# Opcional: .\scripts\format.ps1 -Check  (falla si caldria formatar)
+﻿# Formats lib/ and test/ like CI (dart format --set-exit-if-changed).
+# Usage: .\scripts\format.ps1
+# Optional: .\scripts\format.ps1 -Check  (fails if formatting would be needed)
 param(
   [switch]$Check
 )

@@ -9,12 +9,12 @@ import 'data/user_data_sync.dart';
 import 'theme/caliu_colors.dart';
 import 'widgets/terms_loading.dart';
 
-/// Primer accés amb Google (H.U #233, tasca #316): el compte de Google encara
-/// no en té cap a Caliu, així que cal triar el nom d'usuari i acceptar els
-/// termes. Es repeteix `POST /auth/google` amb el mateix token.
+/// First access with Google (H.U #233, task #316): the Google account does not
+/// have a Caliu one yet, so a username must be chosen and the
+/// terms accepted. `POST /auth/google` is repeated with the same token.
 ///
-/// Retorna `true` (amb `Navigator.pop`) si s'ha creat el compte i la sessió
-/// ja està desada.
+/// Returns `true` (with `Navigator.pop`) if the account was created and the
+/// session is already saved.
 class GoogleUsernameScreen extends StatefulWidget {
   const GoogleUsernameScreen({
     super.key,
@@ -26,19 +26,19 @@ class GoogleUsernameScreen extends StatefulWidget {
     this.openUrl,
   });
 
-  /// ID token de Google que ha retornat el 409 `GOOGLE_REGISTRATION_REQUIRED`.
+  /// Google ID token that returned the 409 `GOOGLE_REGISTRATION_REQUIRED`.
   final String idToken;
 
   final AuthApi? authApi;
   final AuthSessionStore? authSession;
 
-  /// Dades del compte a carregar en entrar. Per defecte, [UserDataSync.shared].
+  /// Account data to load on sign-in. By default, [UserDataSync.shared].
   final UserDataSync? userData;
 
-  /// Obre el text dels termes. Per defecte, la pàgina de `GET /auth/terms`.
+  /// Opens the terms text. By default, the `GET /auth/terms` page.
   final VoidCallback? onOpenTerms;
 
-  /// Obre una URL fora de l'app (tests).
+  /// Opens a URL outside the app (tests).
   final Future<bool> Function(Uri url)? openUrl;
 
   @override
@@ -99,7 +99,7 @@ class _GoogleUsernameScreenState extends State<GoogleUsernameScreen>
     } on AuthApiException catch (error) {
       if (!mounted) return;
       if (error.code == termsVersionMismatchCode) {
-        // Hi ha una versió nova: es carrega i s'ha de tornar a acceptar.
+        // There is a new version: it is loaded and must be accepted again.
         rejectTerms();
         loadTerms();
       }

@@ -4,14 +4,14 @@ import 'package:flutter/services.dart';
 
 import 'events_api.dart';
 
-/// Zoom en triar un municipi (#366).
+/// Zoom when choosing a municipality (#366).
 const double localityMunicipalityZoom = 12;
 
-/// Catàleg de municipis de Catalunya (dataset 9aju-tpwc).
+/// Catalog of municipalities of Catalonia (dataset 9aju-tpwc).
 ///
-/// Els esdeveniments no porten codi INE. Per filtrar es casa el nom
-/// normalitzat: sense accents ni majúscules, i amb l'article davant o darrere
-/// («Hospitalet de Llobregat, l'» i «l'Hospitalet de Llobregat»).
+/// Events do not carry an INE code. To filter, the normalized name is
+/// matched: without accents or capitals, and with the article before or after
+/// («Hospitalet de Llobregat, l'» and «l'Hospitalet de Llobregat»).
 class LocalityCatalog {
   LocalityCatalog(List<Municipality> municipalities)
     : municipalities = List.unmodifiable(municipalities),
@@ -24,8 +24,8 @@ class LocalityCatalog {
 
   static LocalityCatalog? _cached;
 
-  /// L'asset es llegeix un sol cop. Els tests de widget reutilitzen la còpia
-  /// ja llegida: sota el rellotge fals, `rootBundle` no acaba.
+  /// The asset is read only once. Widget tests reuse the copy
+  /// already read: under the fake clock, `rootBundle` does not finish.
   static Future<LocalityCatalog> load() async {
     final cached = _cached;
     if (cached != null) return cached;
@@ -67,7 +67,7 @@ class LocalityCatalog {
     return LocalityCatalog(municipalities);
   }
 
-  /// Suggeriments a partir de 2 lletres, sense accents ni majúscules.
+  /// Suggestions from 2 letters, without accents or capitals.
   List<LocalityOption> suggest(String raw, {int limit = 8}) {
     final query = foldLocality(raw);
     if (RegExp(r'[a-z]').allMatches(query).length < 2) return const [];
@@ -109,7 +109,7 @@ class Municipality {
     required this.lng,
   });
 
-  /// Codi de 6 dígits del dataset (IDESCAT). L'API d'esdeveniments no el té.
+  /// 6-digit code of the dataset (IDESCAT). The events API does not have it.
   final String code;
   final String name;
   final String comarca;
@@ -117,7 +117,7 @@ class Municipality {
   final double lng;
 }
 
-/// Requadre dels punts centrals dels municipis d'una comarca.
+/// Bounding box of the central points of a comarca's municipalities.
 class ComarcaBounds {
   const ComarcaBounds({
     required this.name,
@@ -169,7 +169,8 @@ class LocalityOption {
   String get label => isComarca ? name : '$name · $comarca';
 }
 
-/// Nom plegat: minúscules, sense accents, apòstrofs unificats i guions com espais.
+/// Folded name: lowercase, without accents, unified apostrophes and hyphens as
+/// spaces.
 String foldLocality(String value) {
   final buffer = StringBuffer();
   for (final rune in value.trim().toLowerCase().runes) {
@@ -179,7 +180,7 @@ String foldLocality(String value) {
   return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 
-/// Article al davant: «Hospitalet de Llobregat, l'» → «l'hospitalet de llobregat».
+/// Leading article: «Hospitalet de Llobregat, l'» → «l'hospitalet de llobregat».
 String canonicalLocalityName(String value) {
   final folded = foldLocality(value);
   final trailing = _trailingArticle.firstMatch(folded);
@@ -190,13 +191,13 @@ String canonicalLocalityName(String value) {
   return '$article $rest';
 }
 
-/// Mateix lloc encara que l'article canviï de banda o faltin els accents.
+/// Same place even if the article switches sides or the accents are missing.
 bool localityNamesMatch(String a, String b) {
   return _localityKey(a) == _localityKey(b);
 }
 
-/// Nom que cal enviar a l'API: el del catàleg d'esdeveniments, si n'hi ha un
-/// que casa; si no, el nom oficial del dataset.
+/// Name to send to the API: the one from the events catalog, if there is one
+/// that matches; otherwise, the official dataset name.
 ({String comarca, String? municipality}) resolvePlaceQuery(
   LocalityOption option,
   List<EventLocation> rows,
@@ -266,9 +267,10 @@ String _localityKey(String value) {
   return _localityAliases[name] ?? name;
 }
 
-/// Denominacions que encara retorna el catàleg d'esdeveniments.
-/// Els guions, accents i articles ja es resolen amb la normalització.
-/// Comarques: `daily_agenda_sync.js` escriu «Val d'Aran»; el dataset diu «Aran».
+/// Names still returned by the events catalog.
+/// Hyphens, accents and articles are already resolved by the normalization.
+/// Comarques: `daily_agenda_sync.js` writes «Val d'Aran»; the dataset says
+/// «Aran».
 const _localityAliases = {
   "castell platja d'aro": "castell d'aro, platja d'aro i s'agaro",
   'sant carles de la rapita': 'rapita',

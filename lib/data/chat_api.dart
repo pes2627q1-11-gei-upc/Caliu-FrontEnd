@@ -22,16 +22,17 @@ class ChatApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// Codi d'error del backend (`code`, tasca #143 del backend), p. ex.
-  /// `CHATBOT_TIMEOUT` o `EVENTS_UNAVAILABLE`. Null si no n'envia cap.
+  /// Backend error code (`code`, backend task #143), e.g.
+  /// `CHATBOT_TIMEOUT` or `EVENTS_UNAVAILABLE`. Null if it sends none.
   final String? code;
 
-  /// Token caducat o invàlid: cal tornar a iniciar sessió.
+  /// Expired or invalid token: the user must sign in again.
   bool get isUnauthorized => statusCode == 401;
 
-  /// La sessió de xat ja no existeix: cal començar-ne una de nova.
-  /// El backend ho indica amb `SESSION_NOT_FOUND`; sense codi, un 404 només
-  /// ho és si s'havia enviat un `sessionId` (si no, falta la ruta del xat).
+  /// The chat session no longer exists: a new one must be started.
+  /// The backend indicates it with `SESSION_NOT_FOUND`; without a code, a 404
+  /// only means that if a `sessionId` had been sent (otherwise, the chat route
+  /// is missing).
   final bool sessionLost;
   bool get isSessionLost => sessionLost;
 
@@ -39,7 +40,7 @@ class ChatApiException implements Exception {
   String toString() => message;
 }
 
-/// Resposta de `POST /chat/messages`.
+/// Response of `POST /chat/messages`.
 class ChatReply {
   const ChatReply({
     required this.sessionId,
@@ -50,39 +51,39 @@ class ChatReply {
     this.isFallback = false,
   });
 
-  /// Pot ser null en una resposta alternativa d'una conversa nova: el
-  /// backend no crea la sessió fins que l'assistent respon de veritat.
+  /// May be null in an alternative answer of a new conversation: the
+  /// backend does not create the session until the assistant really answers.
   final String? sessionId;
   final String reply;
 
-  /// Resposta alternativa (`type: "fallback"`, tasca #142 del backend):
-  /// l'assistent no ha pogut respondre i el backend envia un text fix amb
-  /// algunes activitats. L'app ofereix tornar-ho a provar (tasca #144).
+  /// Alternative answer (`type: "fallback"`, backend task #142):
+  /// the assistant could not answer and the backend sends a fixed text with
+  /// some activities. The app offers to try again (task #144).
   final bool isFallback;
 
-  /// Esdeveniments que esmenta la resposta (H.U #11, tasca #134).
-  /// Camp opcional: si el backend no l'envia, la llista és buida.
+  /// Events mentioned by the answer (H.U #11, task #134).
+  /// Optional field: if the backend does not send it, the list is empty.
   final List<Event> events;
 
-  /// Filtres que l'assistent ha interpretat del missatge (tasca #138).
-  /// Null si no n'hi ha cap o el backend no els envia.
+  /// Filters the assistant interpreted from the message (task #138).
+  /// Null if there are none or the backend does not send them.
   final ChatFilters? filters;
 
-  /// Itinerari quan la resposta és de tipus `plan` (tasca #141).
+  /// Itinerary when the answer is of type `plan` (task #141).
   final ChatPlan? plan;
 }
 
-/// Una conversa de l'historial (`GET /chat/sessions`, tasca #164).
+/// A conversation of the history (`GET /chat/sessions`, task #164).
 class ChatSessionSummary {
   const ChatSessionSummary({required this.id, this.title, this.lastActivityAt});
 
   final String id;
 
-  /// Inici del primer missatge. Null si la sessió encara no té missatges
-  /// (p. ex. una "Nova conversa" on encara no s'ha escrit res).
+  /// Beginning of the first message. Null if the session has no messages yet
+  /// (e.g. a "Nova conversa" where nothing has been written yet).
   final String? title;
 
-  /// Últim missatge desat (o creació de la sessió), en hora local.
+  /// Last saved message (or session creation), in local time.
   final DateTime? lastActivityAt;
 
   bool get isEmpty => title == null;
@@ -103,23 +104,24 @@ class ChatSessionSummary {
   }
 }
 
-/// Client del xatbot (api-node, ruta protegida amb JWT).
+/// Chatbot client (api-node, route protected with JWT).
 class ChatApi {
   ChatApi({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
       _baseUrl = baseUrl ?? apiBaseUrl;
 
-  /// Mateix límit que valida el backend.
+  /// Same limit the backend validates.
   static const maxMessageLength = 500;
 
-  /// Gemini + Render adormit poden trigar: més marge que la resta de l'API.
+  /// Gemini + a sleeping Render may take a while: more headroom than the rest
+  /// of the API.
   static const timeout = Duration(seconds: 90);
 
   final http.Client _client;
   final String _baseUrl;
 
-  /// [locale] és l'idioma de l'app (`ca`, `es` o `en`, tasca #147): el
-  /// backend el fa servir quan no pot detectar l'idioma del missatge.
+  /// [locale] is the app language (`ca`, `es` or `en`, task #147): the
+  /// backend uses it when it cannot detect the message language.
   Future<ChatReply> sendMessage({
     required String token,
     required String message,
@@ -159,9 +161,9 @@ class ChatApi {
     );
   }
 
-  /// "Nova conversa" (`POST /chat/sessions`, tasca #162): crea una sessió
-  /// buida i en retorna l'id. Els missatges que s'hi enviïn no porten el
-  /// context de les converses anteriors, que es conserven a l'historial.
+  /// "Nova conversa" (`POST /chat/sessions`, task #162): creates an empty
+  /// session and returns its id. Messages sent to it do not carry the
+  /// context of previous conversations, which are kept in the history.
   Future<String> createSession({required String token}) async {
     final response = await _request(
       'POST',
@@ -180,8 +182,8 @@ class ChatApi {
     return id;
   }
 
-  /// Historial de converses (`GET /chat/sessions`, tasca #164), de la més
-  /// recent a la més antiga. Inclou les sessions buides.
+  /// Conversation history (`GET /chat/sessions`, task #164), from most
+  /// recent to oldest. Includes empty sessions.
   Future<List<ChatSessionSummary>> listSessions({required String token}) async {
     final response = await _request('GET', '/chat/sessions', token: token);
     if (response.statusCode != 200) throw _failure(response);
@@ -189,13 +191,13 @@ class ChatApi {
     return [for (final item in items) ?ChatSessionSummary.fromJson(item)];
   }
 
-  /// Missatges desats d'una conversa (`GET /chat/sessions/{id}/messages`,
-  /// tasca #164), en ordre cronològic.
+  /// Saved messages of a conversation (`GET /chat/sessions/{id}/messages`,
+  /// task #164), in chronological order.
   ///
-  /// Les respostes de l'assistent poden portar els mateixos camps opcionals
-  /// que `POST /chat/messages` (`type`, `events`, `filters` i `plan`), perquè
-  /// la conversa reoberta mostri les targetes i l'itinerari (issue #385).
-  /// Si el backend no els envia, només es recupera el text.
+  /// Assistant answers may carry the same optional fields
+  /// as `POST /chat/messages` (`type`, `events`, `filters` and `plan`), so
+  /// the reopened conversation shows the cards and the itinerary (issue #385).
+  /// If the backend does not send them, only the text is recovered.
   Future<List<ChatMessage>> fetchMessages({
     required String token,
     required String sessionId,
@@ -237,7 +239,7 @@ class ChatApi {
     return messages;
   }
 
-  /// `items` d'una resposta de llista; si no hi és, la resposta no és vàlida.
+  /// `items` of a list response; if missing, the response is not valid.
   static List<dynamic> _items(String body) {
     final decoded = _decode(body);
     final items = decoded is Map ? decoded['items'] : null;
@@ -268,8 +270,8 @@ class ChatApi {
     }
   }
 
-  /// Error d'una resposta no correcta. [sessionId] és la sessió que s'havia
-  /// enviat: sense codi, un 404 només vol dir "sessió perduda" si n'hi havia.
+  /// Error of an incorrect response. [sessionId] is the session that had been
+  /// sent: without a code, a 404 only means "lost session" if there was one.
   static ChatApiException _failure(
     http.Response response, {
     String? sessionId,
@@ -298,7 +300,7 @@ class ChatApi {
         final event = Event.fromJson(item);
         if (event.id.isNotEmpty) events.add(event);
       } catch (_) {
-        // Un esdeveniment mal format no ha de trencar tota la resposta.
+        // A malformed event must not break the whole response.
       }
     }
     return events;
@@ -325,7 +327,7 @@ class ChatApi {
     final serverMessage = decoded is Map && decoded['error'] is String
         ? decoded['error'] as String
         : null;
-    // Codis d'error del xat (OpenAPI del backend, tasca #143).
+    // Chat error codes (backend OpenAPI, task #143).
     switch (code) {
       case 'CHATBOT_TIMEOUT':
         return 'i18n.chatResponseTimeout';

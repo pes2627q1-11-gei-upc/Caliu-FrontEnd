@@ -21,8 +21,8 @@ const _eventJson = {
   'url': 'https://agenda.cultura.gencat.cat/activitat?id=concert&lang=ca',
 };
 
-/// Mateix esdeveniment però futur: la fitxa d'un esdeveniment acabat ja no
-/// ofereix afegir-lo al calendari (tasca #288).
+/// Same event but in the future: the detail of an ended event no longer
+/// offers adding it to the calendar (task #288).
 final _upcomingJson = <String, Object?>{
   ..._eventJson,
   'startDate': '2030-11-30T18:30:00+01:00',
@@ -88,7 +88,7 @@ void main() {
   });
 
   test('la mitjanit de Barcelona es publica com a dia sencer', () {
-    // A l’hivern, 23.00 UTC és la mitjanit a Barcelona.
+    // In winter, 23:00 UTC is midnight in Barcelona.
     final event = Event.fromJson({
       ..._eventJson,
       'startDate': '2026-11-29T23:00:00.000Z',

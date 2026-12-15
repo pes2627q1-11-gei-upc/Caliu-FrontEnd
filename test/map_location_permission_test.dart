@@ -18,7 +18,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Controla permisos / GPS sense canal natiu.
+/// Controls permissions / GPS without a native channel.
 class _FakeLocation {
   _FakeLocation({
     this.permission = LocationPermission.denied,
@@ -29,10 +29,10 @@ class _FakeLocation {
     this.preference,
   });
 
-  /// Com al navegador: no hi ha configuració del sistema que obrir.
+  /// As in the browser: there are no system settings to open.
   final bool isWeb;
 
-  /// El que retorna el sistema en obrir la configuració.
+  /// What the system returns when opening the settings.
   final bool settingsOpen;
   final LocationPreference? preference;
 
@@ -119,7 +119,7 @@ Future<void> _pumpMap(
       home: MapView(eventsApi: api ?? _api(), locationService: fake.service),
     ),
   );
-  // Deixa acabar el bootstrap (check + possible diàleg).
+  // Lets the bootstrap finish (check + possible dialog).
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 50));
 }
@@ -154,7 +154,7 @@ void main() {
       expect(fake.requestCalls, 0);
 
       await tester.pumpWidget(map(true));
-      // La ubicació continua carregant mentre la raó espera resposta.
+      // The location keeps loading while the rationale waits for an answer.
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       if (token != null) {
@@ -170,7 +170,7 @@ void main() {
       expect(fake.requestCalls, 1);
       expect(fake.wasAsked, isTrue);
 
-      // Reobrir el mapa després de denegar no torna a mostrar la raó.
+      // Reopening the map after denying does not show the rationale again.
       await tester.pumpWidget(map(false));
       await tester.pumpAndSettle();
       await tester.pumpWidget(map(true));
@@ -178,7 +178,7 @@ void main() {
       expect(rationale, findsNothing);
       expect(fake.requestCalls, 1);
 
-      // Un login posterior demana push, però no repeteix la ubicació.
+      // A later login asks for push, but does not repeat the location.
       await session.saveToken('new-session');
       var pushRequests = 0;
       final initial = InitialPermissions(
@@ -240,7 +240,7 @@ void main() {
     expect(fake.requestCalls, 0);
     expect(find.byKey(const ValueKey('map-location-rationale')), findsNothing);
 
-    // El flux inicial ha concedit ubicació mentre el mapa era ocult.
+    // The initial flow granted location while the map was hidden.
     fake.permission = LocationPermission.whileInUse;
     await tester.pumpWidget(map(true));
     await tester.pumpAndSettle();
@@ -295,7 +295,7 @@ void main() {
           ],
         ),
       );
-      await tester.pump(); // catàleg
+      await tester.pump(); // catalog
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(
@@ -316,7 +316,7 @@ void main() {
       final map = tester.widget<GoogleMap>(find.byType(GoogleMap));
       expect(map.myLocationEnabled, isFalse);
 
-      // Rebuild: no torna a demanar.
+      // Rebuild: it does not ask again.
       await tester.pumpWidget(
         LocalizedTestApp(
           home: MapView(
@@ -411,7 +411,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fake.requestCalls, 0);
-    // «Ara no» també marca com a demanat: la raó no es torna a mostrar.
+    // «Ara no» also marks it as requested: the rationale is not shown again.
     expect(fake.wasAsked, isTrue);
     expect(
       find.byKey(const ValueKey('map-manual-place-search')),
@@ -437,7 +437,7 @@ void main() {
         isFalse,
       );
 
-      // L'usuari ha activat el permís a Configuració.
+      // The user has enabled the permission in Settings.
       fake.permission = LocationPermission.whileInUse;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
@@ -495,7 +495,7 @@ void main() {
       findsOneWidget,
     );
 
-    // Encara sense ubicació (p.ex. denegat normal després de settings).
+    // Still without location (e.g. normal denial after settings).
     fake.permission = LocationPermission.denied;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();

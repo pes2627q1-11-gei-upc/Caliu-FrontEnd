@@ -10,10 +10,10 @@ import 'theme/caliu_colors.dart';
 import 'widgets/event_chat/event_chat_message_tile.dart';
 import 'widgets/event_chat/gif_picker.dart';
 
-/// Sala de xat d'un esdeveniment (H.U #63 i #64, tasques #255 i #261).
+/// Chat room of an event (H.U #63 and #64, tasks #255 and #261).
 ///
-/// Només s'hi arriba des del botó «Xat» de la fitxa (tasca #254), que ja ha
-/// comprovat que l'usuari és membre de la sala.
+/// It is only reached from the «Xat» button of the detail (task #254), which
+/// has already checked that the user is a room member.
 class EventChatScreen extends StatefulWidget {
   const EventChatScreen({
     super.key,
@@ -29,28 +29,28 @@ class EventChatScreen extends StatefulWidget {
 
   final String eventId;
 
-  /// Títol de l'esdeveniment (pot ser un codi `i18n.`).
+  /// Event title (may be an `i18n.` code).
   final String eventTitle;
 
-  /// Sala retornada per `GET /events/{id}/chat`, si ja s'ha consultat.
+  /// Room returned by `GET /events/{id}/chat`, if already queried.
   final EventChatRoom? room;
 
-  /// Per defecte, [createEventChatApi].
+  /// By default, [createEventChatApi].
   final EventChatApi? api;
 
-  /// Per als tests; si es passa, la pantalla no el descarta.
+  /// For tests; if passed, the screen does not dispose it.
   final EventChatController? controller;
 
-  /// Temps real (tasca #264). Per defecte, se'n crea un si l'API és la de
-  /// l'app i no és el mode demo; amb una API injectada (tests), cap.
+  /// Real time (task #264). By default, one is created if the API is the
+  /// app's one and it is not demo mode; with an injected API (tests), none.
   final EventChatSocket? socket;
 
-  /// Cerca de GIFs de KLIPY. Per defecte, [createGifApi] si l'API és la de
-  /// l'app (sense `KLIPY_API_KEY` no n'hi ha i el botó no surt); amb una API
-  /// injectada (tests), cap.
+  /// KLIPY GIF search. By default, [createGifApi] if the API is the
+  /// app's one (without `KLIPY_API_KEY` there is none and the button does not
+  /// appear); with an injected API (tests), none.
   final GifApi? gifApi;
 
-  /// Per als tests (separadors «Avui» / «Ahir»).
+  /// For tests («Avui» / «Ahir» separators).
   final DateTime? now;
 
   @override
@@ -96,8 +96,8 @@ class _EventChatScreenState extends State<EventChatScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // En tornar a l'app (p. ex. després de bloquejar el mòbil) la connexió
-    // pot haver caigut: es reconnecta i es recarrega l'historial.
+    // When returning to the app (e.g. after locking the phone) the connection
+    // may have dropped: it reconnects and reloads the history.
     if (state == AppLifecycleState.resumed && _chat.isLoaded) _chat.resume();
   }
 
@@ -163,8 +163,8 @@ class _EventChatScreenState extends State<EventChatScreen>
   }
 }
 
-/// Llista de missatges, del més nou (a baix) al més antic. En pujar fins a
-/// dalt es carreguen els anteriors.
+/// Message list, from newest (at the bottom) to oldest. When scrolling up to
+/// the top the earlier ones are loaded.
 class EventChatMessageList extends StatelessWidget {
   const EventChatMessageList({super.key, required this.chat, this.now});
 
@@ -181,7 +181,8 @@ class EventChatMessageList extends StatelessWidget {
     final showOlder = chat.hasOlder || chat.isLoadingOlder;
     return ListView.builder(
       key: const ValueKey('event-chat-list'),
-      // El més nou a baix i, en obrir, ja es veu el final de la conversa.
+      // The newest at the bottom and, on opening, the end of the conversation
+      // is already visible.
       reverse: true,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
       itemCount: rows.length + (showOlder ? 1 : 0),
@@ -198,8 +199,8 @@ class EventChatMessageList extends StatelessWidget {
               ),
             );
           }
-          // La fila de dalt de tot només es construeix quan s'hi acosta:
-          // llavors es demanen els missatges anteriors.
+          // The topmost row is only built when it gets close:
+          // then the earlier messages are requested.
           WidgetsBinding.instance.addPostFrameCallback((_) => chat.loadOlder());
           return const Padding(
             key: ValueKey('event-chat-loading-older'),
@@ -250,7 +251,7 @@ class EventChatMessageList extends StatelessWidget {
     );
   }
 
-  /// Opció d'esborrar un missatge propi, amb confirmació (tasca #268).
+  /// Option to delete an own message, with confirmation (task #268).
   Future<void> _confirmDelete(
     BuildContext context,
     EventChatMessage message,
@@ -307,7 +308,7 @@ class EventChatMessageList extends StatelessWidget {
   }
 }
 
-/// Explica un error del xat amb un SnackBar.
+/// Explains a chat error with a SnackBar.
 void showEventChatError(
   ScaffoldMessengerState? messenger,
   AppLocalizations strings,
@@ -318,14 +319,14 @@ void showEventChatError(
     ..showSnackBar(SnackBar(content: Text(localizeMessage(strings, message))));
 }
 
-/// Camp de text i botó d'enviar (tasca #260), amb el botó de GIF dins del
-/// camp si hi ha [gifApi].
+/// Text field and send button (task #260), with the GIF button inside the
+/// field if there is a [gifApi].
 class EventChatInputBar extends StatefulWidget {
   const EventChatInputBar({super.key, required this.chat, this.gifApi});
 
   final EventChatController chat;
 
-  /// Sense, no es mostra el botó de GIF.
+  /// Without it, the GIF button is not shown.
   final GifApi? gifApi;
 
   @override
@@ -336,7 +337,7 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
   final TextEditingController _input = TextEditingController();
   final FocusNode _focus = FocusNode();
 
-  /// El comptador de caràcters només surt quan s'acosta al límit.
+  /// The character counter only appears when getting close to the limit.
   static const _counterFrom = maxEventChatMessageLength - 100;
 
   @override
@@ -356,13 +357,13 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
     final error = await widget.chat.send(text);
     if (error == null) return;
     if (error.failure == EventChatFailure.invalidText && mounted) {
-      // No s'ha enviat ni s'ha afegit a la llista: es recupera el text.
+      // It was neither sent nor added to the list: the text is restored.
       _input.text = text;
     }
     showEventChatError(messenger, strings, error.message);
   }
 
-  /// Obre el selector i envia l'URL del GIF triat com a missatge.
+  /// Opens the picker and sends the URL of the chosen GIF as a message.
   Future<void> _pickGif(GifApi api) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final strings = AppLocalizations.of(context);
@@ -484,7 +485,7 @@ class _EventChatInputBarState extends State<EventChatInputBar> {
   }
 }
 
-/// Avís sobre l'estat de la connexió en temps real (tasca #265).
+/// Notice about the real-time connection state (task #265).
 class EventChatBanner extends StatelessWidget {
   const EventChatBanner({
     super.key,
@@ -534,7 +535,7 @@ class EventChatBanner extends StatelessWidget {
   }
 }
 
-/// Barra superior: títol de l'esdeveniment i participants de la sala.
+/// Top bar: event title and room participants.
 class EventChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   const EventChatAppBar({super.key, required this.eventTitle, this.room});
 
@@ -595,7 +596,7 @@ class EventChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Estat buit: la sala encara no té cap missatge.
+/// Empty state: the room has no messages yet.
 class EventChatEmptyState extends StatelessWidget {
   const EventChatEmptyState({super.key});
 
@@ -644,7 +645,7 @@ class EventChatEmptyState extends StatelessWidget {
   }
 }
 
-/// No s'ha pogut carregar l'historial.
+/// The history could not be loaded.
 class EventChatErrorState extends StatelessWidget {
   const EventChatErrorState({
     super.key,
@@ -652,7 +653,7 @@ class EventChatErrorState extends StatelessWidget {
     required this.onRetry,
   });
 
-  /// Codi del missatge (`i18n.`).
+  /// Message code (`i18n.`).
   final String message;
   final VoidCallback onRetry;
 

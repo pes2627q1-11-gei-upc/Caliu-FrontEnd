@@ -14,19 +14,19 @@ import 'widgets/centered_message.dart';
 import 'widgets/reload_on_locale_change.dart';
 import 'widgets/event_list_tile.dart';
 
-/// Historial complet d'esdeveniments passats als quals ha assistit l'usuari,
-/// agrupats per any, per a la pestanya Historial del perfil (tasca #169,
-/// H.U #51). Es carrega en mostrar-se i estirant cap avall.
+/// Full history of past events the user has attended,
+/// grouped by year, for the profile's History tab (task #169,
+/// H.U #51). It loads when shown and on pull-to-refresh.
 class AttendedList extends StatefulWidget {
   const AttendedList({super.key, this.api, this.now, this.loginBuilder});
 
-  /// Per defecte, [createAttendedApi].
+  /// By default, [createAttendedApi].
   final AttendedApi? api;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -168,8 +168,8 @@ class _AttendedListState extends State<AttendedList>
                 key: ValueKey(event.id),
                 event: event,
                 subtitle: _subtitle(event, now),
-                // L'historial només té esdeveniments passats: l'etiqueta
-                // (#288) ho deixa clar sense apagar-los tots.
+                // The history only has past events: the label
+                // (#288) makes it clear without dimming all of them.
                 finished: eventHasEnded(event, now),
                 muted: false,
                 onTap: () => _openDetail(event),
@@ -193,8 +193,8 @@ class _AttendedListState extends State<AttendedList>
   }
 }
 
-/// Agrupa els esdeveniments per any de la data d'inici, mantenint l'ordre
-/// (els anys apareixen en l'ordre en què surten a la llista).
+/// Groups the events by start date year, keeping the order
+/// (years appear in the order they come in the list).
 Map<int, List<Event>> groupByYear(List<Event> events) {
   final groups = <int, List<Event>>{};
   for (final event in events) {

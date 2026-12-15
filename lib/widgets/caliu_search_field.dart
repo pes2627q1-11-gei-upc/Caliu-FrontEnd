@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Estil compartit pel SearchBar d'Inici i el TextField del mapa.
+/// Style shared by the Home SearchBar and the map TextField.
 abstract final class CaliuSearchFieldStyle {
   static const backgroundColor = CaliuColors.chip;
   static const foregroundColor = CaliuColors.beige;
@@ -40,7 +40,8 @@ abstract final class CaliuSearchFieldStyle {
   );
 }
 
-/// Presentació de les opcions; l'Autocomplete conserva la cerca i selecció.
+/// Presentation of the options; the Autocomplete keeps the search and
+/// selection.
 class CaliuSearchSuggestions<T extends Object> extends StatelessWidget {
   const CaliuSearchSuggestions({
     super.key,

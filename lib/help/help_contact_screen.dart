@@ -8,18 +8,18 @@ import '../theme/caliu_colors.dart';
 import 'help_facts.dart';
 import 'help_scaffold.dart';
 
-/// Obre un enllaç fora de l'app. Retorna false si no s'ha pogut obrir.
+/// Opens a link outside the app. Returns false if it could not be opened.
 typedef HelpLinkLauncher = Future<bool> Function(Uri uri);
 
 Future<bool> _launchExternal(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
-/// Plataforma per al missatge de suport: android, iOS, web…
+/// Platform for the support message: android, iOS, web…
 String helpPlatformName({bool isWeb = kIsWeb, TargetPlatform? platform}) =>
     isWeb ? 'web' : (platform ?? defaultTargetPlatform).name;
 
-/// Correu de suport amb l'assumpte i el cos preparats. Si hi ha [username],
-/// el cos ja diu qui escriu.
+/// Support email with the subject and body prepared. If there is a [username],
+/// the body already says who is writing.
 Uri supportEmailUri({
   required AppLocalizations strings,
   required String language,
@@ -38,14 +38,14 @@ Uri supportEmailUri({
   return Uri(
     scheme: 'mailto',
     path: HelpFacts.supportEmail,
-    // Es codifica a mà perquè els espais surtin com a %20 i no com a «+».
+    // Encoded by hand so spaces come out as %20 and not as «+».
     query:
         'subject=${Uri.encodeComponent(strings.helpContactMailSubject)}'
         '&body=${Uri.encodeComponent(body)}',
   );
 }
 
-/// Contacte i suport (HU #430).
+/// Contact and support (HU #430).
 class HelpContactScreen extends StatelessWidget {
   const HelpContactScreen({
     super.key,
@@ -54,12 +54,12 @@ class HelpContactScreen extends StatelessWidget {
     this.platform,
   });
 
-  /// Nom d'usuari de la sessió, si n'hi ha.
+  /// Session username, if any.
   final String? username;
 
   final HelpLinkLauncher launcher;
 
-  /// Per defecte, la plataforma on s'executa l'app.
+  /// By default, the platform the app runs on.
   final String? platform;
 
   Future<void> _writeEmail(BuildContext context) async {
@@ -78,7 +78,7 @@ class HelpContactScreen extends StatelessWidget {
       opened = false;
     }
     if (opened) return;
-    // Sense app de correu (o al navegador): es copia l'adreça.
+    // Without an email app (or in the browser): the address is copied.
     await Clipboard.setData(const ClipboardData(text: HelpFacts.supportEmail));
     messenger
       ..hideCurrentSnackBar()
@@ -115,7 +115,7 @@ class HelpContactScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          // Targeta clicable: amb vora. El bloc informatiu, sense.
+          // Tappable card: with a border. The informational block, without.
           Card(
             margin: EdgeInsets.zero,
             elevation: 0,

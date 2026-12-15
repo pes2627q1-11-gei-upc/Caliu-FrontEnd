@@ -1,31 +1,31 @@
 import '../data/event_when.dart' as app;
 
-/// Xifres que surten als textos d'ajuda (HU #407 i #416).
+/// Figures that appear in the help texts (HU #407 and #416).
 ///
-/// Són les mateixes regles que aplica el backend. Si allà canvien, només cal
-/// tocar-les aquí: cap text d'ajuda les porta escrites a mà.
+/// They are the same rules the backend applies. If they change there, they only
+/// need to be changed here: no help text has them written by hand.
 abstract final class HelpFacts {
-  /// Distància màxima per fer check-in (`CHECK_IN_RADIUS_METERS`). És la
-  /// mateixa constant que fa servir el botó de check-in.
+  /// Maximum distance to check in (`CHECK_IN_RADIUS_METERS`). It is the
+  /// same constant used by the check-in button.
   static const checkInRadiusMeters = app.checkInRadiusMeters;
 
-  /// Marge abans de l'inici i després de la fi per fer check-in
+  /// Margin before the start and after the end to check in
   /// (`TIME_MARGIN_MS`).
   static const checkInMarginMinutes = 30;
 
-  /// Antelació del recordatori «Hi aniré» (`REMINDER_LEAD_MINUTES`).
+  /// Lead time of the «Hi aniré» reminder (`REMINDER_LEAD_MINUTES`).
   static const reminderLeadMinutes = 60;
 
-  /// Hora del recordatori dels esdeveniments de dia sencer
+  /// Time of the reminder for all-day events
   /// (`ALL_DAY_REMINDER_HOUR`).
   static const allDayReminderHour = 9;
 
-  /// Hora de l'avís del dia abans (`DAY_BEFORE_REMINDER_HOUR`).
+  /// Time of the day-before notification (`DAY_BEFORE_REMINDER_HOUR`).
   static const dayBeforeReminderHour = 18;
 
-  /// Zona on hi ha dades de mobilitat sostenible (WayGo).
+  /// Area where there is sustainable mobility data (WayGo).
   static const mobilityArea = 'Barcelona';
 
-  /// Adreça de suport de l'equip de Caliu.
+  /// Support address of the Caliu team.
   static const supportEmail = 'culturatcaliu@gmail.com';
 }

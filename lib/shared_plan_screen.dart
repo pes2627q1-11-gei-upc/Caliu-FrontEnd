@@ -9,15 +9,15 @@ import 'theme/caliu_colors.dart';
 import 'widgets/centered_message.dart';
 import 'widgets/event_list_tile.dart';
 
-/// Fitxa d'un esdeveniment del pla. Els tests n'injecten una sense xarxa.
+/// Detail of a plan event. Tests inject one without network.
 typedef SharedEventScreenBuilder = Widget Function(Event event);
 
 Widget _eventDetail(Event event) =>
     EventDetailScreen(eventId: event.id, initialEvent: event);
 
-/// Pla compartit obert des d'un enllaç `/s/{code}` amb l'app instal·lada
-/// (tasca #346, HU #238). Si l'enllaç és d'un sol esdeveniment, n'obre
-/// directament la fitxa; si n'hi ha més, la llista.
+/// Shared plan opened from a `/s/{code}` link with the app installed
+/// (task #346, HU #238). If the link has a single event, it opens
+/// its detail directly; if there are more, the list.
 class SharedPlanScreen extends StatefulWidget {
   const SharedPlanScreen({
     super.key,
@@ -29,12 +29,12 @@ class SharedPlanScreen extends StatefulWidget {
 
   final String code;
 
-  /// Per als tests; per defecte, un [ShareLinksApi] propi.
+  /// For tests; by default, its own [ShareLinksApi].
   final ShareLinksApi? api;
 
   final SharedEventScreenBuilder eventScreen;
 
-  /// Per als tests: data de referència dels finalitzats.
+  /// For tests: reference date for the finished ones.
   final DateTime? now;
 
   @override
@@ -69,7 +69,7 @@ class _SharedPlanScreenState extends State<SharedPlanScreen> {
     try {
       final plan = await _api.fetch(widget.code);
       if (!mounted) return;
-      // Un sol esdeveniment: la fitxa directament, sense passar per la llista.
+      // A single event: the detail directly, without going through the list.
       if (plan.events.length == 1 && plan.missing == 0) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute<void>(

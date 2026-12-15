@@ -8,21 +8,22 @@ import 'data/achievements_api.dart';
 import 'login_screen.dart';
 import 'theme/caliu_colors.dart';
 
-/// Catàleg complet d'assoliments amb el progrés de l'usuari (tasca #177,
-/// H.U #59): recompte, medalles amb barra de progrés i, en gris, les que
-/// encara no s'han desbloquejat.
+/// Full catalog of achievements with the user's progress (task #177,
+/// H.U #59): count, medals with a progress bar and, in grey, those that
+/// have not been unlocked yet.
 ///
-/// El backend actualitza el progrés en cada check-in (H.U #18). La pantalla
-/// el torna a demanar (tasca #251) en estirar cap avall, amb el botó
-/// «Actualitza» i quan l'app torna al primer pla. Si un refresc falla, es
-/// mantenen les medalles que ja es mostraven i s'avisa amb un SnackBar.
+/// The backend updates the progress on each check-in (H.U #18). The screen
+/// requests it again (task #251) on pull-to-refresh, with the
+/// «Actualitza» button and when the app comes back to the foreground. If a
+/// refresh fails, the medals already shown are kept and a SnackBar warns about
+/// it.
 class AchievementsScreen extends StatefulWidget {
   const AchievementsScreen({super.key, this.api, this.loginBuilder});
 
-  /// Per defecte, [createAchievementsApi].
+  /// By default, [createAchievementsApi].
   final AchievementsApi? api;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -37,7 +38,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
   AchievementsApiException? _error;
   bool _refreshing = false;
 
-  /// Només s'aplica la resposta de l'última petició.
+  /// Only the response of the last request is applied.
   int _requestId = 0;
 
   @override
@@ -53,8 +54,8 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     super.dispose();
   }
 
-  /// Tasca #251: en tornar a l'app (p. ex. després d'un check-in) es
-  /// recarrega el progrés.
+  /// Task #251: when returning to the app (e.g. after a check-in) the
+  /// progress is reloaded.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _load();
@@ -78,8 +79,8 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     }
     if (!mounted || requestId != _requestId) return;
 
-    // Un refresc que falla no amaga el progrés que ja es veia, tret que la
-    // sessió hagi caducat: llavors cal tornar a iniciar-la.
+    // A failed refresh does not hide the progress already shown, unless the
+    // session has expired: then the user must sign in again.
     if (failure != null && hadData && !failure.isUnauthorized) {
       setState(() => _refreshing = false);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -222,7 +223,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
   }
 }
 
-/// Icona de cada medalla segons la clau que envia el servidor.
+/// Icon of each medal according to the key sent by the server.
 IconData achievementIcon(String key) => switch (key) {
   'steps' => Icons.directions_walk,
   'explore' => Icons.explore,
@@ -233,7 +234,7 @@ IconData achievementIcon(String key) => switch (key) {
   _ => Icons.emoji_events,
 };
 
-/// "3/5" o, si ja està desbloquejada, "Aconseguida".
+/// "3/5" or, if already unlocked, "Aconseguida".
 String achievementProgressLabel(
   Achievement achievement, {
   AppLocalizations? strings,
@@ -360,7 +361,7 @@ class _MedalCard extends StatelessWidget {
   }
 }
 
-/// Medalla circular: de color si està desbloquejada, en gris si no.
+/// Circular medal: in color if unlocked, in grey if not.
 class Medal extends StatelessWidget {
   const Medal({super.key, required this.achievement, this.radius = 30});
 

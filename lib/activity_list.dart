@@ -14,10 +14,10 @@ import 'widgets/centered_message.dart';
 import 'widgets/finished_badge.dart';
 import 'widgets/reload_on_locale_change.dart';
 
-/// Historial d'assistència de l'usuari, per a la pestanya Activitat del
-/// perfil (tasca #152, H.U #36). Separa les assistències dels darrers
-/// [recentMonths] mesos de les anteriors. Es carrega en mostrar-se i estirant
-/// cap avall.
+/// The user's attendance history, for the profile's Activity tab
+/// (task #152, H.U #36). It separates attendances from the last
+/// [recentMonths] months from older ones. It loads when shown and on
+/// pull-to-refresh.
 class ActivityList extends StatefulWidget {
   const ActivityList({
     super.key,
@@ -27,19 +27,19 @@ class ActivityList extends StatefulWidget {
     this.recentMonths = defaultRecentMonths,
   });
 
-  /// Mesos que compten com a "recents". La H.U #36 el deixa a confirmar per
-  /// l'equip: de moment, 3.
+  /// Months that count as "recent". H.U #36 leaves it to be confirmed by
+  /// the team: for now, 3.
   static const defaultRecentMonths = 3;
 
   final int recentMonths;
 
-  /// Per defecte, [createActivityApi].
+  /// By default, [createActivityApi].
   final ActivityApi? api;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -212,8 +212,8 @@ class _ActivityListState extends State<ActivityList>
   }
 }
 
-/// Separa les assistències en recents (dins dels darrers [months] mesos
-/// respecte a [now]) i anteriors, mantenint l'ordre.
+/// Splits the attendances into recent (within the last [months] months
+/// relative to [now]) and older, keeping the order.
 (List<ActivityEntry>, List<ActivityEntry>) splitActivity(
   List<ActivityEntry> entries,
   DateTime now,
@@ -265,7 +265,7 @@ class _ActivityTile extends StatelessWidget {
   final String when;
   final VoidCallback onTap;
 
-  /// L'esdeveniment ja ha acabat: s'apaga i porta l'etiqueta (#288).
+  /// The event has already ended: it is dimmed and carries the label (#288).
   final bool finished;
 
   @override
@@ -343,7 +343,7 @@ class _ActivityTile extends StatelessWidget {
   }
 }
 
-/// Data relativa; la UI passa l’idioma actual.
+/// Relative date; the UI passes the current language.
 String activityWhen(DateTime at, DateTime now, {AppLocalizations? strings}) {
   strings ??= defaultAppLocalizations;
   final day = DateTime(at.year, at.month, at.day);

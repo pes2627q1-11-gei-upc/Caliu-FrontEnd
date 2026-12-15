@@ -6,77 +6,78 @@ import 'auth_session.dart';
 import 'device_tokens_api.dart';
 import 'firebase_push_messaging.dart';
 
-/// El que l'app necessita de Firebase Cloud Messaging. Als tests es fa servir
-/// una implementació falsa: no cal Firebase real.
+/// What the app needs from Firebase Cloud Messaging. Tests use
+/// a fake implementation: no real Firebase is needed.
 abstract interface class PushMessaging {
-  /// Inicialitza Firebase. Llança si l'app no té la configuració de Firebase.
+  /// Initializes Firebase. Throws if the app does not have the Firebase
+  /// configuration.
   Future<void> initialize();
 
-  /// Demana el permís de notificacions (iOS i Android 13+). `true` si es pot
-  /// notificar.
+  /// Requests the notification permission (iOS and Android 13+). `true` if
+  /// notifications are allowed.
   Future<bool> requestPermission();
 
-  /// `true` si ja es pot notificar, sense mostrar cap diàleg.
+  /// `true` if notifications are already allowed, without showing any dialog.
   Future<bool> hasPermission();
 
   Future<String?> getToken();
 
   Stream<String> get onTokenRefresh;
 
-  /// Invalida el token d'aquest dispositiu: FCM deixa d'entregar-hi missatges.
+  /// Invalidates this device's token: FCM stops delivering messages to it.
   Future<void> deleteToken();
 
-  /// Dades (`data`) de la notificació que ha obert l'app des de tancada.
+  /// Data (`data`) of the notification that opened the app from terminated.
   Future<Map<String, String>?> initialNotification();
 
-  /// Dades de les notificacions que obren l'app des de segon pla.
+  /// Data of the notifications that open the app from the background.
   Stream<Map<String, String>> get onNotificationOpened;
 }
 
-/// Rep les dades (`data`) d'una notificació que l'usuari ha tocat.
+/// Receives the data (`data`) of a notification the user has tapped.
 typedef PushNotificationHandler = void Function(Map<String, String> data);
 
-/// Tipus de les notificacions de recordatori «Hi aniré» (backend #271).
+/// Type of the «Hi aniré» reminder notifications (backend #271).
 const eventReminderType = 'event_reminder';
 
-/// Tipus del recordatori «Hi aniré» del dia abans, a les 18:00 (backend #404).
+/// Type of the day-before «Hi aniré» reminder, at 18:00 (backend #404).
 const eventReminderDayBeforeType = 'event_reminder_day_before';
 
-/// Tipus de les notificacions d'un missatge nou al xat d'un esdeveniment
+/// Type of the notifications of a new message in an event chat
 /// (backend #401).
 const eventChatType = 'event_chat';
 
-/// Tipus de les notificacions d'esdeveniments nous a prop (backend #401).
+/// Type of the new nearby events notifications (backend #401).
 const nearbyEventType = 'nearby_event';
 
-/// Id de l'esdeveniment si [data] és una notificació del tipus [type]
-/// (`{ type, eventId }`); si no, null.
+/// Event id if [data] is a notification of type [type]
+/// (`{ type, eventId }`); otherwise, null.
 String? _eventIdOf(Map<String, String> data, String type) {
   if (data['type'] != type) return null;
   final id = data['eventId'];
   return id == null || id.isEmpty ? null : id;
 }
 
-/// Id de l'esdeveniment si [data] és d'un recordatori «Hi aniré», el del
-/// mateix dia (`event_reminder`) o el del dia abans
-/// (`event_reminder_day_before`, #404); si no, null.
+/// Event id if [data] is from a «Hi aniré» reminder, the
+/// same-day one (`event_reminder`) or the day-before one
+/// (`event_reminder_day_before`, #404); otherwise, null.
 String? eventReminderId(Map<String, String> data) =>
     _eventIdOf(data, eventReminderType) ??
     _eventIdOf(data, eventReminderDayBeforeType);
 
-/// Id de l'esdeveniment si [data] és d'un missatge nou al xat
-/// (`{ type: 'event_chat', eventId }`); si no, null.
+/// Event id if [data] is from a new chat message
+/// (`{ type: 'event_chat', eventId }`); otherwise, null.
 String? eventChatId(Map<String, String> data) =>
     _eventIdOf(data, eventChatType);
 
-/// Id de l'esdeveniment (el primer de l'avís) si [data] és d'esdeveniments
-/// nous a prop (`{ type: 'nearby_event', eventId }`); si no, null.
+/// Event id (the first in the notification) if [data] is about new nearby
+/// events (`{ type: 'nearby_event', eventId }`); otherwise, null.
 String? nearbyEventId(Map<String, String> data) =>
     _eventIdOf(data, nearbyEventType);
 
-/// Plataforma d'aquest dispositiu per al backend, o null si l'app no hi
-/// registra notificacions push. El web queda fora de moment: necessitaria la
-/// clau VAPID i el service worker `firebase-messaging-sw.js`.
+/// This device's platform for the backend, or null if the app does not
+/// register push notifications on it. The web is left out for now: it would
+/// need the VAPID key and the `firebase-messaging-sw.js` service worker.
 DevicePlatform? currentDevicePlatform() {
   if (kIsWeb) return null;
   return switch (defaultTargetPlatform) {
@@ -86,17 +87,18 @@ DevicePlatform? currentDevicePlatform() {
   };
 }
 
-/// Notificacions push (H.U #20, tasca #272): amb sessió, demana el permís,
-/// obté el token FCM i el registra al backend (`PUT /users/me/devices`), i el
-/// torna a enviar quan FCM el renova.
+/// Push notifications (H.U #20, task #272): with a session, it requests the
+/// permission, gets the FCM token and registers it in the backend (`PUT
+/// /users/me/devices`), and sends it again when FCM renews it.
 ///
-/// No falla mai: si Firebase no està configurat, la plataforma no en té o
-/// l'usuari no dona permís, l'app funciona igual però sense notificacions.
-/// Mai escriu el token FCM ni el de sessió als logs.
+/// It never fails: if Firebase is not configured, the platform does not have it
+/// or the user does not grant permission, the app works the same but without
+/// notifications. It never writes the FCM token or the session token to the
+/// logs.
 ///
-/// [UserDataSync] el crida en obrir l'app i en entrar ([load]) i en tancar o
-/// caducar la sessió ([clear]). La primera entrada amb sessió demana el
-/// permís amb [enable]; «Hi aniré» conserva també aquest punt d'entrada.
+/// [UserDataSync] calls it when opening the app and signing in ([load]) and on
+/// sign-out or session expiry ([clear]). The first signed-in entry asks for the
+/// permission with [enable]; «Hi aniré» also keeps this entry point.
 class PushNotificationService {
   PushNotificationService({
     required this._messaging,
@@ -105,7 +107,7 @@ class PushNotificationService {
     required this._platform,
   });
 
-  /// Instància de l'app.
+  /// App instance.
   static final PushNotificationService shared = PushNotificationService(
     messaging: FirebasePushMessaging(),
     api: HttpDeviceTokensApi(),
@@ -121,27 +123,28 @@ class PushNotificationService {
   Future<bool>? _ready;
   Future<bool>? _permissionRequest;
 
-  /// Canvia a cada [load] i [clear]: un registre en curs que ja no és l'últim
-  /// (p. ex. s'ha tancat la sessió mentre es demanava el permís) s'atura.
+  /// Changes on every [load] and [clear]: an ongoing registration that is no
+  /// longer the last one (e.g. the session was closed while asking for the
+  /// permission) stops.
   int _generation = 0;
   StreamSubscription<String>? _refreshSubscription;
 
-  /// S'ha obtingut un token en aquesta execució i encara no s'ha invalidat.
+  /// A token has been obtained in this run and has not been invalidated yet.
   bool _hasToken = false;
   Future<void>? _deleting;
 
   PushNotificationHandler? _openedHandler;
   StreamSubscription<Map<String, String>>? _openedSubscription;
 
-  /// Registra aquest dispositiu per a la sessió desada, si n'hi ha i si
-  /// l'usuari ja havia donat permís: aquí no es mostra mai el diàleg. Les
-  /// crides repetides (arrencada, login, registre) són segures: el `PUT` és
-  /// idempotent i l'última crida guanya.
+  /// Registers this device for the saved session, if there is one and if
+  /// the user had already granted permission: the dialog is never shown here.
+  /// Repeated calls (startup, login, sign-up) are safe: the `PUT` is
+  /// idempotent and the last call wins.
   Future<void> load() => _register(askPermission: false);
 
-  /// Com [load], però demana el permís si encara no se n'ha donat. Es crida
-  /// en la primera entrada amb sessió i quan l'usuari marca «Hi aniré»
-  /// (vegeu `GoingController.onMarkedGoing`).
+  /// Like [load], but asks for the permission if it has not been granted yet.
+  /// Called on the first signed-in entry and when the user marks «Hi aniré»
+  /// (see `GoingController.onMarkedGoing`).
   Future<void> enable() => _register(askPermission: true);
 
   Future<void> _register({required bool askPermission}) async {
@@ -154,17 +157,18 @@ class PushNotificationService {
       }
       final allowed = askPermission
           ? await _requestPermission()
-          // Una càrrega silenciosa durant el diàleg ha d'esperar la resposta:
-          // és l'última generació i serà qui registri el token.
+          // A silent load during the dialog must wait for the answer:
+          // it is the last generation and will be the one registering the
+          // token.
           : await (_permissionRequest ?? _messaging.hasPermission());
       if (!allowed || _isStale(generation)) return;
-      // Abans del token: si encara no n'hi ha (p. ex. a iOS fins que arriba
-      // el d'APNs), el registrarà quan FCM l'emeti.
+      // Before the token: if there is none yet (e.g. on iOS until the
+      // APNs one arrives), it will register it when FCM emits it.
       _refreshSubscription ??= _messaging.onTokenRefresh.listen(
         _onTokenRefresh,
       );
-      // El token d'una sessió anterior s'ha d'acabar d'invalidar abans de
-      // demanar-ne un de nou.
+      // The token of a previous session must finish being invalidated before
+      // requesting a new one.
       await _deleting;
       if (_isStale(generation)) return;
       final token = await _messaging.getToken();
@@ -176,10 +180,10 @@ class PushNotificationService {
     }
   }
 
-  /// Deixa de rebre notificacions en aquest dispositiu (en tancar o caducar
-  /// la sessió). El backend ja esborra els tokens de la sessió en el logout;
-  /// a més, s'invalida el token FCM perquè, encara que el servidor no hagi
-  /// confirmat el logout, no hi arribin recordatoris del compte anterior.
+  /// Stops receiving notifications on this device (on sign-out or session
+  /// expiry). The backend already deletes the session's tokens on logout;
+  /// also, the FCM token is invalidated so that, even if the server has not
+  /// confirmed the logout, no reminders of the previous account arrive.
   void clear() {
     _generation++;
     _refreshSubscription?.cancel();
@@ -190,9 +194,9 @@ class PushNotificationService {
     }
   }
 
-  /// Punt d'entrada de la tasca #273: [handler] rep les dades de cada
-  /// notificació que l'usuari toca, inclosa la que ha obert l'app des de
-  /// tancada. Vegeu [eventReminderId].
+  /// Entry point of task #273: [handler] receives the data of each
+  /// notification the user taps, including the one that opened the app from
+  /// terminated. See [eventReminderId].
   void setOpenedHandler(PushNotificationHandler handler) {
     _openedHandler = handler;
     _listenOpened();
@@ -226,8 +230,8 @@ class PushNotificationService {
 
   bool _isStale(int generation) => generation != _generation;
 
-  /// Una sola petició alhora: si es torna a carregar mentre el diàleg és
-  /// obert, la nova crida espera la mateixa resposta.
+  /// A single request at a time: if it is loaded again while the dialog is
+  /// open, the new call waits for the same answer.
   Future<bool> _requestPermission() => _permissionRequest ??= _messaging
       .requestPermission()
       .whenComplete(() => _permissionRequest = null);
@@ -260,7 +264,7 @@ class PushNotificationService {
     }
   }
 
-  // Només el tipus d'error: el missatge podria incloure dades del dispositiu.
+  // Only the error type: the message could include device data.
   void _logFailure(String action, Object error) {
     debugPrint(
       'Notificacions push: no s’ha pogut $action (${error.runtimeType}).',

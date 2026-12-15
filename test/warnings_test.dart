@@ -55,7 +55,7 @@ Matcher _error(int? status) => throwsA(
   isA<UsersApiException>().having((e) => e.statusCode, 'statusCode', status),
 );
 
-/// API d'avisos en memòria per als tests del controlador i del diàleg.
+/// In-memory warnings API for the controller and dialog tests.
 class _FakeWarningsApi implements WarningsApi {
   _FakeWarningsApi(this.warnings);
 

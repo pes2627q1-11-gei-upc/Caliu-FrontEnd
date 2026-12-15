@@ -14,9 +14,9 @@ import 'theme/caliu_colors.dart';
 import 'widgets/event_list_tile.dart';
 import 'widgets/user_avatar.dart';
 
-/// Perfil públic d'un altre usuari (tasca #179, H.U #60): avatar, nick,
-/// recomptes de seguidors i els seus preferits, amb el botó Seguir (tasca
-/// #182, H.U #61). No mostra cap dada privada com l'email.
+/// Public profile of another user (task #179, H.U #60): avatar, nick,
+/// follower counts and their favorites, with the Follow button (task
+/// #182, H.U #61). It shows no private data like the email.
 class PublicProfileScreen extends StatefulWidget {
   const PublicProfileScreen({
     super.key,
@@ -28,14 +28,14 @@ class PublicProfileScreen extends StatefulWidget {
 
   final String username;
 
-  /// Dades que ja es tenen (p. ex. de la llista on s'ha tocat l'avatar), per
-  /// mostrar alguna cosa mentre es carrega el perfil.
+  /// Data already available (e.g. from the list where the avatar was tapped),
+  /// to show something while the profile loads.
   final PublicUser? initialUser;
 
-  /// Per defecte, [createUsersApi].
+  /// By default, [createUsersApi].
   final UsersApi? api;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
   @override
@@ -49,23 +49,23 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   UsersApiException? _error;
   bool _loading = true;
 
-  /// Les dades de [widget.initialUser] no porten el recompte: només es
-  /// mostra quan arriba el perfil del servidor.
+  /// The [widget.initialUser] data does not carry the count: it is only
+  /// shown when the server profile arrives.
   bool _fetched = false;
 
-  /// Hi ha una petició de seguir / deixar de seguir en curs.
+  /// There is an ongoing follow / unfollow request.
   bool _followPending = false;
 
-  /// Recomptes de seguidors i seguits (H.U #62). Null mentre es carreguen o
-  /// si no s'han pogut carregar.
+  /// Follower and following counts (H.U #62). Null while loading or
+  /// if they could not be loaded.
   int? _followersCount;
   int? _followingCount;
 
-  /// Invalida els recomptes demanats abans de seguir o deixar de seguir: si
-  /// arribessin després, en trepitjarien el canvi.
+  /// Invalidates the counts requested before following or unfollowing: if
+  /// they arrived afterwards, they would overwrite the change.
   int _countsRequestId = 0;
 
-  /// Preferits de l'usuari. Null mentre es carreguen.
+  /// The user's favorites. Null while loading.
   List<Event>? _favorites;
   bool _favoritesFailed = false;
 
@@ -104,8 +104,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     }
   }
 
-  /// El recompte es calcula a partir de les llistes, perquè coincideixi
-  /// sempre amb el nombre d'elements que es veuran en obrir-les.
+  /// The count is computed from the lists, so it always matches
+  /// the number of items that will be seen when opening them.
   Future<void> _loadCounts(String userId) async {
     final requestId = ++_countsRequestId;
     try {
@@ -119,7 +119,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
         _followingCount = results[1].length;
       });
     } catch (_) {
-      // Els recomptes són secundaris: si fallen, no es mostren.
+      // The counts are secondary: if they fail, they are not shown.
     }
   }
 
@@ -162,19 +162,19 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (mounted) await _load();
   }
 
-  /// Seguir o deixar de seguir, amb canvi optimista: el botó canvia a
-  /// l'instant i, si la petició falla, torna a l'estat anterior.
+  /// Follow or unfollow, with an optimistic change: the button changes
+  /// instantly and, if the request fails, it goes back to the previous state.
   Future<void> _toggleFollow() async {
     final user = _user;
     if (user == null || _followPending) return;
     final messenger = ScaffoldMessenger.of(context);
     final wasFollowing = user.isFollowing;
-    // Un recompte que encara no ha arribat ja no inclouria aquest canvi.
+    // A count that has not arrived yet would no longer include this change.
     ++_countsRequestId;
     setState(() {
       _followPending = true;
       _user = user.copyWith(isFollowing: !wasFollowing);
-      // Jo passo a ser (o deixo de ser) un dels seus seguidors.
+      // I become (or stop being) one of their followers.
       if (_followersCount case final count?) {
         _followersCount = count + (wasFollowing ? -1 : 1);
       }
@@ -220,7 +220,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     } finally {
       if (mounted) {
         setState(() => _followPending = false);
-        // El servidor té l'última paraula sobre els recomptes.
+        // The server has the last word on the counts.
         _loadCounts(user.id);
       }
     }
@@ -309,7 +309,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
             username: user.username,
             avatarUrl: user.avatarUrl,
             radius: 56,
-            // Ja som al seu perfil: tocar l'avatar no ha de tornar a obrir-lo.
+            // We are already on their profile: tapping the avatar must not open
+            // it again.
             openProfileOnTap: false,
           ),
         ),
@@ -410,8 +411,8 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   );
 }
 
-/// "Seguir" (ple) o "Seguint" (contornejat). Tornar-lo a tocar deixa de
-/// seguir.
+/// "Seguir" (filled) or "Seguint" (outlined). Tapping it again
+/// unfollows.
 class _FollowButton extends StatelessWidget {
   const _FollowButton({
     required this.following,
@@ -452,7 +453,7 @@ class _FollowButton extends StatelessWidget {
   }
 }
 
-/// Recompte tocable ("3 seguidors") que obre la llista corresponent.
+/// Tappable count ("3 seguidors") that opens the corresponding list.
 class _CountButton extends StatelessWidget {
   const _CountButton({
     super.key,
@@ -490,7 +491,7 @@ class _CountButton extends StatelessWidget {
   }
 }
 
-/// "Cap acte compartit", "1 acte compartit" o "N actes compartits".
+/// "Cap acte compartit", "1 acte compartit" or "N actes compartits".
 String sharedEventsLabel(int count, {AppLocalizations? strings}) =>
     (strings ?? defaultAppLocalizations).publicSharedEvents(
       count <= 0 ? 0 : count,

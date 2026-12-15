@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/event_chat_fakes.dart';
 import 'support/localized_test_app.dart';
 
-/// Repositori que deixa controlar quan (i com) acaba cada enviament.
+/// Repository that lets the test control when (and how) each send finishes.
 class _ControlledApi extends MockEventChatApi {
   _ControlledApi() : super(userId: 'me');
 

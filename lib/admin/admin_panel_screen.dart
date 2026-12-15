@@ -7,18 +7,18 @@ import 'admin_scope.dart';
 import 'admin_summary_section.dart';
 import 'admin_users_section.dart';
 
-/// Seccions del panell d'administració (H.U #237).
+/// Admin panel sections (H.U #237).
 enum AdminSection { summary, users, history }
 
-/// Amplada a partir de la qual el panell fa servir el menú lateral (navegador
-/// d'escriptori) en lloc de la barra inferior (mòbil).
+/// Width from which the panel uses the side menu (desktop
+/// browser) instead of the bottom bar (mobile).
 const adminWideLayoutBreakpoint = 720.0;
 
-/// Panell d'administració (tasca #336): estructura comuna per a web i app.
+/// Admin panel (task #336): common structure for web and app.
 ///
-/// Amb pantalla ampla mostra un menú lateral i, al mòbil, una barra inferior.
-/// Cada secció es construeix la primera vegada que s'obre i després es
-/// conserva, per no tornar a carregar les dades en canviar de pestanya.
+/// On a wide screen it shows a side menu and, on mobile, a bottom bar.
+/// Each section is built the first time it is opened and then
+/// kept, so data is not reloaded when switching tabs.
 class AdminPanelScreen extends StatefulWidget {
   const AdminPanelScreen({
     super.key,
@@ -28,7 +28,7 @@ class AdminPanelScreen extends StatefulWidget {
 
   final AdminSection initialSection;
 
-  /// Per als tests; per defecte, [buildAdminSection].
+  /// For tests; by default, [buildAdminSection].
   final Widget Function(BuildContext context, AdminSection section)?
   sectionBuilder;
 
@@ -36,7 +36,7 @@ class AdminPanelScreen extends StatefulWidget {
   State<AdminPanelScreen> createState() => _AdminPanelScreenState();
 }
 
-/// Contingut per defecte de cada secció.
+/// Default content of each section.
 Widget buildAdminSection(BuildContext context, AdminSection section) {
   return switch (section) {
     AdminSection.summary => const AdminSummarySection(),

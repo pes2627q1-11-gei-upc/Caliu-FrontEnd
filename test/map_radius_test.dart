@@ -16,8 +16,9 @@ void main() {
   testWidgets(
     'mapa manté el centre i radi en actualitzar i els treu en restablir',
     (tester) async {
-      // Manté pendent l'arrencada del mapa natiu: es prova el contracte HTTP
-      // de MapView sense un SDK de Google ni GPS real al runner de tests.
+      // Keeps the native map startup pending: the HTTP contract
+      // of MapView is tested without a Google SDK or real GPS on the test
+      // runner.
       const channel = MethodChannel('flutter.baseflow.com/geolocator');
       final service = Completer<bool>();
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

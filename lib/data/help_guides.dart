@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'event_when.dart';
 import 'share_links_api.dart';
 
-/// Un pas d'una guia d'ús de l'Ajuda (H.U #412).
+/// A step of a Help usage guide (H.U #412).
 class HelpGuideStep {
   const HelpGuideStep({required this.title, required this.description});
 
-  /// Títol curt. A les guies de processos, amb el verb en imperatiu.
+  /// Short title. In process guides, with the verb in the imperative.
   final String title;
 
-  /// Una frase que diu on és l'acció a l'app.
+  /// A sentence saying where the action is in the app.
   final String description;
 }
 
-/// Una guia d'ús de l'Ajuda (H.U #412): icona, títol, subtítol d'una línia i
-/// els passos.
+/// A Help usage guide (H.U #412): icon, title, one-line subtitle and
+/// the steps.
 class HelpGuide {
   const HelpGuide({
     required this.id,
@@ -27,23 +27,23 @@ class HelpGuide {
     this.ordered = true,
   });
 
-  /// Identificador estable, independent de l'idioma.
+  /// Stable identifier, independent of the language.
   final String id;
   final IconData icon;
   final String title;
   final String subtitle;
   final List<HelpGuideStep> steps;
 
-  /// Guia de procés (passos numerats 1..n) o de conceptes (passos amb punt).
+  /// Process guide (numbered steps 1..n) or concepts guide (bulleted steps).
   final bool ordered;
 }
 
-/// Les 6 guies d'ús de l'Ajuda (tasca #414, H.U #412), en l'idioma de
+/// The 6 Help usage guides (task #414, H.U #412), in the language of
 /// [strings].
 ///
-/// Les xifres que poden canviar surten de les mateixes constants que fa servir
-/// l'app: el radi i el marge del check-in ([checkInRadiusMeters] i
-/// [checkInGrace]) i el màxim d'esdeveniments d'un enllaç compartit
+/// Figures that may change come from the same constants the
+/// app uses: the check-in radius and margin ([checkInRadiusMeters] and
+/// [checkInGrace]) and the maximum events of a shared link
 /// ([shareLinkMaxEvents]).
 List<HelpGuide> helpGuides(AppLocalizations strings) => [
   HelpGuide(

@@ -3,7 +3,7 @@ import 'package:caliu/data/event_query.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  // Dimecres 11/11/2026 a les 17:30
+  // Wednesday 11/11/2026 at 17:30
   final wednesday = DateTime(2026, 11, 11, 17, 30);
   final saturday = DateTime(2026, 11, 14, 10, 0);
   final sunday = DateTime(2026, 11, 15, 20, 15);

@@ -7,11 +7,11 @@ import 'chat_demo.dart';
 import 'chat_locale.dart';
 import 'chat_message.dart';
 
-/// Estat del xat, separat de la UI (H.U #11).
+/// Chat state, separate from the UI (H.U #11).
 ///
-/// La pantalla només llegeix aquest estat i crida [send], [retry],
+/// The screen only reads this state and calls [send], [retry],
 /// [startNewConversation], [openSession]...
-/// Així la lògica es pot testejar sense widgets.
+/// This way the logic can be tested without widgets.
 class ChatController extends ChangeNotifier {
   ChatController({
     ChatApi? api,
@@ -24,44 +24,44 @@ class ChatController extends ChangeNotifier {
   final ChatApi _api;
   final AuthSessionStore _session;
 
-  /// Idioma de l'app que s'envia amb cada missatge (tasca #147).
+  /// App language sent with each message (task #147).
   final String Function() _locale;
 
   final List<ChatMessage> _messages = [];
   List<ChatMessage> get messages => List.unmodifiable(_messages);
 
-  /// L'assistent està processant la resposta (indicador "escrivint...").
+  /// The assistant is processing the answer ("typing..." indicator).
   bool isTyping = false;
 
-  /// Encara no sabem si hi ha sessió iniciada.
+  /// We do not know yet whether there is a signed-in session.
   bool checkingSession = true;
 
-  /// No hi ha token (o ha caducat): el xat demana iniciar sessió.
+  /// There is no token (or it has expired): the chat asks to sign in.
   bool needsLogin = false;
 
-  /// Últim error a mostrar (es pot tancar amb [dismissError]).
+  /// Last error to show (can be dismissed with [dismissError]).
   String? error;
 
-  /// Sessió de xat del backend; es reutilitza perquè l'assistent tingui context.
+  /// Backend chat session; reused so the assistant has context.
   String? sessionId;
 
-  /// S'està carregant una conversa desada: l'última en entrar al xat o una
-  /// de l'historial (tasca #164). No bloqueja l'input: si l'usuari escriu
-  /// abans que acabi, la càrrega es descarta.
+  /// A saved conversation is being loaded: the last one when entering the chat
+  /// or one from the history (task #164). It does not block the input: if the
+  /// user types before it finishes, the load is discarded.
   bool loadingConversation = false;
 
-  /// S'està creant una conversa nova (tasca #162).
+  /// A new conversation is being created (task #162).
   bool creatingSession = false;
 
   int _nextId = 0;
   bool _disposed = false;
 
-  /// Token amb què s'ha recuperat l'última conversa. Si canvia (s'ha tornat
-  /// a iniciar sessió, potser amb un altre compte), es torna a recuperar.
+  /// Token with which the last conversation was recovered. If it changes (the
+  /// user signed in again, maybe with another account), it is recovered again.
   String? _restoredFor;
 
-  /// Comptador de càrregues: una càrrega només s'aplica si encara és l'última
-  /// (un enviament, una conversa nova o una altra càrrega la invaliden).
+  /// Load counter: a load is only applied if it is still the last one
+  /// (a send, a new conversation or another load invalidates it).
   int _loadId = 0;
 
   Future<void> checkSession() async {
@@ -72,14 +72,14 @@ class ChatController extends ChangeNotifier {
     if (_disposed) return;
     needsLogin = token == null || token.isEmpty;
     if (needsLogin && error == null) {
-      // S'ha tancat la sessió fora del xat (p. ex. des de Perfil): la
-      // conversa és del compte anterior i el xat ha de demanar iniciar
-      // sessió, no quedar-se mostrant-la amb l'input desactivat.
+      // The session was closed outside the chat (e.g. from Profile): the
+      // conversation belongs to the previous account and the chat must ask to
+      // sign in, not keep showing it with the input disabled.
       _cancelLoading();
       _clearConversation();
       _restoredFor = null;
     } else if (!needsLogin && wasLoggedOut) {
-      // L'avís de sessió caducada ja no té sentit un cop s'ha entrat.
+      // The expired session notice no longer makes sense once signed in.
       error = null;
     }
     checkingSession = false;
@@ -87,9 +87,9 @@ class ChatController extends ChangeNotifier {
     if (!needsLogin && token != _restoredFor) await _restoreLast(token!);
   }
 
-  /// Llegeix el token sense llançar mai: si l'emmagatzematge segur falla, es
-  /// tracta com si no hi hagués sessió (el xat demana iniciar-la) en lloc de
-  /// deixar un indicador de càrrega encallat.
+  /// Reads the token without ever throwing: if secure storage fails, it is
+  /// treated as if there were no session (the chat asks to sign in) instead of
+  /// leaving a stuck loading indicator.
   Future<String?> _readToken() async {
     try {
       return await _session.readToken();
@@ -98,14 +98,14 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  /// En entrar al xat es conserva la conversa immediatament anterior
-  /// (H.U #48): es reobre la sessió més recent de l'historial. Si falla, es
-  /// comença una conversa nova sense mostrar cap error.
+  /// When entering the chat the immediately previous conversation is kept
+  /// (H.U #48): the most recent session of the history is reopened. If it
+  /// fails, a new conversation is started without showing any error.
   Future<void> _restoreLast(String token) async {
     final changedAccount = _restoredFor != null;
     _restoredFor = token;
     if (changedAccount) {
-      // Els missatges en memòria poden ser d'un altre compte.
+      // The in-memory messages may belong to another account.
       _messages.clear();
       sessionId = null;
       error = null;
@@ -131,12 +131,12 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  /// Reobre una conversa de l'historial (tasca #164). Retorna false si no
-  /// s'ha pogut obrir (l'error queda a [error]).
+  /// Reopens a conversation from the history (task #164). Returns false if it
+  /// could not be opened (the error stays in [error]).
   Future<bool> openSession(String id) async {
     if (isTyping || creatingSession) return false;
-    // Ja és la conversa oberta: no es torna a demanar i es conserven les
-    // targetes i els itineraris tal com s'han rebut.
+    // It is already the open conversation: it is not requested again and the
+    // cards and itineraries are kept as they were received.
     if (id == sessionId && !loadingConversation) return true;
     final token = await _readToken();
     if (_disposed) return false;
@@ -166,8 +166,8 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  /// Historial de converses per a la pantalla d'historial (tasca #164).
-  /// Llança [ChatApiException] si no es pot carregar.
+  /// Conversation history for the history screen (task #164).
+  /// Throws [ChatApiException] if it cannot be loaded.
   Future<List<ChatSessionSummary>> loadSessions() async {
     final token = await _readToken();
     if (token == null || token.isEmpty) {
@@ -184,16 +184,16 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  /// "Nova conversa" (tasca #162, H.U #47): crea una sessió nova al backend i
-  /// buida la pantalla. Les respostes de la sessió nova no tenen el context
-  /// de l'anterior, que es conserva a l'historial.
+  /// "Nova conversa" (task #162, H.U #47): creates a new session in the backend
+  /// and clears the screen. Answers of the new session do not have the context
+  /// of the previous one, which is kept in the history.
   ///
-  /// Retorna si la conversa anterior és a l'historial (issue #362): si cap
-  /// resposta s'ha desat al backend (p. ex. només hi ha respostes
-  /// alternatives, que no es desen), retorna false.
+  /// Returns whether the previous conversation is in the history (issue #362):
+  /// if no answer has been saved in the backend (e.g. there are only
+  /// alternative answers, which are not saved), it returns false.
   Future<bool> startNewConversation() async {
     if (isTyping || creatingSession) return true;
-    // Ja és una conversa buida: no cal crear-ne una altra.
+    // It is already an empty conversation: no need to create another.
     if (_messages.isEmpty && !loadingConversation) return true;
     final token = await _readToken();
     if (_disposed) return true;
@@ -203,7 +203,7 @@ class ChatController extends ChangeNotifier {
       _notify();
       return true;
     }
-    // Una conversa reoberta que encara carrega ja és a l'historial.
+    // A reopened conversation that is still loading is already in the history.
     final previousSaved = loadingConversation || _isSaved;
     _cancelLoading();
     creatingSession = true;
@@ -220,8 +220,8 @@ class ChatController extends ChangeNotifier {
         await _expire(token);
         error = e.message;
       } else {
-        // Sense sessió, el backend en crea una de nova (també sense context)
-        // amb el primer missatge: la conversa nova funciona igualment.
+        // Without a session, the backend creates a new one (also without
+        // context) with the first message: the new conversation works anyway.
         _clearConversation();
       }
     } finally {
@@ -231,17 +231,18 @@ class ChatController extends ChangeNotifier {
     return previousSaved;
   }
 
-  /// La conversa actual és a l'historial: el backend li ha donat una sessió i
-  /// hi ha desat almenys una resposta. Les respostes alternatives (fallback)
-  /// i els missatges fallits no es desen.
+  /// The current conversation is in the history: the backend has given it a
+  /// session and has saved at least one answer in it. Alternative answers
+  /// (fallback) and failed messages are not saved.
   bool get _isSaved =>
       sessionId != null &&
       _messages.any((m) => !m.isUser && !m.isFallback && !m.failed);
 
-  /// Envia un missatge nou. Ignora textos buits o enviaments simultanis.
+  /// Sends a new message. Ignores empty texts or simultaneous sends.
   Future<void> send(String rawText) async {
     final text = rawText.trim();
-    // Mentre es crea una conversa nova, el missatge s'esborraria en acabar.
+    // While a new conversation is being created, the message would be erased
+    // when it finishes.
     if (text.isEmpty || isTyping || creatingSession) return;
     if (text.length > ChatApi.maxMessageLength) {
       error = localMessageCode('chatMessageTooLong', {
@@ -259,7 +260,7 @@ class ChatController extends ChangeNotifier {
     await _request(message);
   }
 
-  /// Torna a enviar un missatge que ha fallat.
+  /// Sends again a message that failed.
   Future<void> retry(String messageId) async {
     if (isTyping || creatingSession) return;
     final index = _messages.indexWhere(
@@ -271,9 +272,9 @@ class ChatController extends ChangeNotifier {
     await _request(message);
   }
 
-  /// Torna a enviar el missatge d'una resposta alternativa (tasca #144):
-  /// treu la resposta alternativa i repeteix la pregunta. El backend no l'ha
-  /// desat a l'historial, així que no queda duplicada.
+  /// Sends again the message of an alternative answer (task #144):
+  /// removes the alternative answer and repeats the question. The backend has
+  /// not saved it in the history, so it is not duplicated.
   Future<void> retryFallback(String fallbackId) async {
     if (isTyping || creatingSession) return;
     final index = _messages.indexWhere(
@@ -287,8 +288,9 @@ class ChatController extends ChangeNotifier {
     await _request(question);
   }
 
-  /// Buida el xat en local, sense crear cap sessió al backend (el primer
-  /// missatge en crearà una). Per a una conversa nova, [startNewConversation].
+  /// Clears the chat locally, without creating any session in the backend (the
+  /// first message will create one). For a new conversation,
+  /// [startNewConversation].
   void reset() {
     _cancelLoading();
     _clearConversation();
@@ -321,19 +323,19 @@ class ChatController extends ChangeNotifier {
     loadingConversation = false;
   }
 
-  /// Token caducat: cal tornar a iniciar sessió. Només s'esborra el token si
-  /// és el mateix que ha fallat.
+  /// Expired token: the user must sign in again. The token is only deleted if
+  /// it is the same one that failed.
   ///
-  /// Deixa sempre un [error]: si el xat té missatges, el bàner és l'únic lloc
-  /// amb el botó d'iniciar sessió (sense missatges ja surt la pantalla de
-  /// login).
+  /// It always leaves an [error]: if the chat has messages, the banner is the
+  /// only place with the sign-in button (without messages the login
+  /// screen already appears).
   Future<void> _expire(String token) async {
     needsLogin = true;
     error ??= _sessionExpired;
     try {
       if (await _readToken() == token) await _session.clear();
     } catch (_) {
-      // Si no es pot esborrar, el pròxim intent tornarà a donar 401.
+      // If it cannot be deleted, the next attempt will give 401 again.
     }
   }
 
@@ -346,7 +348,7 @@ class ChatController extends ChangeNotifier {
   }
 
   Future<void> _request(ChatMessage message) async {
-    // Escriure abans que acabi de carregar una conversa la descarta.
+    // Typing before a conversation finishes loading discards it.
     _cancelLoading();
     error = null;
     isTyping = true;
@@ -371,7 +373,7 @@ class ChatController extends ChangeNotifier {
         locale: _locale(),
       );
       if (_disposed) return;
-      // Una resposta alternativa d'una conversa nova no porta sessió.
+      // An alternative answer of a new conversation carries no session.
       sessionId = reply.sessionId ?? sessionId;
       _messages.add(
         ChatMessage(

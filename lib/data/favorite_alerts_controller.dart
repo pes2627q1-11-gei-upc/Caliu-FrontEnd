@@ -2,24 +2,24 @@ import 'package:flutter/foundation.dart';
 
 import 'favorite_alerts_api.dart';
 
-/// Les notificacions push ja estan integrades (#270, #271, #272). Silenciar
-/// un preferit desactiva el recordatori «Hi aniré» d'aquell esdeveniment.
-/// La campana està activa per defecte; es pot desactivar amb
+/// Push notifications are already integrated (#270, #271, #272). Muting
+/// a favorite disables the «Hi aniré» reminder of that event.
+/// The bell is enabled by default; it can be disabled with
 /// `--dart-define=FAVORITE_ALERTS=false`.
 const favoriteAlertsAvailable = bool.fromEnvironment(
   'FAVORITE_ALERTS',
   defaultValue: true,
 );
 
-/// Estat compartit de les alertes dels preferits, perquè la campana de la
-/// fitxa i la de la pestanya Guardats estiguin sincronitzades (H.U #52).
+/// Shared state of the favorites' alerts, so the detail bell and the
+/// Saved tab bell stay in sync (H.U #52).
 ///
-/// Els canvis són optimistes: la campana canvia a l'instant i, si la petició
-/// falla, es desfà el canvi i es rellança l'error perquè la UI l'expliqui.
+/// Changes are optimistic: the bell changes instantly and, if the request
+/// fails, the change is undone and the error is rethrown so the UI explains it.
 class FavoriteAlertsController extends ChangeNotifier {
   FavoriteAlertsController(this._api);
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final FavoriteAlertsController shared = FavoriteAlertsController(
     createFavoriteAlertsApi(),
   );
@@ -28,17 +28,17 @@ class FavoriteAlertsController extends ChangeNotifier {
   final Set<String> _muted = {};
   final Set<String> _pending = {};
 
-  /// Canvia a cada càrrega i en netejar: es descarten respostes antigues.
+  /// Changes on every load and on clear: stale responses are discarded.
   int _generation = 0;
 
-  /// Per defecte, les alertes d'un preferit estan actives.
+  /// By default, a favorite's alerts are enabled.
   bool alertsEnabled(String eventId) => !_muted.contains(eventId);
 
-  /// Hi ha una petició en curs per a aquest esdeveniment.
+  /// There is an ongoing request for this event.
   bool isPending(String eventId) => _pending.contains(eventId);
 
-  /// Carrega quins preferits tenen les alertes silenciades. Si falla (p. ex.
-  /// sense sessió), es considera que totes estan actives.
+  /// Loads which favorites have muted alerts. If it fails (e.g.
+  /// without a session), all are considered enabled.
   Future<void> load() async {
     final generation = ++_generation;
     Set<String> muted;
@@ -54,7 +54,7 @@ class FavoriteAlertsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Oblida l'estat carregat en memòria (en tancar o caducar la sessió).
+  /// Forgets the state loaded in memory (on sign-out or session expiry).
   void clear() {
     ++_generation;
     _muted.clear();
@@ -62,8 +62,8 @@ class FavoriteAlertsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Activa o silencia les alertes de l'esdeveniment i retorna el nou estat
-  /// (`true` = actives). Els tocs repetits durant una petició s'ignoren.
+  /// Enables or mutes the event alerts and returns the new state
+  /// (`true` = enabled). Repeated taps during a request are ignored.
   Future<bool> toggle(String eventId) async {
     final wasEnabled = alertsEnabled(eventId);
     if (!_pending.add(eventId)) return wasEnabled;

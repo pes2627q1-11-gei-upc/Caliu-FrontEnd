@@ -8,11 +8,11 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import 'google_identity.dart';
 
-/// Codi del backend quan la versió dels termes enviada no és la vigent.
+/// Backend code when the sent terms version is not the current one.
 const termsVersionMismatchCode = 'TERMS_VERSION_MISMATCH';
 
-/// Codi del backend (403) quan un administrador ha bloquejat el compte
-/// (H.U #235, tasques #322 del backend i #325 de l'app).
+/// Backend code (403) when an administrator has blocked the account
+/// (H.U #235, backend task #322 and app task #325).
 const accountBlockedCode = 'ACCOUNT_BLOCKED';
 
 class AuthApiException implements Exception {
@@ -21,7 +21,7 @@ class AuthApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// Codi de l'error del backend (p. ex. [termsVersionMismatchCode]).
+  /// Backend error code (e.g. [termsVersionMismatchCode]).
   final String? code;
 
   @override
@@ -39,16 +39,16 @@ class AuthenticatedProfile {
 
   final String id;
 
-  /// Pot ser null just després del registre (abans del PATCH /users/me).
+  /// May be null right after sign-up (before PATCH /users/me).
   final String? username;
   final String email;
   final List<String> preferences;
 
-  /// Rol del compte (`user` o `admin`, tasca #321 del backend). Els comptes
-  /// antics no l'envien i compten com a usuaris normals.
+  /// Account role (`user` or `admin`, backend task #321). Old
+  /// accounts do not send it and count as normal users.
   final String role;
 
-  /// Només `admin` exacte dona accés al panell d'administració (H.U #237).
+  /// Only an exact `admin` grants access to the admin panel (H.U #237).
   bool get isAdmin => role == 'admin';
 
   factory AuthenticatedProfile.fromJson(dynamic decoded) {
@@ -72,18 +72,18 @@ class AuthenticatedProfile {
   }
 }
 
-/// Preferències de l'usuari: categories i radi d'activitat (H.U #9).
+/// User preferences: categories and activity radius (H.U #9).
 class UserPreferences {
   const UserPreferences({required this.categories, this.proximitatKm});
 
   final List<String> categories;
 
-  /// Radi d'activitat en km (tasca #124); null si l'usuari no n'ha triat cap.
+  /// Activity radius in km (task #124); null if the user has not chosen one.
   final double? proximitatKm;
 }
 
-/// Termes vigents (`GET /auth/terms`): la versió que s'accepta en crear el
-/// compte i la pàgina HTTPS on es poden llegir.
+/// Current terms (`GET /auth/terms`): the version accepted when creating the
+/// account and the HTTPS page where they can be read.
 class TermsInfo {
   const TermsInfo({required this.version, required this.url});
 
@@ -106,7 +106,7 @@ class AuthApi {
   final http.Client _client;
   final String _baseUrl;
 
-  /// Termes vigents. Un 503 vol dir que el backend no els té configurats.
+  /// Current terms. A 503 means the backend does not have them configured.
   Future<TermsInfo> fetchTerms() async {
     final response = await _send('GET', '/auth/terms');
     _requireSuccess(response, 200, 'i18n.registerTermsUnavailable');
@@ -125,8 +125,9 @@ class AuthApi {
     return TermsInfo(version: version, url: url);
   }
 
-  /// El registre crea el compte, la sessió i retorna el perfil autenticat.
-  /// [acceptedTermsVersion] és la versió de [fetchTerms] que s'ha acceptat.
+  /// Sign-up creates the account and the session and returns the authenticated
+  /// profile. [acceptedTermsVersion] is the version from [fetchTerms] that was
+  /// accepted.
   Future<AuthResult> register({
     required String username,
     required String email,
@@ -140,7 +141,8 @@ class AuthApi {
       'password': password,
       'acceptedTermsVersion': acceptedTermsVersion,
     });
-    // Els termes han canviat des que es van carregar: cal tornar-los a acceptar.
+    // The terms have changed since they were loaded: they must be accepted
+    // again.
     if (response.statusCode == 400 &&
         _errorField(response, 'code') == termsVersionMismatchCode) {
       throw const AuthApiException(
@@ -159,14 +161,16 @@ class AuthApi {
     return _parseAuthResponse(response, expectedStatus: 201);
   }
 
-  /// Entra amb el compte de Google ([idToken]) a `POST /auth/google`
-  /// (H.U #233, tasques #313 del backend i #316/#317 de l'app).
+  /// Signs in with the Google account ([idToken]) at `POST /auth/google`
+  /// (H.U #233, backend task #313 and app tasks #316/#317).
   ///
-  /// - Si el compte de Google encara no en té cap a Caliu, llança un
-  ///   [AuthApiException] amb [googleRegistrationRequiredCode]: cal repetir-ho
-  ///   amb [username] i [acceptedTermsVersion].
-  /// - Si ja hi ha un compte amb aquest correu, llança un [AuthApiException]
-  ///   amb [googleLinkPasswordCode]: cal repetir-ho amb la [password].
+  /// - If the Google account does not have one in Caliu yet, it throws an
+  ///   [AuthApiException] with [googleRegistrationRequiredCode]: it must be
+  ///   repeated
+  ///   with [username] and [acceptedTermsVersion].
+  /// - If there is already an account with this email, it throws an
+  ///   [AuthApiException]
+  ///   with [googleLinkPasswordCode]: it must be repeated with the [password].
   Future<AuthResult> loginWithGoogle({
     required String idToken,
     String? username,
@@ -206,7 +210,7 @@ class AuthApi {
             : code,
       );
     }
-    // 201 si s'acaba de crear el compte; 200 si ja existia.
+    // 201 if the account was just created; 200 if it already existed.
     return _parseAuthResponse(
       response,
       expectedStatus: status == 201 ? 201 : 200,
@@ -360,15 +364,15 @@ class AuthApi {
     return _parseStringList(_decode(response), 'preferences');
   }
 
-  /// Categories i radi d'activitat (`GET /users/me/preferences`, H.U #9).
+  /// Categories and activity radius (`GET /users/me/preferences`, H.U #9).
   Future<UserPreferences> fetchUserPreferences(String token) async {
     final response = await _send('GET', '/users/me/preferences', token: token);
     _requireSuccess(response, 200, 'i18n.authLoadPreferencesError');
     return _parseUserPreferences(_decode(response));
   }
 
-  /// Desa les categories i el radi (`null` l'esborra) amb
-  /// `PUT /users/me/preferences` (tasques #124 i #123 del backend).
+  /// Saves the categories and the radius (`null` clears it) with
+  /// `PUT /users/me/preferences` (backend tasks #124 and #123).
   Future<UserPreferences> saveUserPreferences({
     required String token,
     required List<String> categories,

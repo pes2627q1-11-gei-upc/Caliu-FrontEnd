@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/caliu_colors.dart';
 
-/// Tres punts animats mentre l'assistent prepara la resposta (tasca #131).
+/// Three animated dots while the assistant prepares the answer (task #131).
 class TypingIndicator extends StatefulWidget {
   const TypingIndicator({super.key});
 
@@ -50,7 +50,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
             builder: (context, _) => Row(
               mainAxisSize: MainAxisSize.min,
               children: List.generate(3, (index) {
-                // Cada punt puja i baixa amb un petit desfasament.
+                // Each dot goes up and down with a small offset.
                 final t = (_controller.value - index * 0.2) % 1.0;
                 final lift = t < 0.5 ? t * 2 : (1 - t) * 2;
                 return Padding(

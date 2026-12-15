@@ -8,19 +8,20 @@ import '../data/google_identity.dart';
 import '../data/user_data_sync.dart';
 import '../google_username_screen.dart';
 
-/// Entra amb Google (H.U #233, tasques #316 i #317).
+/// Signs in with Google (H.U #233, tasks #316 and #317).
 ///
-/// 1. Demana el compte a [google]. Si l'usuari tanca el selector, retorna
-///    `false` sense cap error (cancel·lació).
-/// 2. Envia el token a `POST /auth/google` i desa la sessió.
-/// 3. Si és el primer accés, obre [GoogleUsernameScreen]; si ja hi ha un
-///    compte amb el mateix correu, demana la contrasenya per vincular-lo.
-///    Tornar enrere en qualsevol dels dos passos també és una cancel·lació.
+/// 1. Asks [google] for the account. If the user closes the picker, it returns
+///    `false` without any error (cancellation).
+/// 2. Sends the token to `POST /auth/google` and saves the session.
+/// 3. If it is the first access, it opens [GoogleUsernameScreen]; if there is
+///    already an
+///    account with the same email, it asks for the password to link it.
+///    Going back in either of the two steps is also a cancellation.
 ///
-/// Retorna `true` si hi ha sessió. Qualsevol altre error es llança com a
-/// [AuthApiException] amb un missatge per a [localizeMessage]. Si no s'ha
-/// entrat, s'oblida el compte de Google perquè el proper intent torni a
-/// preguntar quin.
+/// Returns `true` if there is a session. Any other error is thrown as an
+/// [AuthApiException] with a message for [localizeMessage]. If the user did not
+/// sign in, the Google account is forgotten so the next attempt asks again
+/// which one.
 Future<bool> signInWithGoogle(
   BuildContext context, {
   required GoogleIdentity google,
@@ -77,7 +78,7 @@ Future<bool> signInWithGoogle(
         password = await showDialog<String>(
           context: context,
           builder: (_) => GoogleLinkPasswordDialog(
-            // El primer 403 només vol dir que cal la contrasenya.
+            // The first 403 only means the password is needed.
             errorMessage: password == null ? null : error.message,
           ),
         );
@@ -93,17 +94,17 @@ Future<void> _forget(GoogleIdentity google) async {
   try {
     await google.signOut();
   } on Exception {
-    // No impedeix tornar-ho a provar.
+    // It does not prevent trying again.
   }
 }
 
-/// Ja hi ha un compte de Caliu amb el correu de Google: es demana la
-/// contrasenya per vincular-los (tasca #317). Retorna la contrasenya, o null
-/// si l'usuari cancel·la.
+/// There is already a Caliu account with the Google email: the
+/// password is requested to link them (task #317). Returns the password, or
+/// null if the user cancels.
 class GoogleLinkPasswordDialog extends StatefulWidget {
   const GoogleLinkPasswordDialog({super.key, this.errorMessage});
 
-  /// Error de l'intent anterior (p. ex. contrasenya incorrecta).
+  /// Error of the previous attempt (e.g. wrong password).
   final String? errorMessage;
 
   @override

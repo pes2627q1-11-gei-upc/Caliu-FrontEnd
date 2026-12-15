@@ -41,7 +41,7 @@ Future<ChatController> _pump(
       ),
     ),
   );
-  // checkSession() llegeix el token de manera asíncrona.
+  // checkSession() reads the token asynchronously.
   await tester.pump();
   await tester.pump();
   return chat;
@@ -84,7 +84,7 @@ void main() {
         openEvent: (_, event) => opened = event,
       );
 
-      // El botó d'enviar està desactivat sense text.
+      // The send button is disabled without text.
       final send = find.byKey(const ValueKey('chat-send'));
       expect(tester.widget<IconButton>(send).onPressed, isNull);
 
@@ -98,7 +98,7 @@ void main() {
 
       expect(find.text('Concerts aquest cap de setmana'), findsOneWidget);
       expect(find.byType(TypingIndicator), findsOneWidget);
-      // El camp es buida en enviar.
+      // The field is cleared on send.
       expect(
         tester
             .widget<TextField>(find.byKey(const ValueKey('chat-input')))

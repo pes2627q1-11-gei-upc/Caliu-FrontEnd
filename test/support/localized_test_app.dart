@@ -2,7 +2,7 @@ import 'package:caliu/l10n/app_localizations.dart';
 import 'package:caliu/l10n/resolve_app_locale.dart';
 import 'package:flutter/material.dart';
 
-/// Harness amb idioma explícit per als tests que comproven textos catalans.
+/// Harness with an explicit language for the tests that check Catalan texts.
 class LocalizedTestApp extends MaterialApp {
   const LocalizedTestApp({
     super.key,

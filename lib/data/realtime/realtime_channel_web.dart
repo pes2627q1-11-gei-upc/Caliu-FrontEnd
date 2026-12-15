@@ -28,7 +28,7 @@ extension type _JsCloseEvent._(JSObject _) implements JSObject {
   external int get code;
 }
 
-/// Connexió amb el `WebSocket` del navegador (Flutter Web).
+/// Connection with the browser `WebSocket` (Flutter Web).
 Future<RealtimeChannel> connectRealtimeChannel(Uri uri) {
   final opened = Completer<RealtimeChannel>();
   final socket = _JsWebSocket(uri.toString());

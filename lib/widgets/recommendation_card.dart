@@ -11,11 +11,11 @@ import '../data/favorites_controller.dart';
 import '../theme/caliu_colors.dart';
 import 'favorite_button.dart';
 
-/// Targeta d'una recomanació (H.U #8): imatge a dalt amb l'etiqueta de la
-/// categoria i el cor de preferits, i a sota el títol i «quan · on».
+/// Card of a recommendation (H.U #8): image on top with the category
+/// label and the favorites heart, and below the title and «when · where».
 ///
-/// És la mateixa a la secció «Recomanacions» d'Inici (carrusel horitzontal)
-/// i a la pestanya «Per a tu» (llista vertical), perquè es vegin igual.
+/// It is the same in the Home «Recomanacions» section (horizontal carousel)
+/// and in the «Per a tu» tab (vertical list), so they look the same.
 class RecommendationCard extends StatelessWidget {
   const RecommendationCard({
     super.key,
@@ -29,23 +29,23 @@ class RecommendationCard extends StatelessWidget {
   final Event event;
   final VoidCallback onTap;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
   final double imageHeight;
 
-  /// Per als tests; per defecte, `DateTime.now()`.
+  /// For tests; by default, `DateTime.now()`.
   final DateTime? now;
 
-  /// Alçada de la imatge al carrusel d'Inici.
+  /// Image height in the Home carousel.
   static const compactImageHeight = 150.0;
 
-  /// Alçada de la imatge quan la targeta ocupa tota l'amplada.
+  /// Image height when the card takes the full width.
   static const wideImageHeight = 180.0;
 
   static const radius = 20.0;
 
-  /// Text en vermell sota el títol: «quan · on · distància».
+  /// Red text under the title: «when · where · distance».
   static String detailsLine(
     Event event,
     DateTime now, {
@@ -174,7 +174,7 @@ class RecommendationCard extends StatelessWidget {
   }
 }
 
-/// Etiqueta arrodonida de la categoria sobre la imatge (vermella o groga).
+/// Rounded category label over the image (red or yellow).
 class CategoryBadge extends StatelessWidget {
   const CategoryBadge({super.key, required this.label});
 
@@ -184,7 +184,7 @@ class CategoryBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Alterna els dos colors del disseny de manera estable per categoria.
+    // Alternates the two design colors in a stable way per category.
     final amber = label.codeUnits.fold<int>(0, (a, b) => a + b).isOdd;
     return DecoratedBox(
       decoration: BoxDecoration(

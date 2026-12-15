@@ -14,16 +14,18 @@ import 'theme/caliu_colors.dart';
 import 'widgets/chat/chat_bubble.dart';
 import 'widgets/chat/typing_indicator.dart';
 
-/// Avís de "Nova conversa" quan l'anterior és a l'historial.
+/// "Nova conversa" notice when the previous one is in the history.
 const newConversationSaved = 'i18n.chatNewSaved';
 
-/// Avís de "Nova conversa" quan l'anterior no s'ha pogut desar (issue #362).
+/// "Nova conversa" notice when the previous one could not be saved (issue
+/// #362).
 const newConversationNotSaved = 'i18n.chatNewNotSaved';
 
-/// Pantalla de l'assistent de Caliu (H.U #11, tasques #131 i #134).
-/// Botons de "Nova conversa" (#162) i d'historial (#164) a la barra.
+/// Caliu assistant screen (H.U #11, tasks #131 and #134).
+/// "Nova conversa" (#162) and history (#164) buttons in the bar.
 ///
-/// Només pinta l'estat de [ChatController]; tota la lògica és al controlador.
+/// It only paints the state of [ChatController]; all the logic is in the
+/// controller.
 class ChatScreen extends StatefulWidget {
   const ChatScreen({
     super.key,
@@ -33,17 +35,18 @@ class ChatScreen extends StatefulWidget {
     this.openLogin,
   });
 
-  /// Injectable per als tests; per defecte se'n crea un.
+  /// Injectable for tests; by default one is created.
   final ChatController? controller;
 
-  /// Si la pestanya Xat és la visible: en tornar-hi es revisa la sessió
-  /// (p. ex. si s'ha iniciat sessió des de Perfil).
+  /// Whether the Chat tab is the visible one: when returning to it the session
+  /// is checked (e.g. if the user signed in from Profile).
   final bool isActive;
 
-  /// Com obrir la fitxa d'un esdeveniment. Per defecte, `EventDetailScreen`.
+  /// How to open an event detail. By default, `EventDetailScreen`.
   final void Function(BuildContext context, Event event)? openEvent;
 
-  /// Com obrir el login. Per defecte, `LoginScreen` (retorna true si s'entra).
+  /// How to open the login. By default, `LoginScreen` (returns true if signed
+  /// in).
   final Future<bool?> Function(BuildContext context)? openLogin;
 
   static List<String> get suggestions =>
@@ -117,8 +120,9 @@ class _ChatScreenState extends State<ChatScreen> {
     if (loggedIn == true && mounted) await _chat.checkSession();
   }
 
-  /// "Nova conversa" (tasca #162): l'anterior queda a l'historial. Si no
-  /// s'havia pogut desar, s'avisa en lloc de dir que hi és (issue #362).
+  /// "Nova conversa" (task #162): the previous one stays in the history. If it
+  /// could not be saved, a warning is shown instead of saying it is there
+  /// (issue #362).
   Future<void> _newConversation() async {
     final previousSaved = await _chat.startNewConversation();
     if (!mounted || _chat.error != null || _chat.messages.isNotEmpty) return;
@@ -137,7 +141,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
   }
 
-  /// Historial (tasca #164): si se'n tria una conversa, es reobre.
+  /// History (task #164): if a conversation is chosen, it is reopened.
   Future<void> _openHistory() async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute<String>(
@@ -163,7 +167,7 @@ class _ChatScreenState extends State<ChatScreen> {
             const Icon(Icons.auto_awesome, size: 20),
             const SizedBox(width: 8),
             Text(AppLocalizations.of(context).chatTitle),
-            // Respostes d'exemple sense backend (--dart-define=CHAT_DEMO=true).
+            // Example answers without a backend (--dart-define=CHAT_DEMO=true).
             if (chatDemoMode) ...[
               const SizedBox(width: 8),
               const Text('· demo', style: TextStyle(fontSize: 14)),
@@ -227,8 +231,8 @@ class _ChatScreenState extends State<ChatScreen> {
               Expanded(
                 child: _chat.messages.isEmpty
                     ? _EmptyState(
-                        // Sense sessió o mentre es crea una conversa nova, els
-                        // suggeriments no es poden enviar.
+                        // Without a session or while a new conversation is
+                        // being created, the suggestions cannot be sent.
                         onSuggestion: _chat.needsLogin || _chat.creatingSession
                             ? null
                             : _send,
@@ -266,7 +270,8 @@ class _MessageList extends StatelessWidget {
   Widget build(BuildContext context) {
     final messages = chat.messages;
     final typing = chat.isTyping ? 1 : 0;
-    // `reverse`: l'últim missatge queda a baix i la llista hi baixa sola.
+    // `reverse`: the last message stays at the bottom and the list scrolls down
+    // by itself.
     return ListView.builder(
       key: const ValueKey('chat-messages'),
       reverse: true,
@@ -277,7 +282,7 @@ class _MessageList extends StatelessWidget {
           return const TypingIndicator(key: ValueKey('chat-typing'));
         }
         final message = messages[messages.length - 1 - (index - typing)];
-        // Una resposta alternativa només es pot reintentar si és l'última.
+        // An alternative answer can only be retried if it is the last one.
         final isLast = identical(message, messages.last);
         final VoidCallback? onRetry;
         if (chat.isTyping || (message.isFallback && !isLast)) {
@@ -475,7 +480,7 @@ class _InputBar extends StatelessWidget {
                       minLines: 1,
                       maxLines: 4,
                       maxLength: ChatApi.maxMessageLength,
-                      // Comptador només quan s'acosta al límit.
+                      // Counter only when getting close to the limit.
                       buildCounter:
                           (
                             context, {

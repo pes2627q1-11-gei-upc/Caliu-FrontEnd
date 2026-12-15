@@ -15,9 +15,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/check_in_fakes.dart';
 import 'support/localized_test_app.dart';
 
-// #434: un cop fet el check-in, el botó ho mostra («Check-in fet», ple i
-// amb un tic), com «Hi aniré» quan es marca. L'estat es consulta amb
-// `GET /events/{id}/check-in` en obrir la fitxa i en canviar de sessió.
+// #434: once the check-in is done, the button shows it («Check-in fet», filled
+// and with a tick), like «Hi aniré» when marked. The state is queried with
+// `GET /events/{id}/check-in` when opening the detail and when the session
+// changes.
 
 const _button = ValueKey('check-in-button');
 
@@ -77,7 +78,7 @@ void main() {
       find.text('Check-in fet').evaluate().isNotEmpty;
 
   setUp(() {
-    // La preferència «Usar la meva ubicació» es llegeix de SharedPreferences.
+    // The «Usar la meva ubicació» preference is read from SharedPreferences.
     SharedPreferences.setMockInitialValues({});
     requests = [];
     session = CheckInSession();
@@ -159,7 +160,7 @@ void main() {
     expect(done(), isTrue);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
 
-    // Tornar-lo a tocar només ho recorda: ni GPS ni cap altra petició.
+    // Tapping it again only reminds: no GPS or any other request.
     await tester.tap(find.byKey(_button));
     await tester.pump();
     expect(
@@ -252,8 +253,8 @@ void main() {
     await pump(tester);
     expect(requests, isEmpty);
 
-    // Login des de la mateixa fitxa (p. ex. en tocar «Hi aniré»): el compte
-    // ja hi havia fet check-in.
+    // Login from the same detail (e.g. when tapping «Hi aniré»): the account
+    // had already checked in.
     session.token = 'jwt-test';
     respondStatus = () async => status(true);
     sessionVersion.value++;
@@ -284,7 +285,7 @@ void main() {
     respondStatus = () => slow.future;
     await pump(tester);
 
-    // Mentre arriba, es tanca la sessió.
+    // While it arrives, the session is closed.
     session.token = null;
     sessionVersion.value++;
     await tester.pumpAndSettle();
@@ -311,9 +312,9 @@ void main() {
     var changes = 0;
     sync.sessionVersion.addListener(() => changes++);
 
-    await sync.load(); // obrir l'app no és un canvi de sessió
+    await sync.load(); // opening the app is not a session change
     expect(changes, 0);
-    await sync.reload(); // login o registre
+    await sync.reload(); // login or sign-up
     expect(changes, 1);
     sync.clear(); // logout
     expect(changes, 2);

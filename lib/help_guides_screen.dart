@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'data/help_guides.dart';
 import 'theme/caliu_colors.dart';
 
-/// Guies d'ús pas a pas de l'Ajuda (tasca #413, H.U #412).
+/// Step-by-step Help usage guides (task #413, H.U #412).
 ///
-/// Les guies funcionen com un acordió exclusiu: només n'hi ha una d'oberta
-/// alhora i obrir-ne una tanca l'anterior. Les guies de processos numeren els
-/// passos (1..n) i les de conceptes els marquen amb un punt.
+/// The guides work as an exclusive accordion: only one is open
+/// at a time and opening one closes the previous one. Process guides number the
+/// steps (1..n) and concept guides mark them with a bullet.
 class HelpGuidesScreen extends StatefulWidget {
   const HelpGuidesScreen({super.key, this.guides});
 
-  /// Per als tests; per defecte, les 6 guies de [helpGuides] en l'idioma de
-  /// l'app.
+  /// For tests; by default, the 6 guides of [helpGuides] in the language of
+  /// the app.
   final List<HelpGuide>? guides;
 
   @override
@@ -21,7 +21,7 @@ class HelpGuidesScreen extends StatefulWidget {
 }
 
 class _HelpGuidesScreenState extends State<HelpGuidesScreen> {
-  /// Guia oberta, o null si estan totes tancades.
+  /// Open guide, or null if they are all closed.
   String? _openId;
 
   void _toggle(String id) {
@@ -119,8 +119,8 @@ class _GuideTile extends StatelessWidget {
   }
 }
 
-/// Color del marcador del pas [index] de [count]: de l'ambre del primer pas al
-/// vermell de l'últim, per donar sensació de progrés.
+/// Color of the marker of step [index] of [count]: from the amber of the first
+/// step to the red of the last, to give a sense of progress.
 Color helpGuideStepColor(int index, int count) {
   final t = count <= 1 ? 0.0 : index / (count - 1);
   return Color.lerp(CaliuColors.amber, CaliuColors.red, t)!;
@@ -144,8 +144,8 @@ class _GuideStepRow extends StatelessWidget {
     final color = helpGuideStepColor(index, count);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      // El número (o el punt) queda centrat amb tot el pas: títol i
-      // descripció.
+      // The number (or the bullet) stays centered with the whole step: title
+      // and description.
       child: Row(
         children: [
           SizedBox(
@@ -185,7 +185,7 @@ class _GuideStepRow extends StatelessWidget {
   }
 }
 
-/// Número gran del pas, del color que li toca entre el groc i el vermell.
+/// Large step number, in its color between yellow and red.
 class _StepNumber extends StatelessWidget {
   const _StepNumber({required this.number, required this.color});
 

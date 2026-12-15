@@ -1,15 +1,15 @@
 import 'event.dart';
 import 'madrid_time.dart';
 
-/// Components del dia a Europe/Madrid, independentment de la zona del mòbil.
-/// Mateixa regla de canvi d'hora que Event.googleCalendarUri i la ingesta.
+/// Day components in Europe/Madrid, regardless of the phone's zone.
+/// Same DST rule as Event.googleCalendarUri and the ingestion.
 DateTime madridCalendarDay(DateTime instant) {
   final madrid = madridWallClock(instant);
   return DateTime(madrid.year, madrid.month, madrid.day);
 }
 
-/// Agrupa actes de diversos dies, retallant-los al mes visible i sense
-/// repetir un acte si és alhora preferit i «Hi aniré».
+/// Groups multi-day events, clipping them to the visible month and without
+/// repeating an event if it is both a favorite and «Hi aniré».
 Map<DateTime, List<Event>> calendarEventsByDay(
   List<Event> events,
   DateTime month,
@@ -32,7 +32,7 @@ Map<DateTime, List<Event>> calendarEventsByDay(
     if (end.isAfter(last)) end = last;
     while (!day.isAfter(end)) {
       days.putIfAbsent(day, () => []).add(event);
-      // Avança per components; els dies del canvi d'hora no duren 24 h.
+      // Advances by components; DST change days do not last 24 h.
       day = DateTime(day.year, day.month, day.day + 1);
     }
   }

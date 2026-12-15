@@ -143,8 +143,9 @@ void main() {
       await chat.load();
       expect(chat.messages.map((m) => m.id), ['m1']);
 
-      // Algú escriu després del GET de l'historial però abans de l'auth_ok:
-      // no és a l'historial rebut ni arriba pel WebSocket.
+      // Someone writes after the history GET but before auth_ok:
+      // it is neither in the received history nor arrives through the
+      // WebSocket.
       api.addMessage(chatMessage('m2', at: DateTime(2026, 12, 6, 18, 1)));
       await chat.startRealtime();
       connector.last.serverSends({'type': 'auth_ok', 'userId': 'me'});

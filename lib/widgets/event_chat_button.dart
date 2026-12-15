@@ -9,22 +9,22 @@ import '../login_screen.dart';
 import '../theme/caliu_colors.dart';
 import 'login_prompt.dart';
 
-/// Missatge de la pantalla de login quan s'hi arriba des del botó «Xat».
+/// Login screen message when it is reached from the «Xat» button.
 const eventChatLoginNotice = 'i18n.eventChatSessionRequired';
 
-/// Com s'obre la sala un cop comprovat l'accés.
+/// How the room is opened once access has been checked.
 typedef OpenEventChat = Future<void> Function(
   BuildContext context,
   Event event,
   EventChatRoom room,
 );
 
-/// Botó «Xat» de la fitxa (H.U #63, tasca #254).
+/// «Xat» button of the detail (H.U #63, task #254).
 ///
-/// Abans d'obrir la sala en comprova l'accés amb `GET /events/{id}/chat`:
-/// només hi entren els membres (qui ha marcat «Hi aniré» o hi ha fet
-/// check-in). Sense sessió, la demana; si no és membre, explica què ha de
-/// fer per entrar-hi.
+/// Before opening the room it checks access with `GET /events/{id}/chat`:
+/// only members enter (those who have marked «Hi aniré» or have checked
+/// in). Without a session, it asks for it; if not a member, it explains what to
+/// do to get in.
 class EventChatButton extends StatefulWidget {
   const EventChatButton({
     super.key,
@@ -37,17 +37,17 @@ class EventChatButton extends StatefulWidget {
 
   final Event event;
 
-  /// Per defecte, [createEventChatApi].
+  /// By default, [createEventChatApi].
   final EventChatApi? api;
 
-  /// Per als tests; per defecte, la pantalla de login de l'app.
+  /// For tests; by default, the app's login screen.
   final WidgetBuilder? loginBuilder;
 
-  /// Per als tests; per defecte, obre [EventChatScreen].
+  /// For tests; by default, opens [EventChatScreen].
   final OpenEventChat? openChat;
 
-  /// Entra al xat en mostrar-se, com si s'hagués tocat el botó (#401): amb la
-  /// mateixa comprovació d'accés, login i avís si no és membre.
+  /// Enters the chat when shown, as if the button had been tapped (#401): with
+  /// the same access check, login and notice if not a member.
   final bool autoOpen;
 
   @override
@@ -85,8 +85,8 @@ class _EventChatButtonState extends State<EventChatButton> {
       failure = const EventChatException(EventChatFailure.unknown);
     }
     if (!mounted) return;
-    // L'indicador només surt mentre es comprova l'accés: si es quedés obert
-    // amb el diàleg o el login, l'animació no s'aturaria mai.
+    // The indicator only shows while access is checked: if it stayed open
+    // with the dialog or the login, the animation would never stop.
     setState(() => _busy = false);
     if (room != null) {
       final open = widget.openChat ?? _openChatScreen;

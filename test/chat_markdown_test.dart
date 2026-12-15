@@ -19,7 +19,7 @@ import 'package:http/testing.dart';
 
 import 'chat_test_helpers.dart';
 
-/// Divendres 20 de novembre de 2026 al matí.
+/// Friday 20 November 2026 in the morning.
 final _now = DateTime(2026, 11, 20, 10);
 
 const _planJson = {
@@ -66,7 +66,7 @@ Future<void> _pumpBubble(
 ChatMessage _assistant(String text, {List<Event> events = const []}) =>
     ChatMessage(id: 'a1', role: ChatRole.assistant, text: text, events: events);
 
-/// Tots els fragments de text pintats (dels `Text.rich` del Markdown).
+/// All the painted text fragments (from the Markdown `Text.rich`).
 List<TextSpan> _spans(WidgetTester tester) {
   final spans = <TextSpan>[];
   for (final text in tester.widgetList<Text>(find.byType(Text))) {
@@ -268,7 +268,7 @@ void main() {
           'id': '1',
           'role': 'user',
           'content': 'Plans per avui?',
-          // Camps d'una resposta: en un missatge de l'usuari s'ignoren.
+          // Fields of an answer: in a user message they are ignored.
           'events': [eventJson],
         },
         {
@@ -322,7 +322,7 @@ void main() {
       final plan = messages[2];
       expect(plan.plan?.steps.single.title, 'Visita guiada al Call');
 
-      // Un backend que encara no els desa: només el text, com abans.
+      // A backend that does not save them yet: only the text, as before.
       final plain = messages[3];
       expect(plain.text, 'Només text');
       expect(plain.events, isEmpty);

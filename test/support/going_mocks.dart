@@ -2,13 +2,13 @@ import 'package:caliu/data/auth_session.dart';
 import 'package:caliu/data/event.dart';
 import 'package:caliu/data/going_api.dart';
 
-// «Hi aniré» simulat en memòria, només per als tests. L'app fa servir sempre
-// el backend (tasca #241).
+// In-memory mocked «Hi aniré», for tests only. The app always uses
+// the backend (task #241).
 
-/// Implementació en memòria, només per als tests.
+/// In-memory implementation, for tests only.
 ///
-/// Guarda els plans de cada compte per separat (per token), perquè si al
-/// mateix mòbil entra un altre compte no vegi els plans de l'anterior.
+/// It stores the plans of each account separately (per token), so if another
+/// account signs in on the same phone it does not see the previous one's plans.
 class MockGoingApi implements GoingApi {
   MockGoingApi({
     this.session,
@@ -22,13 +22,13 @@ class MockGoingApi implements GoingApi {
     }
   }
 
-  /// Si és null no es comprova la sessió (un sol compte, per als tests).
+  /// If null, the session is not checked (a single account, for tests).
   final AuthSessionStore? session;
 
-  /// Retard artificial per simular la xarxa (zero als tests).
+  /// Artificial delay to simulate the network (zero in tests).
   final Duration latency;
 
-  /// Plans de cada compte. Ordre d'inserció: l'últim és el més recent.
+  /// Plans of each account. Insertion order: the last one is the most recent.
   final Map<String?, Map<String, Event>> _accounts = {};
 
   @override
@@ -50,7 +50,7 @@ class MockGoingApi implements GoingApi {
     }
   }
 
-  /// Retorna els plans del compte amb sessió.
+  /// Returns the plans of the signed-in account.
   Future<Map<String, Event>> _simulateRequest() async {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
     final session = this.session;

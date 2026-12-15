@@ -14,25 +14,26 @@ class RecommendationsApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// Token caducat o invàlid: cal tornar a iniciar sessió.
+  /// Expired or invalid token: the user must sign in again.
   bool get isUnauthorized => statusCode == 401;
 
   @override
   String toString() => message;
 }
 
-/// Client de `GET /recommendations` (H.U #8, backend #120): esdeveniments
-/// recomanats per a l'usuari autenticat, ordenats per puntuació.
+/// Client of `GET /recommendations` (H.U #8, backend #120): events
+/// recommended for the authenticated user, sorted by score.
 ///
-/// Amb `lat` i `lng`, només dins del radi d'activitat de l'usuari i amb
-/// `distanceMeters`; sense ubicació, els pròxims per data. El backend ja
-/// exclou els preferits que té desats; els de l'app es filtren a la pantalla.
+/// With `lat` and `lng`, only within the user's activity radius and with
+/// `distanceMeters`; without a location, the upcoming ones by date. The backend
+/// already excludes the favorites it has saved; the app's ones are filtered on
+/// the screen.
 class RecommendationsApi {
   RecommendationsApi({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
       _baseUrl = baseUrl ?? apiBaseUrl;
 
-  /// Màxim que admet el backend (el mateix que `GET /events`).
+  /// Maximum the backend allows (the same as `GET /events`).
   static const maxLimit = 100;
 
   final http.Client _client;
@@ -50,7 +51,7 @@ class RecommendationsApi {
     try {
       final uri = Uri.parse('$_baseUrl/recommendations').replace(
         queryParameters: {
-          // 4 decimals (~10 m) n'hi ha prou per ordenar per proximitat.
+          // 4 decimals (~10 m) are enough to sort by proximity.
           if (lat != null && lng != null) ...{
             'lat': lat.toStringAsFixed(4),
             'lng': lng.toStringAsFixed(4),
@@ -92,7 +93,7 @@ class RecommendationsApi {
           final event = Event.fromJson(item);
           if (event.id.isNotEmpty) items.add(event);
         } catch (_) {
-          // Un esdeveniment mal format no ha de trencar tota la llista.
+          // A malformed event must not break the whole list.
         }
       }
     }
@@ -117,7 +118,7 @@ class RecommendationsApi {
   static String _errorMessage(int status, dynamic decoded) {
     if (status == 401) return 'i18n.recommendationsSessionExpired';
     if (status == 400) {
-      // Un 400 només pot ser culpa de l'app: el detall va als logs.
+      // A 400 can only be the app's fault: the details go to the logs.
       final detail = decoded is Map ? decoded['error'] : null;
       debugPrint('GET /recommendations 400: $detail');
     }

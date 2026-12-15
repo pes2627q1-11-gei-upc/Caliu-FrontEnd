@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 
 import 'avatar_api.dart';
 
-/// Foto de perfil compartida, perquè es vegi igual a tot arreu on surti
-/// l'usuari (H.U #35).
+/// Shared profile photo, so it looks the same everywhere the
+/// user appears (H.U #35).
 class AvatarController extends ChangeNotifier {
   AvatarController(this._api);
 
-  /// Instància de l'app. Els tests n'injecten una de pròpia.
+  /// App instance. Tests inject their own.
   static final AvatarController shared = AvatarController(createAvatarApi());
 
   final AvatarApi _api;
@@ -15,15 +15,15 @@ class AvatarController extends ChangeNotifier {
   Uint8List? _bytes;
   bool _uploading = false;
 
-  /// Canvia a cada càrrega i en netejar: es descarten respostes antigues.
+  /// Changes on every load and on clear: stale responses are discarded.
   int _generation = 0;
 
-  /// Foto actual, o null si encara no en té.
+  /// Current photo, or null if there is none yet.
   Uint8List? get bytes => _bytes;
 
   bool get isUploading => _uploading;
 
-  /// Llegeix la foto del servidor. Si falla, es queda sense foto.
+  /// Reads the photo from the server. If it fails, it stays without a photo.
   Future<void> load() async {
     final generation = ++_generation;
     Uint8List? bytes;
@@ -37,8 +37,9 @@ class AvatarController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Puja la foto nova i, si va bé, substitueix la que es mostra. Si falla,
-  /// es manté l'anterior i es rellança l'error perquè la UI l'expliqui.
+  /// Uploads the new photo and, if it succeeds, replaces the one shown. If it
+  /// fails, the previous one is kept and the error is rethrown so the UI
+  /// explains it.
   Future<void> upload(Uint8List bytes, {required String contentType}) async {
     if (_uploading) return;
     _uploading = true;
@@ -52,7 +53,7 @@ class AvatarController extends ChangeNotifier {
     }
   }
 
-  /// Oblida la foto (en tancar sessió).
+  /// Forgets the photo (on sign-out).
   void clear() {
     ++_generation;
     _bytes = null;

@@ -7,15 +7,15 @@ import 'chat_message.dart';
 import 'chat_plan.dart';
 import 'event.dart';
 
-/// Mode demo del xat: respostes d'exemple sense backend ni Gemini, per veure
-/// les targetes (#134), els filtres (#138) i l'itinerari (#141) en local o
-/// fer una demo sense dependre de la quota.
+/// Chat demo mode: example answers without backend or Gemini, to see
+/// the cards (#134), the filters (#138) and the itinerary (#141) locally or
+/// give a demo without depending on the quota.
 ///
-/// S'activa amb `--dart-define=CHAT_DEMO=true`
-/// (`.\scripts\run-web.ps1 -ChatDemo`). Per defecte està apagat.
+/// Enabled with `--dart-define=CHAT_DEMO=true`
+/// (`.\scripts\run-web.ps1 -ChatDemo`). Off by default.
 const chatDemoMode = bool.fromEnvironment('CHAT_DEMO');
 
-/// Sessió sempre iniciada per al mode demo (no cal fer login).
+/// Always signed-in session for demo mode (no login needed).
 class DemoChatSession implements AuthSessionStore {
   @override
   Future<String?> readToken() async => 'demo';
@@ -27,21 +27,21 @@ class DemoChatSession implements AuthSessionStore {
   Future<void> clear() async {}
 }
 
-/// Respostes d'exemple (també «prova error» i «prova timeout», tasca #144). Si el missatge demana un itinerari, una ruta o
-/// "un pla", retorna un itinerari; si no, una resposta amb filtres i targetes.
-/// Els esdeveniments són inventats: la fitxa mostrarà les dades de la targeta
-/// però no les trobarà al backend.
+/// Example answers (also «prova error» and «prova timeout», task #144). If the message asks for an itinerary, a route or
+/// "un pla", it returns an itinerary; otherwise, an answer with filters and cards.
+/// The events are made up: the detail will show the card data
+/// but will not find them in the backend.
 class DemoChatApi extends ChatApi {
   DemoChatApi({this.latency = const Duration(milliseconds: 900)});
 
   final Duration latency;
 
-  /// Missatges de prova d'errors (#144) que ja han fallat una vegada: en
-  /// reintentar-los, responen bé.
+  /// Error test messages (#144) that have already failed once: when
+  /// retried, they answer fine.
   final Set<String> _failedOnce = {};
 
-  /// Converses en memòria per provar "Nova conversa" (#162) i l'historial
-  /// (#164). Es perden en tancar l'app.
+  /// In-memory conversations to test "Nova conversa" (#162) and the history
+  /// (#164). They are lost when closing the app.
   final List<_DemoSession> _sessions = [];
   int _nextSession = 0;
   int _nextMessage = 0;
@@ -93,7 +93,8 @@ class DemoChatApi extends ChatApi {
     String? locale,
   }) async {
     final reply = await _reply(message);
-    // Com el backend: una resposta alternativa no es desa ni crea sessió.
+    // Like the backend: an alternative answer is not saved and does not create
+    // a session.
     if (reply.isFallback) return reply;
     final session =
         _sessions.where((s) => s.id == sessionId).firstOrNull ?? _newSession();
@@ -103,8 +104,8 @@ class DemoChatApi extends ChatApi {
         role: ChatRole.user,
         text: message.trim(),
       ),
-      // Com el backend (issue #385): la resposta desada conserva les
-      // targetes, els filtres i l'itinerari.
+      // Like the backend (issue #385): the saved answer keeps the
+      // cards, the filters and the itinerary.
       ChatMessage(
         id: 'hd${_nextMessage++}',
         role: ChatRole.assistant,
@@ -130,8 +131,8 @@ class DemoChatApi extends ChatApi {
   Future<ChatReply> _reply(String message) async {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
     final text = message.toLowerCase();
-    // Prova dels errors (#144): «prova error» dona una resposta alternativa i
-    // «prova timeout» un error; en tornar-ho a provar, responen bé.
+    // Error test (#144): «prova error» gives an alternative answer and
+    // «prova timeout» an error; when trying again, they answer fine.
     if (text.contains('prova error') && _failedOnce.add(text)) {
       return const ChatReply(
         sessionId: null,

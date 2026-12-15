@@ -25,7 +25,7 @@ import 'widgets/caliu_search_field.dart';
 import 'widgets/location_settings.dart';
 import 'widgets/map_event_preview.dart';
 
-/// Amaga POIs i etiquetes de llocs de Google (feedback demo: sense info externa).
+/// Hides Google POIs and place labels (demo feedback: no external info).
 const String _mapStyleNoPois = '''
 [
   {"featureType":"poi","stylers":[{"visibility":"off"}]},
@@ -33,26 +33,26 @@ const String _mapStyleNoPois = '''
 ]
 ''';
 
-/// Marge fora de la finestra visible perquè els pins arribin abans de veure's.
+/// Margin outside the visible window so pins arrive before being seen.
 const double _viewportMargin = 0.4;
 
-/// Centre aproximat de Catalunya (mode sense ubicació, #300).
+/// Approximate center of Catalonia (no-location mode, #300).
 const LatLng _cataloniaCenter = LatLng(41.70, 1.70);
 
-/// Límits aproximats de Catalunya (#117 / #300).
+/// Approximate bounds of Catalonia (#117 / #300).
 final LatLngBounds _cataloniaBounds = LatLngBounds(
   southwest: const LatLng(40.52, 0.15),
   northeast: const LatLng(42.86, 3.33),
 );
 
-/// Banner del mode sense ubicació triat per l'usuari a Perfil (#301).
+/// Banner of the no-location mode chosen by the user in Profile (#301).
 const String _bannerDisabledByUser = 'i18n.mapBannerDisabledByUser';
 
 enum _LocationMode {
-  /// Centrat a la posició de l'usuari.
+  /// Centered on the user's position.
   user,
 
-  /// Sense GPS usable: Catalunya + cerca manual (#300).
+  /// Without usable GPS: Catalonia + manual search (#300).
   noLocation,
 }
 
@@ -82,24 +82,25 @@ class MapView extends StatefulWidget {
 
   final Event? focusedEvent;
 
-  /// Si la pestanya Mapa és la visible (el mapa continua muntat a l'`IndexedStack`).
+  /// Whether the Map tab is the visible one (the map stays mounted in the
+  /// `IndexedStack`).
   final bool isActive;
 
-  /// Si és false, només es demana automàticament en obrir el mapa sense
-  /// sessió; amb sessió ho coordina InitialPermissions.
+  /// If false, it is only requested automatically when opening the map without
+  /// a session; with a session InitialPermissions coordinates it.
   final bool requestPermissionOnStart;
 
-  /// Injectable als tests; per defecte, la sessió segura de l'app.
+  /// Injectable in tests; by default, the app's secure session.
   final AuthSessionStore? authSession;
   final SearchRadius? radius;
 
-  /// Injectable per als tests (MockClient); en producció usa l'API per defecte.
+  /// Injectable for tests (MockClient); in production it uses the default API.
   final EventsApi? eventsApi;
 
-  /// Injectable per als tests de permisos (#299 / #300).
+  /// Injectable for the permission tests (#299 / #300).
   final MapLocationService? locationService;
 
-  /// Per defecte, [LocaleController.shared].
+  /// By default, [LocaleController.shared].
   final LocaleController? localeController;
 
   @override
@@ -121,7 +122,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   Set<Marker> _markers = {};
   Set<ClusterManager> _clusterManagers = {};
 
-  /// #44: esdeveniment del marcador tocat (previsualització ràpida).
+  /// #44: event of the tapped marker (quick preview).
   Event? _selected;
   final Map<String, Event> _eventsById = {};
 
@@ -137,7 +138,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   Map<(String, bool), BitmapDescriptor> _markerIcons = {};
   bool _permissionDeniedForever = false;
 
-  /// Cerca manual comarca/municipi (mode sense ubicació).
+  /// Manual comarca/municipality search (no-location mode).
   List<EventLocation> _placeCatalog = const [];
   String _filterComarca = '';
   String _filterMunicipality = '';
@@ -145,7 +146,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   static const double _initialZoom = 14;
   static const double _cataloniaZoom = 7.5;
 
-  /// Catàleg complet de municipis (asset). El de l'API només alinea noms.
+  /// Full municipality catalog (asset). The API one only aligns names.
   LocalityCatalog? _localities;
   bool _localitiesLoading = false;
   String? _localitiesError;
@@ -159,17 +160,19 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   Timer? _cameraIdleTimer;
   int _loadGeneration = 0;
 
-  /// Generació del ClusterManager (es renova en passar a mode clúster).
+  /// ClusterManager generation (renewed when switching to cluster mode).
   int _clusterGeneration = 0;
   bool _clusteringEnabled = true;
 
-  /// En allunyar: força refresca a l'idle (zona visible més gran).
+  /// When zooming out: forces a refresh on idle (larger visible area).
   bool _pendingWideReload = false;
 
-  /// Zona on ja hem confirmat que no hi ha esdeveniments (evita bucle de fetch).
+  /// Area where we have already confirmed there are no events (avoids a fetch
+  /// loop).
   LatLngBounds? _confirmedEmptyBounds;
 
-  /// Evita dues animacions seguides si es toca el mateix clúster de pressa (#115).
+  /// Avoids two consecutive animations if the same cluster is tapped quickly
+  /// (#115).
   bool _clusterZoomInFlight = false;
 
   bool get _hasUserLocation => _locationMode == _LocationMode.user;
@@ -260,7 +263,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
       final token = await _authSession.readToken();
       return mounted && widget.isActive && (token == null || token.isEmpty);
     } catch (_) {
-      // Si no es pot verificar la sessió, no interferim amb InitialPermissions.
+      // If the session cannot be verified, we do not interfere with
+      // InitialPermissions.
       return false;
     }
   }
@@ -278,7 +282,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     unawaited(_reloadKeepingPlace());
   }
 
-  /// #301: l'usuari activa o desactiva la ubicació a Perfil.
+  /// #301: the user enables or disables location in Profile.
   void _locationPreferenceChanged() {
     if (!mounted || _locating) return;
     unawaited(_applyLocationPreference());
@@ -293,7 +297,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     await _reloadKeepingPlace();
   }
 
-  /// En tornar de Configuració: si encara érem sense ubicació, recomprova el permís.
+  /// On returning from Settings: if we were still without location, re-checks the
+  /// permission.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
@@ -302,7 +307,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     unawaited(_recheckPermissionOnResume());
   }
 
-  /// Recomprova el permís sense reiniciar la càmera si continuem sense ubicació.
+  /// Re-checks the permission without resetting the camera if we are still
+  /// without location.
   Future<void> _recheckPermissionOnResume({
     bool requestIfNeeded = false,
   }) async {
@@ -334,7 +340,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         return;
       }
 
-      // Encara sense ubicació: només banner / estat; manté càmera i filtre de lloc.
+      // Still without location: only banner / state; keeps the camera and the place
+      // filter.
       setState(() {
         _locationBanner = result.banner;
         _permissionDeniedForever = result.deniedForever;
@@ -373,7 +380,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
           CameraUpdate.newLatLngBounds(_boundsAround(center, km), 32),
         );
       } catch (_) {
-        // El mapa pot estar acabant de crear-se; el filtre continua actiu.
+        // The map may be just being created; the filter stays active.
       }
     }
     if (mounted) await _reloadForVisibleRegion(force: true);
@@ -382,7 +389,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
   Future<void> _bootstrap() async {
     final requestIfNeeded = await _mayRequestPermissionOnOpen();
     if (!mounted) return;
-    // #299: raó + request només el primer cop; si ja denegat → mode sense ubicació.
+    // #299: rationale + request only the first time; if already denied →
+    // no-location mode.
     await _resolveAndApplyFocus(
       requestIfNeeded: requestIfNeeded,
       forceRequestEvenIfAsked: false,
@@ -395,7 +403,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     setState(() => _mapReadyToShow = true);
   }
 
-  /// #153 / #299 / #300: GPS si es pot; si no, Catalunya + banner + cerca manual.
+  /// #153 / #299 / #300: GPS if possible; otherwise, Catalonia + banner + manual
+  /// search.
   Future<void> _resolveAndApplyFocus({
     required bool requestIfNeeded,
     required bool forceRequestEvenIfAsked,
@@ -474,7 +483,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
             (!alreadyAsked || forceRequestEvenIfAsked);
         if (mayAsk) {
           final proceed = await _showLocationRationale();
-          // Marca també si cancel·la («Ara no»): la raó només es mostra un cop.
+          // Also marks it if cancelled («Ara no»): the rationale is shown only
+          // once.
           await _location.markPermissionRequested();
           if (proceed == true) {
             permission = await _location.requestPermission();
@@ -573,14 +583,14 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         );
       }
     } catch (_) {
-      // El mapa pot no estar llest encara.
+      // The map may not be ready yet.
     }
   }
 
   Future<void> _offerOpenSettings() async {
     if (!mounted) return;
     if (!_location.canOpenSettings) {
-      // Al navegador no hi ha configuració que obrir: s'explica directament.
+      // In the browser there are no settings to open: it is explained directly.
       await openLocationSettings(context, _location);
       return;
     }
@@ -656,7 +666,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     }
   }
 
-  /// Noms tal com els té l'API, per casar articles («l'Hospitalet»).
+  /// Names as the API has them, to match articles («l'Hospitalet»).
   Future<void>? _placeCatalogFuture;
 
   Future<void> _ensurePlaceCatalog() {
@@ -713,7 +723,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     if (mounted) await _reloadForVisibleRegion(force: true);
   }
 
-  /// Municipi: punt oficial, zoom 12. Comarca: requadre dels seus municipis.
+  /// Municipality: official point, zoom 12. Comarca: bounding box of its
+  /// municipalities.
   Future<void> _centerOnLocality(LocalityOption option) async {
     final controller = mapController;
     if (option.isComarca) {
@@ -729,7 +740,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
           CameraUpdate.newLatLngBounds(bounds, 32),
         );
       } catch (_) {
-        // El mapa pot no estar llest encara.
+        // The map may not be ready yet.
       }
       return;
     }
@@ -744,7 +755,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         CameraUpdate.newLatLngZoom(_focus, localityMunicipalityZoom),
       );
     } catch (_) {
-      // El mapa pot no estar llest encara.
+      // The map may not be ready yet.
     }
   }
 
@@ -884,8 +895,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     }
 
     final zoom = _lastCamera?.zoom ?? _initialZoom;
-    // Allunyar: la finestra creix; el marge carregat pot continuar “contenint”
-    // la vista i cal forçar fetch (si no, zones noves sense pins).
+    // Zooming out: the window grows; the loaded margin may still “contain”
+    // the view and a fetch must be forced (otherwise, new areas without pins).
     final zoomedOutSinceLoad =
         _loadedZoom != null && zoom < (_loadedZoom! - 0.6);
 
@@ -894,7 +905,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         _boundsContain(_confirmedEmptyBounds!, visible);
 
     if (!force) {
-      // Zona ja sabuda buida → no insistir (el refresh manual sí que força).
+      // Area already known to be empty → do not insist (the manual refresh does
+      // force it).
       if (alreadyConfirmedEmpty) return;
       if (_eventsRequestInFlight) return;
       if (!zoomedOutSinceLoad &&
@@ -976,14 +988,16 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
         ..addAll(byId);
       _loadedBounds = queryBounds;
       _loadedZoom = _lastCamera?.zoom ?? _initialZoom;
-      // Si no hi ha res: marcar la zona perquè no tornem a demanar en bucle.
+      // If there is nothing: mark the area so we do not request it again in a
+      // loop.
       _confirmedEmptyBounds = withLocation.isEmpty ? queryBounds : null;
 
       setState(() {
         _clusteringEnabled = shouldClusterAtZoom(
           _lastCamera?.zoom ?? _initialZoom,
         );
-        // No recrear el ClusterManager a cada fetch: és lent i fa parpellejar.
+        // Do not recreate the ClusterManager on every fetch: it is slow and
+        // flickers.
         _applyMarkersFromEvents(
           withLocation,
           recreateClusterManager:
@@ -1009,10 +1023,10 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     }
   }
 
-  /// Actualitza `_markers` / `_clusterManagers` a partir dels events en memòria.
+  /// Updates `_markers` / `_clusterManagers` from the in-memory events.
   ///
-  /// [recreateClusterManager]: true en càrregues noves o en tornar al mode
-  /// clúster (evita clústers fantasma); false si només canvien els pins.
+  /// [recreateClusterManager]: true on new loads or when returning to
+  /// cluster mode (avoids ghost clusters); false if only the pins change.
   void _applyMarkersFromEvents(
     Iterable<Event> events, {
     required bool recreateClusterManager,
@@ -1039,7 +1053,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     _markers = markerSet.markers;
   }
 
-  /// #115: en tocar un clúster, apropa la càmera (bounds o zoom si coincideixen).
+  /// #115: when tapping a cluster, zooms the camera in (bounds, or zoom if they
+  /// coincide).
   Future<void> _onClusterTap(Cluster cluster) async {
     if (_clusterZoomInFlight) return;
     final controller = mapController;
@@ -1065,7 +1080,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     try {
       await controller.animateCamera(update);
     } catch (_) {
-      // Mapa no llest o bounds invàlids.
+      // Map not ready or invalid bounds.
     } finally {
       _clusterZoomInFlight = false;
     }
@@ -1078,14 +1093,15 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
     final enablingClusters = shouldCluster;
     setState(() {
       _clusteringEnabled = shouldCluster;
-      // Pins de cache de seguida (sense esperar la xarxa).
+      // Cache pins right away (without waiting for the network).
       _applyMarkersFromEvents(
         _eventsById.values,
         recreateClusterManager: enablingClusters,
       );
     });
     if (enablingClusters) {
-      // Allunyar: pins de cache ja visibles; a l'idle força fetch de la zona ampla.
+      // Zooming out: cache pins already visible; on idle it forces a fetch of the
+      // wide area.
       _pendingWideReload = true;
       _loadedZoom = null;
       _loadedBounds = null;
@@ -1149,7 +1165,8 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
 
   void _onCameraMove(CameraPosition position) {
     _lastCamera = position;
-    // Dissolve / agrupa segons el zoom (el ClusterManager natiu no té maxZoom).
+    // Dissolves / groups according to the zoom (the native ClusterManager has
+    // no maxZoom).
     _syncClusteringWithZoom(position.zoom);
   }
 
@@ -1406,7 +1423,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                                 ? _initialZoom
                                 : _cataloniaZoom,
                           ),
-                          // #117: càmera limitada a Catalunya.
+                          // #117: camera restricted to Catalonia.
                           cameraTargetBounds: _showingEventLocation
                               ? CameraTargetBounds.unbounded
                               : CameraTargetBounds(_cataloniaBounds),
@@ -1414,12 +1431,13 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                             7,
                             kMapMaxZoom,
                           ),
-                          // #153: només si tenim permís (evita comportaments estranys).
+                          // #153: only if we have permission (avoids odd behavior).
                           myLocationEnabled: _hasUserLocation,
                           myLocationButtonEnabled: false,
                           mapToolbarEnabled: false,
                           compassEnabled: true,
-                          // #114/#115: clustering natiu + zoom en tocar el clúster.
+                          // #114/#115: native clustering + zoom when tapping the
+                          // cluster.
                           clusterManagers: _clusterManagers,
                           markers: _markers,
                           onCameraMove: _showingEventLocation
@@ -1428,7 +1446,7 @@ class _MapViewState extends State<MapView> with WidgetsBindingObserver {
                           onCameraIdle: _showingEventLocation
                               ? null
                               : _onCameraIdle,
-                          // #44: tocar el mapa fora d'un marcador tanca la previsualització.
+                          // #44: tapping the map outside a marker closes the preview.
                           onTap: (_) => _clearSelection(),
                         ),
                       ),

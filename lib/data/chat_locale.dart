@@ -1,14 +1,14 @@
 import 'dart:ui';
 
-/// Idiomes que entén el xatbot (H.U #15).
+/// Languages the chatbot understands (H.U #15).
 const chatLocales = ['ca', 'es', 'en'];
 
-/// Idioma de l'app que s'envia al xatbot (tasca #147): el primer idioma
-/// preferit del dispositiu que el xatbot entén o, si no n'hi ha cap, el
-/// català. El backend només el fa servir quan no pot detectar l'idioma del
-/// missatge (p. ex. "ok" o "Girona").
+/// App language sent to the chatbot (task #147): the first preferred
+/// language of the device that the chatbot understands or, if there is none,
+/// Catalan. The backend only uses it when it cannot detect the language of the
+/// message (e.g. "ok" or "Girona").
 ///
-/// Quan l'app tingui selector d'idioma, aquí s'haurà de llegir aquell valor.
+/// When the app has a language selector, that value will have to be read here.
 String appChatLocale([List<Locale>? preferred]) {
   for (final locale in preferred ?? PlatformDispatcher.instance.locales) {
     final code = locale.languageCode.toLowerCase();

@@ -54,19 +54,19 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// Envolta [MockUsersApi] per comptar les cerques i fer-ne fallar alguna.
+/// Wraps [MockUsersApi] to count the searches and make some fail.
 class _RecordingApi implements UsersApi {
   _RecordingApi([MockUsersApi? inner]) : _inner = inner ?? _mock();
 
   final MockUsersApi _inner;
 
-  /// Text i pàgina de cada cerca feta.
+  /// Text and page of each search made.
   final List<(String, int)> searches = [];
 
-  /// Error que llançarà la propera cerca.
+  /// Error the next search will throw.
   UsersApiException? failNext;
 
-  /// Pàgina que fallarà (una vegada).
+  /// Page that will fail (once).
   int? failOnPage;
 
   @override
@@ -139,7 +139,7 @@ Future<void> _pumpTab(
 
 final _field = find.byKey(const Key('user-search-field'));
 
-/// Escriu [text] i espera el retard i la resposta.
+/// Types [text] and waits for the delay and the response.
 Future<void> _search(WidgetTester tester, String text) async {
   await tester.enterText(_field, text);
   await tester.pump(_debounce);
@@ -355,7 +355,7 @@ void main() {
       expect(api.searches, [('pau', 1)]);
       expect(find.text('pau.fires'), findsOneWidget);
 
-      // Ja no queda cap cerca pendent del retard.
+      // There is no search pending on the delay anymore.
       await tester.pump(_debounce);
       expect(api.searches, hasLength(1));
     });

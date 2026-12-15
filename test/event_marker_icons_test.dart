@@ -142,7 +142,8 @@ void main() {
             expect(pixel(0, 0).a, 0);
             expect(pixel(7, size / 2), Colors.white);
             expect(pixel(11, size / 2), CaliuColors.maroonAccent);
-            // A la zona central hi ha glifs blancs, a més de la vora blanca.
+            // In the central area there are white glyphs, besides the white
+            // border.
             var whiteGlyphPixels = 0;
             final start = (size / 2 - 8) * ratio;
             final end = (size / 2 + 8) * ratio;

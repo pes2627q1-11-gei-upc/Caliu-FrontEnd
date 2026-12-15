@@ -7,15 +7,15 @@ import '../data/warnings_api.dart';
 import '../data/warnings_controller.dart';
 import '../l10n/localized_formats.dart';
 
-/// Mostra els avisos de moderació pendents en obrir l'app o en iniciar
-/// sessió (tasca #327), d'un en un. Cada avís queda marcat com a llegit
-/// quan l'usuari prem «Entesos»; no es pot tancar d'una altra manera.
+/// Shows the pending moderation warnings when opening the app or signing
+/// in (task #327), one by one. Each warning is marked as read
+/// when the user presses «Entesos»; it cannot be closed any other way.
 class PendingWarnings extends StatefulWidget {
   const PendingWarnings({super.key, required this.child, this.controller});
 
   final Widget child;
 
-  /// Per als tests; per defecte, [WarningsController.shared].
+  /// For tests; by default, [WarningsController.shared].
   final WarningsController? controller;
 
   @override
@@ -28,7 +28,7 @@ class _PendingWarningsState extends State<PendingWarnings> {
 
   bool _showing = false;
 
-  /// Avisos ja llegits en aquesta tanda, per al comptador «2 de 3».
+  /// Warnings already read in this batch, for the «2 de 3» counter.
   int _read = 0;
 
   @override
@@ -48,10 +48,10 @@ class _PendingWarningsState extends State<PendingWarnings> {
     if (_showing || _warnings.pending.isEmpty) return;
     _showing = true;
     _read = 0;
-    // Fora del build i de la notificació que l'ha disparat.
+    // Outside the build and the notification that triggered it.
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_show()));
-    // Si no hi ha cap frame pendent (p. ex. els avisos arriben amb l'app
-    // quieta), en demana un perquè el diàleg surti.
+    // If there is no pending frame (e.g. the warnings arrive with the app
+    // idle), it requests one so the dialog shows.
     WidgetsBinding.instance.ensureVisualUpdate();
   }
 
@@ -83,7 +83,7 @@ class _PendingWarningsState extends State<PendingWarnings> {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// Diàleg d'un avís de moderació.
+/// Dialog of a moderation warning.
 class PendingWarningDialog extends StatelessWidget {
   const PendingWarningDialog({
     super.key,

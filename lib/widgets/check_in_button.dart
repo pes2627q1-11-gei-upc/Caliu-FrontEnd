@@ -15,15 +15,15 @@ import '../theme/caliu_colors.dart';
 import 'achievement_unlocked_dialog.dart';
 import 'login_prompt.dart';
 
-/// Check-in verificat pel servidor (#246 / #247, H.U #42).
+/// Check-in verified by the server (#246 / #247, H.U #42).
 ///
-/// Si el check-in és nou i desbloqueja medalles, ho avisa amb un diàleg
-/// (H.U #18, tasca #250).
+/// If the check-in is new and unlocks medals, it announces it with a dialog
+/// (H.U #18, task #250).
 ///
-/// Un cop fet, el botó passa a «Check-in fet» (ple, amb un tic), com «Hi
-/// aniré» quan es marca (#434). En obrir la fitxa, i cada cop que s'inicia o
-/// es tanca sessió, es consulta si l'usuari ja hi havia fet check-in
-/// (`GET /events/{id}/check-in`); tornar-lo a tocar només ho recorda.
+/// Once done, the button becomes «Check-in fet» (filled, with a tick), like «Hi
+/// aniré» when marked (#434). When opening the detail, and every time the user
+/// signs in or out, it queries whether the user had already checked in
+/// (`GET /events/{id}/check-in`); tapping it again only reminds them.
 class CheckInButton extends StatefulWidget {
   const CheckInButton({
     super.key,
@@ -44,20 +44,20 @@ class CheckInButton extends StatefulWidget {
   final Future<Position> Function()? currentPosition;
   final WidgetBuilder? loginBuilder;
 
-  /// Assoliments per saber quines medalles desbloqueja el check-in. Per
-  /// defecte, el backend; si els tests injecten [api] però no aquest, no es
-  /// consulten.
+  /// Achievements to know which medals the check-in unlocks. By
+  /// default, the backend; if the tests inject [api] but not this one, they are
+  /// not queried.
   final AchievementsApi? achievementsApi;
 
-  /// Per als tests; per defecte, la pantalla d'Assoliments.
+  /// For tests; by default, the Achievements screen.
   final WidgetBuilder? achievementsBuilder;
 
-  /// Si es consulta si l'usuari ja hi ha fet check-in. Per defecte, sí; si els
-  /// tests injecten [api] però no ho demanen, no es consulta.
+  /// Whether it is queried if the user has already checked in. By default, yes;
+  /// if the tests inject [api] but do not ask for it, it is not queried.
   final bool? loadStatus;
 
-  /// Canvis de sessió que tornen a consultar l'estat. Per defecte,
-  /// [UserDataSync.sessionVersion] de l'app.
+  /// Session changes that query the state again. By default,
+  /// the app's [UserDataSync.sessionVersion].
   final Listenable? sessionChanges;
 
   @override
@@ -72,15 +72,15 @@ class _CheckInButtonState extends State<CheckInButton> {
       (widget.api == null ? createAchievementsApi() : null);
   bool _busy = false;
 
-  /// Ja hi ha fet check-in (#434): per la consulta de l'estat o perquè
-  /// s'acaba de fer.
+  /// Already checked in (#434): from the state query or because
+  /// it has just been done.
   bool _done = false;
 
   late final bool _loadsStatus = widget.loadStatus ?? widget.api == null;
   Listenable? _sessionChanges;
 
-  /// Canvia a cada consulta de l'estat i a cada check-in: una resposta que
-  /// arriba tard (d'abans d'un canvi de sessió) ja no pinta res.
+  /// Changes on every state query and every check-in: a response that
+  /// arrives late (from before a session change) no longer paints anything.
   int _statusRequest = 0;
 
   @override
@@ -93,8 +93,9 @@ class _CheckInButtonState extends State<CheckInButton> {
     _loadStatus();
   }
 
-  /// Si l'usuari ja hi ha fet check-in. És opcional: sense sessió el botó
-  /// torna a «Fer check-in», i si la consulta falla es queda com estava.
+  /// Whether the user has already checked in. It is optional: without a session
+  /// the button goes back to «Fer check-in», and if the query fails it stays as
+  /// it was.
   Future<void> _loadStatus() async {
     final request = ++_statusRequest;
     try {
@@ -108,7 +109,7 @@ class _CheckInButtonState extends State<CheckInButton> {
       if (!mounted || request != _statusRequest) return;
       setState(() => _done = status.checkedIn);
     } catch (_) {
-      // Sense l'estat, el check-in continua funcionant igual.
+      // Without the state, the check-in keeps working the same.
     }
   }
 
@@ -194,8 +195,8 @@ class _CheckInButtonState extends State<CheckInButton> {
     loginBuilder: widget.loginBuilder ?? (_) => const LoginScreen(),
   );
 
-  /// Catàleg amb el progrés actual, o null si no es pot consultar: l'avís
-  /// de medalles és opcional i mai no ha de fer fallar el check-in.
+  /// Catalog with the current progress, or null if it cannot be queried: the
+  /// medal notice is optional and must never make the check-in fail.
   Future<List<Achievement>?> _fetchAchievements() async {
     final api = _achievements;
     if (api == null) return null;
@@ -214,10 +215,10 @@ class _CheckInButtonState extends State<CheckInButton> {
       final hasSession = await _api.hasSession();
       if (!mounted) return;
       if (!hasSession && !await _login()) return;
-      // Estat de les medalles abans del check-in, mentre es demana la
-      // ubicació (tasca #250). S'espera abans del POST: si el servidor la
-      // respongués després de registrar l'assistència, ja inclouria la
-      // medalla nova i l'avís no sortiria.
+      // Medal state before the check-in, while the location is being
+      // requested (task #250). It is awaited before the POST: if the server
+      // answered it after registering the attendance, it would already include
+      // the new medal and the notice would not appear.
       final before = _fetchAchievements();
       if (!mounted || !await _ensureLocationPermission()) return;
       if (!mounted) return;
@@ -243,7 +244,7 @@ class _CheckInButtonState extends State<CheckInButton> {
       }
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
-      _statusRequest++; // una consulta de l'estat que arribi ara ja no compta
+      _statusRequest++; // a state query arriving now no longer counts
       setState(() => _done = true);
       _show(
         result.alreadyCheckedIn
@@ -253,8 +254,8 @@ class _CheckInButtonState extends State<CheckInButton> {
     } on CheckInException catch (error) {
       if (!mounted) return;
       final strings = AppLocalizations.of(context);
-      // Si el problema és la distància, l'hora o la ubicació, l'avís porta a
-      // la pregunta freqüent que explica les condicions del check-in.
+      // If the problem is the distance, the time or the location, the notice
+      // leads to the FAQ that explains the check-in conditions.
       final explainable = switch (error.failure) {
         CheckInFailure.tooFar ||
         CheckInFailure.outsideTimeWindow ||

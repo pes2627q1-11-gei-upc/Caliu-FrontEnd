@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/caliu_colors.dart';
 
-/// Missatge centrat (llista buida o error) que es pot estirar per recarregar.
+/// Centered message (empty list or error) that can be pulled to reload.
 class CenteredMessage extends StatelessWidget {
   const CenteredMessage({
     super.key,

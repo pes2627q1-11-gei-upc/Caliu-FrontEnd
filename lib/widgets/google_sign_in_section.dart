@@ -9,14 +9,14 @@ import '../data/user_data_sync.dart';
 import '../theme/caliu_colors.dart';
 import 'google_sign_in_button.dart';
 
-/// Separador «o» i botó «Continua amb Google» de les pantalles de login i de
-/// registre (H.U #233, tasca #315). No es mostra res si l'app no té el client
-/// de Google.
+/// «o» separator and «Continua amb Google» button of the login and
+/// sign-up screens (H.U #233, task #315). Nothing is shown if the app does not
+/// have the Google client.
 ///
-/// Si l'usuari cancel·la el flux, mostra un avís sota el botó (tasca #317) i
-/// ho diu a la pantalla ([onCancelled]) perquè n'amagui l'error. L'avís
-/// desapareix quan comença un altre intent, quan hi ha un error o quan la
-/// pantalla envia el formulari ([enabled] passa a `false`).
+/// If the user cancels the flow, it shows a notice under the button (task #317)
+/// and tells the screen ([onCancelled]) so it hides its error. The notice
+/// disappears when another attempt starts, when there is an error or when the
+/// screen submits the form ([enabled] becomes `false`).
 class GoogleSignInSection extends StatefulWidget {
   const GoogleSignInSection({
     super.key,

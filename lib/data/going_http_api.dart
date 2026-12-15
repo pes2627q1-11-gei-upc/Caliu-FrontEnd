@@ -7,16 +7,17 @@ import 'auth_session.dart';
 import 'event.dart';
 import 'going_api.dart';
 
-/// «Hi aniré» contra el backend (H.U #17, tasca #241).
+/// «Hi aniré» against the backend (H.U #17, task #241).
 ///
-/// Endpoints (OpenAPI del backend):
-/// - `GET /users/me/going` → `{ "items": [Event] }`, del marcatge més recent
-///   al més antic, sense els actes arxivats.
-/// - `PUT /events/{id}/going` → 204 (idempotent). 409 si l'acte ja ha acabat
-///   o està arxivat.
+/// Endpoints (backend OpenAPI):
+/// - `GET /users/me/going` → `{ "items": [Event] }`, from the most recent mark
+///   to the oldest, without archived events.
+/// - `PUT /events/{id}/going` → 204 (idempotent). 409 if the event has already
+///   ended
+///   or is archived.
 /// - `DELETE /events/{id}/going` → 204 (idempotent).
 ///
-/// Tots responen 401 sense sessió i 404 si l'acte no existeix.
+/// All respond 401 without a session and 404 if the event does not exist.
 class HttpGoingApi implements GoingApi {
   HttpGoingApi({
     http.Client? client,
@@ -72,7 +73,8 @@ class HttpGoingApi implements GoingApi {
     } on Exception {
       throw _unauthorized;
     }
-    // Sense sessió no cal fer la petició: la UI demanarà login.
+    // Without a session there is no need to make the request: the UI will ask
+    // for login.
     if (token == null || token.isEmpty) throw _unauthorized;
 
     final headers = {'authorization': 'Bearer $token'};

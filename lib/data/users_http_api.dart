@@ -8,23 +8,24 @@ import 'event.dart';
 import 'users_api.dart';
 import 'warnings_api.dart';
 
-/// Perfil públic, seguir i llistes de seguidors contra el backend real
-/// (substitueix [MockUsersApi]).
+/// Public profile, follow and follower lists against the real backend
+/// (replaces [MockUsersApi]).
 ///
-/// Endpoints (OpenAPI del backend):
+/// Endpoints (backend OpenAPI):
 /// - `GET /users/{username}` → `{ id, username, avatarUrl, sharedEventsCount,
 ///   isFollowing }`
-/// - `POST` i `DELETE /users/{id}/follow` → 204 (idempotents)
-/// - `GET /users/{id}/followers` i `GET /users/{id}/following` →
+/// - `POST` and `DELETE /users/{id}/follow` → 204 (idempotent)
+/// - `GET /users/{id}/followers` and `GET /users/{id}/following` →
 ///   `{ items: [{ id, username }], total }`
-/// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pendent del backend)
+/// - `GET /users/{id}/favorites` → `{ items: [Event] }` (pending in the
+///   backend)
 /// - `GET /users/search?q=&page=&limit=` → `{ items: [{ id, username,
 ///   avatarUrl }], page, limit, total }`
-/// - `GET /users/me/warnings` i `PUT /users/me/warnings/{id}/read`: avisos de
-///   moderació pendents ([WarningsApi], tasca #326)
+/// - `GET /users/me/warnings` and `PUT /users/me/warnings/{id}/read`: pending
+///   moderation warnings ([WarningsApi], task #326)
 ///
-/// El backend no té `/users/me/followers`: per al compte propi
-/// ([ownProfileId]) es busca primer l'id real amb `GET /users/me`.
+/// The backend has no `/users/me/followers`: for the own account
+/// ([ownProfileId]) the real id is fetched first with `GET /users/me`.
 class HttpUsersApi implements UsersApi, WarningsApi {
   HttpUsersApi({
     http.Client? client,
@@ -40,7 +41,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
 
   static const _timeout = Duration(seconds: 15);
 
-  /// Id real del compte propi, desat per al token amb què s'ha llegit.
+  /// Real id of the own account, saved for the token it was read with.
   (String token, String id)? _ownId;
 
   @override
@@ -50,7 +51,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
       '/users/${Uri.encodeComponent(username)}',
       unauthorizedMessage: 'i18n.publicSessionRequired',
     );
-    // Un nom invàlid (400) tampoc pot correspondre a cap usuari.
+    // An invalid name (400) cannot correspond to any user either.
     if (response.statusCode == 400 || response.statusCode == 404) {
       throw _notFound;
     }
@@ -81,7 +82,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
       '/users/search?$params',
       unauthorizedMessage: 'i18n.socialSearchSessionRequired',
     );
-    // Un text invàlid (400) no pot coincidir amb cap username.
+    // An invalid text (400) cannot match any username.
     if (response.statusCode == 400) {
       return UserSearchPage.empty(page: page, limit: limit);
     }
@@ -218,8 +219,8 @@ class HttpUsersApi implements UsersApi, WarningsApi {
     if (items is! List) {
       throw const UsersApiException('i18n.publicProfileFormatError');
     }
-    // El servidor els envia del més recent al més antic; es mostren en
-    // l'ordre en què van arribar.
+    // The server sends them from most recent to oldest; they are shown in
+    // the order they arrived.
     return List.unmodifiable([
       for (final item in items.reversed.whereType<Map<String, dynamic>>())
         ?UserWarning.fromJson(item),
@@ -233,12 +234,14 @@ class HttpUsersApi implements UsersApi, WarningsApi {
       '/users/me/warnings/${Uri.encodeComponent(warningId)}/read',
       unauthorizedMessage: 'i18n.publicSessionRequired',
     );
-    // 404: ja no existeix o no és d'aquest compte; no cal tornar-lo a mostrar.
+    // 404: it no longer exists or does not belong to this account; no need to
+    // show it again.
     if (response.statusCode == 404) return;
     _requireStatus(response, 204, 'i18n.publicApiLoadError');
   }
 
-  /// Id real del compte autenticat (`GET /users/me`), desat per al token.
+  /// Real id of the authenticated account (`GET /users/me`), saved for the
+  /// token.
   Future<String> _resolveOwnId() async {
     final token = await _readToken();
     final cached = _ownId;
@@ -286,7 +289,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
     String path, {
     required String unauthorizedMessage,
   }) async {
-    // Sense sessió no cal ni fer la petició.
+    // Without a session there is no need to even make the request.
     final token = await _readToken(unauthorizedMessage: unauthorizedMessage);
     final headers = {'authorization': 'Bearer $token'};
     final uri = Uri.parse('$_baseUrl$path');
@@ -318,7 +321,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
       final decoded = jsonDecode(response.body);
       if (decoded is Map<String, dynamic>) return decoded;
     } on FormatException {
-      // Cau a l'error de sota.
+      // Falls through to the error below.
     }
     throw UsersApiException(message);
   }
@@ -326,7 +329,7 @@ class HttpUsersApi implements UsersApi, WarningsApi {
   static String? _nonEmpty(Object? value) =>
       value is String && value.isNotEmpty ? value : null;
 
-  /// Les fotos poden arribar amb una ruta relativa al servidor.
+  /// Photos may arrive with a path relative to the server.
   String? _absoluteUrl(String? url) {
     if (url == null || url.startsWith('http')) return url;
     return '$_baseUrl${url.startsWith('/') ? '' : '/'}$url';

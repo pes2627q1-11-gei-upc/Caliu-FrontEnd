@@ -48,38 +48,38 @@ class EventDetailScreen extends StatefulWidget {
   final String eventId;
   final Event? initialEvent;
 
-  /// Per als tests; per defecte, [EventsApi] amb l'idioma de l'app.
+  /// For tests; by default, [EventsApi] with the app language.
   final EventsApi? api;
 
-  /// Per defecte, [LocaleController.shared].
+  /// By default, [LocaleController.shared].
   final LocaleController? localeController;
 
-  /// Per defecte, [FavoritesController.shared].
+  /// By default, [FavoritesController.shared].
   final FavoritesController? favorites;
 
-  /// Per defecte, [FavoriteAlertsController.shared].
+  /// By default, [FavoriteAlertsController.shared].
   final FavoriteAlertsController? alerts;
 
-  /// «Hi aniré» (H.U #17). Per defecte, [GoingController.shared].
+  /// «Hi aniré» (H.U #17). By default, [GoingController.shared].
   final GoingController? going;
 
-  /// Xat de l'esdeveniment (H.U #63). Per defecte, [createEventChatApi].
+  /// Event chat (H.U #63). By default, [createEventChatApi].
   final EventChatApi? chatApi;
 
-  /// Mostrar la campana d'alertes. Per defecte, només si les notificacions
-  /// ja funcionen ([favoriteAlertsAvailable]).
+  /// Show the alerts bell. By default, only if notifications
+  /// already work ([favoriteAlertsAvailable]).
   final bool showAlerts;
 
   final ShareEventText shareEvent;
 
-  /// Mobilitat sostenible de WayGo. Per defecte, el backend configurat.
+  /// WayGo sustainable mobility. By default, the configured backend.
   final EventMobilityApi? mobilityApi;
 
-  /// Per als tests; per defecte, l'hora actual.
+  /// For tests; by default, the current time.
   final DateTime? now;
 
-  /// Entrar al xat en obrir la fitxa, com si es toqués «Xat» (#401): ho fa la
-  /// notificació d'un missatge nou.
+  /// Enter the chat when opening the detail, as if «Xat» were tapped (#401):
+  /// the new message notification does it.
   final bool openChat;
 
   @override
@@ -93,8 +93,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   late Event? _event = widget.initialEvent;
 
-  /// [EventDetailScreen.openChat] pendent: es fa servir un sol cop, encara que
-  /// la fitxa es torni a carregar.
+  /// Pending [EventDetailScreen.openChat]: it is used only once, even if
+  /// the detail is reloaded.
   late bool _pendingChat = widget.openChat;
   bool _loading = true;
   String? _error;
@@ -234,14 +234,14 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     } on PlatformException {
-      // El dispositiu no ha pogut obrir l'enllaç.
+      // The device could not open the link.
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(errorMessage)));
   }
 
-  /// Es crida només en construir el botó «Xat», un cop hi ha l'esdeveniment.
+  /// Only called when building the «Xat» button, once the event is there.
   bool _takePendingChat() {
     final pending = _pendingChat;
     _pendingChat = false;
@@ -298,11 +298,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final price = _priceLabel(event);
     final place = event.placeLine;
     final now = widget.now ?? DateTime.now();
-    // Esdeveniment acabat (#288): s'avisa i s'amaguen les accions que ja no
-    // tenen sentit (alertes, afegir al calendari; «Hi aniré» ja s'amaga sol).
+    // Ended event (#288): a notice is shown and actions that no longer
+    // make sense are hidden (alerts, add to calendar; «Hi aniré» hides by
+    // itself).
     final finished = eventHasEnded(event, now);
-    // Mateixa franja que el backend (#397): sense una fi vàlida, el botó surt
-    // fins al final del dia en què comença.
+    // Same window as the backend (#397): without a valid end, the button shows
+    // until the end of the day it starts.
     final closesAt = checkInClosesAt(event);
     final canCheckIn = closesAt == null
         ? event.archivedAt == null
@@ -349,7 +350,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         right: 12,
                         child: Row(
                           children: [
-                            // Campana d'alertes: només si és un preferit.
+                            // Alerts bell: only if it is a favorite.
                             ListenableBuilder(
                               listenable:
                                   widget.favorites ??
@@ -535,8 +536,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               ),
                             ),
                           ],
-                          // Com arribar-hi (WayGo): s'amaga sola si no hi ha
-                          // dades o si WayGo falla; fora de Barcelona ho explica.
+                          // How to get there (WayGo): it hides by itself if there
+                          // is no data or if WayGo fails; outside Barcelona it
+                          // explains so.
                           if (event.hasLocation)
                             EventMobilitySection(
                               eventId: event.id,
@@ -661,7 +663,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 }
 
-/// Avís de la fitxa quan l'esdeveniment ja ha acabat (tasca #288).
+/// Detail notice when the event has already ended (task #288).
 class _FinishedNotice extends StatelessWidget {
   const _FinishedNotice();
 

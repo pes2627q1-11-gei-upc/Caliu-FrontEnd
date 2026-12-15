@@ -17,8 +17,8 @@ ICON = ROOT / "assets/branding/icon.png"
 FLAME = ROOT / "assets/logo-mark.png"
 WEB = ROOT / "web"
 
-CREAM = (251, 244, 228)  # #FBF4E4, el fons d'icon.png
-# Alçada del logotip a les maskable. La zona segura és un cercle del 80 %.
+CREAM = (251, 244, 228)  # #FBF4E4, the icon.png background
+# Logo height in the maskable icons. The safe zone is an 80% circle.
 MASKABLE_LOGO_HEIGHT = 0.65
 
 
@@ -29,12 +29,12 @@ def resize(image, size):
 def main():
     icon = Image.open(ICON).convert("RGBA")
 
-    # Mateixa icona, però amb el crema fins a les cantonades (sense transparència).
+    # Same icon, but with the cream up to the corners (no transparency).
     opaque = Image.new("RGBA", icon.size, CREAM + (255,))
     opaque.alpha_composite(icon)
     opaque = opaque.convert("RGB")
 
-    # Només el logotip (flama i text), retallat.
+    # Only the logo (flame and text), cropped.
     difference = ImageChops.difference(opaque, Image.new("RGB", icon.size, CREAM))
     logo = opaque.crop(difference.convert("L").point(lambda v: 255 * (v > 12)).getbbox())
 
@@ -49,10 +49,10 @@ def main():
         )
         maskable.save(WEB / f"icons/Icon-maskable-{size}.png")
 
-    # iOS pinta de negre la transparència.
+    # iOS paints transparency black.
     resize(opaque, (180, 180)).save(WEB / "icons/apple-touch-icon.png")
 
-    # Al favicon el text no es llegeix: només la flama.
+    # In the favicon the text is unreadable: only the flame.
     flame = Image.open(FLAME).convert("RGBA")
     flame = flame.crop(flame.getbbox())
     size = 32

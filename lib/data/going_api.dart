@@ -8,25 +8,25 @@ class GoingApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// L'usuari no té sessió: la UI ha de demanar login.
+  /// The user has no session: the UI must ask for login.
   bool get isUnauthorized => statusCode == 401;
 
   @override
   String toString() => message;
 }
 
-/// Esdeveniments marcats amb «Hi aniré» per l'usuari autenticat (H.U #17).
+/// Events marked with «Hi aniré» by the authenticated user (H.U #17).
 ///
-/// Endpoints del backend (tasca #241): vegeu [HttpGoingApi].
+/// Backend endpoints (task #241): see [HttpGoingApi].
 abstract interface class GoingApi {
-  /// Esdeveniments «Hi aniré», el més recent primer.
+  /// «Hi aniré» events, most recent first.
   Future<List<Event>> fetchGoing();
 
-  /// Marca o desmarca «Hi aniré» per a [event].
+  /// Marks or unmarks «Hi aniré» for [event].
   Future<void> setGoing(Event event, {required bool going});
 }
 
-/// Instància que fa servir l'app: sempre el backend. La implementació
-/// simulada (`MockGoingApi`) només la fan servir els tests.
+/// Instance used by the app: always the backend. The mocked
+/// implementation (`MockGoingApi`) is only used by tests.
 GoingApi createGoingApi({AuthSessionStore? session}) =>
     HttpGoingApi(session: session);

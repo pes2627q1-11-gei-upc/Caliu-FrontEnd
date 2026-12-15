@@ -22,7 +22,7 @@ class _MemorySession implements AuthSessionStore {
   Future<void> clear() async => token = null;
 }
 
-/// FCM fals: cap crida arriba a Firebase.
+/// Fake FCM: no call reaches Firebase.
 class _FakeMessaging implements PushMessaging {
   _FakeMessaging({
     this.configured = true,
@@ -33,19 +33,19 @@ class _FakeMessaging implements PushMessaging {
 
   bool configured;
 
-  /// Resposta de l'usuari al diàleg del permís.
+  /// User's answer to the permission dialog.
   bool granted;
 
-  /// Si el permís ja s'havia donat abans (no cal diàleg).
+  /// Whether the permission had already been granted before (no dialog needed).
   bool alreadyGranted;
   String? token;
 
-  /// Si no és null, el diàleg de permís no respon fins que es completa.
+  /// If not null, the permission dialog does not answer until it is completed.
   Completer<bool>? permissionDialog;
   Completer<void>? deletion;
   Map<String, String>? initial;
 
-  /// Errors del plugin per provar que el servei no llança mai.
+  /// Plugin errors to test that the service never throws.
   bool failInitial = false;
   bool failDeletion = false;
 
@@ -284,7 +284,7 @@ void main() {
       expect(setup.messaging.permissionRequests, 1);
       expect(setup.sentTokens, ['fcm-1']);
 
-      // A partir d'ara, en obrir l'app es registra sense tornar a preguntar.
+      // From now on, when opening the app it registers without asking again.
       await setup.service.load();
       expect(setup.messaging.permissionRequests, 1);
       expect(setup.sentTokens, ['fcm-1', 'fcm-1']);

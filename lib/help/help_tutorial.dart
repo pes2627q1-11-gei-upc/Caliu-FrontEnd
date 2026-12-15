@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'help_facts.dart';
 
-/// Un pas del tutorial ràpid (HU #426).
+/// A step of the quick tutorial (HU #426).
 typedef TutorialStep = ({
   IconData icon,
   String title,
@@ -11,7 +11,7 @@ typedef TutorialStep = ({
   List<String> tips,
 });
 
-/// Els 5 passos del tutorial, amb les xifres de [HelpFacts].
+/// The 5 tutorial steps, with the figures from [HelpFacts].
 List<TutorialStep> helpTutorial(AppLocalizations s) {
   return [
     (

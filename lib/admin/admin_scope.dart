@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../data/auth_api.dart';
 
-/// Context compartit pel panell d'administració (H.U #237): el compte que hi
-/// ha entrat i què cal fer quan el backend deixa de reconèixer-lo.
+/// Context shared by the admin panel (H.U #237): the account that
+/// entered it and what to do when the backend stops recognizing it.
 class AdminScope extends InheritedWidget {
   const AdminScope({
     super.key,
@@ -13,15 +13,15 @@ class AdminScope extends InheritedWidget {
     required super.child,
   });
 
-  /// Compte d'administrador amb què s'ha obert el panell.
+  /// Administrator account with which the panel was opened.
   final AuthenticatedProfile admin;
 
-  /// Un endpoint d'administració ha respost 401 o 403 (sessió caducada o rol
-  /// retirat): [AdminGate] torna a comprovar l'accés.
+  /// An admin endpoint has responded 401 or 403 (session expired or role
+  /// removed): [AdminGate] checks access again.
   final VoidCallback onAccessLost;
 
-  /// Tancar la sessió des del panell. Null quan el panell s'ha obert des del
-  /// perfil de l'app, on la sessió es gestiona des de la pestanya Perfil.
+  /// Signing out from the panel. Null when the panel was opened from the
+  /// app profile, where the session is managed from the Profile tab.
   final VoidCallback? onSignOut;
 
   static AdminScope? maybeOf(BuildContext context) =>

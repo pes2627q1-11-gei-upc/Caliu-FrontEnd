@@ -8,8 +8,8 @@ import 'location_preference.dart';
 import 'push_notifications.dart';
 import 'recommendations_location.dart';
 
-/// Llegeix la ubicació del dispositiu sense demanar permís, o null si no es
-/// pot (preferència desactivada, sense permís o sense servei).
+/// Reads the device location without asking for permission, or null if it is
+/// not possible (preference disabled, no permission or no service).
 typedef NearbyLocationReader = Future<RecommendationsLocation?> Function(
   LocationPreference preference,
 );
@@ -17,18 +17,19 @@ typedef NearbyLocationReader = Future<RecommendationsLocation?> Function(
 Future<RecommendationsLocation?> _readLocation(LocationPreference preference) =>
     recommendationsLocationIfAllowed(preference: preference);
 
-/// Ubicació aproximada per als avisos d'esdeveniments propers (H.U #20, #401).
+/// Approximate location for nearby event notifications (H.U #20, #401).
 ///
-/// Amb sessió, envia al backend la ubicació del dispositiu arrodonida a uns
-/// 1 km (`PUT /users/me/location`), només si l'app ja té el permís (mai el
-/// demana) i l'usuari no ha desactivat «Usar la meva ubicació». La torna a
-/// enviar si ha canviat o si fa més de [resendAfter], perquè el backend no la
-/// doni per caducada. Quan l'usuari desactiva la ubicació, l'esborra del
-/// backend (`DELETE`).
+/// With a session, it sends the backend the device location rounded to about
+/// 1 km (`PUT /users/me/location`), only if the app already has the permission
+/// (it never asks for it) and the user has not disabled «Usar la meva
+/// ubicació». It sends it again if it has changed or if more than [resendAfter]
+/// has passed, so the backend does not consider it expired. When the user
+/// disables location, it deletes it from the backend (`DELETE`).
 ///
-/// [UserDataSync] la crida en obrir l'app i en entrar ([load]) i en tancar la
-/// sessió ([clear]). Només a Android i iOS: el web no rep notificacions push.
-/// No falla mai i no escriu mai la ubicació als logs.
+/// [UserDataSync] calls it when opening the app and signing in ([load]) and
+/// when signing out ([clear]). Only on Android and iOS: the web does not
+/// receive push notifications. It never fails and never writes the location to
+/// the logs.
 class NearbyLocationSync {
   NearbyLocationSync({
     required this._api,
@@ -42,7 +43,7 @@ class NearbyLocationSync {
     preference.addListener(_onPreferenceChanged);
   }
 
-  /// Instància de l'app.
+  /// App instance.
   static final NearbyLocationSync shared = NearbyLocationSync(
     api: HttpApproxLocationApi(),
     session: AuthSession(),
@@ -50,11 +51,11 @@ class NearbyLocationSync {
     platform: currentDevicePlatform(),
   );
 
-  /// Es torna a enviar encara que no hagi canviat: el backend descarta les
-  /// ubicacions de fa més de 30 dies.
+  /// It is sent again even if it has not changed: the backend discards
+  /// locations older than 30 days.
   static const resendAfter = Duration(hours: 12);
 
-  /// Última ubicació enviada en aquest dispositiu: `lat,lng,mil·lisegons`.
+  /// Last location sent from this device: `lat,lng,milliseconds`.
   static const sentKey = 'nearby_location_sent';
 
   final ApproxLocationApi _api;
@@ -65,25 +66,25 @@ class NearbyLocationSync {
   final Future<SharedPreferences> Function() _preferences;
   final DateTime Function() _clock;
 
-  /// Esborrament pendent (`DELETE`) que encara no s'ha pogut fer: sense sessió
-  /// o amb un error. Es reintenta a cada [load] mentre la ubicació estigui
-  /// desactivada.
+  /// Pending deletion (`DELETE`) that could not be done yet: without a session
+  /// or with an error. It is retried on every [load] while location is
+  /// disabled.
   static const pendingRemovalKey = 'nearby_location_removal_pending';
 
   bool _wasEnabled;
   Future<void>? _loading;
   Future<void>? _removing;
 
-  /// Canvia en desactivar la ubicació i en tancar la sessió: una lectura o un
-  /// enviament començats abans ja no escriuen res (vegeu [_isStale]).
+  /// Changes when disabling location and when signing out: a read or a
+  /// send started before no longer writes anything (see [_isStale]).
   int _generation = 0;
 
-  /// Arrodoneix a 2 decimals (uns 1 km), com el backend: la posició exacta no
-  /// surt mai del dispositiu.
+  /// Rounds to 2 decimals (about 1 km), like the backend: the exact position
+  /// never leaves the device.
   static double approximate(double value) => (value * 100).round() / 100;
 
-  /// Envia la ubicació si cal o, si està desactivada, reintenta l'esborrament
-  /// pendent. Les crides mentre n'hi ha una en curs la comparteixen.
+  /// Sends the location if needed or, if it is disabled, retries the pending
+  /// deletion. Calls made while one is in progress share it.
   Future<void> load() {
     final current = _loading;
     if (current != null) return current;
@@ -96,7 +97,8 @@ class NearbyLocationSync {
 
   Future<void> _sync() async {
     if (_platform == null) return;
-    // Un esborrament en curs acaba abans: així no pot arribar després del PUT.
+    // An ongoing deletion finishes first: this way it cannot arrive after the
+    // PUT.
     await _removing;
     await preference.load();
     if (preference.enabled) {
@@ -125,8 +127,8 @@ class NearbyLocationSync {
         return;
       }
       await _api.save(authToken: token, lat: lat, lng: lng);
-      // Si mentrestant s'ha desactivat o s'ha tancat la sessió, no es recorda:
-      // l'esborrament espera aquest enviament i arriba després.
+      // If meanwhile it was disabled or the session was closed, it is not
+      // remembered: the deletion waits for this send and arrives after it.
       if (_isStale(generation)) return;
       await prefs.setString(sentKey, '$lat,$lng,${now.millisecondsSinceEpoch}');
       await prefs.remove(pendingRemovalKey);
@@ -146,8 +148,8 @@ class NearbyLocationSync {
             resendAfter;
   }
 
-  /// En tancar la sessió: el que encara és en curs ja no escriu res, i el
-  /// compte següent fa la seva pròpia càrrega i envia la seva ubicació.
+  /// On sign-out: whatever is still in progress no longer writes anything, and
+  /// the next account does its own load and sends its location.
   void clear() {
     _generation++;
     _loading = null;
@@ -162,9 +164,9 @@ class NearbyLocationSync {
     }
   }
 
-  // També salta en carregar la preferència desada: si estava desactivada,
-  // l'esborrat es repeteix (és idempotent) i així es fa encara que un intent
-  // anterior hagués fallat.
+  // It also fires when loading the saved preference: if it was disabled,
+  // the deletion is repeated (it is idempotent) and so it is done even if a
+  // previous attempt had failed.
   void _onPreferenceChanged() {
     final enabled = preference.enabled;
     if (enabled == _wasEnabled) return;
@@ -172,8 +174,8 @@ class NearbyLocationSync {
     (enabled ? load() : _remove()).ignore();
   }
 
-  /// Desactivar la ubicació: invalida les lectures i els enviaments en curs,
-  /// n'espera l'acabament i, en últim lloc, l'esborra del backend.
+  /// Disabling location: invalidates the ongoing reads and sends,
+  /// waits for them to finish and, last, deletes it from the backend.
   Future<void> _remove() {
     if (_platform == null) return Future<void>.value();
     _generation++;
@@ -191,13 +193,13 @@ class NearbyLocationSync {
     } catch (error) {
       _logFailure('oblidar la ubicació enviada', error);
     }
-    // Un PUT que ja havia sortit ha d'arribar abans que el DELETE.
+    // A PUT that had already gone out must arrive before the DELETE.
     await inFlight;
     await _retryRemoval();
   }
 
-  /// Fa l'esborrament pendent, si n'hi ha i hi ha sessió. Si falla, queda
-  /// pendent per a la propera càrrega.
+  /// Performs the pending deletion, if there is one and there is a session. If
+  /// it fails, it stays pending for the next load.
   Future<void> _retryRemoval() async {
     try {
       final prefs = await _preferences();
@@ -205,14 +207,14 @@ class NearbyLocationSync {
       final token = await _session.readToken();
       if (token == null || token.isEmpty) return;
       await _api.remove(authToken: token);
-      if (preference.enabled) return; // s'ha tornat a activar: ja s'enviarà
+      if (preference.enabled) return; // re-enabled: it will be sent
       await prefs.remove(pendingRemovalKey);
     } catch (error) {
       _logFailure('esborrar la ubicació', error);
     }
   }
 
-  // Només el tipus d'error: mai la ubicació ni el token.
+  // Only the error type: never the location or the token.
   void _logFailure(String action, Object error) {
     debugPrint(
       'Esdeveniments propers: no s’ha pogut $action (${error.runtimeType}).',
