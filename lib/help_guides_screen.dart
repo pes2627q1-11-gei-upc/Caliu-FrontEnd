@@ -144,8 +144,9 @@ class _GuideStepRow extends StatelessWidget {
     final color = helpGuideStepColor(index, count);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
+      // El número (o el punt) queda centrat amb tot el pas: títol i
+      // descripció.
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: 56,

@@ -159,6 +159,23 @@ void main() {
       expect(find.byKey(const ValueKey('help-guide-step-dot')), findsNothing);
     });
 
+    testWidgets('el número queda centrat amb tot el pas, no amb el títol', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app());
+      await tester.tap(find.text('Guia de procés'));
+      await tester.pumpAndSettle();
+
+      final number = find.byKey(const ValueKey('help-guide-step-number')).first;
+      final row = find.ancestor(of: number, matching: find.byType(Row)).first;
+      final numberY = tester.getCenter(number).dy;
+      expect(numberY, closeTo(tester.getCenter(row).dy, 0.5));
+      expect(
+        numberY,
+        greaterThan(tester.getCenter(find.text('Obre la pantalla')).dy),
+      );
+    });
+
     testWidgets('una guia de conceptes marca els passos amb un punt', (
       tester,
     ) async {
